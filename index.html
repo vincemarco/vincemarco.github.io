@@ -67,85 +67,130 @@ button,input,a{font:inherit;color:inherit}
 <div id="toast" role="status"></div>
 
 <style>
-#panel{position:fixed;z-index:600;left:0;right:0;bottom:0;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;height:52dvh;transition:height .25s ease}
-#panel[data-s=min]{height:118px}#panel[data-s=max]{height:calc(100dvh - 64px)}#panel.drag{transition:none}
-#grab{padding:8px 18px 6px;cursor:grab;touch-action:none;user-select:none}
-#grab .bar{display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
+#panel{position:fixed;z-index:600;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.16);display:flex;flex-direction:column;height:52dvh;transition:height .25s ease}
+#panel[data-s=min]{height:132px}#panel[data-s=max]{height:calc(100dvh - 64px)}#panel.drag{transition:none}
+#grab{padding:10px 20px 4px;cursor:grab;touch-action:none;user-select:none}
+#grab .bar{display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .hrow{display:flex;align-items:baseline;gap:10px}
-h1{font-size:24px;font-weight:800;line-height:1.05;margin:0;flex:1}
-#cnt{font-size:13px;color:var(--mute);white-space:nowrap}
-.pane{flex:1;overflow-y:auto;padding:0 18px 24px;overscroll-behavior:contain}
-#q{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 14px;font-size:16px;margin:4px 0 10px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
-.chips button{flex:none;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
-.chips button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-#list{list-style:none;margin:4px 0 0;padding:0}
-#list button{width:100%;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;cursor:pointer;min-height:56px}
+#panel.det .hrow{display:none}
+#panel[data-s=min] #listv>:not(.srch){visibility:hidden}#panel[data-s=min] #listv{overflow:hidden}
+h1{font-size:22px;font-weight:800;line-height:1.1;margin:0;flex:1;letter-spacing:-.01em}
+#cnt{font-size:14px;color:var(--mute);white-space:nowrap}
+.pane{flex:1;overflow-y:auto;padding:0 20px 28px;overscroll-behavior:contain}
+.srch{position:relative;margin:6px 0 12px}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute);pointer-events:none}
+#q{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:0 14px 0 42px;font-size:16px}
+#q::placeholder{color:var(--mute)}
+.frow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;margin:0 -20px;padding-left:20px;padding-right:20px}
+.frow::-webkit-scrollbar{display:none}
+.pill,.frow button{flex:none;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.frow button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.frow button span{font-weight:400;opacity:.7}
+.selw{position:relative;flex:none}
+.selw select{appearance:none;-webkit-appearance:none;height:38px;border-radius:19px;border:1px solid var(--ink);background:var(--ink);color:var(--card);padding:0 34px 0 14px;font:600 14px Overpass,system-ui,sans-serif;cursor:pointer;max-width:62vw;text-overflow:ellipsis}
+.selw select.all{background:var(--card);color:var(--ink);border-color:var(--line)}
+.selw::after{content:'';position:absolute;right:14px;top:15px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);pointer-events:none;color:var(--card)}
+.selw:has(select.all)::after{color:var(--ink)}
+.sortl{font-size:13px;color:var(--mute);margin:2px 0 4px}
+#list{list-style:none;margin:0;padding:0}
+#list button{width:100%;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 14px;align-items:start;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;cursor:pointer}
 #list button:hover{background:var(--soft)}
-#list .dot{width:12px;height:12px;border-radius:50%;background:var(--c);grid-row:span 2}
+#list .dot{width:12px;height:12px;border-radius:50%;background:var(--c);grid-row:1/4;margin-top:6px}
 #list .dot.ov{background:none;border:3px solid var(--c)}
-#list b{font-weight:600;font-size:16px;line-height:1.25}
-#list small{grid-column:2;font-size:13px;color:var(--mute);line-height:1.3}
-#list .t{grid-row:1/3;grid-column:3;text-align:right;font-weight:800;font-size:15px;white-space:nowrap}
+#list b{font-weight:700;font-size:16px;line-height:1.3}
+#list small{grid-column:2;font-size:14px;color:var(--mute);line-height:1.35}
+#list .t{grid-row:1/3;grid-column:3;text-align:right;font-weight:800;font-size:15px;white-space:nowrap;line-height:1.3}
 #list .t em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--mute)}
-.fine{font-size:13px;color:var(--mute);margin:14px 0 0}
+.tags{grid-column:2;display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--soft);color:var(--ink);line-height:1.5}
+.tag.done{background:color-mix(in srgb,#1f5fbf 16%,var(--card));color:light-dark(#174a96,#9cc2ff)}
+.tag.gas{background:color-mix(in srgb,#1f9d6b 16%,var(--card));color:light-dark(#11663f,#8fe0b9)}
+.tag.deep,.tag.hors{background:color-mix(in srgb,#c2361f 14%,var(--card));color:light-dark(#8e2414,#ffab9c)}
+.empty{padding:28px 4px;text-align:center;color:var(--mute)}
+.empty button{margin-top:10px}
+.fine{font-size:13px;color:var(--mute);margin:16px 0 0;line-height:1.45}
 @media(min-width:900px){
-#panel{top:12px;left:12px;bottom:12px;right:auto;width:390px;height:auto!important;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.18)}
-#grab{cursor:default;padding-top:16px}#grab .bar{display:none}
+#panel{top:12px;left:12px;bottom:12px;right:auto;width:400px;height:auto!important;border-radius:18px;box-shadow:0 4px 24px rgba(0,0,0,.16)}
+#grab{cursor:default;padding-top:18px}#grab .bar{display:none}
+.selw select{max-width:240px}
 }
 </style>
 <aside id="panel" data-s="min" aria-label="Liste des sites">
 <div id="grab"><span class="bar"></span><div class="hrow"><h1>Sites de plongée</h1><span id="cnt"></span></div></div>
 <div class="pane" id="listv">
-<input id="q" type="search" placeholder="Chercher un site, une région…" autocomplete="off" aria-label="Chercher un site">
-<div class="chips" id="chips" role="toolbar" aria-label="Filtrer par région"></div>
+<div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Site, ville, région…" autocomplete="off" aria-label="Chercher un site"></div>
+<div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label></div>
+<p class="sortl" id="sortl">Du plus proche au plus loin de Braine-le-Comte</p>
 <ul id="list"></ul>
-<p class="fine">Trajets depuis Braine-le-Comte, sans trafic. « estim. » = estimation à confirmer. Le temps réel s'affiche dans Google Maps ou Waze au départ. Nitrox, O2 et trimix ne sont gonflés que sur présentation du brevet correspondant.</p>
+<p class="fine">Trajets depuis Braine-le-Comte, sans trafic : « estim. » = estimation. Le GPS donne le temps réel. Nitrox, O2 et trimix : gonflés seulement sur présentation du brevet correspondant.</p>
 </div>
 <div class="pane" id="detv" hidden></div>
 </aside>
 
 <style>
-.back{border:0;background:var(--soft);border-radius:20px;height:40px;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer;margin:2px 0 12px}
-.grp{font-size:13px;font-weight:600;color:var(--c);margin:0 0 2px;display:flex;align-items:center;gap:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dtop{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.back{border:0;background:var(--soft);border-radius:22px;height:44px;padding:0 16px 0 12px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.back svg{width:18px;height:18px}
+.grp{font-size:13px;font-weight:700;color:var(--c);margin:0;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.04em}
 .grp i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-h2{font-size:30px;font-weight:800;line-height:1.05;margin:0 0 4px}
-.lieu{color:var(--mute);margin:0 0 10px}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.bd{font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--soft)}
+h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacing:-.01em}
+.lieu{color:var(--mute);margin:0 0 12px;font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.bd{font-size:13px;font-weight:700;padding:4px 10px;border-radius:10px;background:var(--soft)}
 .bd.envie{background:color-mix(in srgb,#d6127e 14%,var(--card));color:light-dark(#a00d5e,#ff8cc8)}
 .bd.verif{background:color-mix(in srgb,#e0a100 20%,var(--card));color:light-dark(#7a5600,#ffd166)}
-.bd.hors{background:color-mix(in srgb,#a8551b 20%,var(--card));color:light-dark(#7a3c12,#f0a874)}
-.bd.ubs{background:color-mix(in srgb,#a8551b 30%,var(--card));color:light-dark(#5e2c0b,#f6c49c)}
-.bd.fait{background:color-mix(in srgb,#1f5fbf 18%,var(--card));color:light-dark(#174a96,#9cc2ff)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.facts div{background:var(--soft);border-radius:12px;padding:10px}
-.facts b{display:block;font-size:20px;font-weight:800;line-height:1.1}
-.facts span{font-size:12px;color:var(--mute);line-height:1.2;display:block;margin-top:3px}
-.warn{border-left:4px solid #a8551b;background:color-mix(in srgb,#a8551b 10%,var(--card));padding:10px 12px;border-radius:0 10px 10px 0;font-size:15px;margin:0 0 12px}
-.notes{margin:0 0 16px}
-.fill{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
-.fh{margin:0 0 6px;font-weight:800;display:flex;align-items:center;gap:8px}
-.dotf{width:12px;height:12px;border-radius:50%}.dotf.ok{background:#1f9d6b}.dotf.no{background:#c2361f}.dotf.unk{background:#e0a100}
-.gzs,.alt div{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
-.gz{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px;background:color-mix(in srgb,#0e7f93 16%,var(--card))}
-.gz.q{background:var(--soft);color:var(--mute)}.gz.a{background:color-mix(in srgb,#1f9d6b 18%,var(--card))}
-.ft{margin:0;font-size:15px}
-.sec{border:1px solid color-mix(in srgb,#c2361f 35%,var(--line));border-radius:12px;padding:10px 12px;margin:0 0 12px}
-.sec .ft{margin-bottom:6px}.sec .fine{margin-top:8px}
-.nums{list-style:none;padding:0;margin:4px 0 8px;display:flex;flex-wrap:wrap;gap:6px}
-.nums a{color:inherit;text-decoration:none}
-.chl{margin:0 0 4px;padding-left:18px;font-size:15px}.chl a{color:var(--ink);font-weight:600}
-.nums li{background:color-mix(in srgb,#c2361f 12%,var(--card));border-radius:10px;padding:3px 10px;font-size:14px}
-.alt{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}.alt b{display:block;margin-bottom:6px}.alt a{color:var(--ink);font-weight:600}
-.mine{background:color-mix(in srgb,#1f5fbf 12%,var(--card));border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px}
-.go{display:grid;gap:10px;margin-bottom:12px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none}
-.btn svg{width:20px;height:20px}
+.bd.hors,.bd.deep{background:color-mix(in srgb,#c2361f 14%,var(--card));color:light-dark(#8e2414,#ffab9c)}
+.bd.ubs{background:color-mix(in srgb,#a8551b 22%,var(--card));color:light-dark(#5e2c0b,#f6c49c)}
+.bd.fait{background:color-mix(in srgb,#1f5fbf 16%,var(--card));color:light-dark(#174a96,#9cc2ff)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.facts div{background:var(--soft);border-radius:14px;padding:12px 10px}
+.facts b{display:block;font-size:19px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.facts span{font-size:12px;color:var(--mute);line-height:1.25;display:block;margin-top:4px}
+.facts .deep b{color:light-dark(#b3261e,#ff8a7a)}
+.warn{display:flex;gap:10px;border-radius:14px;background:color-mix(in srgb,#c2361f 10%,var(--card));padding:12px 14px;font-size:15px;line-height:1.45;margin:0 0 10px}
+.warn::before{content:'!';flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c2361f;color:#fff;font-weight:800;font-size:14px;margin-top:1px}
+.warn.ubs{background:color-mix(in srgb,#a8551b 12%,var(--card))}.warn.ubs::before{background:#a8551b}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.card h3{margin:0 0 8px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.card h3 .ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--soft)}
+.card h3 .ic svg{width:17px;height:17px}
+.card h3 .st{margin-left:auto;font-size:12px;font-weight:700;padding:3px 9px;border-radius:9px}
+.st.ok{background:color-mix(in srgb,#1f9d6b 16%,var(--card));color:light-dark(#11663f,#8fe0b9)}
+.st.no{background:color-mix(in srgb,#c2361f 14%,var(--card));color:light-dark(#8e2414,#ffab9c)}
+.st.unk{background:color-mix(in srgb,#e0a100 20%,var(--card));color:light-dark(#7a5600,#ffd166)}
+.card p{margin:0 0 8px;font-size:15px;line-height:1.5}.card p:last-child{margin-bottom:0}
+.about p{font-size:16px}
+.gzs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.gz{font-size:13px;font-weight:700;padding:3px 10px;border-radius:9px;background:color-mix(in srgb,#0e7f93 15%,var(--card))}
+.gz.q{background:var(--soft);color:var(--mute)}.gz.a{background:color-mix(in srgb,#1f9d6b 16%,var(--card))}
+.sub{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.sub b{display:block;margin-bottom:4px}
+.lnk{display:inline-flex;align-items:center;gap:6px;color:light-dark(#0b5f86,#7fd0ec);font-weight:700;text-decoration:none;font-size:15px;min-height:40px}
+.lnk::after{content:'›';font-size:20px;line-height:1}
+.ctr{list-style:none;padding:0;margin:0 0 6px}
+.ctr li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.ctr li:last-child{border-bottom:0}
+.ctr a{color:var(--ink);font-weight:700;text-decoration:none}
+.ctr small{display:block;color:var(--mute);font-size:13px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.nums a{display:block;text-decoration:none;color:inherit;background:color-mix(in srgb,#c2361f 10%,var(--card));border-radius:12px;padding:10px 12px;line-height:1.25}
+.nums a b{display:block;font-size:18px;font-weight:800;color:light-dark(#8e2414,#ffab9c)}
+.nums a span{font-size:12px;color:var(--mute)}
+.chl{list-style:none;padding:0;margin:0}
+.chl li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.chl li:last-child{border-bottom:0}
+.chl a{color:var(--ink);font-weight:700;text-decoration:none}.chl span{color:var(--mute);white-space:nowrap;font-size:14px}
+.mine{background:color-mix(in srgb,#1f5fbf 12%,var(--card));border-radius:16px;padding:14px 16px;margin:0 0 12px;font-size:15px}
+.cta{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin:8px -20px 0;padding-left:20px;padding-right:20px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 14px -8px rgba(0,0,0,.18);z-index:2}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.btn svg{width:19px;height:19px}
 .gm{background:#1a73e8;color:#fff}.wz{background:#33ccff;color:#0b2a3a}
-.btn:hover{filter:brightness(1.08)}
-.lk{font-size:14px;color:var(--mute)}
+.btn:hover{filter:brightness(1.06)}
+#detv{padding-bottom:0}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.qb{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.qb svg{width:18px;height:18px;color:light-dark(#0b5f86,#7fd0ec)}
+.qb:hover{background:var(--soft)}
+.more{display:flex;flex-direction:column;gap:2px;margin:4px 0 0}
 </style>
 
 <script src="vendor/leaflet.js"></script>
@@ -611,7 +656,7 @@ const CH=[
 ['BG Unfallklinik Murnau',47.680,11.200,'BG Unfallklinik Murnau'],
 ['HUG Genève',46.190,6.150,'Hôpitaux Universitaires de Genève'],
 ['LKH Graz',47.080,15.460,'LKH Graz Druckkammer'],
-['Centre hyperbare de Padoue',45.410,11.880,'ATIP Padova centro iperbarico'],['Centre hyperbare de Grosseto (Ospedale Misericordia)',42.761,11.117,'Ospedale Misericordia Grosseto'],['Caisson du poliambulatorio d\'Ustica',38.709,13.191,'Poliambulatorio Ustica'],['Caisson de l\'Ospedale Civico (Palerme)',38.103,13.345,'Ospedale Civico Palermo'],['CHU d\'Angers',47.480,-0.554,'CHU Angers'],['CHU de Brest (Cavale Blanche)',48.400,-4.520,'CHU Brest Cavale Blanche'],['Hôpital de la Miséricorde (Ajaccio)',41.930,8.740,'Hôpital de la Miséricorde Ajaccio']];
+['Centre hyperbare de Padoue',45.410,11.880,'ATIP Padova centro iperbarico'],['Centre hyperbare de Grosseto (Ospedale Misericordia)',42.761,11.117,'Ospedale Misericordia Grosseto'],['Caisson du poliambulatorio d\'Ustica',38.709,13.191,'Poliambulatorio Ustica'],['Caisson de l\'Ospedale Civico (Palerme)',38.103,13.345,'Ospedale Civico Palermo'],['CHU d\'Angers',47.480,-0.554,'CHU Angers'],['Hôpital Sainte-Marguerite (Marseille)',43.257,5.402,'Hôpital Sainte-Marguerite Marseille'],['CHU de Nice (Pasteur)',43.722,7.276,'Hôpital Pasteur Nice'],['Mater Dei Hospital (Malte)',35.902,14.478,'Mater Dei Hospital Msida'],['CRIS-UTH, Hôpital Moisès Broggi (Barcelone)',41.366,2.061,'Hospital Moisès Broggi Sant Joan Despí'],['Caisson de Split (à confirmer)',43.505,16.458,'KBC Split Firule'],['Hôpital naval de Lisbonne (liste ancienne, à confirmer)',38.713,-9.155,'Hospital das Forças Armadas Lisboa'],['Hospital Pedro Hispano, Matosinhos (à confirmer)',41.182,-8.664,'Hospital Pedro Hispano Matosinhos'],['Caisson de Funchal, Madère (à confirmer)',32.660,-16.925,'Hospital Dr. Nélio Mendonça Funchal'],['Hôpital naval d\'Athènes (liste ancienne, à confirmer)',37.985,23.755,'Naval Hospital Athens'],['CHU de Brest (Cavale Blanche)',48.400,-4.520,'CHU Brest Cavale Blanche'],['Hôpital de la Miséricorde (Ajaccio)',41.930,8.740,'Hôpital de la Miséricorde Ajaccio']];
 const SEC={
 'Carrière de La Croisette':"Une équipe de buddies équipée attend sur le ponton. O2 sur place.",
 'Carrière de Vodelée':"Chaque groupe doit apporter sa bouteille d'O2 et compter au moins un moniteur. Réservation et passage à l'accueil obligatoires.",
@@ -630,11 +675,11 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const fmt=m=>m<60?`${m} min`:`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}`;
 const parseT=t=>{const m=t&&t.match(/(\d+)(?:\s*h\s*(\d+)?|\s*min)/);if(!m)return null;return /min/.test(m[0])?+m[1]:m[1]*60+(+m[2]||0)};
-S.forEach((s,i)=>{s.f=FILL[s.n]||{on:null,txt:SEA.has(s.g)?"Plongée en bateau avec un centre : bouteilles et gonflage fournis par le centre de départ.":s.g==='sm'?"Plongée encadrée par le club : bouteilles et gonflage à voir avec SMPE.":s.g==='ov'?"Hors formation : gonflage non recherché.":"Pas d'info trouvée."};s.i=i;s.km=Math.round(hav(HOME.la,HOME.lo,s.la,s.lo)*1.3/5)*5;const sp=s.km<80?70:s.km<250?85:95;const est=Math.round(s.km/sp*60/5)*5;s.min=parseT(s.t)??est;s.est=!s.t||/estim/.test(s.t);s.tl=s.t?s.t.replace(/\s*\(estim\.\)/,'').replace(/^~/,''):fmt(est);s.dm=s.d?Math.max(...s.d.match(/\d+/g).map(Number)):null;s.s=s.s||[]});
+S.forEach((s,i)=>{s.f=FILL[s.n]||{on:null,ctr:SEA.has(s.g)||s.g==='sm',txt:SEA.has(s.g)?"Plongée en bateau avec un centre : bouteilles et gonflage fournis par le centre de départ.":s.g==='sm'?"Plongée encadrée par le club : bouteilles et gonflage à voir avec SMPE.":s.g==='ov'?"Hors formation : gonflage non recherché.":"Pas d'info trouvée."};s.i=i;s.km=Math.round(hav(HOME.la,HOME.lo,s.la,s.lo)*1.3/5)*5;const sp=s.km<80?70:s.km<250?85:95;const est=Math.round(s.km/sp*60/5)*5;s.min=parseT(s.t)??est;s.est=!s.t||/estim/.test(s.t);s.tl=s.t?s.t.replace(/\s*\(estim\.\)/,'').replace(/^~/,''):fmt(est);s.dm=s.d?Math.max(...s.d.match(/\d+/g).map(Number)):null;s.s=s.s||[]});
 
 const isDesk=()=>innerWidth>=900;
 const map=L.map('map',{zoomControl:false,minZoom:4,maxZoom:14,zoomSnap:0,zoomDelta:.75,wheelPxPerZoomLevel:90,bounceAtZoomLimits:false,maxBounds:[[28,-25],[68,45]],maxBoundsViscosity:0,tapTolerance:20});
-L.control.zoom({position:'topright'}).addTo(map);
+if(innerWidth>=900)L.control.zoom({position:'topright'}).addTo(map);
 map.attributionControl.setPrefix(false).addAttribution('Frontières © Natural Earth');
 map.setView([50.4,4.6],8);
 fetch('eu.json').then(r=>r.json()).then(d=>{L.geoJSON({type:'FeatureCollection',features:d.map(p=>({type:'Feature',geometry:{type:'MultiPolygon',coordinates:p}}))},{interactive:false,style:{className:'land',weight:.8,fillOpacity:1}}).addTo(map).bringToBack()}).catch(()=>{});
@@ -645,23 +690,61 @@ const markers=S.map(s=>{const m=L.marker([s.la,s.lo],{icon:L.divIcon({className:
 const pinL=L.markerClusterGroup({maxClusterRadius:44,disableClusteringAtZoom:10,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clu">${c.getChildCount()}</div>`,iconSize:[42,42]})}).addTo(map);
 let route=null,cur=null,grp='all',query='';
 
-const chips=$('#chips');
-chips.innerHTML=`<button type="button" data-g="all" aria-pressed="true">Tous <span>${S.length}</span></button><button type="button" data-g="ubs" aria-pressed="false" style="--c:#a8551b"><i></i>Accès UBS <span>${S.filter(s=>s.ubs).length}</span></button><button type="button" data-g="gonf" aria-pressed="false" style="--c:#0e7f93"><i></i>Gonflage sur place <span>${S.filter(s=>s.f.on===1).length}</span></button><button type="button" data-g="fait" aria-pressed="false" style="--c:var(--ink)"><i></i>Déjà plongés <span>${S.filter(s=>s.s.includes('fait')).length}</span></button>`+Object.entries(G).map(([k,g])=>`<button type="button" data-g="${k}" aria-pressed="false" style="--c:${g.c}"><i></i>${esc(g.n)} <span>${S.filter(s=>s.g===k).length}</span></button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();fit(vis())});
+const CT=[
+[/Porto Ercole|Monte Argentario|Giannutri|Canal Giglio/,[['Argentario Divers','Porto Ercole · PADI et UTD, air, nitrox, O2, trimix','Argentario Divers Porto Ercole'],['Il Nostromo','Porto Santo Stefano','Diving Center Il Nostromo Porto Santo Stefano'],['Argentario Scuba Point','Monte Argentario','Argentario Scuba Point']]],
+[/Giglio/,[['Zero Meno Diving Center','Isola del Giglio','Zero Meno Diving Center Giglio'],['Diving Isola del Giglio','Isola del Giglio','Diving Isola del Giglio'],['International Diving','Isola del Giglio','International Diving Isola del Giglio'],['Il Nostromo','Porto Santo Stefano et Giglio','Diving Center Il Nostromo']]],
+[/Ustica/,[['Orca Diving Ustica','Port · nitrox jusqu\'à 40 %','Orca Diving Ustica'],['Barracuda Diving Ustica','Ustica','Barracuda Diving Ustica'],['Diving Center Ustica','Ustica','Diving Center Ustica'],['Mare Nostrum Diving','Ustica','Mare Nostrum Diving Ustica']]],
+[/Tremiti/,[['Marlin Tremiti','San Domino','Marlin Tremiti diving'],['Aquodiving Tremiti','Punta del Diamante, San Domino','Aquodiving Tremiti'],['Tremiti Diving Center','San Domino','Tremiti Diving Center']]],
+[/Glénan/,[['Centre International de Plongée des Glénan (CIP)','Île Saint-Nicolas · avril à octobre','Centre International de Plongée des Glénan'],['Centre de plongée Eric Sauvage','Concarneau','Centre de plongée Eric Sauvage Concarneau'],['Club de Plongée de Cornouaille','Concarneau','Club de Plongée de Cornouaille']]],
+[/Baie de Seine|Cherbourg/,[['Caen Plongée','Club pionnier des épaves du Débarquement','Caen Plongée']]],
+[/Saint-Malo/,[['Saint-Malo Plongée Émeraude','Terre-plein du Naye · février à mi-décembre','Saint-Malo Plongée Emeraude']]],
+[/Groix/,[['Kerguélen Sports Océan','Larmor-Plage','Kerguélen Sports Océan Larmor-Plage']]],
+[/Sesimbra/,[['Anthia Diving Center','Port de Sesimbra','Anthia Diving Center Sesimbra']]],
+[/Porquerolles/,[['Porquerolles Plongée','Porquerolles','Porquerolles Plongée']]],
+[/Portofino/,[['Portofino Divers','Portofino','Portofino Divers']]],
+];
+const ctrOf=s=>{for(const[r,l]of CT)if(r.test(s.l)||r.test(s.n))return l;return null};
+const SEANUM={FR:['196','CROSS, urgences en mer'],MC:['196','CROSS, urgences en mer'],IT:['1530','Garde-côtes, urgences en mer'],HR:['195','Secours en mer (MRCC)']};
+const IC={
+info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+dive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18"/><path d="M8 13V6a4 4 0 018 0v7"/></svg>',
+gas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="6" width="8" height="15" rx="3"/><path d="M12 6V3M10 3h4"/></svg>',
+sos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/></svg>',
+sat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg>'};
+const deep=s=>s.dm>40&&!s.s.includes('hors');
+
+const REGS=[['Belgique et proches',['be','bc','nl','wk','dc','ov']],['Alpes',['ty','ch','sk']],['France',['sm','no','gl','at','fr']],['Sud de l\'Europe',['es','pt','it','mt','hr','gr','em']],['Plus loin',['lo']]];
+const reg=$('#reg');
+reg.innerHTML=`<option value="all">Toutes les régions (${S.length})</option>`+REGS.map(([t,ks])=>`<optgroup label="${esc(t)}">${ks.filter(k=>G[k]).map(k=>`<option value="${k}">${esc(G[k].n)} (${S.filter(s=>s.g===k).length})</option>`).join('')}</optgroup>`).join('');
+const QF=[['fait','Déjà plongés',s=>s.s.includes('fait')],['gonf','Gonflage sur place',s=>s.f.on===1],['lim','≤ 40 m',s=>!s.s.includes('hors')&&!s.ubs&&!(s.dm>40)],['ubs','Accès UBS',s=>!!s.ubs]];
+const flags=new Set();
+$('#filters').insertAdjacentHTML('beforeend',QF.map(([k,t,f])=>`<button type="button" data-f="${k}" aria-pressed="false">${esc(t)} <span>${S.filter(f).length}</span></button>`).join(''));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;const k=b.dataset.f;flags.has(k)?flags.delete(k):flags.add(k);b.setAttribute('aria-pressed',flags.has(k));render();fit(vis())});
+reg.addEventListener('change',()=>{grp=reg.value;reg.classList.toggle('all',grp==='all');render();fit(vis())});
+const setReg=k=>{reg.value=k;reg.dispatchEvent(new Event('change'))};
 $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
 $('#q').addEventListener('focus',()=>{if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')});
 
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const vis=()=>S.filter(s=>(grp==='all'||(grp==='fait'?s.s.includes('fait'):grp==='gonf'?s.f.on===1:grp==='ubs'?!!s.ubs:s.g===grp))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n).includes(norm(query))));
+const vis=()=>S.filter(s=>(grp==='all'||s.g===grp)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n).includes(norm(query))));
+function tagsOf(s){const t=[];if(s.d)t.push(['',s.d]);if(s.s.includes('fait'))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);if(s.f.on===1)t.push(['gas','Gonflage']);if(s.ubs)t.push(['hors','Accès UBS']);else if(s.s.includes('hors'))t.push(['hors','Hors niveau']);else if(deep(s))t.push(['deep','> 40 m']);if(s.al)t.push(['hors','Fermé ?']);return t}
 function render(){
 const v=vis().sort((a,b)=>a.min-b.min);
 pinL.clearLayers();pinL.addLayers(v.filter(s=>!s.nopin).map(s=>markers[s.i]));
 $('#cnt').textContent=`${v.length} site${v.length>1?'s':''}`;
-$('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${G[s.g].c}"><span class="dot${s.g==='ov'?' ov':''}"></span><b>${esc(s.n)}</b><span class="t">${esc(s.tl)}${s.est?'<em>estim.</em>':''}</span><small>${esc(s.l)}${s.d?' · '+esc(s.d):''}${s.p?' · plongé '+s.p[0]+'×':''}${s.ubs?' · accès UBS':s.s.includes('hors')?' · hors formation':''}${s.f.on===1?' · gonflage '+esc((s.f.g||[]).join('/').replace(/ \?/g,'')||'oui'):''}${s.al?' · fermé ?':''}</small></button></li>`).join(''):'<li class="fine">Aucun site ne correspond.</li>';
+const any=grp!=='all'||flags.size||query;
+$('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${G[s.g].c}"><span class="dot${s.g==='ov'?' ov':''}"></span><b>${esc(s.n)}</b><span class="t">${esc(s.tl)}${s.est?'<em>estim.</em>':''}</span><small>${esc(s.l)}</small><span class="tags">${tagsOf(s).map(([c,x])=>`<span class="tag ${c}">${esc(x)}</span>`).join('')}</span></button></li>`).join(''):`<li class="empty">Aucun site ne correspond.${any?'<br><button class="pill" type="button" id="reset">Effacer les filtres</button>':''}</li>`;
+const r=$('#reset');if(r)r.addEventListener('click',resetF);
 }
+function resetF(){flags.clear();$('#filters').querySelectorAll('button[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));query='';$('#q').value='';setReg('all')}
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i,false)});
 
 const ico='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5z"/></svg>';
+const card=(ic,title,body,st)=>`<section class="card"><h3><span class="ic">${IC[ic]}</span>${title}${st?`<span class="st ${st[0]}">${esc(st[1])}</span>`:''}</h3>${body}</section>`;
+const gmap=q=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}&travelmode=driving`;
+const gsearch=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 function open(i,fromMap){
 const s=S[i];cur=i;
 markers.forEach((m,j)=>{const el=m.getElement();if(el)el.classList.remove('on');m.setZIndexOffset(0)});map.once('moveend',()=>{const k=s.nopin?S.findIndex(x=>x.base):i;const el=markers[k].getElement();if(el&&cur===i)el.classList.add('on')});
@@ -672,48 +755,50 @@ const g=G[s.g],dst=encodeURIComponent(s.q);
 const gm=`https://www.google.com/maps/dir/?api=1&destination=${dst}&travelmode=driving`;
 const wz=`https://waze.com/ul?ll=${(s.nv||[s.la,s.lo]).join(',')}&q=${dst}&navigate=yes`;
 const fromClub=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Braine-le-Comte')}&destination=${dst}&travelmode=driving`;
-const warn=[];if(s.al)warn.unshift(s.al);if(s.ubs)warn.push(UBSTXT);
-if(s.s.includes('hors'))warn.push("Plongée sous plafond (mine, grotte, résurgence) : hors de ta formation actuelle. À garder pour après Overhead Protocols et CAVE.");
-else if(s.dm>40)warn.push(`Site plus profond que ta limite : rester dans les 40 premiers mètres (N2/N3).`);
-$('#detv').innerHTML=`<button class="back" type="button" id="back">← Tous les sites</button>
-<p class="grp" style="--c:${g.c}"><i></i>${esc(g.n)}</p>
+const warn=[];if(s.al)warn.push(['',s.al]);if(s.ubs)warn.push(['ubs',UBSTXT]);
+if(s.s.includes('hors'))warn.push(['',/sous plafond|grotte|tunnel|mine|caverne|résurgence/i.test(s.no+s.l+g.n)?"Plongée sous plafond : hors de ta formation actuelle. À garder pour après Overhead Protocols et CAVE.":"Hors de ton niveau actuel (profondeur ou plongée tech)."]);
+else if(deep(s))warn.push(['',`Plus profond que ta limite : reste dans les 40 premiers mètres (N2/N3).`]);
+const bd=(s.ubs?['ubs']:[]).concat(s.s);
+const ctr=ctrOf(s);const place=s.l.replace(/\s*\([A-Z]+\)\s*$/,'');
+const sea=SEA.has(s.g)||s.g==='sm';
+const ctrHtml=(ctr?`<ul class="ctr">${ctr.map(([n,d,q])=>`<li><a href="${gsearch(q)}" target="_blank" rel="noopener">${esc(n)}</a><small>${esc(d)}</small></li>`).join('')}</ul>`:sea?'<p>Plongée en bateau : réserve avec un centre local, qui fournit le bateau, le guide et les blocs.</p>':s.ubs?'<p>Accès via un club membre de l\'UBS.</p>':'<p>Accès et conditions : voir la description et le site du gestionnaire.</p>')+`<a class="lnk" href="${gsearch((sea?'centre de plongée ':'plongée ')+place)}" target="_blank" rel="noopener">Chercher des centres autour</a>`;
+$('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="back">${IC.back}Liste</button><p class="grp" style="--c:${g.c}"><i></i>${esc(g.n)}</p></div>
 <h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>
-<div class="badges">${(s.ubs?['ubs']:[]).concat(s.s.length?s.s:(s.ubs?[]:['liste'])).map(k=>`<span class="bd ${k}">${esc(ST[k]||'Dans la liste')}</span>`).join('')}</div>
-<div class="facts"><div><b>${esc(s.tl)}</b><span>Trajet${s.est?' estimé':''}</span></div><div><b>${s.km}&nbsp;km</b><span>Route, estim.</span></div><div><b>${esc(s.d||'?')}</b><span>Profondeur max</span></div></div>
-${ME?`<p class="ft" style="margin:0 0 12px"><b>Depuis ta position :</b> ~${Math.round(hav(ME[0],ME[1],s.la,s.lo)*1.3/5)*5} km par la route (estim.)</p>`:''}
+${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
+<div class="facts"><div class="${deep(s)||s.s.includes('hors')?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div><b>${esc(s.tl)}</b><span>Trajet${s.est?' estimé':''}</span></div><div><b>${s.km}&nbsp;km</b><span>${ME?'~'+Math.round(hav(ME[0],ME[1],s.la,s.lo)*1.3/5)*5+' km d\'ici':'Route, estim.'}</span></div></div>
+<div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a></div>
+${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
 ${s.p?`<p class="mine"><b>Tes plongées ici : ${s.p[0]}</b><br>Max ${esc(s.p[1])} m · dernière le ${esc(s.p[2])}</p>`:''}
+${s.no?`<section class="card about"><p>${esc(s.no)}</p>${s.base?'<button class="back" type="button" id="seeSm" style="margin-top:10px">Voir les sites du club</button>':''}</section>`:''}
+${card('dive','Plonger ici',ctrHtml)}
 ${fillHtml(s)}
 ${secHtml(s)}
-${warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
-${s.no?`<p class="notes">${esc(s.no)}</p>`:''}${s.base?'<button class="back" type="button" id="seeSm">Voir les sites du club</button>':''}
-<div class="go"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Y aller avec Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Y aller avec Waze</a></div>
-<a class="lk" href="${fromClub}" target="_blank" rel="noopener">Voir le trajet depuis Braine-le-Comte</a>
-<p class="fine">Le GPS part de ta position et donne le temps réel avec le trafic. Position sur la carte approximative : vérifie la destination avant de partir.</p>`;
-$('#listv').hidden=true;$('#detv').hidden=false;$('#detv').scrollTop=0;
-$('#back').addEventListener('click',close);const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();chips.querySelector('[data-g=sm]').click()});
+<div class="more"><a class="lnk" href="${fromClub}" target="_blank" rel="noopener">Trajet depuis Braine-le-Comte</a></div>
+<p class="fine">Le GPS part de ta position et donne le temps réel. Position sur la carte parfois approximative : vérifie la destination avant de partir.</p>
+<div class="cta"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Waze</a></div>`;
+$('#listv').hidden=true;$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det');
+$('#back').addEventListener('click',close);const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('sm')});
 if(!isDesk()&&$('#panel').dataset.s==='min')setSheet('mid');
 requestAnimationFrame(()=>focusOn(s));
 }
-function fillHtml(s){const f=s.f,st=f.on===1?['ok','Sur place']:f.on===0?['no','Pas sur place']:['unk','À vérifier'];
-const chips=(f.g||[]).map(x=>`<span class="gz${/\?/.test(x)?' q':''}">${esc(x)}</span>`).join('')+(f.auto?'<span class="gz a">Automate</span>':'');
-let alt='';if(f.alt){const a=f.alt,u=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a.q)}&travelmode=driving`,km=a.la?` · ~${Math.round(hav(s.la,s.lo,a.la,a.lo)*1.3/5)*5} km`:'';alt=`<div class="alt"><b>${f.on===1?'Autre option':'Le plus proche connu'} : ${esc(a.n)}${km}</b><div>${(a.g||[]).map(x=>`<span class="gz">${esc(x)}</span>`).join('')}</div><a href="${u}" target="_blank" rel="noopener">Itinéraire vers la station</a></div>`}
-return `<div class="fill"><p class="fh"><span class="dotf ${st[0]}"></span>Gonflage : ${st[1]}</p>${chips?`<div class="gzs">${chips}</div>`:''}<p class="ft">${esc(f.txt)}</p>${alt}</div>`}
+function fillHtml(s){const f=s.f,st=f.on===1?['ok','Sur place']:f.on===0?['no','Pas sur place']:f.ctr?['ok','Via le centre']:['unk','À vérifier'];
+const ch=(f.g||[]).map(x=>`<span class="gz${/\?/.test(x)?' q':''}">${esc(x)}</span>`).join('')+(f.auto?'<span class="gz a">Automate</span>':'');
+let alt='';if(f.alt){const a=f.alt,km=a.la?` · ~${Math.round(hav(s.la,s.lo,a.la,a.lo)*1.3/5)*5} km`:'';alt=`<div class="sub"><b>${f.on===1?'Autre option':'Station la plus proche connue'} : ${esc(a.n)}${km}</b>${(a.g||[]).length?`<div class="gzs">${a.g.map(x=>`<span class="gz">${esc(x)}</span>`).join('')}</div>`:''}<a class="lnk" href="${gmap(a.q)}" target="_blank" rel="noopener">Itinéraire vers la station</a></div>`}
+return card('gas','Gonflage',`${ch?`<div class="gzs">${ch}</div>`:''}<p>${esc(f.txt)}</p>${alt}`,st)}
 function secHtml(s){const c=ctry(s);let txt=SEC[s.n]||'';
 if(s.ubs)txt=(txt?txt+' ':'')+"Sous plafond : le secours passe par le Spéléo-Secours belge, déclenché via le 112.";
+const sea=SEA.has(s.g)||s.g==='sm';
 const known=!!txt;
 const nr=CH.map(x=>({x,d:hav(s.la,s.lo,x[1],x[2])})).sort((a,b)=>a.d-b.d).slice(0,2);
-const chl=nr.map(n=>`<li><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(n.x[3])}&travelmode=driving" target="_blank" rel="noopener">${esc(n.x[0])}</a> · ~${Math.round(n.d*1.3/5)*5} km</li>`).join('');
-const dan=DAN[c]||'+39 06 4211 5685',danL=DAN[c]?(c==='CH'?'DAN Suisse (via la REGA)':'DAN Allemagne-Autriche'):'DAN Europe';
-const loc=c==='CH'?'<li><a href="tel:144"><b>144</b> ambulance</a></li><li><a href="tel:1414"><b>1414</b> REGA</a></li>':'';
-return `<div class="sec"><p class="fh"><span class="dotf ${known?'ok':'unk'}"></span>Sécurité</p>
-<p class="ft"><b>Sur place :</b> ${known?esc(txt):'À compléter (O2, défibrillateur, équipe de sécurité, réseau mobile ?).'}</p>
-<ul class="nums"><li><a href="tel:112"><b>112</b> urgences</a></li>${loc}<li><a href="tel:${dan.replace(/ /g,'')}"><b>${esc(dan)}</b> ${danL}, 24 h/24</a></li></ul>
-<p class="ft"><b>Caissons les plus proches connus</b> (touche pour l'itinéraire) :</p><ul class="chl">${chl}</ul>
-<p class="fine">Liste indicative : la disponibilité des caissons change. Appelle d'abord le 112 puis DAN, ils t'orientent vers le caisson ouvert.</p></div>`}
-function close(){cur=null;markers.forEach(m=>{const el=m.getElement();if(el)el.classList.remove('on');m.setZIndexOffset(0)});if(route){map.removeLayer(route);route=null}$('#detv').hidden=true;$('#listv').hidden=false}
+const chl=nr.map(n=>`<li><a href="${gmap(n.x[3])}" target="_blank" rel="noopener">${esc(n.x[0])}</a><span>~${Math.max(5,Math.round(n.d*1.3/5)*5)} km</span></li>`).join('');
+const dan=DAN[c]||'+39 06 4211 5685',danL=DAN[c]?(c==='CH'?'DAN Suisse (REGA)':'DAN Allemagne-Autriche'):'DAN Europe, 24 h/24';
+const n=[['112','Urgences']];if(sea&&SEANUM[c])n.push(SEANUM[c]);if(c==='CH')n.push(['144','Ambulance'],['1414','REGA']);n.push([dan,danL]);
+const onsite=known?esc(txt):sea?"À demander au centre en réservant : O2 et VHF à bord, procédure d'urgence.":'À compléter : O2, défibrillateur, équipe de sécurité, réseau mobile.';
+return card('sos','Sécurité',`<p><b>Sur place :</b> ${onsite}</p><div class="nums">${n.map(([x,l])=>`<a href="tel:${x.replace(/ /g,'')}"><b>${esc(x)}</b><span>${esc(l)}</span></a>`).join('')}</div>${sea?'<p>Depuis un bateau : VHF canal 16.</p>':''}<p><b>Caissons les plus proches connus</b></p><ul class="chl">${chl}</ul><p class="fine" style="margin-top:8px">Liste indicative. Appelle d'abord le 112 (ou le numéro en mer) puis DAN : ils t'orientent vers le caisson ouvert.</p>`,known?['ok','Infos sur place']:sea?['unk','À demander']:['unk','À compléter'])}
+function close(){cur=null;markers.forEach(m=>{const el=m.getElement();if(el)el.classList.remove('on');m.setZIndexOffset(0)});if(route){map.removeLayer(route);route=null}$('#detv').hidden=true;$('#listv').hidden=false;$('#panel').classList.remove('det')}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!=null)close()});
 
-const sheetH=()=>{if(isDesk())return 0;const s=$('#panel').dataset.s;return s==='min'?118:s==='max'?innerHeight-64:innerHeight*.52};
+const sheetH=()=>{if(isDesk())return 0;const s=$('#panel').dataset.s;return s==='min'?132:s==='max'?innerHeight-64:innerHeight*.52};
 function focusOn(s){const z=Math.max(map.getZoom(),11);const p=map.project([s.la,s.lo],z).add(isDesk()?L.point(-200,0):L.point(0,sheetH()/2-20));map.flyTo(map.unproject(p,z),z,{duration:.6})}
 function fit(list){if(!list.length)return;const b=L.latLngBounds(list.map(s=>[s.la,s.lo]));if(list.length===1)b.extend([HOME.la,HOME.lo]);map.flyToBounds(b,{paddingTopLeft:[isDesk()?420:30,70],paddingBottomRight:[30,isDesk()?30:sheetH()+20],maxZoom:10,duration:.6})}
 $('#vAll').addEventListener('click',()=>fit(S));
@@ -728,10 +813,10 @@ map.on('dragstart',()=>{if(!isDesk()&&st!=='min')setSheet('min')});
 function setSheet(s){st=s;panel.dataset.s=s}
 grab.addEventListener('pointerdown',e=>{
 if(isDesk())return;const y0=e.clientY,h0=panel.getBoundingClientRect().height;panel.classList.add('drag');grab.setPointerCapture(e.pointerId);
-const mv=ev=>{panel.style.height=Math.max(110,Math.min(innerHeight-50,h0+y0-ev.clientY))+'px'};
+const mv=ev=>{panel.style.height=Math.max(120,Math.min(innerHeight-50,h0+y0-ev.clientY))+'px'};
 const up=ev=>{grab.removeEventListener('pointermove',mv);grab.removeEventListener('pointerup',up);grab.removeEventListener('pointercancel',up);const h=panel.getBoundingClientRect().height;panel.classList.remove('drag');panel.style.height='';
 if(Math.abs(ev.clientY-y0)<6){setSheet(st==='min'?'mid':st==='mid'?'max':'mid');return}
-const H=innerHeight,o={min:118,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduce((a,b)=>Math.abs(o[b]-h)<Math.abs(o[a]-h)?b:a))};
+const H=innerHeight,o={min:132,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduce((a,b)=>Math.abs(o[b]-h)<Math.abs(o[a]-h)?b:a))};
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
