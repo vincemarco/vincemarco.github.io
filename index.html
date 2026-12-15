@@ -152,7 +152,7 @@ h2{font-size:30px;font-weight:800;line-height:1.05;margin:0 0 4px}
 <script src="vendor/leaflet.markercluster.js"></script>
 <script>
 {
-const G={be:{n:'Belgique et voisins',c:'#1f5fbf'},wk:{n:'Week-end technique',c:'#d6127e'},ov:{n:'Cave et mines',c:'#a8551b'},ty:{n:'Tyrol et Bavière',c:'#6a3fb5'},ch:{n:'Suisse',c:'#c2361f'},sk:{n:'Salzkammergut',c:'#0e7f93'},dc:{n:'Allemagne centrale',c:'#a87900'},lo:{n:'Lointains',c:'#56606b'},nl:{n:'Pays-Bas',c:'#e0661a'},sm:{n:'Saint-Malo (SMPE)',c:'#6b7f00'},it:{n:'Italie',c:'#0096c7'},no:{n:'Épaves Normandie',c:'#455a64'},gl:{n:'Glénan',c:'#5b8c1a'},fr:{n:'Méditerranée française',c:'#3949ab'},es:{n:'Espagne',c:'#b71c1c'},mt:{n:'Malte',c:'#7b1fa2'},hr:{n:'Adriatique',c:'#00897b'},gr:{n:'Grèce',c:'#0277bd'},em:{n:'Chypre et Turquie',c:'#6d4c41'}};
+const G={be:{n:'Belgique et voisins',c:'#1f5fbf'},wk:{n:'Week-end technique',c:'#d6127e'},ov:{n:'Cave et mines',c:'#a8551b'},ty:{n:'Tyrol et Bavière',c:'#6a3fb5'},ch:{n:'Suisse',c:'#c2361f'},sk:{n:'Salzkammergut',c:'#0e7f93'},dc:{n:'Allemagne centrale',c:'#a87900'},lo:{n:'Lointains',c:'#56606b'},nl:{n:'Pays-Bas',c:'#e0661a'},sm:{n:'Saint-Malo (SMPE)',c:'#6b7f00'},it:{n:'Italie',c:'#0096c7'},no:{n:'Épaves Normandie',c:'#455a64'},gl:{n:'Glénan',c:'#5b8c1a'},fr:{n:'Méditerranée française',c:'#3949ab'},es:{n:'Espagne',c:'#b71c1c'},mt:{n:'Malte',c:'#7b1fa2'},hr:{n:'Adriatique',c:'#00897b'},gr:{n:'Grèce',c:'#0277bd'},em:{n:'Chypre et Turquie',c:'#6d4c41'},bc:{n:'Côte belge',c:'#f9a825'},at:{n:'Atlantique et Manche',c:'#2e7d32'},pt:{n:'Portugal',c:'#00695c'}};
 const UBSTXT="Accès UBS : membres de l'Union belge de spéléologie et leurs invités, ou organisme autorisé. Clé via la Commission plongée souterraine (demande du président de club), matériel minimum imposé, ni cours ni activité commerciale.";
 const ST={ubs:'Accès UBS',fait:'Plongé',envie:'Envie',verif:'À vérifier',hors:'Hors formation actuelle'};
 const HOME={n:'Braine-le-Comte',la:50.6086,lo:4.14};
@@ -448,6 +448,75 @@ const S=[
 {n:'Secca di Santo Stefano',l:'Ventotene (I)',g:'it',la:40.7850,lo:13.4400,s:[],no:"Îles Pontines, aire marine protégée. Position approximative.",q:'Ventotene'},
 {n:'Secca di Scilla',l:'Scilla, Calabre (I)',g:'it',la:38.2600,lo:15.7150,d:'25-50 m et plus',s:[],no:"Haut-fond du détroit de Messine, forêts de gorgones. Forts courants. Position approximative.",q:'Scilla'},
 {n:'Capo Rizzuto',l:'Calabre (I)',g:'it',la:38.8950,lo:17.1000,s:[],no:"Aire marine protégée de la mer Ionienne. Position approximative.",q:'Le Castella'},
+{n:'Bateau-phare West-Hinder',l:'Mer du Nord, au large de la côte belge (B)',g:'bc',la:51.3850,lo:2.4400,s:[],no:"Coulé le 14 décembre 1912, posé droit sur le fond, coque presque intacte. Mer du Nord : courants forts, plonger à l'étale, visibilité souvent faible. Épave protégée : on regarde, on ne prélève rien. Sortie en bateau avec un club côtier. Position approximative.",q:'Port de Zeebrugge'},
+{n:'SS Kilmore',l:'Mer du Nord, au large de la côte belge (B)',g:'bc',la:51.3300,lo:2.5600,s:[],no:"Cargo, épave étudiée et nettoyée par les plongeurs scientifiques. Mer du Nord : courants forts, plonger à l'étale, visibilité souvent faible. Épave protégée : on regarde, on ne prélève rien. Sortie en bateau avec un club côtier. Position approximative.",q:'Port d\'Ostende'},
+{n:'Birkenfels',l:'Mer du Nord, au large de la côte belge (B)',g:'bc',la:51.3900,lo:2.9000,s:[],no:"Une des épaves suivies par l'Institut des sciences naturelles. Mer du Nord : courants forts, plonger à l'étale, visibilité souvent faible. Épave protégée : on regarde, on ne prélève rien. Sortie en bateau avec un club côtier. Position approximative.",q:'Port de Zeebrugge'},
+{n:'Bourrasque',l:'Mer du Nord, au large de Nieuwpoort (B)',g:'bc',la:51.2000,lo:2.6500,s:[],no:"Torpilleur français coulé en 1940 pendant l'opération Dynamo. Mer du Nord : courants forts, plonger à l'étale, visibilité souvent faible. Épave protégée : on regarde, on ne prélève rien. Sortie en bateau avec un club côtier. Position approximative.",q:'Port de Nieuwpoort'},
+{n:'Sperrbrecher',l:'Mer du Nord, au large de la côte belge (B)',g:'bc',la:51.3600,lo:3.0000,s:[],no:"Brise-barrage allemand de la Seconde Guerre mondiale. Mer du Nord : courants forts, plonger à l'étale, visibilité souvent faible. Épave protégée : on regarde, on ne prélève rien. Sortie en bateau avec un club côtier. Position approximative.",q:'Port de Zeebrugge'},
+{n:'U-171',l:'Île de Groix, Morbihan (F)',g:'at',la:47.6600,lo:-3.5700,d:'~38 m (à vérifier)',s:[],no:"Sous-marin allemand coulé sur une mine le 9 octobre 1942, à 2,5 milles à l'ouest-nord-ouest de la pointe ouest de Groix. Position approximative.",q:'Port de Lorient'},
+{n:'Guido Möhring',l:'Île de Groix, Morbihan (F)',g:'at',la:47.6300,lo:-3.4500,d:'~30 m',s:[],no:"Épave avec un canon sur le pont. Position approximative.",q:'Port de Lorient'},
+{n:'Sperrbrecher de Groix',l:'Île de Groix, Morbihan (F)',g:'at',la:47.6800,lo:-3.4200,d:'~20 m',s:[],no:"Épave accessible aux débutants. Position approximative.",q:'Port de Lorient'},
+{n:'Pointe de Pen Men',l:'Île de Groix, Morbihan (F)',g:'at',la:47.6500,lo:-3.5100,s:[],no:"Grottes et tombants de la pointe ouest de Groix. Position approximative.",q:'Port-Tudy, Groix'},
+{n:'Les Cathédrales',l:'Belle-Île-en-Mer, Morbihan (F)',g:'at',la:47.3800,lo:-3.2500,s:[],no:"Grandes percées dans la roche avec jeux de lumière. Position approximative.",q:'Le Palais, Belle-Île'},
+{n:'Amoco Cadiz',l:'Portsall, Finistère (F)',g:'at',la:48.5800,lo:-4.7200,d:'~30 m (à vérifier)',s:[],no:"Épave du pétrolier échoué en 1978. Position approximative.",q:'Portsall'},
+{n:'Ouessant et la baie de Lampaul',l:'Ouessant, Finistère (F)',g:'at',la:48.4500,lo:-5.1000,s:[],no:"Courants très forts : plongée à l'étale avec un club local. Position approximative.",q:'Le Conquet, vedettes Ouessant'},
+{n:'Archipel de Molène',l:'Molène, Finistère (F)',g:'at',la:48.4000,lo:-4.9600,s:[],no:"Phoques gris, champs d'algues. Position approximative.",q:'Le Conquet'},
+{n:'Fort de Bertheaume',l:'Plougonvelin, Finistère (F)',g:'at',la:48.3400,lo:-4.6900,s:[],no:"Tombants rocheux, accessible du bord. Position approximative.",q:'Plougonvelin'},
+{n:'Presqu\'île de Crozon',l:'Camaret-sur-Mer, Finistère (F)',g:'at',la:48.2500,lo:-4.6200,s:[],no:"Tas de Pois, pointe de Pen-Hir et nombreuses épaves. Position approximative.",q:'Camaret-sur-Mer'},
+{n:'Archipel des Sept-Îles',l:'Perros-Guirec, Côtes-d\'Armor (F)',g:'at',la:48.8800,lo:-3.4900,s:[],no:"Réserve naturelle, phoques gris. Position approximative.",q:'Perros-Guirec'},
+{n:'Île de Bréhat',l:'Côtes-d\'Armor (F)',g:'at',la:48.8500,lo:-3.0000,s:[],no:"Plateaux rocheux et forts courants de marée. Position approximative.",q:'Pointe de l\'Arcouest'},
+{n:'Île d\'Yeu',l:'Vendée (F)',g:'at',la:46.7100,lo:-2.3500,s:[],no:"Tombants et épaves de la côte sauvage. Position approximative.",q:'Port-Joinville'},
+{n:'Corniche basque',l:'Hendaye - Saint-Jean-de-Luz (F)',g:'at',la:43.3900,lo:-1.7000,s:[],no:"Plateaux et failles rocheuses du Pays basque. Position approximative.",q:'Saint-Jean-de-Luz'},
+{n:'Épaves de l\'opération Dynamo',l:'Dunkerque, Nord (F)',g:'at',la:51.0800,lo:2.3300,s:[],no:"Nombreuses épaves de 1940 au large de Dunkerque. Visibilité souvent faible. Position approximative.",q:'Port de Dunkerque'},
+{n:'Îles Berlengas',l:'Peniche (P)',g:'pt',la:39.4100,lo:-9.5100,s:[],no:"Réserve de biosphère : tombants, grottes, courants parfois forts. Position approximative.",q:'Peniche'},
+{n:'Parc marin Luiz Saldanha',l:'Sesimbra (P)',g:'pt',la:38.4400,lo:-9.0500,s:[],no:"Mecque de la plongée au Portugal continental, plongeable presque toute l'année. Position approximative.",q:'Sesimbra'},
+{n:'River Gurara',l:'Sesimbra (P)',g:'pt',la:38.4300,lo:-9.1000,s:[],no:"Épave au large de Sesimbra. Position approximative.",q:'Sesimbra'},
+{n:'Ocean Revival',l:'Portimão, Algarve (P)',g:'pt',la:37.0900,lo:-8.5500,s:[],no:"Récif artificiel de 4 navires de guerre coulés. Niveau avancé conseillé à cause de la profondeur. Position approximative.",q:'Portimão'},
+{n:'U-1277',l:'Angeiras, Porto (P)',g:'pt',la:41.2700,lo:-8.7600,d:'~30 m (à vérifier)',s:[],no:"Sous-marin allemand sabordé en 1945, la meilleure épave du nord du Portugal. Position approximative.",q:'Leixões, Porto'},
+{n:'Réserve de Garajau',l:'Madère (P)',g:'pt',la:32.6400,lo:-16.8500,s:[],no:"Réserve marine, mérous, eaux chaudes. Position approximative.",q:'Caniço, Madeira'},
+{n:'Princess Alice Bank',l:'Açores (P)',g:'pt',la:38.0000,lo:-29.3000,d:'35 m et plus',s:[],no:"Mont sous-marin à 83 km au sud-ouest de Faial : mobulas, requins. Plongée profonde en pleine mer, 3 h de semi-rigide. Position approximative.",q:'Horta, Faial'},
+{n:'Baixa do Ambrósio',l:'Santa Maria, Açores (P)',g:'pt',la:37.0000,lo:-25.0500,s:[],no:"Haut-fond célèbre pour les bancs de mobulas. Position approximative.",q:'Vila do Porto, Santa Maria'},
+{n:'Islas Cíes',l:'Vigo, Galice (E)',g:'es',la:42.2200,lo:-8.9000,s:[],no:"Parc national des Îles Atlantiques : eau froide, forêts d'algues. Position approximative.",q:'Vigo'},
+{n:'La Restinga - Mar de las Calmas',l:'El Hierro, Canaries (E)',g:'es',la:27.6400,lo:-17.9800,s:[],no:"Réserve marine : fonds volcaniques, mérous, raies, visibilité exceptionnelle. Position approximative.",q:'La Restinga, El Hierro'},
+{n:'El Bajón',l:'El Hierro, Canaries (E)',g:'es',la:27.6300,lo:-18.0000,s:[],no:"Le site le plus spectaculaire d'El Hierro, au sud-ouest de La Restinga. Position approximative.",q:'La Restinga, El Hierro'},
+{n:'Museo Atlántico',l:'Lanzarote, Canaries (E)',g:'es',la:28.8600,lo:-13.8000,s:[],no:"Plus de 300 sculptures immergées. Position approximative.",q:'Playa Blanca, Lanzarote'},
+{n:'Réserve de La Graciosa',l:'Canaries (E)',g:'es',la:29.2500,lo:-13.5000,s:[],no:"Réserve marine au nord de Lanzarote. Position approximative.",q:'Órzola, Lanzarote'},
+{n:'Islas Columbretes',l:'Castellón (E)',g:'es',la:39.9000,lo:0.6900,s:[],no:"Îlots volcaniques, plongée très réglementée par la réserve. Position approximative.",q:'Castellón de la Plana'},
+{n:'Es Vedrà',l:'Ibiza, Baléares (E)',g:'es',la:38.8700,lo:1.2000,s:[],no:"Îlot spectaculaire au sud-ouest d'Ibiza. Position approximative.",q:'Cala d\'Hort, Ibiza'},
+{n:'Pont d\'en Gil',l:'Minorque, Baléares (E)',g:'es',la:40.0100,lo:3.7900,s:[],no:"Arche et grottes de la côte ouest : parties sous plafond hors de ta formation. Position approximative.",q:'Ciutadella'},
+{n:'Côte Bleue',l:'Carry-le-Rouet, Bouches-du-Rhône (F)',g:'fr',la:43.3300,lo:5.1500,s:[],no:"Parc marin, sentiers et récifs artificiels. Position approximative.",q:'Carry-le-Rouet'},
+{n:'Île Verte',l:'La Ciotat (F)',g:'fr',la:43.1600,lo:5.6200,s:[],no:"Tombants et gorgones. Position approximative.",q:'Port de La Ciotat'},
+{n:'Cap Sicié',l:'Six-Fours, Var (F)',g:'fr',la:43.0400,lo:5.8600,s:[],no:"Tombants profonds et gorgones. Position approximative.",q:'Le Brusc'},
+{n:'Le Dramont',l:'Saint-Raphaël, Var (F)',g:'fr',la:43.4100,lo:6.8500,s:[],no:"Île d'Or et épaves du Débarquement de Provence. Position approximative.",q:'Agay'},
+{n:'Cap d\'Antibes',l:'Antibes (F)',g:'fr',la:43.5400,lo:7.1300,s:[],no:"Tombants et herbiers de la réserve. Position approximative.",q:'Port d\'Antibes'},
+{n:'Cap Ferrat',l:'Villefranche-sur-Mer (F)',g:'fr',la:43.6800,lo:7.3300,s:[],no:"Tombants de la rade de Villefranche. Position approximative.",q:'Saint-Jean-Cap-Ferrat'},
+{n:'Réserve du Larvotto',l:'Monaco (MC)',g:'fr',la:43.7500,lo:7.4400,s:[],no:"Réserve marine de Monaco. Position approximative.",q:'Monaco'},
+{n:'Îles Sanguinaires',l:'Ajaccio, Corse (F)',g:'fr',la:41.8800,lo:8.5900,s:[],no:"Tombants à l'entrée du golfe d'Ajaccio. Position approximative.",q:'Ajaccio'},
+{n:'Îles Cerbicale',l:'Porto-Vecchio, Corse (F)',g:'fr',la:41.5500,lo:9.3700,s:[],no:"Réserve naturelle au sud de Porto-Vecchio. Position approximative.",q:'Porto-Vecchio'},
+{n:'Grotta di Nereo',l:'Capo Caccia, Alghero (I)',g:'it',la:40.5600,lo:8.1600,s:['hors'],no:"Plus grande grotte marine de Méditerranée : plongée sous plafond, hors de ta formation. Position approximative.",q:'Alghero'},
+{n:'Punta Chiappa',l:'Camogli, Ligurie (I)',g:'it',la:44.3300,lo:9.1500,s:[],no:"Parc marin de Portofino. Position approximative.",q:'Camogli'},
+{n:'Isola di Bergeggi',l:'Ligurie (I)',g:'it',la:44.2400,lo:8.4400,s:[],no:"Aire marine protégée. Position approximative.",q:'Bergeggi'},
+{n:'Cinque Terre',l:'Ligurie (I)',g:'it',la:44.1000,lo:9.7300,s:[],no:"Aire marine protégée. Position approximative.",q:'La Spezia'},
+{n:'Réserve de Miramare',l:'Trieste (I)',g:'it',la:45.7000,lo:13.7100,s:[],no:"Petite réserve au pied du château de Miramare. Position approximative.",q:'Trieste'},
+{n:'Riviera del Conero',l:'Ancône (I)',g:'it',la:43.5500,lo:13.6200,s:[],no:"Côte rocheuse de l'Adriatique centrale. Position approximative.",q:'Numana'},
+{n:'Torre Guaceto',l:'Brindisi, Pouilles (I)',g:'it',la:40.7200,lo:17.7900,s:[],no:"Aire marine protégée. Position approximative.",q:'Carovigno'},
+{n:'Vassilios T',l:'Vis (HR)',g:'hr',la:43.0000,lo:16.1000,s:[],no:"Cargo grec de 105 m échoué en 1939 au cap Stupišće, près de Komiža. Profondeur non vérifiée. Position approximative.",q:'Komiža, Vis'},
+{n:'B-17 de Vis',l:'Vis (HR)',g:'hr',la:43.0200,lo:16.2000,d:'72 m',s:['hors'],no:"Bombardier presque intact à 150 m du cap Polivalo. Plongée tech : hors de ton niveau. Position approximative.",q:'Rukavac, Vis'},
+{n:'B-24 Liberator',l:'Vis (HR)',g:'hr',la:43.0300,lo:16.2500,d:'~40 m',s:[],no:"Bombardier coulé en décembre 1944. Pile à la limite de ton niveau. Position approximative.",q:'Vis'},
+{n:'Brioni',l:'Ravnik, Vis (HR)',g:'hr',la:43.0000,lo:16.2100,d:'40-65 m',s:['hors'],no:"Vapeur échoué en 1930. Hors de ton niveau. Position approximative.",q:'Vis'},
+{n:'Cap Ploča',l:'Hvar (HR)',g:'hr',la:43.1300,lo:16.7500,d:'10-40 m',s:[],no:"Formations rocheuses et grottes marines au sud de Hvar. Position approximative.",q:'Hvar'},
+{n:'Hans Schmidt',l:'Pula, Istrie (HR)',g:'hr',la:44.8600,lo:13.8000,s:[],no:"Cargo coulé en 1943, cassé en deux. Position approximative.",q:'Pula'},
+{n:'Cap Kamenjak',l:'Premantura, Istrie (HR)',g:'hr',la:44.7700,lo:13.9100,s:[],no:"Réserve naturelle au sud de l'Istrie. Position approximative.",q:'Premantura'},
+{n:'Katedrala',l:'Premuda (HR)',g:'hr',la:44.3300,lo:14.6000,s:[],no:"Grotte éclairée par des ouvertures dans la voûte. Passage sous plafond : hors de ta formation. Position approximative.",q:'Zadar'},
+{n:'Telašćica',l:'Dugi Otok (HR)',g:'hr',la:43.8800,lo:15.1700,s:[],no:"Parc naturel, falaises plongeantes. Position approximative.",q:'Sali, Dugi Otok'},
+{n:'Mljet',l:'Mljet (HR)',g:'hr',la:42.7500,lo:17.4000,s:[],no:"Parc national, grottes et tombants. Position approximative.",q:'Pomena, Mljet'},
+{n:'Strunjan',l:'Strunjan (SLO)',g:'hr',la:45.5300,lo:13.6000,s:[],no:"Réserve naturelle de la petite côte slovène. Position approximative.",q:'Strunjan'},
+{n:'Parc marin Karaburun-Sazan',l:'Vlorë (AL)',g:'hr',la:40.4000,lo:19.3500,s:[],no:"Seul parc marin d'Albanie. Position approximative.",q:'Vlorë'},
+{n:'Épaves de Mykonos',l:'Mykonos (GR)',g:'gr',la:37.4400,lo:25.3200,s:[],no:"Plusieurs épaves au large de l'île, tous niveaux. Position approximative.",q:'Mykonos'},
+{n:'Kallithea',l:'Rhodes (GR)',g:'gr',la:36.3800,lo:28.2400,s:[],no:"Côte est de Rhodes. Position approximative.",q:'Rhodes'},
+{n:'Kalymnos',l:'Kalymnos (GR)',g:'gr',la:36.9500,lo:26.9800,s:[],no:"L'île des pêcheurs d'éponges. Position approximative.",q:'Pothia, Kalymnos'},
+{n:'Milos',l:'Milos (GR)',g:'gr',la:36.6800,lo:24.4200,s:[],no:"Fonds volcaniques et grottes. Position approximative.",q:'Adamas, Milos'},
+{n:'Kassandra',l:'Chalcidique (GR)',g:'gr',la:39.9500,lo:23.8500,s:[],no:"Péninsule de Chalcidique. Position approximative.",q:'Kassandra'},
 {n:'Plansee',l:'Tyrol (A)',g:'ty',la:47.475,lo:10.805,d:'78 m',t:'7-8h',no:"Voyage « lacs alpins ».",q:'Plansee, Reutte'},
 {n:'Blindsee',l:'Tyrol (A)',g:'ty',la:47.384,lo:10.873,d:'25 m',t:'7-8h',q:'Blindsee, Biberwier'},
 {n:'Fernsteinsee',l:'Tyrol (A)',g:'ty',la:47.363,lo:10.818,d:'17 m',t:'7-8h',q:'Fernsteinsee, Nassereith'},
@@ -469,7 +538,7 @@ const S=[
 ];
 
 const DFS={n:'Dive Factory (Braine-l\'Alleud)',q:'Dive Factory, Braine-l\'Alleud',g:['Air','Nitrox','O2','Trimix','Hélium'],la:50.683,lo:4.372};
-const SEA=new Set(['it','no','gl','fr','es','mt','hr','gr','em']);
+const SEA=new Set(['it','no','gl','fr','es','mt','hr','gr','em','bc','at','pt']);
 const FILL={
 'Argentario Divers (Porto Ercole)':{on:1,g:['Air','Nitrox','O2','Trimix'],txt:"Air, nitrox, oxygène et trimix au centre."},
 'Orca Diving Ustica':{on:1,g:['Air','Nitrox'],txt:"Station de gonflage du centre, nitrox jusqu'à 40 %."},
@@ -553,7 +622,7 @@ const SEC={
 'Lac de Constance (Bodensee)':"Selon la base choisie."
 };
 const DAN={DE:'00800 326 668 783',AT:'00800 326 668 783',CH:'+41 333 333 333'};
-const ctry=s=>{const m=s.l.match(/\(([A-Z]+)/);return({B:'BE',D:'DE',F:'FR',I:'IT',A:'AT',E:'ES',L:'LU',NL:'NL',CH:'CH',SLO:'SI',AL:'AL',HR:'HR',GR:'GR',MT:'MT',CY:'CY',TR:'TR',MNE:'ME'})[m&&m[1]]||''};
+const ctry=s=>{const m=s.l.match(/\(([A-Z]+)/);return({B:'BE',D:'DE',F:'FR',I:'IT',A:'AT',E:'ES',L:'LU',NL:'NL',CH:'CH',SLO:'SI',AL:'AL',HR:'HR',GR:'GR',MT:'MT',CY:'CY',TR:'TR',MNE:'ME',P:'PT',MC:'MC'})[m&&m[1]]||''};
 const CITIES=[['Bruxelles',50.85,4.35],['Liège',50.63,5.57],['Namur',50.47,4.87],['Charleroi',50.41,4.44],['Anvers',51.22,4.40],['Lille',50.63,3.06],['Paris',48.86,2.35],['Luxembourg',49.61,6.13],['Cologne',50.94,6.96],['Francfort',50.11,8.68],['Amsterdam',52.37,4.90],['Hambourg',53.55,9.99],['Munich',48.14,11.58],['Leipzig',51.34,12.37],['Strasbourg',48.58,7.75],['Zurich',47.37,8.54],['Innsbruck',47.27,11.39],['Salzbourg',47.81,13.05],['Lyon',45.76,4.84],['Milan',45.46,9.19],['Rome',41.9,12.5],['Vienne',48.21,16.37],['Nantes',47.22,-1.55],['Toulouse',43.6,1.44],['Berlin',52.52,13.4],['Marseille',43.30,5.37],['Venise',45.44,12.33],['Ljubljana',46.05,14.51],['Bordeaux',44.84,-0.58],['Burgos',42.34,-3.70],['Cagliari',39.22,9.11],['Rotterdam',51.92,4.48]];
 
 const $=s=>document.querySelector(s);
@@ -670,6 +739,6 @@ render();
 map.whenReady(()=>setTimeout(()=>fit(S.filter(s=>s.g==='be')),50));
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let d=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d){d=1;location.reload()}})})</script>
 </body>
 </html>
