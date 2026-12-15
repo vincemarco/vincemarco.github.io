@@ -122,6 +122,7 @@ h1{font-size:22px;font-weight:800;line-height:1.1;margin:0;flex:1;letter-spacing
 <div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label></div>
 <p class="sortl" id="sortl">Du plus proche au plus loin de Braine-le-Comte</p>
 <ul id="list"></ul>
+<p class="fine" id="ver"></p>
 <p class="fine">Trajets depuis Braine-le-Comte, sans trafic : « estim. » = estimation. Le GPS donne le temps réel. Nitrox, O2 et trimix : gonflés seulement sur présentation du brevet correspondant.</p>
 </div>
 <div class="pane" id="detv" hidden></div>
@@ -820,10 +821,14 @@ const H=innerHeight,o={min:132,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
+const VER='16/12/2026';
+{const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
+if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
+$('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
 render();
 map.whenReady(()=>setTimeout(()=>fit(S.filter(s=>s.g==='be')),50));
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let d=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d){d=1;location.reload()}})})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{});let d=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d){d=1;location.reload()}})})</script>
 </body>
 </html>
