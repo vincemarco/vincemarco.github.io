@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sites plongée</title>
+<meta name="theme-color" content="#0b5f86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sites plongée">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="claude:search" content="Carte interactive de sites de plongée en eau douce en Europe, centrée sur la Belgique. On touche un site pour voir sa fiche (profondeur, trajet estimé, notes, statut) et lancer l'itinéraire dans Google Maps ou Waze. Style carte marine : mer bleu clair, terres crème, repères colorés par région, liste filtrable dans un panneau coulissant.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#1b2c33);--border:light-dark(#a8551b,#6f8a94);--ink:light-dark(#13242e,#e8f1f3);--mute:light-dark(#4a5d68,#9fb3ba);--card:light-dark(#ffffff,#13252e);--line:light-dark(#dfe6e4,#27404a);--acc:#d6127e;--soft:light-dark(#eef5f3,#1a313b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow:hidden}
+button,input,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#map{position:fixed;inset:0;background:var(--sea)}
+.leaflet-container{background:var(--sea);font-family:inherit}
+.land{fill:var(--land);fill-opacity:1;stroke:var(--border);stroke-opacity:.55}
+.rte{stroke:var(--acc);stroke-width:2.5;fill:none}
+.city{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
+.city i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mute);margin-right:4px;vertical-align:middle}
+.pin span{display:block;width:18px;height:18px;margin:9px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
+.pin.done span::after{content:'';display:block;width:6px;height:6px;margin:2.5px;border-radius:50%;background:#fff}
+.clu{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--card);font:800 15px Overpass,sans-serif;border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin.ov span{background:#fff;border:4px solid var(--c)}
+.pin.on span{transform:scale(1.6);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 2px 6px rgba(0,0,0,.4)}
+.home span{display:block;width:18px;height:18px;margin:9px;background:var(--ink);border:3px solid var(--acc);border-radius:4px}
+.leaflet-tooltip{font:600 13px/1.3 Overpass,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.18);padding:3px 8px}
+.leaflet-tooltip-top:before{border-top-color:var(--card)}
+.lab{display:none}.z9 .lab{display:block}
+.leaflet-control-attribution{font-size:11px;background:color-mix(in srgb,var(--land) 80%,transparent)!important;color:var(--mute)}
+.leaflet-control-attribution a{color:var(--mute)}
+.leaflet-bar a{background:var(--card);color:var(--ink);border-color:var(--line);width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important}
+.leaflet-top.leaflet-right{top:58px}
+#views{position:fixed;top:12px;right:12px;z-index:500;display:flex;gap:6px}
+#views button{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0 14px;height:40px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#views button:hover{border-color:var(--acc)}
+#vMe{width:40px;padding:0!important;display:grid;place-items:center}
+#brand{position:fixed;top:12px;left:12px;z-index:500;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 4px;border-radius:22px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.15);text-decoration:none;color:var(--ink);font-weight:800;font-size:15px}
+#brand img{width:32px;height:32px;border-radius:9px}
+@media(max-width:899px){#brand span{display:none}#brand{padding:0 4px}}
+@media(min-width:900px){#brand{left:414px}}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:700;background:var(--ink);color:var(--card);padding:8px 14px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.me span{display:block;width:16px;height:16px;margin:10px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
+</style>
+<div id="map" role="application" aria-label="Carte des sites de plongée"></div>
+<a id="brand" href="#" aria-label="Sites plongée"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2VhIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWZiNWM5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMwYjVmODYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODJhNDUiLz48L2xpbmVhckdyYWRpZW50Pgo8Y2xpcFBhdGggaWQ9InBpbiI+PHBhdGggZD0iTTI1NiA5MmMtNzAgMC0xMjIgNTItMTIyIDEyMCAwIDg2IDEwNCAxOTAgMTIyIDIwOCAxOC0xOCAxMjItMTIyIDEyMi0yMDggMC02OC01Mi0xMjAtMTIyLTEyMHoiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI3NlYSkiLz4KPHBhdGggZD0iTTAgMTUwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMjIiIHN0cm9rZS13aWR0aD0iMTQiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTAgMzkwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI3BpbikiPjxyZWN0IHg9IjEwMCIgeT0iODAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMzYwIiBmaWxsPSIjZTExZDJlIi8+PHBhdGggZD0iTTkwIDEyMCBMMTUwIDgwIEw0NDAgMzgwIEwzODAgNDQwIFoiIGZpbGw9IiNmZmZmZmYiLz48L2c+CjxwYXRoIGQ9Ik0yNTYgOTJjLTcwIDAtMTIyIDUyLTEyMiAxMjAgMCA4NiAxMDQgMTkwIDEyMiAyMDggMTgtMTggMTIyLTEyMiAxMjItMjA4IDAtNjgtNTItMTIwLTEyMi0xMjB6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTI4IiByPSIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEwIi8+PGNpcmNsZSBjeD0iNDIwIiBjeT0iNzgiIHI9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIvPjxjaXJjbGUgY3g9IjM2NCIgY3k9Ijc0IiByPSI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIvPgo8L3N2Zz4K" alt=""><span>Sites plongée</span></a>
+<div id="views"><button id="vBe" type="button">Belgique</button><button id="vAll" type="button">Tout voir</button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+<div id="toast" role="status"></div>
+
+<style>
+#panel{position:fixed;z-index:600;left:0;right:0;bottom:0;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;height:52dvh;transition:height .25s ease}
+#panel[data-s=min]{height:118px}#panel[data-s=max]{height:calc(100dvh - 64px)}#panel.drag{transition:none}
+#grab{padding:8px 18px 6px;cursor:grab;touch-action:none;user-select:none}
+#grab .bar{display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
+.hrow{display:flex;align-items:baseline;gap:10px}
+h1{font-size:24px;font-weight:800;line-height:1.05;margin:0;flex:1}
+#cnt{font-size:13px;color:var(--mute);white-space:nowrap}
+.pane{flex:1;overflow-y:auto;padding:0 18px 24px;overscroll-behavior:contain}
+#q{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 14px;font-size:16px;margin:4px 0 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips button{flex:none;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chips button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#list{list-style:none;margin:4px 0 0;padding:0}
+#list button{width:100%;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;cursor:pointer;min-height:56px}
+#list button:hover{background:var(--soft)}
+#list .dot{width:12px;height:12px;border-radius:50%;background:var(--c);grid-row:span 2}
+#list .dot.ov{background:none;border:3px solid var(--c)}
+#list b{font-weight:600;font-size:16px;line-height:1.25}
+#list small{grid-column:2;font-size:13px;color:var(--mute);line-height:1.3}
+#list .t{grid-row:1/3;grid-column:3;text-align:right;font-weight:800;font-size:15px;white-space:nowrap}
+#list .t em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--mute)}
+.fine{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(min-width:900px){
+#panel{top:12px;left:12px;bottom:12px;right:auto;width:390px;height:auto!important;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.18)}
+#grab{cursor:default;padding-top:16px}#grab .bar{display:none}
+}
+</style>
+<aside id="panel" data-s="min" aria-label="Liste des sites">
+<div id="grab"><span class="bar"></span><div class="hrow"><h1>Sites de plongée</h1><span id="cnt"></span></div></div>
+<div class="pane" id="listv">
+<input id="q" type="search" placeholder="Chercher un site, une région…" autocomplete="off" aria-label="Chercher un site">
+<div class="chips" id="chips" role="toolbar" aria-label="Filtrer par région"></div>
+<ul id="list"></ul>
+<p class="fine">Trajets depuis Braine-le-Comte, sans trafic. « estim. » = estimation à confirmer. Le temps réel s'affiche dans Google Maps ou Waze au départ. Nitrox, O2 et trimix ne sont gonflés que sur présentation du brevet correspondant.</p>
+</div>
+<div class="pane" id="detv" hidden></div>
+</aside>
+
+<style>
+.back{border:0;background:var(--soft);border-radius:20px;height:40px;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer;margin:2px 0 12px}
+.grp{font-size:13px;font-weight:600;color:var(--c);margin:0 0 2px;display:flex;align-items:center;gap:6px}
+.grp i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+h2{font-size:30px;font-weight:800;line-height:1.05;margin:0 0 4px}
+.lieu{color:var(--mute);margin:0 0 10px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.bd{font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--soft)}
+.bd.envie{background:color-mix(in srgb,#d6127e 14%,var(--card));color:light-dark(#a00d5e,#ff8cc8)}
+.bd.verif{background:color-mix(in srgb,#e0a100 20%,var(--card));color:light-dark(#7a5600,#ffd166)}
+.bd.hors{background:color-mix(in srgb,#a8551b 20%,var(--card));color:light-dark(#7a3c12,#f0a874)}
+.bd.ubs{background:color-mix(in srgb,#a8551b 30%,var(--card));color:light-dark(#5e2c0b,#f6c49c)}
+.bd.fait{background:color-mix(in srgb,#1f5fbf 18%,var(--card));color:light-dark(#174a96,#9cc2ff)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.facts div{background:var(--soft);border-radius:12px;padding:10px}
+.facts b{display:block;font-size:20px;font-weight:800;line-height:1.1}
+.facts span{font-size:12px;color:var(--mute);line-height:1.2;display:block;margin-top:3px}
+.warn{border-left:4px solid #a8551b;background:color-mix(in srgb,#a8551b 10%,var(--card));padding:10px 12px;border-radius:0 10px 10px 0;font-size:15px;margin:0 0 12px}
+.notes{margin:0 0 16px}
+.fill{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.fh{margin:0 0 6px;font-weight:800;display:flex;align-items:center;gap:8px}
+.dotf{width:12px;height:12px;border-radius:50%}.dotf.ok{background:#1f9d6b}.dotf.no{background:#c2361f}.dotf.unk{background:#e0a100}
+.gzs,.alt div{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.gz{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px;background:color-mix(in srgb,#0e7f93 16%,var(--card))}
+.gz.q{background:var(--soft);color:var(--mute)}.gz.a{background:color-mix(in srgb,#1f9d6b 18%,var(--card))}
+.ft{margin:0;font-size:15px}
+.sec{border:1px solid color-mix(in srgb,#c2361f 35%,var(--line));border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.sec .ft{margin-bottom:6px}.sec .fine{margin-top:8px}
+.nums{list-style:none;padding:0;margin:4px 0 8px;display:flex;flex-wrap:wrap;gap:6px}
+.nums a{color:inherit;text-decoration:none}
+.chl{margin:0 0 4px;padding-left:18px;font-size:15px}.chl a{color:var(--ink);font-weight:600}
+.nums li{background:color-mix(in srgb,#c2361f 12%,var(--card));border-radius:10px;padding:3px 10px;font-size:14px}
+.alt{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}.alt b{display:block;margin-bottom:6px}.alt a{color:var(--ink);font-weight:600}
+.mine{background:color-mix(in srgb,#1f5fbf 12%,var(--card));border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.go{display:grid;gap:10px;margin-bottom:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none}
+.btn svg{width:20px;height:20px}
+.gm{background:#1a73e8;color:#fff}.wz{background:#33ccff;color:#0b2a3a}
+.btn:hover{filter:brightness(1.08)}
+.lk{font-size:14px;color:var(--mute)}
+</style>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
+<script>
+{
+const G={be:{n:'Belgique et voisins',c:'#1f5fbf'},wk:{n:'Week-end technique',c:'#d6127e'},ov:{n:'Cave et mines',c:'#a8551b'},ty:{n:'Tyrol et Bavière',c:'#6a3fb5'},ch:{n:'Suisse',c:'#c2361f'},sk:{n:'Salzkammergut',c:'#0e7f93'},dc:{n:'Allemagne centrale',c:'#a87900'},lo:{n:'Lointains',c:'#56606b'},nl:{n:'Pays-Bas',c:'#e0661a'}};
+const UBSTXT="Accès UBS : membres de l'Union belge de spéléologie et leurs invités, ou organisme autorisé. Clé via la Commission plongée souterraine (demande du président de club), matériel minimum imposé, ni cours ni activité commerciale.";
+const ST={ubs:'Accès UBS',fait:'Plongé',envie:'Envie',verif:'À vérifier',hors:'Hors formation actuelle'};
+const HOME={n:'Braine-le-Comte',la:50.6086,lo:4.14};
+const S=[
+{n:'Carrière de Scouffleny',l:'Écaussinnes, Hainaut (B)',g:'be',la:50.565,lo:4.172,s:['fait'],no:"Ancienne carrière de pierre bleue, plusieurs plateformes. ",q:'Carrière de Scouffleny, Écaussinnes'},
+{n:'Carrière de Villers-Deux-Églises',l:'Cerfontaine, Namur (B)',g:'be',la:50.175,lo:4.480,s:['fait'],no:"La carrière sert aussi aux entraînements de plongée de l'UBS. ",q:'Carrière de Villers-Deux-Églises'},
+{n:'Lac de Nekker',l:'Malines, Anvers (B)',g:'be',la:51.030,lo:4.458,s:['fait'],no:"",q:'De Nekker, Mechelen'},
+{n:'Carrière de Dour',l:'Dour, Hainaut (B)',g:'be',la:50.393,lo:3.770,d:'18-20 m',t:'~40 min (estim.)',s:['envie'],no:"Carrière de craie d'environ 10 ha, plateaux à différentes hauteurs, ponton d'accès. Thermoclines à 8 et 15 m, ~6 °C en profondeur. Esturgeons, carpes, grands brochets, écrevisses. Accès annoncé réservé aux membres de la VZW Appel : à confirmer.",q:'Carrière de Dour, 7370 Dour'},
+{n:'Carrière des Trois Fontaines',l:'Walhain-Saint-Paul, Brabant wallon (B)',g:'be',la:50.624,lo:4.676,t:'~45 min (estim.)',s:['fait'],no:"Ancienne carrière de quartzite gérée par un club de plongée, ponton flottant.",q:'102 Rue des Trois Fontaines, Walhain'},
+{n:"Lacs de l'Eau d'Heure (Plate Taille)",l:'Froidchapelle, Hainaut (B)',g:'be',la:50.193,lo:4.390,t:'~50 min (estim.)',s:['fait'],no:"Plus grand ensemble de lacs artificiels de Belgique. Centre de plongée des Barrages de l'Eau d'Heure (9 clubs) à la Plate Taille. Plongée de nuit en principe interdite.",q:"Centre de plongée de la Plate Taille, Froidchapelle"},
+{n:'Carrière de Dongelberg',l:'Jodoigne, Brabant wallon (B)',g:'be',la:50.700,lo:4.822,t:'~50 min (estim.)',s:['verif'],no:"En 2023, la zone de secours se disait favorable au retour des clubs. Accès actuel à vérifier.",q:'Carrière de Dongelberg, Jodoigne'},
+{n:'Carrière du Flato',l:'Floreffe, Namur (B)',g:'be',la:50.432,lo:4.765,d:'13-16 m',t:'~50 min (estim.)',s:['fait'],no:"Carrière noyée en 1984, 280 × 80 m, parois surtout verticales, profondeur selon la nappe (moyenne 8-13 m). Gérée par l'EPN (École Namuroise de Plongée) : passer par eux pour l'accès. Falaises et abords interdits au public.",q:'Carrière du Flato, Floreffe'},
+{n:'Carrière de Vodelée',l:'Vodelée, Philippeville (B)',g:'be',la:50.170,lo:4.737,d:'40 m',t:'~1h15 (estim.)',s:['fait'],no:"Ancienne carrière de marbre rouge d'environ 1,5 ha, exploitée par le RCAS. Centre de plongée profonde sur place.",q:'Centre de Plongée Profonde René Crepin, Route de Gimnée, 5680 Vodelée'},
+{n:'Carrière de La Croisette',l:'Vodecée, Philippeville (B)',g:'be',la:50.200,lo:4.588,t:'~1h15 (estim.)',s:['fait'],no:"Petite carrière de marbre rouge, parois verticales, cratères et cavités, rails, bennes et treuil au fond. Inscription obligatoire, plongée payante. Buddies équipés en attente sur le ponton, O2 sur place. Profondeur variable selon les pluies.",q:'Rue de Merlemont 26, 5600 Philippeville'},
+{n:'Put van Ekeren',l:'Ekeren, Anvers (B)',g:'be',la:51.285,lo:4.434,d:'18 m',t:'~1h15 (estim.)',s:['envie'],no:"Ancienne carrière d'argile, jetée et escalier, bon parking, visibilité souvent bonne. Permis obligatoire (permis journalier possible). Plongée de nuit sur demande au moins une semaine avant.",q:'Put van Ekeren, Ekeren'},
+{n:'Carrière de la Rochefontaine',l:'Franchimont, Philippeville (B)',g:'be',la:50.193,lo:4.566,d:'52 m',t:'~1h20 (estim.)',s:['fait'],al:"Site annoncé temporairement fermé (baisse du niveau de l'eau) sur rochefontaine.be. Vérifie avant d'y aller.",no:"Ancienne carrière de marbre rouge. Plan incliné de 4-6 m puis plateaux à 22, 26, 36, 40, 43 et 52 m, parois verticales. Derrick, bateaux, remorqueur, voiture, avion de chasse.",q:'Carrière de Rochefontaine, 5600 Franchimont'},
+{n:'Carrière de Lillé',l:'Sprimont, Liège (B)',g:'be',la:50.496,lo:5.663,t:'~1h45 (estim.)',s:['envie'],no:"Carrière de granit, escaliers jusqu'au fond, eau très limpide. Club le Narval sur place. Pièce d'identité obligatoire, pas de savon ni shampoing aux douches, mauvaise visibilité après la pluie. Horaires et tarifs à vérifier.",q:'Rue de Presseux 20, 4140 Sprimont'},
+{n:'Carrière de La Gombe',l:'Poulseur, Esneux, Liège (B)',g:'be',la:50.525,lo:5.584,d:'28-30 m',t:'~1h50 (estim.)',s:['fait'],no:"Ancienne carrière de grès, visibilité 10-12 m. Falaises imposantes, avion de chasse et char immergés. Centre liégeois d'activité subaquatique installé depuis 50 ans. Permis requis.",q:'Carrière de la Gombe, Esneux'},
+{n:'Todi',l:'Beringen, Limbourg (B)',g:'be',la:51.055,lo:5.225,s:['verif'],no:"Cité par PADI parmi les sites d'eau douce. Trouvé sur le web (à vérifier) : fosse de plongée intérieure de 10 m sur le site be-MINE, eau à 23 °C.",q:'TODI, Be-MINE 1, 3582 Beringen'},
+{n:'Baggersee Remerschen',l:'Remerschen (L)',g:'be',la:49.489,lo:6.350,t:'~2h45 (estim.)',s:['verif'],no:"Repéré comme site voisin sur SSI. Tout à vérifier.",q:'Baggerweieren Remerschen'},
+{n:'Hunsfels',l:'Stromberg, Rhénanie-Palatinat (D)',g:'wk',la:49.948,lo:7.772,d:'54 m',t:'~3h30 (estim.)',s:['envie'],no:"Perle de calcaire, visibilité top, belles parois. Base Hunsfels-Tauchen sur place.",q:'Hunsfels-Tauchen, Schneckenmüllerweg 10a, 55442 Stromberg'},
+{n:'See im Berg',l:'Messinghausen, Brilon, Sauerland (D)',g:'wk',la:51.386,lo:8.622,d:'45 m',t:'~3h45',s:['envie'],no:"Ancienne carrière fermée en 1984, lac presque rond, eau froide même l'été. Base See im Berg : plongées le week-end et jours fériés, remplissage sur place, sa-di 10h-18h (à reconfirmer sur see-im-berg.de). Chemin de gravier très raide jusqu'au lac, entrée par un ponton. Parois verticales, épave signalée vers 35 m.",q:'See im Berg, Messinghausen, Brilon'},
+{n:'Gravière du Fort',l:'Holtzheim, Alsace (F)',g:'wk',la:48.556,lo:7.636,s:['fait'],no:"",q:'Gravière du Fort, Holtzheim'},
+{n:'Carrière de Bécon-les-Granits',l:'Maine-et-Loire (F)',g:'wk',la:47.497,lo:-0.802,d:'50 m',t:'~5h',s:['envie'],no:"Plus profonde carrière de France, épaves et structures. Idéale pour les validations tek.",q:'Carrière de Bécon-les-Granits'},
+{n:'Kreidesee Hemmoor',l:'Hemmoor, Basse-Saxe (D)',g:'wk',la:53.699,lo:9.139,d:'60 m',t:'~6h (estim.)',s:['fait'],no:"L'incontournable d'Europe du Nord. Lieu possible pour l'Essentials of Tech 2027.",q:'Kreidesee Hemmoor'},
+{n:'Warmifontaine / Dourbes',l:'Ardennes (B)',g:'ov',la:49.810,lo:5.540,t:'~1h30-2h',s:['hors','verif'],no:"Ardoisière de Warmifontaine et mine de Dourbes. Accès ponctuels via des accès locaux, à vérifier.",q:'Ardoisière de Warmifontaine, Neufchâteau'},
+{n:'Bergwerk Felicitas',l:'Schmallenberg, Sauerland (D)',g:'ov',la:51.140,lo:8.290,t:'~3h30',s:['hors'],no:"Ancienne mine d'ardoise, galeries historiques.",q:'Bergwerk Felicitas, Schmallenberg'},
+{n:'Schieferbau Nuttlar',l:'Bestwig, Sauerland (D)',g:'ov',la:51.366,lo:8.428,t:'~3h30',s:['hors'],no:"Plus de 12 km de galeries, eau à 7-8 °C, rails et berlines.",q:'Schieferbau Nuttlar, Bestwig'},
+{n:'Schiefergrube Christine',l:'Willingen, Sauerland (D)',g:'ov',la:51.296,lo:8.600,t:'~3h45',s:['hors'],no:"Grandes chambres d'extraction.",q:'Schiefergrube Christine, Willingen'},
+{n:'Mine de Kleinenbremen',l:'Porta Westfalica (D)',g:'ov',la:52.226,lo:9.006,t:'~4h15',s:['hors'],no:"Ancienne mine de fer, vastes galeries. Plongée annoncée suspendue sur un site de 2019 : à vérifier.",q:'Besucherbergwerk Kleinenbremen, Porta Westfalica'},
+{n:'Émergence du Ressel',l:'Marcilhac-sur-Célé, Lot (F)',g:'ov',la:44.548,lo:1.757,t:'~6h30-7h',s:['hors'],no:"Référence européenne de la plongée souterraine naturelle.",q:'Émergence du Ressel, Marcilhac-sur-Célé'},
+{n:'Goul de Tannerie et Goul de la Baume',l:'Bourg-Saint-Andéol, Ardèche (F)',g:'ov',la:44.372,lo:4.636,t:'~7h',s:['hors'],no:"Deux résurgences profondes.",q:'Goul de la Tannerie, Bourg-Saint-Andéol'},
+{n:'Carrière de Rhisnes',l:'Rhisnes, Namur (B)',g:'ov',la:50.505,lo:4.800,d:'6-10 m',s:['hors'],no:"Carrière de club avec une partie sous plafond (anciennes galeries de la mine). Accès via le club.",q:'Carrière de Rhisnes'},
+{n:'Carrière de Denée (« La Bosse »)',l:'Denée, Namur (B)',g:'ov',ubs:1,la:50.310,lo:4.790,d:'~31 m',s:['hors'],no:"Ancienne mine de marbre noir gérée par l'UBS, documentée par GUE Belgium. Problèmes de sécurité signalés par l'UBS (plafond instable, chaîne installée) : lire le règlement avant.",q:'Denée, Anhée'},
+{n:'Warnant 1 (« Warnant cross »)',l:'Warnant, Anhée (B)',g:'ov',ubs:1,la:50.272,lo:4.835,d:'~33 m',s:['hors'],no:"Carrière noyée UBS, terrain partagé avec un club d'enduro. Barrière à refermer au cadenas. Repère placé sur le village : emplacement exact non public.",q:'Warnant, Anhée'},
+{n:'Warnant 2 (« Warnant prairie »)',l:'Warnant, Anhée (B)',g:'ov',ubs:1,la:50.266,lo:4.846,d:'~36 m',s:['hors'],no:"Carrière noyée UBS dans une prairie. Sert aussi aux exercices du spéléo-secours. Repère placé sur le village : emplacement exact non public.",q:'Warnant, Anhée'},
+{n:'Trou du Diable',l:'Anhée, Namur (B)',g:'ov',ubs:1,la:50.305,lo:4.875,s:['hors'],no:"Carrière en bord de route, réservée aux membres UBS depuis l'accident mortel de 2012. Clé prêtée par la commission ou la Maison de la spéléo. Repère approximatif.",q:'Anhée'},
+{n:'Carrière Saint-Laurent (Bauche)',l:'Crupet, Yvoir (B)',g:'ov',ubs:1,la:50.335,lo:4.885,s:['hors'],no:"Site de plongée souterraine UBS. Repère approximatif.",q:'Bauche, Yvoir'},
+{n:'Site UBS de Spontin',l:'Spontin, Yvoir (B)',g:'ov',ubs:1,la:50.322,lo:5.002,s:['hors'],no:"Cité dans les plongées du club spéléo de Namur. Repère placé sur le village.",q:'Spontin'},
+{n:'Site UBS d\'Awans',l:'Awans, Liège (B)',g:'ov',ubs:1,la:50.668,lo:5.462,s:['hors'],no:"Cité dans les plongées du club spéléo de Namur. Repère placé sur le village.",q:'Awans'},
+{n:'La Malogne',l:'Cuesmes, Mons (B)',g:'ov',ubs:1,la:50.432,lo:3.925,s:['hors'],no:"Anciennes carrières souterraines de craie phosphatée. Plongées citées par le club spéléo de Namur. Accès à vérifier. Repère approximatif.",q:'La Malogne, Cuesmes'},
+{n:'Schiefergrube Schwalefeld',l:'Willingen, Hesse (D)',g:'ov',la:51.300,lo:8.640,s:['hors'],no:"Mine d'ardoise noyée, accès via un club. Eau à 7-9 °C.",q:'Schwalefeld, Willingen'},
+{n:'Kalkbergwerk Miltitz',l:'Meissen, Saxe (D)',g:'ov',la:51.140,lo:13.420,d:'65 m',s:['hors'],no:"Mine de calcaire noyée. Réservée aux plongeurs cave certifiés, d'octobre à avril.",q:'Kalkbergwerk Miltitz'},
+{n:'Felsendome Rabenstein',l:'Chemnitz, Saxe (D)',g:'ov',la:50.848,lo:12.820,d:'18 m',s:['hors'],no:"Mine de calcaire visitable. Plongée cavern guidée possible au 3e niveau via l'exploitant. Rester dans un cadre guidé tant que tu n'as pas la formation.",q:'Felsendome Rabenstein, Weg nach dem Kalkwerk, Chemnitz'},
+{n:'Steinbruch Crottendorf',l:'Erzgebirge, Saxe (D)',g:'ov',la:50.515,lo:12.945,s:['hors'],no:"Galeries sous le lac d'une carrière de marbre. Accès via l'exploitant ou un club.",q:'Marmorbruch Crottendorf'},
+{n:'Blautopf',l:'Blaubeuren, Bade-Wurtemberg (D)',g:'ov',la:48.416,lo:9.785,s:['hors'],no:"Source karstique célèbre. Exploration scientifique seulement : non ouvert aux plongeurs.",q:'Blautopf, Blaubeuren'},
+{n:'Gouffre de Saint-Sauveur',l:'Calès, Lot (F)',g:'ov',la:44.7906,lo:1.5705,s:['hors'],no:"Site majeur du Lot, très profond (-186 m). Accès sous conditions.",q:'Gouffre de Saint-Sauveur, Calès'},
+{n:'Résurgence de Cabouy',l:'Rocamadour, Lot (F)',g:'ov',la:44.7902,lo:1.5844,s:['hors'],no:"Système Cabouy - Pou Meyssen (plus de 6 km). Passages étroits.",q:'Résurgence de Cabouy, Rocamadour'},
+{n:'Font del Truffe',l:'Lacave, Lot (F)',g:'ov',la:44.8269,lo:1.5506,s:['hors'],no:"Résurgence classique du Lot (près de 4 km de galeries).",q:'Font del Truffe, Lacave'},
+{n:'Émergence de Meyraguet',l:'Lacave, Lot (F)',g:'ov',la:44.8518,lo:1.5432,s:['hors'],q:'Meyraguet, Lacave'},
+{n:'Fontaine Saint-Georges',l:'Montvalent, Lot (F)',g:'ov',la:44.870,lo:1.640,s:['hors'],no:"Position approximative.",q:'Fontaine Saint-Georges, Montvalent'},
+{n:'Source de Landenouse',l:'Vallée du Lot (F)',g:'ov',la:44.480,lo:1.620,s:['hors'],no:"Position approximative : à vérifier avant d'y aller.",q:'Landenouse, Lot'},
+{n:'Résurgence de Font del Monsieur',l:'Lot (F)',g:'ov',la:44.5719,lo:1.7969,s:['hors'],q:'Font del Monsieur, Lot'},
+{n:"Grotte de l'Oule",l:'Lot (F)',g:'ov',la:44.4331,lo:1.8546,s:['hors'],q:"Grotte de l'Oule, Lot"},
+{n:'Source de la Loue',l:'Ouhans, Doubs (F)',g:'ov',la:47.008,lo:6.302,s:['hors'],no:"Résurgence du Jura, eau froide.",q:'Source de la Loue, Ouhans'},
+{n:'Source du Lison',l:'Nans-sous-Sainte-Anne, Doubs (F)',g:'ov',la:46.970,lo:5.975,s:['hors'],no:"Site classé. Réseau réservé aux spéléologues.",q:'Source du Lison, Nans-sous-Sainte-Anne'},
+{n:'Source Bleue',l:'Malbuisson, Doubs (F)',g:'ov',la:46.795,lo:6.290,s:['hors'],no:"Position approximative.",q:'Source Bleue, Malbuisson'},
+{n:'Rupt-du-Puits',l:'Beurey-sur-Saulx, Meuse (F)',g:'ov',la:48.750,lo:5.030,s:['hors'],no:"Réseau noyé du Barrois. Clé via l'association régionale de plongée souterraine.",q:'Rupt du Puits, Beurey-sur-Saulx'},
+{n:'Source de la Douix',l:'Châtillon-sur-Seine (F)',g:'ov',la:47.862,lo:4.573,s:['hors'],q:'Source de la Douix, Châtillon-sur-Seine'},
+{n:'Source de la Bèze',l:'Bèze, Côte-d\'Or (F)',g:'ov',la:47.466,lo:5.270,s:['hors'],no:"Accès via la commune.",q:'Source de la Bèze, Bèze'},
+{n:'Creux Bleu',l:'Villecomte, Côte-d\'Or (F)',g:'ov',la:47.480,lo:5.080,s:['hors'],no:"Position approximative.",q:'Creux Bleu, Villecomte'},
+{n:'Dragonnière de Banne',l:'Banne, Ardèche (F)',g:'ov',la:44.365,lo:4.150,s:['hors'],no:"Position approximative. Règles de réserve naturelle en Ardèche.",q:'Dragonnière, Banne'},
+{n:'Gourneyras',l:'Ganges, Hérault (F)',g:'ov',la:43.945,lo:3.640,s:['hors'],no:"Position approximative. Beaucoup de sources de la région sont fermées.",q:'Gourneyras, Saint-Maurice-Navacelles'},
+{n:'Source du Durzon',l:'Nant, Aveyron (F)',g:'ov',la:44.020,lo:3.300,s:['hors'],no:"Avec autorisation.",q:'Source du Durzon, Nant'},
+{n:'Port-Miou',l:'Cassis (F)',g:'ov',la:43.212,lo:5.515,d:'233 m',s:['hors'],no:"Rivière souterraine en mer. Sur autorisation uniquement.",q:'Calanque de Port-Miou, Cassis'},
+{n:'Goule Noire',l:'Vercors (F)',g:'ov',la:45.070,lo:5.410,s:['hors'],no:"Seulement en basses eaux. Position approximative.",q:'Goule Noire, Choranche'},
+{n:"Source de l'Orbe",l:'Vallorbe, Vaud (CH)',g:'ov',la:46.698,lo:6.346,s:['hors'],no:"Grande résurgence karstique du Jura suisse. Conditions d'accès à vérifier.",q:"Source de l'Orbe, Vallorbe"},
+{n:'Bätterich et Gelbe Brunnen',l:'Lac de Thoune (CH)',g:'ov',la:46.700,lo:7.700,d:'80 m',s:['hors'],no:"Sources sous-lacustres. Position approximative.",q:'Bätterich, Thunersee'},
+{n:'Rinquelle',l:'Walensee (CH)',g:'ov',la:47.130,lo:9.180,s:['hors'],no:"Plongées d'hiver, quand le débit est faible.",q:'Rinquelle, Betlis'},
+{n:'Elefante Bianco',l:'Valstagna, Vénétie (I)',g:'ov',la:45.872,lo:11.660,d:'227 m',s:['hors'],no:"Résurgence très profonde, dangereuse en crue. À réserver.",q:'Elefante Bianco, Valstagna'},
+{n:'Grotte di Oliero',l:'Valstagna, Vénétie (I)',g:'ov',la:45.8436,lo:11.6681,s:['hors'],no:"Siphons d'Oliero. À réserver.",q:'Grotte di Oliero, Valbrenta'},
+{n:'Sorgente del Gorgazzo',l:'Polcenigo, Frioul (I)',g:'ov',la:46.040,lo:12.500,d:'222 m',s:['hors'],no:"Autorisation du maire à demander au moins 7 jours ouvrables avant.",q:'Sorgente del Gorgazzo, Polcenigo'},
+{n:'Su Gologone',l:'Oliena, Sardaigne (I)',g:'ov',la:40.290,lo:9.490,s:['hors'],q:'Su Gologone, Oliena'},
+{n:'Grotta del Bue Marino',l:'Cala Gonone, Sardaigne (I)',g:'ov',la:40.252,lo:9.648,s:['hors'],no:"Grotte marine, en bateau.",q:'Grotta del Bue Marino, Dorgali'},
+{n:'Grotta Giusti',l:'Monsummano Terme, Toscane (I)',g:'ov',la:43.870,lo:10.820,d:'18 m',s:['hors'],no:"Grotte thermale (34-36 °C) sous un hôtel spa. Demander à l'hôtel.",q:'Grotta Giusti, Monsummano Terme'},
+{n:'Kessel et Hirschbrunn',l:'Hallstätter See (A)',g:'ov',la:47.560,lo:13.660,s:['hors'],no:"Sources protégées, sur autorisation.",q:'Hirschbrunn, Hallstatt'},
+{n:'Divje jezero',l:'Idrija (SLO)',g:'ov',la:46.000,lo:14.025,d:'160 m',s:['hors'],no:"Plongeurs étrangers : déclaration à la police et plongée avec un plongeur slovène qualifié.",q:'Divje jezero, Idrija'},
+{n:'Pozo Azul',l:'Covanera, Burgos (E)',g:'ov',la:42.850,lo:-3.735,s:['hors'],q:'Pozo Azul, Covanera'},
+{n:'Zeelandbrug',l:'Oosterschelde, Zélande (NL)',g:'nl',la:51.615,lo:3.975,s:[],no:"Site classique de l'Oosterschelde. Courants forts : plonger à l'étale.",q:'Zeelandbrug duikstek'},
+{n:'Bergse Diepsluis',l:'Oosterschelde, Zélande (NL)',g:'nl',la:51.500,lo:4.240,s:[],no:"Presque sans courant : bon site pour débuter en mer. Seiches au printemps.",q:'Bergse Diepsluis'},
+{n:'Gorishoek',l:'Tholen, Zélande (NL)',g:'nl',la:51.530,lo:4.075,s:[],no:"Oosterschelde, courants : plonger à l'étale.",q:'Gorishoek duikstek'},
+{n:'Den Osse',l:'Grevelingen, Zélande (NL)',g:'nl',la:51.735,lo:3.870,s:[],no:"Lac salé, sans marée.",q:'Den Osse duikstek'},
+{n:'Scharendijke',l:'Grevelingen, Zélande (NL)',g:'nl',la:51.742,lo:3.845,s:[],no:"Lac salé, plusieurs centres de plongée au village.",q:'Scharendijke duiken'},
+{n:'Dreischor',l:'Grevelingen, Zélande (NL)',g:'nl',la:51.705,lo:3.980,s:[],q:'Dreischor duikstek'},
+{n:'Vinkeveense Plassen',l:'Vinkeveen, Utrecht (NL)',g:'nl',la:52.210,lo:4.930,s:[],no:"Eau douce, tous niveaux.",q:'Vinkeveense Plassen duiken'},
+{n:'Oostvoornse Meer',l:'Oostvoorne, Hollande-Méridionale (NL)',g:'nl',la:51.920,lo:4.080,s:[],q:'Oostvoornse Meer duiken'},
+{n:'Twiske',l:'Oostzaan, Hollande-Septentrionale (NL)',g:'nl',la:52.430,lo:4.890,s:[],q:'Het Twiske duiken'},
+{n:'De Kempervennen',l:'Westerhoven, Brabant (NL)',g:'nl',la:51.335,lo:5.420,s:[],no:"Eau douce, connu pour ses gros silures.",q:'De Kempervennen duiken'},
+{n:'Plansee',l:'Tyrol (A)',g:'ty',la:47.475,lo:10.805,d:'78 m',t:'7-8h',no:"Voyage « lacs alpins ».",q:'Plansee, Reutte'},
+{n:'Blindsee',l:'Tyrol (A)',g:'ty',la:47.384,lo:10.873,d:'25 m',t:'7-8h',q:'Blindsee, Biberwier'},
+{n:'Fernsteinsee',l:'Tyrol (A)',g:'ty',la:47.363,lo:10.818,d:'17 m',t:'7-8h',q:'Fernsteinsee, Nassereith'},
+{n:'Samerangersee',l:'Tyrol (A)',g:'ty',la:47.358,lo:10.826,d:'15 m',t:'7-8h',q:'Samerangersee, Nassereith'},
+{n:'Walchensee',l:'Bavière (D)',g:'ty',la:47.590,lo:11.340,d:'190 m',t:'7-8h',no:"À moins d'une heure du Plansee.",q:'Walchensee'},
+{n:'Ilsesee',l:'Königsbrunn, Augsbourg (D)',g:'ty',la:48.288,lo:10.866,d:'15 m',t:'7-8h',no:"Étape idéale sur la route du retour.",q:'Ilsesee, Königsbrunn'},
+{n:'Eibsee',l:'Grainau, Bavière (D)',g:'ty',la:47.456,lo:10.975,t:'~7h30',no:"Eau turquoise au pied de la Zugspitze, arbres immergés. Profondeur à compléter.",q:'Eibsee, Grainau'},
+{n:'Lac de Thoune et lac de Brienz',l:'Berne (CH)',g:'ch',la:46.700,lo:7.780,t:'~6h30-7h',no:"Grands tombants, plongée profonde.",q:'Thunersee'},
+{n:'Valle Verzasca',l:'Lavertezzo, Tessin (CH)',g:'ch',la:46.259,lo:8.837,t:'~8h',no:"Rivière très claire, roches polies. Selon le débit.",q:'Lavertezzo, Valle Verzasca'},
+{n:'Traunsee',l:'Haute-Autriche (A)',g:'sk',la:47.870,lo:13.800,d:'191 m',t:'9-10h',no:"À une trentaine de km de l'Attersee.",q:'Traunsee'},
+{n:'Attersee',l:'Haute-Autriche (A)',g:'sk',la:47.880,lo:13.550,d:'169 m',t:'9-10h',q:'Attersee'},
+{n:'Weissensee',l:'Carinthie (A)',g:'sk',la:46.712,lo:13.330,d:'99 m',t:'9-10h',no:"Eau très claire, reliefs rocheux.",q:'Weissensee, Kärnten'},
+{n:'Geiseltalsee',l:'Saxe-Anhalt (D)',g:'dc',la:51.310,lo:11.890,d:'38 m',t:'6h30-7h',no:"Arbres morts immergés.",q:'Geiseltalsee'},
+{n:'Kulkwitzer See (« le Kulki »)',l:'Leipzig, Saxe (D)',g:'dc',la:51.314,lo:12.236,d:'36 m',t:'6h30-7h',no:"Eau claire, faune riche.",q:'Kulkwitzer See'},
+{n:'Zwenkauer See',l:'Saxe (D)',g:'dc',la:51.225,lo:12.330,d:'49 m',t:'6h30-7h',no:"Orienté technique, vestiges miniers et épave.",q:'Zwenkauer See'},
+{n:'Lac de Constance (Bodensee)',l:'D / A / CH',g:'lo',la:47.650,lo:9.300,d:'251 m',no:"Grand road-trip.",q:'Bodensee'},
+{n:"Capo d'Acqua",l:'Capestrano, Abruzzes (I)',g:'lo',la:42.287,lo:13.776,d:'8 m',no:"Grand road-trip ou avion.",q:"Lago di Capo d'Acqua, Capestrano"},
+{n:'Lac Viroi',l:'Gjirokastër (AL)',g:'lo',la:40.090,lo:20.137,d:'10-15 m',no:"Grand road-trip ou avion.",q:'Liqeni i Viroit, Gjirokastër'}
+];
+
+const DFS={n:'Dive Factory (Braine-l\'Alleud)',q:'Dive Factory, Braine-l\'Alleud',g:['Air','Nitrox','O2','Trimix','Hélium'],la:50.683,lo:4.372};
+const FILL={
+'Carrière de Scouffleny':{on:null,txt:"Site rouvert sous le nom NEMO33 Scoufflény. Gonflage sur place non trouvé.",alt:DFS},
+'Carrière de Villers-Deux-Églises':{on:1,g:['Air','Nitrox ?'],txt:"Air sur place. Nitrox à confirmer."},
+'Lac de Nekker':{on:null,txt:"Accès réservé aux clubs de Malines. Gonflage non trouvé.",alt:DFS},
+'Carrière de Dour':{on:null,txt:"Pas d'info trouvée (site réservé aux membres de la VZW Appel).",alt:DFS},
+'Carrière des Trois Fontaines':{on:null,txt:"Pas d'info trouvée.",alt:DFS},
+"Lacs de l'Eau d'Heure (Plate Taille)":{on:1,g:['Air'],auto:1,txt:"Station automatique d'air sur place."},
+'Carrière de Dongelberg':{on:null,txt:"Accès plongée pas confirmé. Gonflage inconnu.",alt:DFS},
+'Carrière du Flato':{on:null,txt:"Pas d'info trouvée. Passer par l'EPN.",alt:DFS},
+'Carrière de Vodelée':{on:1,g:['Air'],auto:1,txt:"Station automatique d'air sur place. Environ 3 € la bouteille en 2024 (web)."},
+'Carrière de La Croisette':{on:1,g:['Air ?'],txt:"Station de gonflage sur place. Gaz non précisés : air probable, nitrox à confirmer."},
+'Put van Ekeren':{on:0,txt:"Pas d'installations à part le parking : arriver avec les blocs pleins."},
+'Carrière de la Rochefontaine':{on:1,g:['Air ?'],txt:"Station de gonflage sur place (grille « Tarif gonflages » sur rochefontaine.be). Gaz à confirmer."},
+'Carrière de Lillé':{on:1,g:['Air ?'],txt:"Station de gonflage sur place. Gaz à confirmer."},
+'Carrière de La Gombe':{on:1,g:['Air'],txt:"Station de gonflage d'air sur place. Nitrox à confirmer."},
+'Todi':{on:null,txt:"Fosse intérieure : gonflage à vérifier."},
+'Baggersee Remerschen':{on:null,txt:"Zone de baignade : je n'ai trouvé ni info plongée ni gonflage. Vérifier d'abord que la plongée y est autorisée."},
+'Hunsfels':{on:1,g:['Air'],txt:"Air 200 et 300 bar seulement. O2 sur place uniquement pour les urgences.",alt:{n:'MaRo Sport, Rheinböllen (~10 km)',q:'MaRo Sport Rheinböllen',g:['Nitrox','Trimix']}},
+'See im Berg':{on:1,g:['Air ?'],txt:"Station de gonflage à la base, sur le parking au-dessus du lac. Gaz à confirmer."},
+'Gravière du Fort':{on:1,g:['Air ?'],txt:"Gonflage sur place (base fédérale FFESSM). Gaz à confirmer."},
+'Carrière de Bécon-les-Granits':{on:1,g:['Air ?'],txt:"Centre Maïtaï sur place, qui forme aussi au gonflage nitrox et trimix. Gaz disponibles à confirmer."},
+'Kreidesee Hemmoor':{on:1,g:['Air','Nitrox','Trimix','Argon'],txt:"Tauchbasis Kreidesee : air 200 et 300 bar, nitrox, trimix, argon.",alt:{n:'Dive-Station Hemmoor (en ville)',q:'Dive-Station Hemmoor',g:['Air','O2','Nitrox','Trimix','Argon']}},
+'Plansee':{on:1,g:['Air','Nitrox'],txt:"Planseecamp, au bord du lac : air, nitrox avec supplément."},
+'Blindsee':{on:0,txt:"Pas de station au lac trouvée.",alt:{n:'Hotel Schloss Fernsteinsee (clients)',q:'Hotel Schloss Fernsteinsee',g:['Air']}},
+'Fernsteinsee':{on:1,g:['Air'],txt:"Station de l'Hotel Schloss Fernsteinsee, pour les clients (6 € la bouteille). Séjour de 2 nuits obligatoire pour le permis. 80 plongées loguées exigées."},
+'Samerangersee':{on:1,g:['Air'],txt:"Même station que le Fernsteinsee (clients de l'hôtel). 100 plongées loguées exigées."},
+'Walchensee':{on:0,txt:"Pas de station au bord du lac. Hotel Karwendelblick : air seulement (info 2018).",alt:{n:'Dive College, Kochel am See',q:'Dive College Kochel am See',g:['Air','Nitrox','Trimix','Héliox']}},
+'Ilsesee':{on:1,g:['Air','Nitrox'],txt:"Tauchbasis Ilsesee : air jusqu'à 300 bar, nitrox."},
+'Eibsee':{on:null,txt:"Plongée réservée aux clients de l'Eibsee-Hotel. Gonflage à demander à l'hôtel."},
+'Lac de Thoune et lac de Brienz':{on:1,g:['Air','Nitrox','O2','Trimix','Argon'],txt:"Dive Center Thunersee (Hilterfingen) : air, nitrox, O2, trimix, argon. Nemo Tauchsport (Heimberg) : air en libre-service 24 h/24."},
+'Valle Verzasca':{on:null,txt:"Station de gonflage du Gruppo Sub Verzasca à Lavertezzo (info de 2000) : à reconfirmer."},
+'Traunsee':{on:1,g:['Air ?'],txt:"Tauchschule Neptun (Gmunden) a une station de gonflage. Gaz à confirmer."},
+'Attersee':{on:1,g:['Air','Nitrox','Trimix','O2','Hélium','Argon'],txt:"DiveCenter Seefeld (Steinbach am Attersee) : air, nitrox, trimix ; O2, hélium et argon en 300 bar via booster."},
+'Weissensee':{on:1,g:['Air','Nitrox','Argon'],txt:"Yachtdiver (Techendorf) : air 200 et 300 bar, nitrox, argon."},
+'Geiseltalsee':{on:1,g:['Air','Nitrox','O2','Argon'],txt:"Tauchbasis Geiseltalsee (Frankleben) : air, nitrox, O2, argon."},
+'Kulkwitzer See (« le Kulki »)':{on:1,g:['Air ?'],auto:1,txt:"Automate en libre-service de la Tauchbasis Florian (transpondeur à acheter avant). Compresseur perso interdit au lac. Parking payant même pour gonfler."},
+'Zwenkauer See':{on:1,g:['Air ?'],txt:"Tauchbasis Zwenkauer See (port) : gonflage après la plongée. Gaz à confirmer."},
+'Lac de Constance (Bodensee)':{on:null,txt:"Nombreuses bases autour du lac : à choisir selon le site."},
+"Capo d'Acqua":{on:1,g:['Air'],txt:"Lac privé, guide obligatoire : les bouteilles passent par le centre de plongée local."},
+'Lac Viroi':{on:null,txt:"Pas d'info trouvée."}
+};
+
+const CH=[
+['Hôpital militaire Reine Astrid (Bruxelles)',50.902,4.392,'Hôpital Militaire Reine Astrid, Neder-over-Heembeek'],
+['UZA, Edegem (Anvers)',51.155,4.414,'UZA Edegem'],
+['CHU de Charleroi (caisson menacé de fermeture en 2025)',50.430,4.460,'CHU Charleroi Marie Curie'],
+['Centre hospitalier de Luxembourg',49.620,6.110,'Centre Hospitalier de Luxembourg'],
+['Centre hyperbare de Goes',51.497,3.895,'Medisch Centrum Hyperbare Zuurstoftherapie Goes'],
+['Amsterdam UMC',52.294,4.958,'Amsterdam UMC locatie AMC'],
+['CHU de Lille',50.610,3.030,'CHU de Lille'],
+['Hôpital Raymond-Poincaré (Garches)',48.845,2.185,'Hôpital Raymond-Poincaré Garches'],
+['CHU de Strasbourg',48.590,7.710,'CHU Strasbourg Hautepierre'],
+['CHU de Besançon',47.220,5.940,'CHU Besançon Jean Minjoz'],
+['Hôpital Édouard-Herriot (Lyon)',45.743,4.880,'Hôpital Édouard Herriot Lyon'],
+['CHU de Grenoble',45.200,5.740,'CHU Grenoble'],
+['Hôpital Sainte-Marguerite (Marseille)',43.250,5.410,'Hôpital Sainte-Marguerite Marseille'],
+['HIA Sainte-Anne (Toulon)',43.120,5.930,'HIA Sainte-Anne Toulon'],
+['CHU de Toulouse (Purpan)',43.610,1.400,'CHU Toulouse Purpan'],
+['CHU de Bordeaux',44.830,-0.610,'CHU Bordeaux Pellegrin'],
+["CHU d'Angers",47.480,-0.550,"CHU Angers"],
+['Druckkammer Hamburg',53.580,10.040,'Druckkammer Hamburg'],
+['Uniklinik Düsseldorf',51.190,6.790,'Universitätsklinikum Düsseldorf'],
+['Druckkammer Halle (Saale)',51.480,11.970,'Druckkammer Halle Saale'],
+['Druckkammer Berlin',52.520,13.400,'Druckkammer Berlin'],
+['Uniklinikum Dresden',51.060,13.780,'Universitätsklinikum Dresden'],
+['Druckkammer München',48.140,11.580,'Druckkammer München'],
+['Druckkammer Traunstein',47.870,12.640,'Druckkammer Traunstein'],
+['BG Unfallklinik Murnau',47.680,11.200,'BG Unfallklinik Murnau'],
+['HUG Genève',46.190,6.150,'Hôpitaux Universitaires de Genève'],
+['LKH Graz',47.080,15.460,'LKH Graz Druckkammer'],
+['Centre hyperbare de Padoue',45.410,11.880,'ATIP Padova centro iperbarico']];
+const SEC={
+'Carrière de La Croisette':"Une équipe de buddies équipée attend sur le ponton. O2 sur place.",
+'Carrière de Vodelée':"Chaque groupe doit apporter sa bouteille d'O2 et compter au moins un moniteur. Réservation et passage à l'accueil obligatoires.",
+'Hunsfels':"O2 sur place pour les urgences.",
+'Kreidesee Hemmoor':"O2 disponible à la base (témoignage de plongeur).",
+'Attersee':"Poste de premiers secours au bord de l'eau, avec O2 (DiveCenter Seefeld).",
+'Gravière du Fort':"Base fédérale FFESSM. Adresse à donner aux secours : route de Lingolsheim, 67810 Holtzheim. Envoyer quelqu'un au bord de la route pour les guider.",
+'Lac de Constance (Bodensee)':"Selon la base choisie."
+};
+const DAN={DE:'00800 326 668 783',AT:'00800 326 668 783',CH:'+41 333 333 333'};
+const ctry=s=>{const m=s.l.match(/\(([A-Z]+)/);return({B:'BE',D:'DE',F:'FR',I:'IT',A:'AT',E:'ES',L:'LU',NL:'NL',CH:'CH',SLO:'SI',AL:'AL'})[m&&m[1]]||''};
+const CITIES=[['Bruxelles',50.85,4.35],['Liège',50.63,5.57],['Namur',50.47,4.87],['Charleroi',50.41,4.44],['Anvers',51.22,4.40],['Lille',50.63,3.06],['Paris',48.86,2.35],['Luxembourg',49.61,6.13],['Cologne',50.94,6.96],['Francfort',50.11,8.68],['Amsterdam',52.37,4.90],['Hambourg',53.55,9.99],['Munich',48.14,11.58],['Leipzig',51.34,12.37],['Strasbourg',48.58,7.75],['Zurich',47.37,8.54],['Innsbruck',47.27,11.39],['Salzbourg',47.81,13.05],['Lyon',45.76,4.84],['Milan',45.46,9.19],['Rome',41.9,12.5],['Vienne',48.21,16.37],['Nantes',47.22,-1.55],['Toulouse',43.6,1.44],['Berlin',52.52,13.4],['Marseille',43.30,5.37],['Venise',45.44,12.33],['Ljubljana',46.05,14.51],['Bordeaux',44.84,-0.58],['Burgos',42.34,-3.70],['Cagliari',39.22,9.11],['Rotterdam',51.92,4.48]];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const fmt=m=>m<60?`${m} min`:`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}`;
+const parseT=t=>{const m=t&&t.match(/(\d+)(?:\s*h\s*(\d+)?|\s*min)/);if(!m)return null;return /min/.test(m[0])?+m[1]:m[1]*60+(+m[2]||0)};
+S.forEach((s,i)=>{s.f=FILL[s.n]||{on:null,txt:s.g==='ov'?"Hors formation : gonflage non recherché.":"Pas d'info trouvée."};s.i=i;s.km=Math.round(hav(HOME.la,HOME.lo,s.la,s.lo)*1.3/5)*5;const sp=s.km<80?70:s.km<250?85:95;const est=Math.round(s.km/sp*60/5)*5;s.min=parseT(s.t)??est;s.est=!s.t||/estim/.test(s.t);s.tl=s.t?s.t.replace(/\s*\(estim\.\)/,'').replace(/^~/,''):fmt(est);s.dm=s.d?Math.max(...s.d.match(/\d+/g).map(Number)):null;s.s=s.s||[]});
+
+const isDesk=()=>innerWidth>=900;
+const map=L.map('map',{zoomControl:false,minZoom:4,maxZoom:14,zoomSnap:0,zoomDelta:.75,wheelPxPerZoomLevel:90,bounceAtZoomLimits:false,maxBounds:[[28,-25],[68,45]],maxBoundsViscosity:0,tapTolerance:20});
+L.control.zoom({position:'topright'}).addTo(map);
+map.attributionControl.setPrefix(false).addAttribution('Frontières © Natural Earth');
+map.setView([50.4,4.6],8);
+fetch('eu.json').then(r=>r.json()).then(d=>{L.geoJSON({type:'FeatureCollection',features:d.map(p=>({type:'Feature',geometry:{type:'MultiPolygon',coordinates:p}}))},{interactive:false,style:{className:'land',weight:.8,fillOpacity:1}}).addTo(map).bringToBack()}).catch(()=>{});
+const cityL=L.layerGroup(CITIES.map(([n,a,b])=>L.marker([a,b],{interactive:false,keyboard:false,icon:L.divIcon({className:'city',html:`<i></i>${esc(n)}`,iconSize:null,iconAnchor:[3,8]})}))).addTo(map);
+L.marker([HOME.la,HOME.lo],{icon:L.divIcon({className:'home',html:'<span></span>',iconSize:[36,36]}),zIndexOffset:1000}).bindTooltip('Départ : Braine-le-Comte (club)',{direction:'top',offset:[0,-10]}).addTo(map);
+
+const markers=S.map(s=>{const m=L.marker([s.la,s.lo],{icon:L.divIcon({className:'pin'+(s.g==='ov'?' ov':'')+(s.s.includes('fait')?' done':''),html:`<span style="--c:${G[s.g].c}"></span>`,iconSize:[36,36]}),title:s.n,riseOnHover:true});m.bindTooltip(esc(s.n),{direction:'top',offset:[0,-10]});m.on('click',()=>open(s.i,true));return m});
+const pinL=L.markerClusterGroup({maxClusterRadius:44,disableClusteringAtZoom:10,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clu">${c.getChildCount()}</div>`,iconSize:[42,42]})}).addTo(map);
+let route=null,cur=null,grp='all',query='';
+
+const chips=$('#chips');
+chips.innerHTML=`<button type="button" data-g="all" aria-pressed="true">Tous <span>${S.length}</span></button><button type="button" data-g="ubs" aria-pressed="false" style="--c:#a8551b"><i></i>Accès UBS <span>${S.filter(s=>s.ubs).length}</span></button><button type="button" data-g="gonf" aria-pressed="false" style="--c:#0e7f93"><i></i>Gonflage sur place <span>${S.filter(s=>s.f.on===1).length}</span></button><button type="button" data-g="fait" aria-pressed="false" style="--c:var(--ink)"><i></i>Déjà plongés <span>${S.filter(s=>s.s.includes('fait')).length}</span></button>`+Object.entries(G).map(([k,g])=>`<button type="button" data-g="${k}" aria-pressed="false" style="--c:${g.c}"><i></i>${esc(g.n)} <span>${S.filter(s=>s.g===k).length}</span></button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();fit(vis())});
+$('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
+$('#q').addEventListener('focus',()=>{if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')});
+
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const vis=()=>S.filter(s=>(grp==='all'||(grp==='fait'?s.s.includes('fait'):grp==='gonf'?s.f.on===1:grp==='ubs'?!!s.ubs:s.g===grp))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n).includes(norm(query))));
+function render(){
+const v=vis().sort((a,b)=>a.min-b.min);
+pinL.clearLayers();pinL.addLayers(v.map(s=>markers[s.i]));
+$('#cnt').textContent=`${v.length} site${v.length>1?'s':''}`;
+$('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${G[s.g].c}"><span class="dot${s.g==='ov'?' ov':''}"></span><b>${esc(s.n)}</b><span class="t">${esc(s.tl)}${s.est?'<em>estim.</em>':''}</span><small>${esc(s.l)}${s.d?' · '+esc(s.d):''}${s.p?' · plongé '+s.p[0]+'×':''}${s.ubs?' · accès UBS':s.s.includes('hors')?' · hors formation':''}${s.f.on===1?' · gonflage '+esc((s.f.g||[]).join('/').replace(/ \?/g,'')||'oui'):''}${s.al?' · fermé ?':''}</small></button></li>`).join(''):'<li class="fine">Aucun site ne correspond.</li>';
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i,false)});
+
+const ico='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5z"/></svg>';
+function open(i,fromMap){
+const s=S[i];cur=i;
+markers.forEach((m,j)=>{const el=m.getElement();if(el)el.classList.remove('on');m.setZIndexOffset(0)});map.once('moveend',()=>{const el=markers[i].getElement();if(el&&cur===i)el.classList.add('on')});
+markers[i].setZIndexOffset(900);
+if(route)map.removeLayer(route);
+route=L.polyline([[HOME.la,HOME.lo],[s.la,s.lo]],{className:'rte',dashArray:'2 7',interactive:false}).addTo(map);
+const g=G[s.g],dst=encodeURIComponent(s.q);
+const gm=`https://www.google.com/maps/dir/?api=1&destination=${dst}&travelmode=driving`;
+const wz=`https://waze.com/ul?ll=${s.la},${s.lo}&q=${dst}&navigate=yes`;
+const fromClub=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Braine-le-Comte')}&destination=${dst}&travelmode=driving`;
+const warn=[];if(s.al)warn.unshift(s.al);if(s.ubs)warn.push(UBSTXT);
+if(s.s.includes('hors'))warn.push("Plongée sous plafond (mine, grotte, résurgence) : hors de ta formation actuelle. À garder pour après Overhead Protocols et CAVE.");
+else if(s.dm>40)warn.push(`Site plus profond que ta limite : rester dans les 40 premiers mètres (N2/N3).`);
+$('#detv').innerHTML=`<button class="back" type="button" id="back">← Tous les sites</button>
+<p class="grp" style="--c:${g.c}"><i></i>${esc(g.n)}</p>
+<h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>
+<div class="badges">${(s.ubs?['ubs']:[]).concat(s.s.length?s.s:(s.ubs?[]:['liste'])).map(k=>`<span class="bd ${k}">${esc(ST[k]||'Dans la liste')}</span>`).join('')}</div>
+<div class="facts"><div><b>${esc(s.tl)}</b><span>Trajet${s.est?' estimé':''}</span></div><div><b>${s.km}&nbsp;km</b><span>Route, estim.</span></div><div><b>${esc(s.d||'?')}</b><span>Profondeur max</span></div></div>
+${ME?`<p class="ft" style="margin:0 0 12px"><b>Depuis ta position :</b> ~${Math.round(hav(ME[0],ME[1],s.la,s.lo)*1.3/5)*5} km par la route (estim.)</p>`:''}
+${s.p?`<p class="mine"><b>Tes plongées ici : ${s.p[0]}</b><br>Max ${esc(s.p[1])} m · dernière le ${esc(s.p[2])}</p>`:''}
+${fillHtml(s)}
+${secHtml(s)}
+${warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
+${s.no?`<p class="notes">${esc(s.no)}</p>`:''}
+<div class="go"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Y aller avec Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Y aller avec Waze</a></div>
+<a class="lk" href="${fromClub}" target="_blank" rel="noopener">Voir le trajet depuis Braine-le-Comte</a>
+<p class="fine">Le GPS part de ta position et donne le temps réel avec le trafic. Position sur la carte approximative : vérifie la destination avant de partir.</p>`;
+$('#listv').hidden=true;$('#detv').hidden=false;$('#detv').scrollTop=0;
+$('#back').addEventListener('click',close);
+if(!isDesk()&&$('#panel').dataset.s==='min')setSheet('mid');
+requestAnimationFrame(()=>focusOn(s));
+}
+function fillHtml(s){const f=s.f,st=f.on===1?['ok','Sur place']:f.on===0?['no','Pas sur place']:['unk','À vérifier'];
+const chips=(f.g||[]).map(x=>`<span class="gz${/\?/.test(x)?' q':''}">${esc(x)}</span>`).join('')+(f.auto?'<span class="gz a">Automate</span>':'');
+let alt='';if(f.alt){const a=f.alt,u=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a.q)}&travelmode=driving`,km=a.la?` · ~${Math.round(hav(s.la,s.lo,a.la,a.lo)*1.3/5)*5} km`:'';alt=`<div class="alt"><b>${f.on===1?'Autre option':'Le plus proche connu'} : ${esc(a.n)}${km}</b><div>${(a.g||[]).map(x=>`<span class="gz">${esc(x)}</span>`).join('')}</div><a href="${u}" target="_blank" rel="noopener">Itinéraire vers la station</a></div>`}
+return `<div class="fill"><p class="fh"><span class="dotf ${st[0]}"></span>Gonflage : ${st[1]}</p>${chips?`<div class="gzs">${chips}</div>`:''}<p class="ft">${esc(f.txt)}</p>${alt}</div>`}
+function secHtml(s){const c=ctry(s);let txt=SEC[s.n]||'';
+if(s.ubs)txt=(txt?txt+' ':'')+"Sous plafond : le secours passe par le Spéléo-Secours belge, déclenché via le 112.";
+const known=!!txt;
+const nr=CH.map(x=>({x,d:hav(s.la,s.lo,x[1],x[2])})).sort((a,b)=>a.d-b.d).slice(0,2);
+const chl=nr.map(n=>`<li><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(n.x[3])}&travelmode=driving" target="_blank" rel="noopener">${esc(n.x[0])}</a> · ~${Math.round(n.d*1.3/5)*5} km</li>`).join('');
+const dan=DAN[c]||'+39 06 4211 5685',danL=DAN[c]?(c==='CH'?'DAN Suisse (via la REGA)':'DAN Allemagne-Autriche'):'DAN Europe';
+const loc=c==='CH'?'<li><a href="tel:144"><b>144</b> ambulance</a></li><li><a href="tel:1414"><b>1414</b> REGA</a></li>':'';
+return `<div class="sec"><p class="fh"><span class="dotf ${known?'ok':'unk'}"></span>Sécurité</p>
+<p class="ft"><b>Sur place :</b> ${known?esc(txt):'À compléter (O2, défibrillateur, équipe de sécurité, réseau mobile ?).'}</p>
+<ul class="nums"><li><a href="tel:112"><b>112</b> urgences</a></li>${loc}<li><a href="tel:${dan.replace(/ /g,'')}"><b>${esc(dan)}</b> ${danL}, 24 h/24</a></li></ul>
+<p class="ft"><b>Caissons les plus proches connus</b> (touche pour l'itinéraire) :</p><ul class="chl">${chl}</ul>
+<p class="fine">Liste indicative : la disponibilité des caissons change. Appelle d'abord le 112 puis DAN, ils t'orientent vers le caisson ouvert.</p></div>`}
+function close(){cur=null;markers.forEach(m=>{const el=m.getElement();if(el)el.classList.remove('on');m.setZIndexOffset(0)});if(route){map.removeLayer(route);route=null}$('#detv').hidden=true;$('#listv').hidden=false}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!=null)close()});
+
+const sheetH=()=>{if(isDesk())return 0;const s=$('#panel').dataset.s;return s==='min'?118:s==='max'?innerHeight-64:innerHeight*.52};
+function focusOn(s){const z=Math.max(map.getZoom(),11);const p=map.project([s.la,s.lo],z).add(isDesk()?L.point(-200,0):L.point(0,sheetH()/2-20));map.flyTo(map.unproject(p,z),z,{duration:.6})}
+function fit(list){if(!list.length)return;const b=L.latLngBounds(list.map(s=>[s.la,s.lo]));if(list.length===1)b.extend([HOME.la,HOME.lo]);map.flyToBounds(b,{paddingTopLeft:[isDesk()?420:30,70],paddingBottomRight:[30,isDesk()?30:sheetH()+20],maxZoom:10,duration:.6})}
+$('#vAll').addEventListener('click',()=>fit(S));
+let ME=null,meM=null;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+$('#brand').addEventListener('click',e=>{e.preventDefault();fit(S.filter(s=>s.g==='be'))});
+$('#vMe').addEventListener('click',()=>{try{if(!navigator.geolocation)throw 0;toast('Recherche de ta position…');navigator.geolocation.getCurrentPosition(p=>{ME=[p.coords.latitude,p.coords.longitude];if(meM)map.removeLayer(meM);meM=L.marker(ME,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[36,36]}),interactive:false,zIndexOffset:1200}).addTo(map);map.flyTo(ME,Math.max(map.getZoom(),9),{duration:.6});toast('Position trouvée');if(cur!=null)open(cur,true)},()=>toast('Position indisponible ici'),{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}catch(e){toast('Position indisponible ici')}});
+$('#vBe').addEventListener('click',()=>fit(S.filter(s=>s.g==='be')));
+map.on('zoomend',()=>{$('#map').classList.toggle('z9',map.getZoom()>=9)});
+
+const panel=$('#panel'),grab=$('#grab');let st='min';
+map.on('dragstart',()=>{if(!isDesk()&&st!=='min')setSheet('min')});
+function setSheet(s){st=s;panel.dataset.s=s}
+grab.addEventListener('pointerdown',e=>{
+if(isDesk())return;const y0=e.clientY,h0=panel.getBoundingClientRect().height;panel.classList.add('drag');grab.setPointerCapture(e.pointerId);
+const mv=ev=>{panel.style.height=Math.max(110,Math.min(innerHeight-50,h0+y0-ev.clientY))+'px'};
+const up=ev=>{grab.removeEventListener('pointermove',mv);grab.removeEventListener('pointerup',up);grab.removeEventListener('pointercancel',up);const h=panel.getBoundingClientRect().height;panel.classList.remove('drag');panel.style.height='';
+if(Math.abs(ev.clientY-y0)<6){setSheet(st==='min'?'mid':st==='mid'?'max':'mid');return}
+const H=innerHeight,o={min:118,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduce((a,b)=>Math.abs(o[b]-h)<Math.abs(o[a]-h)?b:a))};
+grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
+grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
+
+render();
+map.whenReady(()=>setTimeout(()=>fit(S.filter(s=>s.g==='be')),50));
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
