@@ -1341,6 +1341,7 @@ PERSO.forEach(c=>{if(!c||!c.n||!isFinite(+c.la)||!isFinite(+c.lo))return;let n=c
 const DFS={n:'Dive Factory (Braine-l\'Alleud)',q:'Dive Factory, Braine-l\'Alleud',g:['Air','Nitrox','O2','Trimix','Hélium'],la:50.683,lo:4.372};
 const SEA=new Set(['sc','it','no','gl','fr','es','mt','hr','gr','em','bc','at','pt']);
 const FILL={
+'Nemo33':{on:1,g:['Air'],txt:"Bouteilles du centre obligatoires, gonflées par le centre. Station de gonflage aussi au magasin du centre (gaz proposés non vérifiés)."},
 'Grundlsee':{on:1,g:['Air','Nitrox','Trimix'],auto:1,txt:"Station 24 h/24 à la Scuba Academy de Gößl : air, nitrox, trimix. DiveCard obligatoire (valable sur tous les lacs du Salzkammergut)."},
 'Vinkeveense Plassen':{on:1,g:['Air'],auto:1,txt:"Automate à pièces 24 h/24 au Baambrugse Zuwe, Vinkeveen, raccords INT et DIN (Duikersgids, à vérifier)."},
 'Schiefergrube Christine':{on:0,txt:"Gonflage à la Tauchschule Sorpesee, qui gère aussi Nuttlar (avis de plongeur)."},
@@ -1940,7 +1941,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (gonflage)';
+const VER='16/12/2026 (gonflage Nemo33)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
