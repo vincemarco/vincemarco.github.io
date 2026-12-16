@@ -1297,28 +1297,40 @@ const PIC={};
 const PSTOP=new Set('carriere carrieres lac lacs site sites plongee epave epaves grotte grottes source mine mines de du des la le les l d et sur sous en au aux the of and a lake quarry wreck centre center diving dive base zone reserve parc ile iles cap pointe baie port fosse domaine provincial ancienne ancien barrage'.split(' '));
 const pnorm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const PKEY=/lac|lake|carri[eè]re|quarry|plong|diving|dive|scuba|[ée]pave|wreck|\bsee\b|meer|plas|groeve|steinbruch|baggersee|underwater|sous.?marin|subaqu|barrage|reservoir|stuw|[ée]tang|vijver|pond|gravi[eè]re|grotte|cave|source|r[ée]surgence|tauch/i;
-const PNEG=/[ée]glise|church|kirche|kerk|chapel|kapel|ch[aâ]teau|castle|schloss|kasteel|maison|house|huis|mairie|town hall|gare|station|\brue\b|street|stra[sß]e|monument|cimeti[eè]re|cemetery|calvaire|ferme|farm|[ée]cole|school|blason|coat of arms|wappen|\bmap\b|\bcarte\b|plan |locator|panneau|sign/i;
+const PNEG=/h[oô]tel|restaurant|caf[ée]\b|camping|plage|beach|strand|promenade|boulevard|\bpont\b|bridge|viaduc|panorama|skyline|centre.ville|old town|vieille ville|march[ée]|market|fontaine|fountain|statue|mus[ée]e|museum|tour\b|tower|phare|lighthouse|ruine|abbaye|abbey|cath[ée]drale|cathedral|bateau.mouche|ferry|[ée]glise|church|kirche|kerk|chapel|kapel|ch[aâ]teau|castle|schloss|kasteel|maison|house|huis|mairie|town hall|gare|station|\brue\b|street|stra[sß]e|monument|cimeti[eè]re|cemetery|calvaire|ferme|farm|[ée]cole|school|blason|coat of arms|wappen|\bmap\b|\bcarte\b|plan |locator|panneau|sign/i;
 const stripH=x=>(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
 async function commons(params){const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams(Object.assign({action:'query',format:'json',origin:'*',prop:'imageinfo|coordinates',iiprop:'url|extmetadata|mime',iiurlwidth:'480',iiextmetadatafilter:'Artist|LicenseShortName'},params));
 const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),9000);
 try{const r=await fetch(u,ctl?{signal:ctl.signal}:{});const j=await r.json();return Object.values((j.query&&j.query.pages)||{})}finally{clearTimeout(tm)}}
+// Règles strictes : on ne garde que des photos du site lui-même ou de plongées sur place.
+const PDIVE=/plong|diving|\bdive|scuba|tauch|duik|underwater|sous.?marin|subaqu|onderwater|unterwasser|wreck|[ée]pave|wrack|wrak|\bnemo\s?33/i;
+const PWAT=/\blacs?\b|lake|carri[eè]re|quarry|groeve|steengroeve|steinbruch|baggersee|\bsee\b|\bmeer\b|\bplas\b|[ée]tang|vijver|gravi[eè]re|barrage|reservoir|stuw|grotte|cave|source|r[ée]surgence|fosse|kaivos|gruva|\bmine\b|tarn|loch/i;
 function findPics(s){if(PIC[s.i])return PIC[s.i];
-const toks=[...new Set(pnorm(s.n).replace(/\(.*?\)/g,' ').split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!PSTOP.has(w)))];
-const rad=s.sea?3000:1200;
-const jobs=[commons({generator:'geosearch',ggscoord:s.la+'|'+s.lo,ggsradius:String(rad),ggsnamespace:'6',ggslimit:'40'})];
-if(toks.length){const t=toks.sort((a,b)=>b.length-a.length)[0];jobs.push(commons({generator:'search',gsrsearch:'filetype:bitmap intitle:"'+t+'"',gsrnamespace:'6',gsrlimit:'20'}))}
-PIC[s.i]=Promise.allSettled(jobs).then(rs=>{const seen=new Set(),out=[];
-rs.forEach(r=>{if(r.status!=='fulfilled')return;r.value.forEach(p=>{const ii=p.imageinfo&&p.imageinfo[0];if(!ii||!ii.thumburl||!/jpe?g|png|webp/.test(ii.mime||'')||seen.has(p.title))return;
-const c=p.coordinates&&p.coordinates[0];const d=c?hav(s.la,s.lo,c.lat,c.lon):null;if(d==null||d>8)return;
-const t=pnorm(p.title);let sc=0;if(toks.some(w=>t.includes(w)))sc+=3;if(PKEY.test(p.title))sc+=2;if(PNEG.test(p.title))sc-=4;if(sc<1)return;
-seen.add(p.title);const m=ii.extmetadata||{};out.push({src:ii.thumburl,href:ii.descriptionurl,by:stripH(m.Artist&&m.Artist.value).slice(0,40),lic:stripH(m.LicenseShortName&&m.LicenseShortName.value),sc,d})})});
-return out.sort((a,b)=>b.sc-a.sc||a.d-b.d).slice(0,3)}).catch(()=>[]);return PIC[s.i]}
+const toks=[...new Set(pnorm(s.n).replace(/\(.*?\)/g,' ').split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!PSTOP.has(w)))].sort((a,b)=>b.length-a.length);
+const tok=toks[0];
+const jobs=[commons({generator:'geosearch',ggscoord:s.la+'|'+s.lo,ggsradius:s.sea?'2000':'1000',ggsnamespace:'6',ggslimit:'50'}).then(a=>a.map(p=>(p._k='geo',p)))];
+if(tok){jobs.push(commons({generator:'search',gsrsearch:'filetype:bitmap intitle:"'+tok+'"',gsrnamespace:'6',gsrlimit:'30'}).then(a=>a.map(p=>(p._k='name',p))));
+['plongée','diving'].forEach(w=>jobs.push(commons({generator:'search',gsrsearch:'filetype:bitmap "'+tok+'" '+w,gsrnamespace:'6',gsrlimit:'20'}).then(a=>a.map(p=>(p._k='dive',p)))))}
+PIC[s.i]=Promise.allSettled(jobs).then(rs=>{const best={};
+rs.forEach(r=>{if(r.status!=='fulfilled')return;r.value.forEach(p=>{const ii=p.imageinfo&&p.imageinfo[0];if(!ii||!ii.thumburl||!/jpe?g|png|webp/.test(ii.mime||''))return;
+if(PNEG.test(p.title))return;
+const c=p.coordinates&&p.coordinates[0];const d=c?hav(s.la,s.lo,c.lat,c.lon):null;if(d!=null&&d>8)return;
+const t=pnorm(p.title),hasTok=!!tok&&toks.some(w=>t.includes(w)),dive=PDIVE.test(p.title),wat=PWAT.test(p.title);let sc=0;
+if(hasTok&&dive)sc=10;
+else if(p._k==='dive'&&(hasTok||(d!=null&&d<=5)))sc=9;
+else if(dive&&d!=null&&d<=1)sc=8;
+else if(hasTok&&wat&&d!=null&&d<=3)sc=6;
+else if(wat&&!s.sea&&d!=null&&d<=.3)sc=4;
+if(!sc)return;
+if(best[p.title]&&best[p.title].sc>=sc)return;
+const m=ii.extmetadata||{};best[p.title]={src:ii.thumburl,href:ii.descriptionurl,by:stripH(m.Artist&&m.Artist.value).slice(0,40),lic:stripH(m.LicenseShortName&&m.LicenseShortName.value),sc,d:d??9}})});
+return Object.values(best).sort((a,b)=>b.sc-a.sc||a.d-b.d).slice(0,3)}).catch(()=>[]);return PIC[s.i]}
 function pics(s){const box=$('#pics');if(!box)return;const place=s.l.replace(/\s*\([A-Z]+\)\s*$/,'');
 const gl=`<a class="lnk" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(s.n+' '+place)}" target="_blank" rel="noopener">Plus de photos (Google Images)</a>`;
 if(!navigator.onLine){box.innerHTML=gl;return}
 box.innerHTML='<div class="pgrid">'+'<span class="psk"></span>'.repeat(3)+'</div>';
 findPics(s).then(a=>{if(cur!==s.i)return;const b=$('#pics');if(!b)return;
-b.innerHTML=a.length?`<div class="pgrid">${a.map(p=>`<a href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="Photo près de ${esc(s.n)}" loading="lazy" onerror="this.parentNode.remove()"><small>${esc(p.by||'Auteur inconnu')}${p.lic?' · '+esc(p.lic):''}</small></a>`).join('')}</div><p class="pcap">Photos Wikimedia Commons prises sur place ou à proximité : elles ne montrent pas forcément le site de plongée.</p>${gl}`:gl})}
+b.innerHTML=a.length?`<div class="pgrid">${a.map(p=>`<a href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="Photo près de ${esc(s.n)}" loading="lazy" onerror="this.parentNode.remove()"><small>${esc(p.by||'Auteur inconnu')}${p.lic?' · '+esc(p.lic):''}</small></a>`).join('')}</div><p class="pcap">Photos libres (Wikimedia Commons) du site ou de plongées sur place.</p>${gl}`:gl})}
 const RT={};
 function osrm(s){if(!oriPt())return;const o=origin(),d=s.nv||[s.la,s.lo];const k=o.join()+'|'+d.join();const show=r=>{if(cur!==s.i||!r)return;const m=Math.round(r.duration/60/5)*5,km=Math.round(r.distance/1000);$('#ftT').innerHTML=`<b>${esc(fmt(Math.max(5,m)))}</b><span>Route ${esc(oriLbl())} <span class="osm">(OSM)</span></span>`;$('#ftK').innerHTML=`<b>${km}&nbsp;km</b><span>Par la route <span class="osm">(OSM)</span></span>`};
 if(RT[k]){show(RT[k]);return}if(!navigator.onLine)return;
@@ -1475,7 +1487,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (photos des sites)';
+const VER='16/12/2026 (photos du site uniquement)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
