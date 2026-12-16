@@ -108,7 +108,13 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 .seg{display:flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:13px;color:var(--mute)}
 .seg div{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
 .seg button{border:0;background:none;height:32px;padding:0 12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.seg button svg{width:14px;height:14px}
+.seg button svg{width:14px;height:14px;flex:none}
+.seg{flex-wrap:wrap}.seg button b{font-weight:inherit;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#myv .ofl{list-style:none;margin:8px 0 0;padding:0}
+#myv .ofl li.hint{padding:8px 2px}
+#myv .ofl button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;cursor:pointer;font-weight:700;font-size:15px;display:block}
+#myv .ofl button small{display:block;font-weight:400;font-size:12.5px;opacity:.7;line-height:1.35;margin-top:2px}
+#myv .ofl button[aria-current=true]{color:light-dark(#0b5f86,#7fd0ec)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #list{list-style:none;margin:0;padding:0}
 #list button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 14px;align-items:start;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;cursor:pointer}
@@ -137,10 +143,10 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 <div class="pane" id="listv">
 <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Site, ville, région…" autocomplete="off" aria-label="Chercher un site"></div>
 <div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label><label class="selw"><span class="sr">Type</span><select id="typ" class="all" aria-label="Type de site"></select></label></div>
-<div class="seg" id="ori"><span>Trajets depuis</span><div role="group" aria-label="Trajets depuis"><button type="button" data-o="club" aria-pressed="true">Le club</button><button type="button" data-o="me" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Ma position</button></div></div>
+<div class="seg" id="ori"><span>Trajets depuis</span><div role="group" aria-label="Trajets depuis"><button type="button" data-o="club" aria-pressed="true">Le club</button><button type="button" data-o="me" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Ma position</button><button type="button" data-o="addr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b id="oriAdN">Adresse</b></button></div></div>
 <ul id="list"></ul>
 <p class="fine" id="ver"></p>
-<p class="fine">Trajets depuis Braine-le-Comte, sans trafic : « estim. » = estimation. Le GPS donne le temps réel. Nitrox, O2 et trimix : gonflés seulement sur présentation du brevet correspondant.</p>
+<p class="fine">Trajets depuis le point de départ choisi (le club par défaut), sans trafic : « estim. » = estimation. Le GPS donne le temps réel. Nitrox, O2 et trimix : gonflés seulement sur présentation du brevet correspondant.</p>
 </div>
 <div class="pane" id="detv" hidden></div>
 <div class="pane" id="myv" hidden></div>
@@ -1060,8 +1066,12 @@ return out}
 let ORI=(()=>{try{return localStorage.getItem('ori')||'club'}catch(e){return 'club'}})();
 const estMin=km=>{const sp=km<80?70:km<250?85:95;return Math.max(5,Math.round(km/sp*60/5)*5)};
 const useMe=()=>ORI==='me'&&!!ME;
-function trip(s){if(useMe()){const km=Math.max(5,Math.round(hav(ME[0],ME[1],s.la,s.lo)*1.3/5)*5);const m=estMin(km);return{km,min:m,tl:fmt(m),est:true}}return{km:s.km,min:s.min,tl:s.tl,est:s.est}}
-const origin=()=>useMe()?[ME[0],ME[1]]:[HOME.la,HOME.lo];
+let AD=(()=>{try{return JSON.parse(localStorage.getItem('oriAd')||'null')}catch(e){return null}})();
+const useAd=()=>ORI==='addr'&&!!AD;
+const oriPt=()=>useMe()?ME:useAd()?[AD.la,AD.lo]:null;
+const oriLbl=()=>useMe()?'depuis ta position':useAd()?'depuis '+AD.n:'depuis le club';
+function trip(s){const o=oriPt();if(o){const km=Math.max(5,Math.round(hav(o[0],o[1],s.la,s.lo)*1.3/5)*5);const m=estMin(km);return{km,min:m,tl:fmt(m),est:true}}return{km:s.km,min:s.min,tl:s.tl,est:s.est}}
+const origin=()=>{const o=oriPt();return o?[o[0],o[1]]:[HOME.la,HOME.lo]};
 const isDesk=()=>innerWidth>=900;
 const map=L.map('map',{zoomControl:false,minZoom:3,maxZoom:14,zoomSnap:0,zoomDelta:.75,wheelPxPerZoomLevel:90,bounceAtZoomLimits:false,maxBounds:[[8,-50],[76,62]],maxBoundsViscosity:.7,tapTolerance:20});
 if(innerWidth>=900)L.control.zoom({position:'topright'}).addTo(map);
@@ -1176,7 +1186,7 @@ $('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="b
 <h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>${s.perso?`<section class="card perso"><h3>Mon site perso</h3><p>Visible seulement sur cet appareil.</p><div class="act"><button type="button" data-pa="edit">Modifier</button><button type="button" data-pa="share">Partager</button><button type="button" class="pri" data-pa="prop">Proposer pour la carte commune</button><button type="button" data-pa="del">Supprimer</button></div></section>`:''}
 ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
 <div class="myb" id="myb"></div><div id="tpick"></div>
-<div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div id="ftT"><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${useMe()?'depuis ta position':'depuis le club'}</span></div><div id="ftK"><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div></div>
+<div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div id="ftT"><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${esc(oriLbl())}</span></div><div id="ftK"><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div></div>
 <div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a></div>
 ${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
 <div class="lvl" aria-label="Niveau requis">${level(s).map(([c,t,d])=>`<div class="${c}"><i>${c==='min'?'✓':c==='unk'?'?':'!'}</i><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></div>`).join('')}</div><p class="fine" style="margin:-4px 0 12px">Repères indicatifs (ADIP/CMAS, PADI). Le club ou le centre fixe les conditions d'accès.</p>${s.ubs?`<p class="warn ubs">${esc(UBSTXT)}</p>`:''}
@@ -1185,12 +1195,12 @@ ${s.no?`<section class="card about"><p>${esc(s.no)}</p>${s.base?'<button class="
 ${card('dive','Plonger ici',ctrHtml)}
 ${fillHtml(s)}
 ${secHtml(s)}
-<div class="more">${ME?`<a class="lnk" href="https://www.google.com/maps/dir/?api=1&origin=${ME[0].toFixed(5)},${ME[1].toFixed(5)}&destination=${dst}&travelmode=driving" target="_blank" rel="noopener">Itinéraire depuis ma position</a>`:'<button class="lnk" type="button" id="useMe" style="border:0;background:none;padding:0;cursor:pointer">Calculer depuis ma position</button>'}<a class="lnk" href="${fromClub}" target="_blank" rel="noopener">Trajet depuis Braine-le-Comte</a></div>
+<div class="more">${ME?`<a class="lnk" href="https://www.google.com/maps/dir/?api=1&origin=${ME[0].toFixed(5)},${ME[1].toFixed(5)}&destination=${dst}&travelmode=driving" target="_blank" rel="noopener">Itinéraire depuis ma position</a>`:'<button class="lnk" type="button" id="useMe" style="border:0;background:none;padding:0;cursor:pointer">Calculer depuis ma position</button>'}${useAd()?`<a class="lnk" href="https://www.google.com/maps/dir/?api=1&origin=${AD.la.toFixed(5)},${AD.lo.toFixed(5)}&destination=${dst}&travelmode=driving" target="_blank" rel="noopener">Itinéraire depuis ${esc(AD.n)}</a>`:''}<button class="lnk" type="button" id="useAd" style="border:0;background:none;padding:0;cursor:pointer">${useAd()?'Changer l\'adresse de départ':'Calculer depuis une adresse ou une ville'}</button><a class="lnk" href="${fromClub}" target="_blank" rel="noopener">Trajet depuis Braine-le-Comte</a></div>
 <div class="prop"><button type="button" class="lnk" data-pa="fix" style="border:0;background:none;padding:0;cursor:pointer;font:inherit">✎ Proposer une correction ou une info</button></div>
 <p class="fine">Temps de route : calcul OpenStreetMap (OSRM) quand la connexion le permet, sinon estimation. Le départ et la destination sont alors envoyés à ce service. Le GPS part de ta position et donne le temps réel. Position sur la carte parfois approximative : vérifie la destination avant de partir.</p>
 <div class="cta"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Waze</a></div>`;
 $('#listv').hidden=true;$('#myv').hidden=true;$('#panel').classList.remove('my');$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det');
-$('#back').addEventListener('click',close);myRow(s);osrm(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
+$('#back').addEventListener('click',close);myRow(s);osrm(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const ua=$('#useAd');if(ua)ua.addEventListener('click',()=>oriForm(s.i));const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
 if(!isDesk()&&$('#panel').dataset.s==='min')setSheet('mid');
 requestAnimationFrame(()=>focusOn(s));
 }
@@ -1218,7 +1228,7 @@ function pickTrip(s){const p=$('#tpick');p.innerHTML=`<div class="tpick"><p>Ajou
 p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tadd'){const n=$('#tnew').value.trim();if(!n){$('#tnew').focus();return}MY.trips.push({id:Date.now().toString(36),name:n,items:{[s.n]:false}})}else if(b.dataset.j!=null){const t=MY.trips[+b.dataset.j];s.n in t.items?delete t.items[s.n]:t.items[s.n]=false}else return;saveMy();refreshPin(s);myRow(s);pickTrip(s);render()};
 $('#tnew').addEventListener('keydown',e=>{if(e.key==='Enter')$('#tadd').click()})}
 const RT={};
-function osrm(s){const o=origin(),d=s.nv||[s.la,s.lo];const k=o.join()+'|'+d.join();const show=r=>{if(cur!==s.i||!r)return;const m=Math.round(r.duration/60/5)*5,km=Math.round(r.distance/1000);$('#ftT').innerHTML=`<b>${esc(fmt(Math.max(5,m)))}</b><span>Route ${useMe()?'depuis ta position':'depuis le club'} <span class="osm">(OSM)</span></span>`;$('#ftK').innerHTML=`<b>${km}&nbsp;km</b><span>Par la route <span class="osm">(OSM)</span></span>`};
+function osrm(s){const o=origin(),d=s.nv||[s.la,s.lo];const k=o.join()+'|'+d.join();const show=r=>{if(cur!==s.i||!r)return;const m=Math.round(r.duration/60/5)*5,km=Math.round(r.distance/1000);$('#ftT').innerHTML=`<b>${esc(fmt(Math.max(5,m)))}</b><span>Route ${esc(oriLbl())} <span class="osm">(OSM)</span></span>`;$('#ftK').innerHTML=`<b>${km}&nbsp;km</b><span>Par la route <span class="osm">(OSM)</span></span>`};
 if(RT[k]){show(RT[k]);return}if(!navigator.onLine)return;
 const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),8000);
 fetch(`https://router.project-osrm.org/route/v1/driving/${o[1]},${o[0]};${d[1]},${d[0]}?overview=false`,ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(j=>{clearTimeout(tm);if(j.code==='Ok'&&j.routes&&j.routes[0]){RT[k]=j.routes[0];show(RT[k])}}).catch(()=>{})}
@@ -1325,8 +1335,31 @@ $('#vAll').addEventListener('click',()=>fit(S));
 let ME=null,meM=null;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
 $('#brand').addEventListener('click',e=>{e.preventDefault();fit(S.filter(s=>s.g==='BE'&&!s.sea))});
 function locate(done,quiet){try{if(!navigator.geolocation)throw 0;if(!quiet)toast('Recherche de ta position…');navigator.geolocation.getCurrentPosition(p=>{ME=[p.coords.latitude,p.coords.longitude];if(meM)map.removeLayer(meM);meM=L.marker(ME,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[36,36]}),interactive:false,zIndexOffset:1200}).addTo(map);if(!quiet)toast('Position trouvée');done&&done(true)},()=>{if(!quiet)toast('Position indisponible : autorise la localisation pour cette app');done&&done(false)},{enableHighAccuracy:false,timeout:12000,maximumAge:300000})}catch(e){if(!quiet)toast('Position indisponible ici');done&&done(false)}}
-function syncOri(){const e=useMe()?'me':'club';$('#ori').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===e))}
-function setOri(o){if(o==='me'&&!ME){locate(ok=>{if(ok)setOri('me')});return}ORI=o;try{localStorage.setItem('ori',o)}catch(e){}syncOri();render();if(cur!=null)open(cur,true)}
+function syncOri(){const e=useMe()?'me':useAd()?'addr':'club';$('#ori').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===e));$('#oriAdN').textContent=useAd()?AD.n:'Adresse'}
+function applyAd(a){AD={n:a.n,f:a.f||'',la:+a.la,lo:+a.lo};let R=[];try{R=JSON.parse(localStorage.getItem('oriAdR')||'[]')}catch(e){}R=[AD].concat(R.filter(x=>x.n!==AD.n||x.f!==AD.f)).slice(0,6);ORI='addr';try{localStorage.setItem('oriAd',JSON.stringify(AD));localStorage.setItem('oriAdR',JSON.stringify(R));localStorage.setItem('ori','addr')}catch(e){}syncOri();render()}
+const adName=x=>{const p=(x.display_name||'').split(', ');const nm=x.name||p[0]||'';return /^\d/.test(p[0])&&p[1]?p[0]+' '+p[1]:nm};
+function oriForm(prev){showPane();let R=[];try{R=JSON.parse(localStorage.getItem('oriAdR')||'[]')}catch(e){}let res=[];
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-of="back">${IC.back}${prev!=null?'Retour à la fiche':'Retour'}</button><p class="grp" style="--c:#0b5f86"><i></i>Trajets</p></div>
+<h2>Point de départ</h2><p class="lieu">Choisis une ville ou une adresse : les temps de trajet de la liste et des fiches partiront de là.</p>
+<div class="pf"><label for="ofQ">Ville ou adresse</label><div class="row2"><input id="ofQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="ex. Namur, ou 12 rue de la Gare, Mons"><button type="button" class="pri" data-of="go" style="flex:0 0 auto;height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:700;cursor:pointer;background:#0b5f86;color:#fff">Chercher</button></div>
+<ul class="ofl" id="ofL"></ul>
+${R.length?`<label>Récents</label><ul class="ofl">${R.map((a,j)=>`<li><button type="button" data-of="r" data-j="${j}" aria-current="${useAd()&&AD.n===a.n&&AD.f===a.f}">${esc(a.n)}<small>${esc(a.f)}</small></button></li>`).join('')}</ul>`:''}
+<div class="act"><button type="button" data-of="me">Ma position</button><button type="button" data-of="club">Le club (Braine-le-Comte)</button></div>
+<p class="hint">La recherche passe par OpenStreetMap (Nominatim) : le texte tapé est envoyé à ce service. L'adresse choisie reste enregistrée sur cet appareil.</p></div>`;
+const q=$('#ofQ'),L=$('#ofL');
+const done=o=>{$('#myv').onclick=null;closeMy();if(o)setOri(o);if(prev!=null)open(prev,false)};
+const search=()=>{const t=q.value.trim();if(t.length<2){q.focus();return}q.blur();L.innerHTML='<li class="hint">Recherche…</li>';
+const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),10000);
+fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=fr&q='+encodeURIComponent(t),ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(j=>{clearTimeout(tm);
+res=j.map(x=>({n:adName(x),f:x.display_name,la:+x.lat,lo:+x.lon}));
+L.innerHTML=res.length?res.map((a,k)=>`<li><button type="button" data-of="p" data-k="${k}">${esc(a.n)}<small>${esc(a.f)}</small></button></li>`).join(''):'<li class="hint">Aucun résultat. Essaie avec le nom de la ville ou le code postal.</li>'}).catch(()=>{clearTimeout(tm);L.innerHTML='<li class="hint">Recherche impossible pour le moment (connexion ?).</li>'})};
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}});
+if(isDesk())setTimeout(()=>q.focus(),60);
+$('#myv').onclick=e=>{const b=e.target.closest('[data-of]');if(!b)return;const a=b.dataset.of;
+if(a==='back')done();else if(a==='go')search();
+else if(a==='p'||a==='r'){const x=a==='p'?res[+b.dataset.k]:R[+b.dataset.j];if(!x)return;applyAd(x);toast('Départ : '+x.n);done()}
+else if(a==='me'||a==='club')done(a)}}
+function setOri(o){if(o==='addr'){oriForm(cur);return}if(o==='me'&&!ME){locate(ok=>{if(ok)setOri('me')});return}ORI=o;try{localStorage.setItem('ori',o)}catch(e){}syncOri();render();if(cur!=null)open(cur,true)}
 $('#ori').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;setOri(b.dataset.o);if(b.dataset.o==='me'&&cur==null){const f=()=>{if(ME)map.flyTo(ME,Math.max(map.getZoom(),8),{duration:.6})};ME?f():setTimeout(f,1500)}});
 $('#vMe').addEventListener('click',()=>locate(ok=>{if(!ok)return;map.flyTo(ME,Math.max(map.getZoom(),9),{duration:.6});setOri('me')}));
 if(ORI==='me'){const go=()=>locate(ok=>{syncOri();render();if(cur!=null)open(cur,true)},true);try{navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')go()}).catch(()=>{})}catch(e){}}
@@ -1347,7 +1380,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (Belgique et France complétées)';
+const VER='16/12/2026 (départ depuis une adresse)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
