@@ -260,7 +260,7 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 <script src="vendor/leaflet.markercluster.js"></script>
 <script>
 {
-const G={BE:{n:'Belgique et Luxembourg',c:'#1f5fbf'},NL:{n:'Pays-Bas',c:'#f9a825'},FRN:{n:'France · Manche et Atlantique',c:'#2e7d32'},FRM:{n:'France · Méditerranée et Corse',c:'#00838f'},FRI:{n:'France · intérieur',c:'#ef6c00'},DE:{n:'Allemagne',c:'#a87900'},AT:{n:'Autriche',c:'#6a3fb5'},CH:{n:'Suisse',c:'#ad1457'},IT:{n:'Italie',c:'#0096c7'},ES:{n:'Espagne',c:'#c62828'},PT:{n:'Portugal',c:'#558b2f'},MT:{n:'Malte',c:'#ec407a'},BAL:{n:'Slovénie, Croatie et Balkans',c:'#00695c'},GR:{n:'Grèce',c:'#283593'},CYT:{n:'Chypre et Turquie',c:'#6d4c41'},DK:{n:'Danemark',c:'#c62828'},SE:{n:'Suède',c:'#1565c0'},NO:{n:'Norvège',c:'#ad1457'},FI:{n:'Finlande',c:'#0277bd'},PL:{n:'Pologne',c:'#e53935'},HU:{n:'Hongrie',c:'#2e7d32'},EE:{n:'Estonie',c:'#0277bd'}};
+const G={BE:{n:'Belgique et Luxembourg',c:'#1f5fbf'},NL:{n:'Pays-Bas',c:'#f9a825'},FRN:{n:'France · Manche et Atlantique',c:'#2e7d32'},FRM:{n:'France · Méditerranée et Corse',c:'#00838f'},FRI:{n:'France · intérieur',c:'#ef6c00'},DE:{n:'Allemagne',c:'#a87900'},AT:{n:'Autriche',c:'#6a3fb5'},CH:{n:'Suisse',c:'#ad1457'},IT:{n:'Italie',c:'#0096c7'},ES:{n:'Espagne',c:'#c62828'},PT:{n:'Portugal',c:'#558b2f'},MT:{n:'Malte',c:'#ec407a'},BAL:{n:'Slovénie, Croatie et Balkans',c:'#00695c'},GR:{n:'Grèce',c:'#283593'},CYT:{n:'Chypre et Turquie',c:'#6d4c41'},DK:{n:'Danemark',c:'#c62828'},SE:{n:'Suède',c:'#1565c0'},NO:{n:'Norvège',c:'#ad1457'},FI:{n:'Finlande',c:'#0277bd'},PL:{n:'Pologne',c:'#e53935'},HU:{n:'Hongrie',c:'#2e7d32'},EE:{n:'Estonie',c:'#0277bd'},UK:{n:'Royaume-Uni et îles anglo-normandes',c:'#1565c0'},IE:{n:'Irlande',c:'#2e7d32'}};
 const UBSTXT="Accès UBS : membres de l'Union belge de spéléologie et leurs invités, ou organisme autorisé. Clé via la Commission plongée souterraine (demande du président de club), matériel minimum imposé, ni cours ni activité commerciale.";
 const ST={ubs:'Accès UBS',fait:'Plongé',envie:'Envie',verif:'À vérifier',hors:'Certification requise'};
 const HOME={n:'Braine-le-Comte',la:50.6086,lo:4.14};
@@ -781,6 +781,41 @@ const S=[
 {n:'Grotta del Gotto',l:'La Maddalena, Sardaigne (I)',g:'it',la:41.2500,lo:9.4000,s:[],no:"Grotte avec de très nombreuses murènes. Parc national : plongée avec un centre autorisé. Position approximative.",q:'La Maddalena'},
 {n:'Grotte de Mortoriotto',l:'Costa Smeralda, Sardaigne (I)',g:'it',la:41.0700,lo:9.6100,s:[],no:"Grotte avec des colonies de faux corail noir. Plongée uniquement avec un centre autorisé. Position approximative.",q:'Porto Cervo'},
 {n:'Tegghja Liscia',l:'Tavolara, Sardaigne (I)',g:'it',la:40.8900,lo:9.7300,s:[],no:"Aire marine protégée de Tavolara : site riche en mérous, daurades et dentis. Bouées réservées aux centres autorisés. Position approximative.",q:'Olbia'},
+{n:'James Eagan Layne',l:'Whitsand Bay, Plymouth, Cornouailles (GB)',g:'sc',la:50.3330,lo:-4.2580,s:[],no:"Épave d'un Liberty ship, sans doute l'épave la plus plongée du Royaume-Uni. Incontournable pour débuter en plongée épave. Position approximative.",q:'Plymouth'},
+{n:'Hands Deep',l:'Plymouth, Cornouailles (GB)',g:'sc',la:50.2400,lo:-4.3200,s:[],no:"Pinacle à environ 9 milles de la côte : gorgones, coraux, crabes, roussettes. Très exposé : il faut une bonne météo. Position approximative.",q:'Plymouth'},
+{n:'Durgan (Helford Passage)',l:'Cornouailles (GB)',g:'sc',la:50.1000,lo:-5.1200,s:[],no:"Plongée du bord dans l'estuaire de la Helford, l'un des sites conseillés par PADI au Royaume-Uni. Position approximative.",q:'Durgan, Helford'},
+{n:'Îles Scilly',l:'Cornouailles (GB)',g:'sc',la:49.9300,lo:-6.3200,s:[],no:"Plus de 150 sites autour de cinq îles : épaves anciennes et modernes, herbiers, tombants couverts de vie (le tombant de Western Rock descend à 60 m), phoques à Menawethan. Seulement trois bateaux de plongée et une saison courte. Position approximative.",q:'St Mary\'s, Isles of Scilly'},
+{n:'Île de Lundy',l:'Devon (GB)',g:'sc',la:51.1800,lo:-4.6700,s:[],no:"Première zone de conservation marine du Royaume-Uni : épaves, tombants, corail, phoques. Parmi les eaux les plus claires du pays, jusqu'à 15 m de visibilité. Position approximative.",q:'Ilfracombe'},
+{n:'Jetée de Swanage',l:'Dorset (GB)',g:'sc',la:50.6090,lo:-1.9500,s:[],no:"Plongée du bord sous la jetée, classique pour tous niveaux, sur la côte jurassique. Position approximative.",q:'Swanage'},
+{n:'Portland',l:'Dorset (GB)',g:'sc',la:50.5500,lo:-2.4300,s:[],no:"Haut lieu de la plongée épave dans la Manche, nombreuses épaves autour du port. Position approximative.",q:'Portland'},
+{n:'Îles Farne',l:'Northumberland (GB)',g:'sc',la:55.6300,lo:-1.6300,s:[],no:"Plus grande colonie de phoques gris des côtes britanniques, plus des dizaines d'épaves. Position approximative.",q:'Seahouses'},
+{n:'Stoney Cove',l:'Leicestershire (GB)',g:'dc',la:52.5550,lo:-1.2700,d:'jusqu\'à 35 m',s:[],no:"Ancienne carrière de granit noyée en 1958. Fosse de 35 m, attractions surtout à 18 m (remorqueur, bus, bateaux), sous-marin jaune à 6 m. Bar, restaurant et piscine chauffée.",q:'Stoney Cove'},
+{n:'Vobster Quay',l:'Somerset (GB)',g:'dc',la:51.2450,lo:-2.4300,d:'jusqu\'à ~35 m',s:[],no:"Carrière aménagée : avion Hawker Siddeley HS748, tunnel incliné (bon test de flottabilité). Position approximative.",q:'Vobster Quay'},
+{n:'Capernwray',l:'Over Kellet, Lancashire (GB)',g:'dc',la:54.1400,lo:-2.7300,s:[],no:"Ancienne carrière noyée, souvent citée comme le meilleur site intérieur du Royaume-Uni : eau claire, vie aquatique, bonnes installations. Position approximative.",q:'Capernwray Dive Centre'},
+{n:'Wraysbury',l:'Berkshire (GB)',g:'dc',la:51.4600,lo:-0.5500,d:'jusqu\'à 14 m',s:[],no:"Site intérieur près de Londres (M25), idéal pour débuter : fuselage de Boeing 737, bus, bateaux, voitures. Position approximative.",q:'Wraysbury Dive Centre'},
+{n:'NDAC Chepstow',l:'Chepstow, pays de Galles (GB)',g:'dc',la:51.6400,lo:-2.6700,d:'6-76 m',s:[],no:"Centre national de plongée dans une carrière : hélicoptère Wessex, avion BAE 146 et bien d'autres attractions. Position approximative.",q:'NDAC Chepstow'},
+{n:'Cuirassés de Scapa Flow',l:'Cava, Orcades, Écosse (GB)',g:'sc',la:58.8900,lo:-3.1700,d:'~40-46 m',s:['hors'],no:"Épaves des cuirassés König, Kronprinz Wilhelm et Markgraf, sabordés en 1919 avec la flotte allemande, retournés au nord-est de l'île de Cava. Le Markgraf, le plus profond, est aussi le mieux conservé. Épaves classées monuments historiques depuis 2001 : on regarde, on ne prélève rien. Position approximative.",q:'Stromness'},
+{n:'Croiseurs de Scapa Flow',l:'Orcades, Écosse (GB)',g:'sc',la:58.8800,lo:-3.1500,s:[],no:"Épaves des croiseurs légers Brummer, Dresden, Cöln et Karlsruhe, sabordés en 1919. Le Cöln est remarquablement intact et couvert de vie. Épaves classées monuments historiques depuis 2001 : on regarde, on ne prélève rien. Position approximative.",q:'Stromness'},
+{n:'Blockships de Burra Sound',l:'Orcades, Écosse (GB)',g:'sc',la:58.9200,lo:-3.3000,d:'14-18 m',s:[],no:"Épaves de navires coulés volontairement pour fermer l'entrée ouest de Scapa Flow. Le Tabarka, couvert de vie et très accessible, a été élu parmi les meilleurs sites d'Europe. Fort courant : plongée à l'étale. Position approximative.",q:'Stromness'},
+{n:'St Abbs',l:'Berwickshire, Écosse (GB)',g:'sc',la:55.9000,lo:-2.1300,s:[],no:"Réserve marine volontaire de St Abbs et Eyemouth : souvent citée comme la meilleure plongée du bord du Royaume-Uni (courants et eaux profondes qui attirent beaucoup de vie). Position approximative.",q:'St Abbs'},
+{n:'Loch Long',l:'Argyll, Écosse (GB)',g:'sc',la:56.1000,lo:-4.8500,d:'jusqu\'à 35 m',s:[],no:"Loch marin abrité, plongée du bord sur roche et sable. Position approximative.",q:'Arrochar'},
+{n:'St Kilda',l:'Hébrides extérieures, Écosse (GB)',g:'sc',la:57.8100,lo:-8.5800,s:[],no:"Archipel isolé à 40 milles dans l'Atlantique : falaises et plongées spectaculaires, accessibles seulement par beau temps. Position approximative.",q:'Leverburgh'},
+{n:'Récifs de Gorey',l:'Jersey (GBJ)',g:'sc',la:49.2000,lo:-2.0200,d:'~12 m',s:[],no:"Récifs sous le château de Mont Orgueil, du bord à marée basse. Pontes de seiches d'avril à juin. Attention aux courants de marée. Position approximative.",q:'Gorey, Jersey'},
+{n:'Peastacks',l:'Guernesey (GBG)',g:'sc',la:49.4100,lo:-2.5700,s:[],no:"Départ peu profond puis tombant en pente, beaucoup de vie et coraux mous, congres. Position approximative.",q:'St Peter Port'},
+{n:'Phare des Hanois',l:'Guernesey (GBG)',g:'sc',la:49.4300,lo:-2.7000,s:[],no:"Récif et tombant isolés autour du phare, au sud-ouest de Guernesey, exposés au large. Position approximative.",q:'St Peter Port'},
+{n:'Sercq',l:'Sercq (GBG)',g:'sc',la:49.4300,lo:-2.3600,d:'5-50 m',s:[],no:"Très bonne visibilité et belle plongée sur récifs, pour débutants comme confirmés. Première île du Royaume-Uni à protéger la langouste (2018). Position approximative.",q:'Creux Harbour, Sark'},
+{n:'Aurigny',l:'Aurigny (GBG)',g:'sc',la:49.7100,lo:-2.2000,s:[],no:"L'île la plus exigeante des îles anglo-normandes à cause de ses énormes courants de marée. Position approximative.",q:'Braye, Alderney'},
+{n:'Kowloon Bridge',l:'Stag Rocks, Cork (IRL)',g:'sc',la:51.4700,lo:-9.2300,s:[],no:"Épave d'un vraquier de 295 m coulé en 1986, l'un des sites les plus connus d'Irlande. Position approximative.",q:'Baltimore, Cork'},
+{n:'Dalkey Island',l:'Dublin (IRL)',g:'sc',la:53.2700,lo:-6.0900,s:[],no:"Îlot inhabité à 16 km au sud de Dublin, accès en bateau. Courants forts et changeants : planifie bien. Position approximative.",q:'Dalkey'},
+{n:'Diamond Rocks',l:'Kilkee, Clare (IRL)',g:'sc',la:52.6800,lo:-9.6500,d:'6-9 m',s:[],no:"Récif rocheux vivant, nommé pour les cristaux de quartz qui brillent au soleil. Position approximative.",q:'Kilkee'},
+{n:'Killary Harbour',l:'Galway / Mayo (IRL)',g:'sc',la:53.6000,lo:-9.8000,d:'jusqu\'à ~40 m',s:[],no:"Fjord creusé par les glaciers, plongée du bord ou en bateau. Position approximative.",q:'Leenane'},
+{n:'Inis Barna (Conger Dive)',l:'Connemara (IRL)',g:'sc',la:53.4000,lo:-10.1500,d:'35 m et plus',s:[],no:"Tombant vertical réputé pour ses gros congres. Position approximative.",q:'Clifden'},
+{n:'Îles d\'Aran (Inisheer)',l:'Galway (IRL)',g:'sc',la:53.0600,lo:-9.5200,s:[],no:"Récifs colorés et falaises sous-marines autour de la plus petite des îles d'Aran. Position approximative.",q:'Doolin'},
+{n:'Péninsule de Dingle',l:'Kerry (IRL)',g:'sc',la:52.2800,lo:-10.1000,s:[],no:"Côte nord de la péninsule, qualifiée par Cousteau de parmi les plus belles plongées du monde : falaises, tombants, parois colorées. Position approximative.",q:'Dingle'},
+{n:'Îles Blasket',l:'Kerry (IRL)',g:'sc',la:52.1000,lo:-10.5300,s:[],no:"Plongée avec les phoques gris. Position approximative.",q:'Dingle'},
+{n:'Îles Skellig',l:'Kerry (IRL)',g:'sc',la:51.7700,lo:-10.5400,s:[],no:"Eaux particulièrement riches et claires au large de l'Atlantique. Position approximative.",q:'Portmagee'},
+{n:'Tory Island',l:'Donegal (IRL)',g:'sc',la:55.2700,lo:-8.2300,s:[],no:"Île à 14,5 km au large du Donegal. Position approximative.",q:'Magheroarty'},
+{n:'Malin Head',l:'Donegal (IRL)',g:'sc',la:55.3800,lo:-7.3700,s:[],no:"Pointe la plus au nord de l'Irlande : beaucoup de vie et d'excellentes épaves. Position approximative.",q:'Malin Head'},
 {n:'Plansee',l:'Tyrol (A)',g:'ty',la:47.475,lo:10.805,d:'78 m',t:'7-8h',no:"Voyage « lacs alpins ».",q:'Plansee, Reutte'},
 {n:'Blindsee',l:'Tyrol (A)',g:'ty',la:47.384,lo:10.873,d:'25 m',t:'7-8h',q:'Blindsee, Biberwier'},
 {n:'Fernsteinsee',l:'Tyrol (A)',g:'ty',la:47.363,lo:10.818,d:'17 m',t:'7-8h',q:'Fernsteinsee, Nassereith'},
@@ -888,7 +923,7 @@ const SEC={
 'Lac de Constance (Bodensee)':"Selon la base choisie."
 };
 const DAN={DE:'00800 326 668 783',AT:'00800 326 668 783',CH:'+41 333 333 333'};
-const ctry=s=>{const m=s.l.match(/\(([A-Z]+)/);return({B:'BE',D:'DE',F:'FR',I:'IT',A:'AT',E:'ES',L:'LU',NL:'NL',CH:'CH',SLO:'SI',AL:'AL',HR:'HR',GR:'GR',MT:'MT',CY:'CY',TR:'TR',MNE:'ME',P:'PT',MC:'MC'})[m&&m[1]]||''};
+const ctry=s=>{const m=s.l.match(/\(([A-Z]+)/);return({B:'BE',D:'DE',F:'FR',I:'IT',A:'AT',E:'ES',L:'LU',NL:'NL',CH:'CH',SLO:'SI',AL:'AL',HR:'HR',GR:'GR',MT:'MT',CY:'CY',TR:'TR',MNE:'ME',P:'PT',MC:'MC',GB:'GB',GBJ:'GB',GBG:'GB',IRL:'IE'})[m&&m[1]]||''};
 const CITIES=[['Bruxelles',50.85,4.35,1],['Liège',50.63,5.57],['Namur',50.47,4.87],['Charleroi',50.41,4.44],['Anvers',51.22,4.40],['Lille',50.63,3.06],['Paris',48.86,2.35,1],['Luxembourg',49.61,6.13],['Cologne',50.94,6.96],['Francfort',50.11,8.68],['Amsterdam',52.37,4.90,1],['Hambourg',53.55,9.99,1],['Munich',48.14,11.58,1],['Leipzig',51.34,12.37],['Strasbourg',48.58,7.75],['Zurich',47.37,8.54,1],['Innsbruck',47.27,11.39],['Salzbourg',47.81,13.05],['Lyon',45.76,4.84,1],['Milan',45.46,9.19,1],['Rome',41.9,12.5,1],['Vienne',48.21,16.37,1],['Nantes',47.22,-1.55],['Toulouse',43.6,1.44],['Berlin',52.52,13.4,1],['Marseille',43.30,5.37,1],['Venise',45.44,12.33],['Ljubljana',46.05,14.51],['Bordeaux',44.84,-0.58],['Burgos',42.34,-3.70],['Cagliari',39.22,9.11],['Rotterdam',51.92,4.48],['Madrid',40.42,-3.7,1],['Lisbonne',38.72,-9.14,1],['Barcelone',41.39,2.17,1],['Valence',39.47,-0.38],['Séville',37.39,-5.98],['Porto',41.15,-8.61],['Brest',48.39,-4.49],['Naples',40.85,14.27,1],['Palerme',38.12,13.36,1],['Bari',41.12,16.87],['Athènes',37.98,23.73,1],['Istanbul',41.01,28.98,1],['Antalya',36.89,30.71],['Split',43.51,16.44,1],['Dubrovnik',42.65,18.09],['Ajaccio',41.92,8.74],['Nicosie',35.17,33.36],['Tunis',36.81,10.18,1],['Alger',36.75,3.06,1],['Rabat',34.02,-6.84,1],['Tripoli',32.89,13.19],['Le Caire',30.04,31.24,1],['Las Palmas',28.12,-15.43],['Funchal',32.65,-16.91],['Ponta Delgada',37.74,-25.67],['La Valette',35.9,14.51],['Copenhague',55.68,12.57,1]];
 
 const $=s=>document.querySelector(s);
@@ -927,7 +962,7 @@ base:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/>'};
 const TYC={carriere:'#795548',lac:'#0288d1',mine:'#37474f',grotte:'#ad1457',epave:'#e65100',roche:'#00897b',zone:'#3949ab',riviere:'#00acc1',base:'#c62828'};
 const tyIc=(k,w)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TYI[k]}</svg>`;
 S.forEach(s=>{s.ty=typeOf(s)});
-const RMAP={DK:'DK',S:'SE',N:'NO',FIN:'FI',PL:'PL',B:'BE',L:'BE',NL:'NL',D:'DE',A:'AT',CH:'CH',I:'IT',E:'ES',P:'PT',MT:'MT',HR:'BAL',SLO:'BAL',MNE:'BAL',AL:'BAL',GR:'GR',CY:'CYT',TR:'CYT',MC:'FRM',H:'HU',EST:'EE'};
+const RMAP={DK:'DK',S:'SE',N:'NO',FIN:'FI',PL:'PL',B:'BE',L:'BE',NL:'NL',D:'DE',A:'AT',CH:'CH',I:'IT',E:'ES',P:'PT',MT:'MT',HR:'BAL',SLO:'BAL',MNE:'BAL',AL:'BAL',GR:'GR',CY:'CYT',TR:'CYT',MC:'FRM',H:'HU',EST:'EE',GB:'UK',GBJ:'UK',GBG:'UK',IRL:'IE'};
 S.forEach(s=>{s.g0=s.g;s.sea=SEA.has(s.g)||s.g==='sm';s.ovh=s.g==='ov';const m=s.l.match(/\(([^()]+)\)\s*$/);const c=m?m[1]:'';
 let r=RMAP[c];if(c==='F')r=['sm','no','gl','at'].includes(s.g)?'FRN':(s.g==='fr'||/port-miou/i.test(s.n))?'FRM':'FRI';if(!r&&/D \/ A \/ CH/.test(s.l))r='DE';s.g=r||'BE'});
 const LV=[[20,'Niveau 1 / Open Water'],[30,'Niveau 2 / Advanced Open Water'],[40,'Niveau 3 / Deep (40 m)']];
@@ -997,7 +1032,7 @@ const CT=[
 [/Portofino/,[['Portofino Divers','Portofino','Portofino Divers']]],
 ];
 const ctrOf=s=>{for(const[r,l]of CT)if(r.test(s.l)||r.test(s.n))return l;return null};
-const SEANUM={FR:['196','CROSS, urgences en mer'],MC:['196','CROSS, urgences en mer'],IT:['1530','Garde-côtes, urgences en mer'],HR:['195','Secours en mer (MRCC)']};
+const SEANUM={FR:['196','CROSS, urgences en mer'],MC:['196','CROSS, urgences en mer'],IT:['1530','Garde-côtes, urgences en mer'],HR:['195','Secours en mer (MRCC)'],GB:['999','Urgences : demander « Coastguard »'],IE:['999','Urgences : demander « Coast Guard »']};
 const IC={
 info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
 dive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18"/><path d="M8 13V6a4 4 0 018 0v7"/></svg>',
@@ -1008,7 +1043,7 @@ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg>'};
 const deep=s=>s.dm>40&&!s.s.includes('hors');
 
-const REGS=[['Benelux',['BE','NL']],['France',['FRN','FRM','FRI']],['Allemagne, Autriche, Suisse',['DE','AT','CH']],['Sud de l\'Europe',['IT','ES','PT','MT','BAL','GR','CYT']],['Nord et Est de l\'Europe',['DK','SE','NO','FI','EE','PL','HU']]];
+const REGS=[['Benelux',['BE','NL']],['Îles Britanniques',['UK','IE']],['France',['FRN','FRM','FRI']],['Allemagne, Autriche, Suisse',['DE','AT','CH']],['Sud de l\'Europe',['IT','ES','PT','MT','BAL','GR','CYT']],['Nord et Est de l\'Europe',['DK','SE','NO','FI','EE','PL','HU']]];
 const reg=$('#reg');
 reg.innerHTML=`<option value="all">Toutes les régions (${S.length})</option>`+REGS.map(([t,ks])=>`<optgroup label="${esc(t)}">${ks.filter(k=>G[k]).map(k=>`<option value="${k}">${esc(G[k].n)} (${S.filter(s=>s.g===k).length})</option>`).join('')}</optgroup>`).join('');
 const QF=[['fait','Déjà plongés',s=>isDone(s)],['todo','À faire',s=>isTodo(s)],['gonf','Gonflage sur place',s=>s.f.on===1],['lim','Loisir ≤ 40 m',s=>!cave(s)&&!tech(s)],['ubs','Accès UBS',s=>!!s.ubs]];
@@ -1180,7 +1215,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (Ligurie, Elbe, Ponza, Sicile, Sardaigne)';
+const VER='16/12/2026 (Royaume-Uni, Irlande, îles anglo-normandes)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
