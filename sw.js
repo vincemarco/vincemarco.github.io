@@ -1,4 +1,4 @@
-const V='plongee-v55';
+const V='plongee-v56';
 const FILES=['./','index.html','eu.json','manifest.webmanifest','vendor/leaflet.js','vendor/leaflet.css','vendor/leaflet.markercluster.js','vendor/MarkerCluster.css','icons/icon-192.png','icons/icon-512.png','icons/favicon-64.png','fonts/overpass-latin-400-normal.woff2','fonts/overpass-latin-600-normal.woff2','fonts/overpass-latin-800-normal.woff2'];
 const FRESH=/(\/|index\.html|eu\.json)$/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
