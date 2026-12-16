@@ -260,7 +260,7 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 <script src="vendor/leaflet.markercluster.js"></script>
 <script>
 {
-const G={BE:{n:'Belgique et Luxembourg',c:'#1f5fbf'},NL:{n:'Pays-Bas',c:'#f9a825'},FRN:{n:'France · Manche et Atlantique',c:'#2e7d32'},FRM:{n:'France · Méditerranée et Corse',c:'#00838f'},FRI:{n:'France · intérieur',c:'#ef6c00'},DE:{n:'Allemagne',c:'#a87900'},AT:{n:'Autriche',c:'#6a3fb5'},CH:{n:'Suisse',c:'#ad1457'},IT:{n:'Italie',c:'#0096c7'},ES:{n:'Espagne',c:'#c62828'},PT:{n:'Portugal',c:'#558b2f'},MT:{n:'Malte',c:'#ec407a'},BAL:{n:'Slovénie, Croatie et Balkans',c:'#00695c'},GR:{n:'Grèce',c:'#283593'},CYT:{n:'Chypre et Turquie',c:'#6d4c41'},DK:{n:'Danemark',c:'#c62828'},SE:{n:'Suède',c:'#1565c0'},NO:{n:'Norvège',c:'#ad1457'},FI:{n:'Finlande',c:'#0277bd'},PL:{n:'Pologne',c:'#e53935'},HU:{n:'Hongrie',c:'#2e7d32'},EE:{n:'Estonie',c:'#0277bd'},UK:{n:'Royaume-Uni et îles anglo-normandes',c:'#1565c0'},IE:{n:'Irlande',c:'#2e7d32'}};
+const G={BE:{n:'Belgique et Luxembourg',c:'#1f5fbf'},NL:{n:'Pays-Bas',c:'#f9a825'},FRN:{n:'France · Manche et Atlantique',c:'#2e7d32'},FRM:{n:'France · Méditerranée et Corse',c:'#00838f'},FRI:{n:'France · intérieur',c:'#ef6c00'},DE:{n:'Allemagne',c:'#a87900'},AT:{n:'Autriche',c:'#6a3fb5'},CH:{n:'Suisse',c:'#ad1457'},IT:{n:'Italie',c:'#0096c7'},ES:{n:'Espagne',c:'#c62828'},PT:{n:'Portugal',c:'#558b2f'},MT:{n:'Malte',c:'#ec407a'},BAL:{n:'Slovénie, Croatie et Balkans',c:'#00695c'},GR:{n:'Grèce',c:'#283593'},CYT:{n:'Chypre et Turquie',c:'#6d4c41'},DK:{n:'Danemark',c:'#c62828'},SE:{n:'Suède',c:'#1565c0'},NO:{n:'Norvège',c:'#ad1457'},FI:{n:'Finlande',c:'#0277bd'},PL:{n:'Pologne',c:'#e53935'},HU:{n:'Hongrie',c:'#2e7d32'},EE:{n:'Estonie',c:'#0277bd'},UK:{n:'Royaume-Uni et îles anglo-normandes',c:'#1565c0'},IE:{n:'Irlande',c:'#2e7d32'},SK:{n:'Slovaquie',c:'#1565c0'},LV:{n:'Lettonie',c:'#ad1457'},LT:{n:'Lituanie',c:'#f9a825'}};
 const UBSTXT="Accès UBS : membres de l'Union belge de spéléologie et leurs invités, ou organisme autorisé. Clé via la Commission plongée souterraine (demande du président de club), matériel minimum imposé, ni cours ni activité commerciale.";
 const ST={ubs:'Accès UBS',fait:'Plongé',envie:'Envie',verif:'À vérifier',hors:'Certification requise'};
 const HOME={n:'Braine-le-Comte',la:50.6086,lo:4.14};
@@ -516,7 +516,7 @@ const S=[
 {n:'MV Karwela',l:'Xatt l-Aħmar, Gozo (MT)',g:'mt',la:36.0190,lo:14.2700,d:'~40 m',s:[],no:"Ancien ferry sabordé, pour plongeurs expérimentés. Position approximative.",q:'Xatt l-Ahmar, Gozo'},
 {n:'HMS Maori',l:'La Valette, Malte (MT)',g:'mt',la:35.9030,lo:14.5100,d:'14 m',s:[],no:"Destroyer de la Seconde Guerre mondiale à 100 m du rivage. Position approximative.",q:'St Elmo, Valletta'},
 {n:'Grotte de Xlendi',l:'Xlendi, Gozo (MT)',g:'mt',la:36.0280,lo:14.2140,s:[],no:"Caverne et tunnel à l'entrée de la baie. Position approximative.",q:'Xlendi, Gozo'},
-{n:'Cap Madona',l:'Piran (SLO)',g:'hr',la:45.5300,lo:13.5650,s:[],no:"Seul vrai site marin de Slovénie, réserve naturelle au pied de Piran. Position approximative.",q:'Piran'},
+{n:'Cap Madona',l:'Piran (SLO)',g:'hr',la:45.5300,lo:13.5650,s:[],no:"Site marin le plus connu de Slovénie, réserve naturelle au pied de Piran (5-22 m). Position approximative.",q:'Piran'},
 {n:'Baron Gautsch',l:'Rovinj, Istrie (HR)',g:'hr',la:44.9400,lo:13.5800,d:'28-42 m',s:[],no:"Paquebot coulé sur une mine en 1914, l'épave la plus célèbre de l'Adriatique. Pont supérieur à 28 m. Position approximative.",q:'Rovinj'},
 {n:'HMS Coriolanus',l:'Novigrad, Istrie (HR)',g:'hr',la:45.3210,lo:13.3900,d:'11-28 m',s:[],no:"Dragueur de mines britannique coulé en 1945. Bonne initiation à l'épave. Position approximative.",q:'Novigrad'},
 {n:'Parc sous-marin de Lošinj (Čikat)',l:'Lošinj (HR)',g:'hr',la:44.5350,lo:14.4450,d:'~14 m',s:[],no:"Parc avec statues immergées et copies historiques. Position approximative.",q:'Mali Lošinj'},
@@ -816,6 +816,27 @@ const S=[
 {n:'Îles Skellig',l:'Kerry (IRL)',g:'sc',la:51.7700,lo:-10.5400,s:[],no:"Eaux particulièrement riches et claires au large de l'Atlantique. Position approximative.",q:'Portmagee'},
 {n:'Tory Island',l:'Donegal (IRL)',g:'sc',la:55.2700,lo:-8.2300,s:[],no:"Île à 14,5 km au large du Donegal. Position approximative.",q:'Magheroarty'},
 {n:'Malin Head',l:'Donegal (IRL)',g:'sc',la:55.3800,lo:-7.3700,s:[],no:"Pointe la plus au nord de l'Irlande : beaucoup de vie et d'excellentes épaves. Position approximative.",q:'Malin Head'},
+{n:'Maona Rossa',l:'Baie de Piran (SLO)',g:'sc',la:45.5300,lo:13.5500,d:'18-21 m',s:[],no:"Épave d'une barge sans moteur, coulée pendant la Seconde Guerre mondiale, encore pleine de sa cargaison (sans doute de la bauxite). Ouverte et facile, idéale pour une première épave. Restes de mines autour. Accès en bateau. Position approximative.",q:'Piran'},
+{n:'Épave de l\'hydravion de Portorož',l:'Portorož (SLO)',g:'sc',la:45.5100,lo:13.5900,d:'14 m',s:[],no:"Épave d'un hydravion de 11 m : trois moteurs avec hélices et flotteurs bien visibles. Plutôt à faire en hiver, la visibilité est souvent mauvaise en été. Position approximative.",q:'Portorož'},
+{n:'Récif de Pacug',l:'Piran (SLO)',g:'sc',la:45.5300,lo:13.6000,d:'13-23 m',s:[],no:"Récif pour débutants et confirmés, peu ou pas de courant. Impossible par fort vent du nord. Position approximative.",q:'Piran'},
+{n:'Piran sous l\'église',l:'Piran (SLO)',g:'sc',la:45.5290,lo:13.5680,d:'13-23 m',s:[],no:"Récif sous l'église de Piran, pour débutants et confirmés, peu de courant. Impossible par fort vent du nord. Position approximative.",q:'Piran'},
+{n:'Fiesa',l:'Piran (SLO)',g:'sc',la:45.5280,lo:13.5870,d:'6 m',s:[],no:"Plongée facile du bord, peu profonde. Position approximative.",q:'Fiesa, Piran'},
+{n:'Grotte de Postojna (siphons)',l:'Postojna (SLO)',g:'ov',la:45.7820,lo:14.2040,s:['hors'],no:"Plongée souterraine possible dans le réseau de Postojna. Réservée aux plongeurs souterrains : renseigne-toi sur les autorisations auprès du gestionnaire de la grotte. Position approximative.",q:'Postojna'},
+{n:'Grottes de Škocjan (siphons)',l:'Škocjan (SLO)',g:'ov',la:45.6630,lo:13.9890,s:['hors'],no:"Plongée souterraine possible dans le réseau de Škocjan (site UNESCO). Réservée aux plongeurs souterrains : renseigne-toi sur les autorisations auprès du parc. Position approximative.",q:'Škocjan'},
+{n:'Mines d\'opale de Dubník',l:'Červenica, Prešov (SK)',g:'ov',la:48.9200,lo:21.4500,s:['hors'],no:"Mines d'opale creusées à la main sur 17 niveaux ; les cinq plus bas sont noyés depuis 1922. Galeries aux parois violettes, rouges et orange. Plongées uniquement guidées par un instructeur cave/UTD ; certification Full Cave, Mine Diver ou équivalente obligatoire. Position approximative.",q:'Červenica'},
+{n:'Lac Guláška',l:'Senec (SK)',g:'dc',la:48.2200,lo:17.3900,s:[],no:"Base de formation de DiveINN, centre PADI 5 étoiles de Bratislava. Position approximative.",q:'Guláška, Senec'},
+{n:'Veľké Košariská',l:'Bratislava (SK)',g:'dc',la:48.1000,lo:17.2200,s:[],no:"Gravière près de Podunajské Biskupice, intéressante surtout pour sa profondeur. Position approximative.",q:'Rovinka'},
+{n:'Akula',l:'Hiiumaa (EST)',g:'sc',la:58.9000,lo:22.0000,d:'~30 m',s:[],no:"Épave d'un sous-marin russe de 1911, coulé sur une mine en novembre 1915 avec ses 35 marins : tombe de guerre. L'avant a été arraché ; des mines sont encore visibles sur le fond. Monument culturel : plongée avec un prestataire agréé ou un permis de plongée. Position approximative.",q:'Kärdla'},
+{n:'E. Russ',l:'Hiiumaa (EST)',g:'sc',la:59.0500,lo:22.3000,s:[],no:"Épave d'un cargo à vapeur de 1909, coulé sur une mine le 15 septembre 1919 avec près de 50 voitures, des motos, des charrettes et des marchandises. Monument culturel : plongée avec un prestataire agréé ou un permis de plongée. Position approximative.",q:'Kõrgessaare'},
+{n:'Altair',l:'Hiiumaa (EST)',g:'sc',la:58.9500,lo:22.5000,s:[],no:"Épave d'un dragueur de mines allemand de 37 m construit en 1916. Monument culturel : plongée avec un prestataire agréé ou un permis de plongée. Position approximative.",q:'Kärdla'},
+{n:'Raa',l:'Aegna, Tallinn (EST)',g:'sc',la:59.5700,lo:24.7700,d:'26 m',s:[],no:"Épave d'un voilier de 32 m coulé le 8 août 1941 après une explosion, posé droit sur sa quille au sud-est de l'île d'Aegna. Position approximative.",q:'Tallinn'},
+{n:'Lac Drīdzis',l:'Krāslava (LV)',g:'dc',la:55.9800,lo:27.1800,d:'jusqu\'à 60 m',s:[],no:"Lac le plus profond de Lettonie, utilisé pour les formations. Position approximative.",q:'Krāslava'},
+{n:'Carrières de Sloka',l:'Jūrmala (LV)',g:'dc',la:56.9500,lo:23.6300,s:[],no:"Carrières peu profondes près de Jūrmala, utilisées pour les formations. Position approximative.",q:'Sloka, Jūrmala'},
+{n:'Carrière de Ječi',l:'Liepāja (LV)',g:'dc',la:56.3100,lo:21.2200,s:[],no:"Carrière artificielle, l'un des sites les plus populaires de Lettonie : objets anciens et motos immergés. Position approximative.",q:'Liepāja'},
+{n:'U-580',l:'Klaipėda (LT)',g:'sc',la:55.6000,lo:21.0500,d:'38 m',s:[],no:"Épave d'un sous-marin allemand de la Seconde Guerre mondiale, à environ 14 km de Klaipėda côté Nida. Respecte l'épave. Position approximative.",q:'Klaipėda'},
+{n:'Lac Plateliai',l:'Plungė (LT)',g:'dc',la:56.0472,lo:21.8564,d:'jusqu\'à ~50 m',s:[],no:"Plus grand et plus profond lac de Basse-Lituanie. Pieux historiques visibles vers 13 m. Position approximative.",q:'Plateliai'},
+{n:'Lacs de Trakai',l:'Trakai (LT)',g:'dc',la:54.6500,lo:24.9300,s:[],no:"L'un des principaux secteurs de plongée en lac de Lituanie. Position approximative.",q:'Trakai'},
+{n:'Lac Luokesa',l:'Molėtai (LT)',g:'dc',la:55.3800,lo:25.2500,s:[],no:"Lac très fréquenté par les plongeurs lituaniens. Position approximative.",q:'Molėtai'},
 {n:'Plansee',l:'Tyrol (A)',g:'ty',la:47.475,lo:10.805,d:'78 m',t:'7-8h',no:"Voyage « lacs alpins ».",q:'Plansee, Reutte'},
 {n:'Blindsee',l:'Tyrol (A)',g:'ty',la:47.384,lo:10.873,d:'25 m',t:'7-8h',q:'Blindsee, Biberwier'},
 {n:'Fernsteinsee',l:'Tyrol (A)',g:'ty',la:47.363,lo:10.818,d:'17 m',t:'7-8h',q:'Fernsteinsee, Nassereith'},
@@ -962,7 +983,7 @@ base:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/>'};
 const TYC={carriere:'#795548',lac:'#0288d1',mine:'#37474f',grotte:'#ad1457',epave:'#e65100',roche:'#00897b',zone:'#3949ab',riviere:'#00acc1',base:'#c62828'};
 const tyIc=(k,w)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TYI[k]}</svg>`;
 S.forEach(s=>{s.ty=typeOf(s)});
-const RMAP={DK:'DK',S:'SE',N:'NO',FIN:'FI',PL:'PL',B:'BE',L:'BE',NL:'NL',D:'DE',A:'AT',CH:'CH',I:'IT',E:'ES',P:'PT',MT:'MT',HR:'BAL',SLO:'BAL',MNE:'BAL',AL:'BAL',GR:'GR',CY:'CYT',TR:'CYT',MC:'FRM',H:'HU',EST:'EE',GB:'UK',GBJ:'UK',GBG:'UK',IRL:'IE'};
+const RMAP={DK:'DK',S:'SE',N:'NO',FIN:'FI',PL:'PL',B:'BE',L:'BE',NL:'NL',D:'DE',A:'AT',CH:'CH',I:'IT',E:'ES',P:'PT',MT:'MT',HR:'BAL',SLO:'BAL',MNE:'BAL',AL:'BAL',GR:'GR',CY:'CYT',TR:'CYT',MC:'FRM',H:'HU',EST:'EE',GB:'UK',GBJ:'UK',GBG:'UK',IRL:'IE',SK:'SK',LV:'LV',LT:'LT'};
 S.forEach(s=>{s.g0=s.g;s.sea=SEA.has(s.g)||s.g==='sm';s.ovh=s.g==='ov';const m=s.l.match(/\(([^()]+)\)\s*$/);const c=m?m[1]:'';
 let r=RMAP[c];if(c==='F')r=['sm','no','gl','at'].includes(s.g)?'FRN':(s.g==='fr'||/port-miou/i.test(s.n))?'FRM':'FRI';if(!r&&/D \/ A \/ CH/.test(s.l))r='DE';s.g=r||'BE'});
 const LV=[[20,'Niveau 1 / Open Water'],[30,'Niveau 2 / Advanced Open Water'],[40,'Niveau 3 / Deep (40 m)']];
@@ -1043,7 +1064,7 @@ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg>'};
 const deep=s=>s.dm>40&&!s.s.includes('hors');
 
-const REGS=[['Benelux',['BE','NL']],['Îles Britanniques',['UK','IE']],['France',['FRN','FRM','FRI']],['Allemagne, Autriche, Suisse',['DE','AT','CH']],['Sud de l\'Europe',['IT','ES','PT','MT','BAL','GR','CYT']],['Nord et Est de l\'Europe',['DK','SE','NO','FI','EE','PL','HU']]];
+const REGS=[['Benelux',['BE','NL']],['Îles Britanniques',['UK','IE']],['France',['FRN','FRM','FRI']],['Allemagne, Autriche, Suisse',['DE','AT','CH']],['Sud de l\'Europe',['IT','ES','PT','MT','BAL','GR','CYT']],['Nord et Est de l\'Europe',['DK','SE','NO','FI','EE','LV','LT','PL','SK','HU']]];
 const reg=$('#reg');
 reg.innerHTML=`<option value="all">Toutes les régions (${S.length})</option>`+REGS.map(([t,ks])=>`<optgroup label="${esc(t)}">${ks.filter(k=>G[k]).map(k=>`<option value="${k}">${esc(G[k].n)} (${S.filter(s=>s.g===k).length})</option>`).join('')}</optgroup>`).join('');
 const QF=[['fait','Déjà plongés',s=>isDone(s)],['todo','À faire',s=>isTodo(s)],['gonf','Gonflage sur place',s=>s.f.on===1],['lim','Loisir ≤ 40 m',s=>!cave(s)&&!tech(s)],['ubs','Accès UBS',s=>!!s.ubs]];
@@ -1215,7 +1236,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (Royaume-Uni, Irlande, îles anglo-normandes)';
+const VER='16/12/2026 (Slovénie, Slovaquie, pays baltes)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
