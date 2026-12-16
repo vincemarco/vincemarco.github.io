@@ -94,6 +94,7 @@ button,input,a{font:inherit;color:inherit}
 #zoneM .fx[data-zx=off]{color:var(--mute)}
 #fondM .fx{display:block;margin:8px 0 0 auto;border:0;background:none;color:light-dark(#0b5f86,#7fd0ec);font-weight:700;cursor:pointer;height:34px}
 @media (max-width:430px){#views{gap:5px}#views button{padding:0 11px}#views #vSat,#views #vMe,#views #vLeg{padding:0;width:40px}}
+@media (max-width:374px){#views{gap:4px;right:8px}#views button{padding:0 8px;font-size:13px}#views #vSat,#views #vMe,#views #vLeg{width:36px}}
 .leaflet-tileP-pane{filter:saturate(1.15) contrast(1.02)}
 body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{display:none!important}
 @media (prefers-color-scheme:dark){.leaflet-tileP-pane{filter:invert(.9) hue-rotate(180deg) saturate(1.4) brightness(.95)}}
@@ -121,7 +122,7 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 <div id="toast" role="status"></div>
 <div id="impb" hidden></div>
 <div id="legend" hidden></div>
-<div id="zoneM" hidden role="dialog" aria-label="Zone de recherche"><p>Centre de la zone</p><div class="fseg" id="zC"><button type="button" data-zc="me">Ma position</button><button type="button" data-zc="home">Domicile</button><button type="button" data-zc="addr">Adresse</button><button type="button" data-zc="pt">Carte</button></div>
+<div id="zoneM" hidden role="dialog" aria-label="Zone de recherche"><p>Centre de la zone</p><div class="fseg" id="zC"><button type="button" data-zc="me">Position</button><button type="button" data-zc="home">Domicile</button><button type="button" data-zc="addr">Adresse</button><button type="button" data-zc="pt">Carte</button></div>
 <div id="zAd" hidden><input id="zQ" type="search" placeholder="Ville ou adresse…" autocomplete="off" aria-label="Adresse du centre"><ul id="zRes"></ul><small>La recherche passe par OpenStreetMap (Nominatim) : le texte tapé est envoyé à ce service.</small></div>
 <small id="zInfo"></small><p>Rayon : <b id="zKm">50 km</b></p><input id="zRad" type="range" min="0" max="17" step="1" value="7" aria-label="Rayon en kilomètres">
 <small>Astuce : reste appuyé sur la carte pour centrer la zone à cet endroit.</small><div class="zrow"><button type="button" class="fx" data-zx="off">Retirer la zone</button><button type="button" class="fx" data-zx="ok">OK</button></div></div>
@@ -192,7 +193,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 <div id="grab"><span class="bar"></span><div class="hrow"><div class="ht"><h1>Sites de plongée</h1><span id="cnt"></span></div><button type="button" id="myBtn" class="mybtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Mes listes</button></div></div>
 <div class="pane" id="listv">
 <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Site, ville, région…" autocomplete="off" aria-label="Chercher un site"></div>
-<div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label><label class="selw"><span class="sr">Type</span><select id="typ" class="all" aria-label="Type de site"></select></label><button type="button" id="zoneBtn" aria-pressed="false" aria-haspopup="dialog">◎ Zone</button></div>
+<div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label><label class="selw"><span class="sr">Type</span><select id="typ" class="all" aria-label="Type de site"></select></label><button type="button" id="zoneBtn" aria-pressed="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>Zone</button></div>
 <div class="seg" id="ori"><span>Trajets depuis</span><div role="group" aria-label="Trajets depuis"><button type="button" data-o="home" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Domicile</button><button type="button" data-o="me" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Ma position</button><button type="button" data-o="addr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b id="oriAdN">Adresse</b></button></div></div>
 <ul id="list"></ul>
 <p class="fine" id="ver"></p>
@@ -1874,12 +1875,13 @@ if(ORI==='me'){const go=()=>locate(ok=>{syncOri();render();if(cur!=null)open(cur
 syncOri();
 $('#vHome').addEventListener('click',e=>{e.stopPropagation();goHome()});
 function goHome(){if(!HM){toast('Enregistre ton domicile : il reste sur cet appareil');oriForm(cur,'home');return}if(ZN&&ZN.c==='home'){fitZone();return}map.flyTo([HM.la,HM.lo],Math.max(map.getZoom(),9),{duration:.6})}
+const ZI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>';
 let zCirc=null,zDot=null,lpAt=0;
 function saveZone(){try{ZN?localStorage.setItem('zone',JSON.stringify(ZN)):localStorage.removeItem('zone')}catch(e){}}
 function drawZone(){if(zCirc){map.removeLayer(zCirc);map.removeLayer(zDot);zCirc=zDot=null}if(!ZN)return;zCirc=L.circle([ZN.la,ZN.lo],{radius:ZN.r*1000,color:'#0b5f86',weight:2,dashArray:'6 6',fillColor:'#1fb5c9',fillOpacity:.07,interactive:false}).addTo(map);zDot=L.circleMarker([ZN.la,ZN.lo],{radius:5,color:'#fff',weight:2,fillColor:'#0b5f86',fillOpacity:1,interactive:false}).addTo(map)}
-function fitZone(){if(!zCirc)return;map.flyToBounds(zCirc.getBounds(),{paddingTopLeft:[isDesk()?420:20,70],paddingBottomRight:[20,isDesk()?20:sheetH()+10],duration:.6})}
+function fitZone(){if(!zCirc)return;map.flyToBounds(zCirc.getBounds(),{paddingTopLeft:[isDesk()?420:20,70],paddingBottomRight:[20,isDesk()?20:Math.min(sheetH(),innerHeight*.52)+10],duration:.6})}
 const zIdx=r=>{let k=0;ZK.forEach((v,j)=>{if(Math.abs(v-r)<Math.abs(ZK[k]-r))k=j});return k};
-function syncZone(){const b=$('#zoneBtn');b.setAttribute('aria-pressed',!!ZN);b.textContent=ZN?`◎ ${ZN.r} km · ${ZN.n}`:'◎ Zone';const m=$('#zoneM');m.querySelectorAll('[data-zc]').forEach(x=>x.setAttribute('aria-pressed',!!ZN&&x.dataset.zc===ZN.c));const r=ZN?ZN.r:ZK[+$('#zRad').value];$('#zKm').textContent=r+' km';if(ZN)$('#zRad').value=zIdx(ZN.r);$('#zInfo').textContent=ZN?`Autour de ${ZN.c==='pt'?'ce point':ZN.n} : ${S.filter(inZone).length} site${S.filter(inZone).length>1?'s':''}`:'Choisis un centre : seuls les sites dans le rayon resteront affichés.'}
+function syncZone(){const b=$('#zoneBtn');b.setAttribute('aria-pressed',!!ZN);b.innerHTML=ZI+(ZN?esc(`${ZN.r} km · ${ZN.n}`):'Zone');const m=$('#zoneM');m.querySelectorAll('[data-zc]').forEach(x=>x.setAttribute('aria-pressed',!!ZN&&x.dataset.zc===ZN.c));const r=ZN?ZN.r:ZK[+$('#zRad').value];$('#zKm').textContent=r+' km';if(ZN)$('#zRad').value=zIdx(ZN.r);$('#zInfo').textContent=ZN?`Autour de ${ZN.c==='pt'?'ce point':ZN.n} : ${S.filter(inZone).length} site${S.filter(inZone).length>1?'s':''}`:'Choisis un centre : seuls les sites dans le rayon resteront affichés.'}
 function setZone(c,la,lo,n){ZN={c,la:+la,lo:+lo,n,r:ZN?ZN.r:ZK[+$('#zRad').value]};saveZone();drawZone();syncZone();render();fitZone()}
 function zoneDlg(on){const m=$('#zoneM');m.hidden=!on;$('#zoneBtn').setAttribute('aria-expanded',on);if(!on)$('#zAd').hidden=true;else syncZone()}
 $('#zoneBtn').addEventListener('click',e=>{e.stopPropagation();zoneDlg($('#zoneM').hidden)});
