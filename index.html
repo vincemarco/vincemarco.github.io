@@ -749,6 +749,7 @@ const S=[
 {n:'B-24 Liberator (Malte)',l:'Bengħajsa, Malte (MT)',g:'mt',la:35.7998,lo:14.5497,s:[],no:"Épave d'un bombardier américain. Profondeur non trouvée.",q:'Birżebbuġa',al:"Épave protégée : plongée uniquement avec un permis de Heritage Malta, réservé via un centre agréé. Zone de non-arrêt autour de l'épave."},
 {n:'Douglas A-1 Skyraider',l:'Bengħajsa, Malte (MT)',g:'mt',la:35.7984,lo:14.5344,s:[],no:"Épave d'un avion d'attaque américain. Profondeur non trouvée.",q:'Birżebbuġa',al:"Épave protégée : plongée uniquement avec un permis de Heritage Malta, réservé via un centre agréé. Zone de non-arrêt autour de l'épave."},
 {n:'Spitfire de San Blas',l:'San Blas, Gozo (MT)',g:'mt',la:36.0650,lo:14.3260,s:[],no:"Épave d'un chasseur Spitfire. Profondeur non trouvée.",q:'Nadur, Gozo',al:"Épave protégée : plongée uniquement avec un permis de Heritage Malta, réservé via un centre agréé. Zone de non-arrêt autour de l'épave."},
+{n:'Épave phénicienne de Xlendi (parc archéologique)',l:'Xlendi, Gozo (MT)',g:'mt',la:36.0250,lo:14.2067,d:'105-115 m',s:['hors'],no:"Épave d'un navire de commerce phénicien du VIIe siècle av. J.-C., avec sa cargaison d'amphores. Premier parc archéologique sous-marin profond au monde (2023) : fond de vase et de sable, amphores autour de massifs rocheux. Réservé aux plongeurs tech. Position : centre de la zone officielle.",q:'Xlendi, Gozo',al:"Épave protégée : plongée uniquement avec un permis de Heritage Malta, réservé via un centre agréé."},
 {n:'Plansee',l:'Tyrol (A)',g:'ty',la:47.475,lo:10.805,d:'78 m',t:'7-8h',no:"Voyage « lacs alpins ».",q:'Plansee, Reutte'},
 {n:'Blindsee',l:'Tyrol (A)',g:'ty',la:47.384,lo:10.873,d:'25 m',t:'7-8h',q:'Blindsee, Biberwier'},
 {n:'Fernsteinsee',l:'Tyrol (A)',g:'ty',la:47.363,lo:10.818,d:'17 m',t:'7-8h',q:'Fernsteinsee, Nassereith'},
@@ -1148,7 +1149,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (épaves de Malte)';
+const VER='16/12/2026 (épaves de Malte et Gozo)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
