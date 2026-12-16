@@ -26,6 +26,14 @@ body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Overpass,syst
 button,input,a{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#myv .pf label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+#myv .pf input,#myv .pf select,#myv .pf textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:#fff;color:inherit;font-family:inherit;box-sizing:border-box}
+#myv .pf textarea{min-height:90px;padding:10px 12px}
+#myv .pf .row2{display:flex;gap:8px}#myv .pf .row2>*{flex:1;min-width:0}
+#myv .pf .hint{font-size:13px;opacity:.75;margin:6px 0 0}
+#myv .pf .act button.pri,#detv button.pri{background:#0b5f86;color:#fff;border-color:#0b5f86}
+#detv .prop{margin-top:14px}
+.pickpin span{display:block;width:22px;height:22px;border-radius:50%;background:#8e24aa;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -856,6 +864,10 @@ const S=[
 {n:"Capo d'Acqua",l:'Capestrano, Abruzzes (I)',g:'lo',la:42.287,lo:13.776,d:'8 m',no:"Grand road-trip ou avion.",q:"Lago di Capo d'Acqua, Capestrano"},
 {n:'Lac Viroi',l:'Gjirokastër (AL)',g:'lo',la:40.090,lo:20.137,d:'10-15 m',no:"Grand road-trip ou avion.",q:'Liqeni i Viroit, Gjirokastër'}
 ];
+const PK='plongee-perso-v1';
+const PERSO=(()=>{try{const a=JSON.parse(localStorage.getItem(PK));return Array.isArray(a)?a:[]}catch(e){return[]}})();
+const SEATY=['epave','roche','zone'];
+PERSO.forEach(c=>{if(!c||!c.n||!isFinite(+c.la)||!isFinite(+c.lo))return;let n=c.n;while(S.some(x=>x.n===n))n+=' (perso)';S.push({n,l:c.l||'Site perso',g:SEATY.includes(c.ty)?'sc':'dc',la:+c.la,lo:+c.lo,d:/\d/.test(c.d||'')?c.d:undefined,s:[],no:c.no||'',q:(+c.la).toFixed(5)+','+(+c.lo).toFixed(5),perso:c.id,ty0:c.ty})});
 
 const DFS={n:'Dive Factory (Braine-l\'Alleud)',q:'Dive Factory, Braine-l\'Alleud',g:['Air','Nitrox','O2','Trimix','Hélium'],la:50.683,lo:4.372};
 const SEA=new Set(['sc','it','no','gl','fr','es','mt','hr','gr','em','bc','at','pt']);
@@ -956,7 +968,7 @@ S.forEach((s,i)=>{s.f=FILL[s.n]||{on:null,ctr:SEA.has(s.g)||s.g==='sm',txt:SEA.h
 
 const TYPES={carriere:'Carrière',lac:'Lac',mine:'Mine',grotte:'Grotte et source',epave:'Épave',roche:'Tombant et roche',zone:'Zone et réserve',riviere:'Rivière',base:'Centre de plongée'};
 const SEAG=new Set(['sc','it','no','gl','fr','es','mt','hr','gr','em','bc','at','pt','sm']);
-function typeOf(s){const n=s.n,no=s.no||'',t=n+' '+no;
+function typeOf(s){if(s.ty0)return s.ty0;const n=s.n,no=s.no||'',t=n+' '+no;
 if(s.base||/^(Argentario Divers|Orca Diving|Centre International de Plongée|Manta Diving|Dive-In Larnaca)/.test(n))return'base';
 if(/^Carrière de Rhisnes/.test(n))return'carriere';
 if(s.g==='ov'||s.ubs){if(/warmifontaine/i.test(n))return'mine';if(/source|résurgence|goul|émergence|grott|blautopf|font|douix|bèze|creux|loue|lison|gourneyras|durzon|port-miou|orbe|rinquelle|kessel|hirschbrunn|divje|pozo|gologone|bue marino|oliero|elefante|gorgazzo|cabouy|ressel|landenouse|meyraguet|oule|truffe|dragonni|goule|bätterich|gelbe|trou du diable|gouffre|rupt-du-puits/i.test(n))return'grotte';return'mine'}
@@ -986,6 +998,7 @@ S.forEach(s=>{s.ty=typeOf(s)});
 const RMAP={DK:'DK',S:'SE',N:'NO',FIN:'FI',PL:'PL',B:'BE',L:'BE',NL:'NL',D:'DE',A:'AT',CH:'CH',I:'IT',E:'ES',P:'PT',MT:'MT',HR:'BAL',SLO:'BAL',MNE:'BAL',AL:'BAL',GR:'GR',CY:'CYT',TR:'CYT',MC:'FRM',H:'HU',EST:'EE',GB:'UK',GBJ:'UK',GBG:'UK',IRL:'IE',SK:'SK',LV:'LV',LT:'LT'};
 S.forEach(s=>{s.g0=s.g;s.sea=SEA.has(s.g)||s.g==='sm';s.ovh=s.g==='ov';const m=s.l.match(/\(([^()]+)\)\s*$/);const c=m?m[1]:'';
 let r=RMAP[c];if(c==='F')r=['sm','no','gl','at'].includes(s.g)?'FRN':(s.g==='fr'||/port-miou/i.test(s.n))?'FRM':'FRI';if(!r&&/D \/ A \/ CH/.test(s.l))r='DE';s.g=r||'BE'});
+S.forEach(s=>{if(!s.perso)return;let b=null,bd=1e9;S.forEach(x=>{if(x.perso)return;const d=hav(s.la,s.lo,x.la,x.lo);if(d<bd){bd=d;b=x}});if(b)s.g=b.g});
 const LV=[[20,'Niveau 1 / Open Water'],[30,'Niveau 2 / Advanced Open Water'],[40,'Niveau 3 / Deep (40 m)']];
 const cave=s=>s.ovh||!!s.ubs||(s.s.includes('hors')&&(s.ty==='grotte'||s.ty==='mine'||/sous plafond/i.test(s.no||'')));
 const part=s=>!cave(s)&&/sous plafond/i.test(s.no||'');
@@ -1080,7 +1093,7 @@ $('#q').addEventListener('focus',()=>{if(!isDesk()&&$('#panel').dataset.s!=='max
 
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const vis=()=>S.filter(s=>(!tripF||s.n in tripF.items)&&(grp==='all'||s.g===grp)&&(typ==='all'||s.ty===typ)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n+' '+TYPES[s.ty]).includes(norm(query))));
-function tagsOf(s){const t=[];if(s.d)t.push(['',s.d]);if(isDone(s))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);else if(isTodo(s))t.push(['todo','À faire']);tripsOf(s).forEach(x=>t.push(['trip',x.name]));if(s.f.on===1)t.push(['gas','Gonflage']);if(cave(s))t.push(['hors',s.ubs?'Souterrain · UBS':'Souterrain']);else if(tech(s))t.push(['deep','Tech']);if(part(s))t.push(['deep','Sous plafond']);if(s.al)t.push(['hors',/interdite/i.test(s.al)?'Interdit':/déconseill/i.test(s.al)?'Déconseillé':/fermé|suspendu/i.test(s.al)?'Fermé ?':'Autorisation']);return t}
+function tagsOf(s){const t=[];if(s.perso)t.push(['trip','Mon site']);if(s.d)t.push(['',s.d]);if(isDone(s))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);else if(isTodo(s))t.push(['todo','À faire']);tripsOf(s).forEach(x=>t.push(['trip',x.name]));if(s.f.on===1)t.push(['gas','Gonflage']);if(cave(s))t.push(['hors',s.ubs?'Souterrain · UBS':'Souterrain']);else if(tech(s))t.push(['deep','Tech']);if(part(s))t.push(['deep','Sous plafond']);if(s.al)t.push(['hors',/interdite/i.test(s.al)?'Interdit':/déconseill/i.test(s.al)?'Déconseillé':/fermé|suspendu/i.test(s.al)?'Fermé ?':'Autorisation']);return t}
 function render(){
 $('#filters').querySelectorAll('button[data-f]').forEach(b=>{const q=QF.find(x=>x[0]===b.dataset.f);b.querySelector('span').textContent=S.filter(q[2]).length});
 const tb=$('#tripChip');if(tripF){if(!tb)$('#filters').insertAdjacentHTML('afterbegin',`<button type="button" id="tripChip" class="tripf" aria-pressed="true"></button>`);$('#tripChip').textContent='✕ Voyage : '+tripF.name}else if(tb)tb.remove();
@@ -1117,7 +1130,7 @@ const sea=s.sea;
 const ctrHtml=(ctr?`<ul class="ctr">${ctr.map(([n,d,q])=>`<li><a href="${gsearch(q)}" target="_blank" rel="noopener">${esc(n)}</a><small>${esc(d)}</small></li>`).join('')}</ul>`:sea?'<p>Plongée en bateau : réserve avec un centre local, qui fournit le bateau, le guide et les blocs.</p>':s.ubs?'<p>Accès via un club membre de l\'UBS.</p>':'<p>Accès et conditions : voir la description et le site du gestionnaire.</p>')+`<a class="lnk" href="${gsearch((sea?'centre de plongée ':'plongée ')+place)}" target="_blank" rel="noopener">Chercher des centres autour</a>`;
 $('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="back">${IC.back}Liste</button><p class="grp">${esc(g.n)}</p></div>
 <p class="tyl" style="--c:${TYC[s.ty]}"><span>${tyIc(s.ty,15)}</span>${esc(TYPES[s.ty])}</p>
-<h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>
+<h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>${s.perso?`<section class="card perso"><h3>Mon site perso</h3><p>Visible seulement sur cet appareil.</p><div class="act"><button type="button" data-pa="edit">Modifier</button><button type="button" data-pa="share">Partager</button><button type="button" class="pri" data-pa="prop">Proposer pour la carte commune</button><button type="button" data-pa="del">Supprimer</button></div></section>`:''}
 ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
 <div class="myb" id="myb"></div><div id="tpick"></div>
 <div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div id="ftT"><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${useMe()?'depuis ta position':'depuis le club'}</span></div><div id="ftK"><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div></div>
@@ -1130,6 +1143,7 @@ ${card('dive','Plonger ici',ctrHtml)}
 ${fillHtml(s)}
 ${secHtml(s)}
 <div class="more">${ME?`<a class="lnk" href="https://www.google.com/maps/dir/?api=1&origin=${ME[0].toFixed(5)},${ME[1].toFixed(5)}&destination=${dst}&travelmode=driving" target="_blank" rel="noopener">Itinéraire depuis ma position</a>`:'<button class="lnk" type="button" id="useMe" style="border:0;background:none;padding:0;cursor:pointer">Calculer depuis ma position</button>'}<a class="lnk" href="${fromClub}" target="_blank" rel="noopener">Trajet depuis Braine-le-Comte</a></div>
+<div class="prop"><button type="button" class="lnk" data-pa="fix" style="border:0;background:none;padding:0;cursor:pointer;font:inherit">✎ Proposer une correction ou une info</button></div>
 <p class="fine">Temps de route : calcul OpenStreetMap (OSRM) quand la connexion le permet, sinon estimation. Le départ et la destination sont alors envoyés à ce service. Le GPS part de ta position et donne le temps réel. Position sur la carte parfois approximative : vérifie la destination avant de partir.</p>
 <div class="cta"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Waze</a></div>`;
 $('#listv').hidden=true;$('#myv').hidden=true;$('#panel').classList.remove('my');$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det');
@@ -1178,6 +1192,7 @@ $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-a
 <h2>Mes listes</h2><p class="lieu">Enregistrées sur cet appareil uniquement. Pense à les sauvegarder.</p>
 <section class="card"><h3>✓ Déjà plongés <span class="st ok">${nd}</span></h3><p>Coche « Plongé » dans la fiche d'un site.</p><div class="act"><button type="button" data-a="show" data-f="fait">Voir sur la carte</button></div></section>
 <section class="card"><h3>☆ À faire <span class="st unk">${nt}</span></h3><p>Tes envies de sites, toutes régions confondues.</p><div class="act"><button type="button" data-a="show" data-f="todo">Voir sur la carte</button></div></section>
+<section class="card"><h3>📍 Mes sites perso <span class="st unk">${PERSO.length}</span></h3><p>Tes propres sites, visibles seulement sur cet appareil. Tu peux les partager ou les proposer pour la carte commune.</p>${PERSO.length?`<ul class="tl">${PERSO.map(c=>`<li><button type="button" data-a="pgo" data-id="${esc(c.id)}">${esc(c.n)}</button><small>${esc(c.l||'')}</small></li>`).join('')}</ul>`:''}<div class="act"><button type="button" class="pri" data-a="padd">＋ Ajouter un site</button></div></section>
 <h3 style="margin:18px 0 8px;font-size:18px">Mes voyages</h3>
 ${MY.trips.map((t,j)=>{const ks=Object.keys(t.items),ok=ks.filter(n=>t.items[n]).length;return`<section class="card"><h3>${esc(t.name)}<span class="st ${ok===ks.length&&ks.length?'ok':'unk'}">${ok}/${ks.length}</span></h3><div class="prog"><i style="width:${ks.length?ok/ks.length*100:0}%"></i></div>${ks.length?`<ul class="tl">${ks.map(n=>{const s=byN(n);return`<li><input type="checkbox" data-a="chk" data-j="${j}" data-n="${esc(n)}" ${t.items[n]?'checked':''} aria-label="Fait : ${esc(n)}"><button type="button" data-a="go" data-n="${esc(n)}">${esc(n)}</button><small>${s?esc(s.d||''):'site retiré'}</small></li>`}).join('')}</ul>`:'<p>Ajoute des sites avec « ＋ Voyage » dans leur fiche.</p>'}<div class="act"><button type="button" data-a="tshow" data-j="${j}">Voir sur la carte</button><button type="button" data-a="tshare" data-j="${j}">Partager</button><button type="button" data-a="tren" data-j="${j}">Renommer</button><button type="button" class="danger" data-a="tdel" data-j="${j}">Supprimer</button></div></section>`}).join('')}
 <div class="newt" style="margin-bottom:16px"><input id="tnew2" placeholder="Nouveau voyage" maxlength="40"><button type="button" data-a="tnew">Créer</button></div>
@@ -1186,6 +1201,8 @@ $('#myv').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
 if(a==='close')closeMy();
 else if(a==='show'){closeMy();flags.clear();flags.add(b.dataset.f);$('#filters').querySelectorAll('button[data-f]').forEach(x=>x.setAttribute('aria-pressed',flags.has(x.dataset.f)));render();fit(vis())}
 else if(a==='chk'){t.items[b.dataset.n]=b.checked;if(b.checked){MY.done[b.dataset.n]=MY.done[b.dataset.n]||new Date().toISOString().slice(0,10);delete MY.todo[b.dataset.n]}const s=S.find(x=>x.n===b.dataset.n);saveMy();if(s)refreshPin(s);drawMy();render()}
+else if(a==='padd')persoForm({});
+else if(a==='pgo'){const s=S.find(x=>x.perso===b.dataset.id);if(s){closeMy();open(s.i,false)}}
 else if(a==='go'){const s=S.find(x=>x.n===b.dataset.n);if(s){closeMy();open(s.i,false)}}
 else if(a==='tshow'){closeMy();tripF=t;render();fit(vis())}
 else if(a==='tshare')shareCode(b64e({v:1,t:[{name:t.name,items:Object.keys(t.items)}]}),'Voyage plongée : '+t.name);
@@ -1193,16 +1210,67 @@ else if(a==='tren'){const inp=document.createElement('input');inp.value=t.name;i
 else if(a==='tdel'){if(b.dataset.c){MY.trips.splice(j,1);if(tripF===t)tripF=null;saveMy();S.forEach(refreshPin);drawMy();render()}else{b.dataset.c=1;b.textContent='Confirmer la suppression'}}
 else if(a==='tnew'){const n=$('#tnew2').value.trim();if(!n){$('#tnew2').focus();return}MY.trips.push({id:Date.now().toString(36),name:n,items:{}});saveMy();drawMy();render()}
 else if(a==='imp'){const v=$('#impT').value.trim(),m=v.match(/imp=([\w-]+)/)||v.match(/^([\w-]{8,})$/);if(!m){toast('Lien non reconnu');return}tryImport(m[1],true)}
-else if(a==='backup')shareCode(b64e({v:1,d:Object.keys(MY.done),o:Object.keys(MY.todo),t:MY.trips.map(x=>({name:x.name,items:Object.keys(x.items),ok:Object.keys(x.items).filter(n=>x.items[n])}))}),'Mes listes de plongée')});
+else if(a==='backup')shareCode(b64e({v:1,d:Object.keys(MY.done),o:Object.keys(MY.todo),t:MY.trips.map(x=>({name:x.name,items:Object.keys(x.items),ok:Object.keys(x.items).filter(n=>x.items[n])})),ps:PERSO}),'Mes listes de plongée')});
 $('#myBtn').addEventListener('click',e=>{e.stopPropagation();openMy()});
 $('#myBtn').addEventListener('pointerdown',e=>e.stopPropagation());
 function tryImport(code,now){let o;try{o=b64d(code)}catch(e){toast('Lien non reconnu');return}
-const nT=(o.t||[]).length,nD=(o.d||[]).length,nO=(o.o||[]).length;
-const apply=()=>{(o.d||[]).forEach(n=>{if(!MY.done[n])MY.done[n]=new Date().toISOString().slice(0,10)});(o.o||[]).forEach(n=>MY.todo[n]=1);(o.t||[]).forEach(t=>{const items={};(t.items||[]).forEach(n=>items[n]=(t.ok||[]).includes(n));MY.trips.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:t.name||'Voyage importé',items})});saveMy();S.forEach(refreshPin);render();if(!$('#myv').hidden)drawMy();toast('Importé')};
-const desc=[nT?`${nT} voyage${nT>1?'s':''}${nT===1?' « '+o.t[0].name+' »':''}`:'',nD?`${nD} site${nD>1?'s':''} plongé${nD>1?'s':''}`:'',nO?`${nO} à faire`:''].filter(Boolean).join(', ');
+const nT=(o.t||[]).length,nD=(o.d||[]).length,nO=(o.o||[]).length,nP=(o.ps||[]).length;
+const apply=()=>{(o.d||[]).forEach(n=>{if(!MY.done[n])MY.done[n]=new Date().toISOString().slice(0,10)});(o.o||[]).forEach(n=>MY.todo[n]=1);(o.t||[]).forEach(t=>{const items={};(t.items||[]).forEach(n=>items[n]=(t.ok||[]).includes(n));MY.trips.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:t.name||'Voyage importé',items})});saveMy();let np=0;(o.ps||[]).forEach(c=>{if(c&&c.n&&isFinite(+c.la)&&isFinite(+c.lo)&&!PERSO.some(x=>x.id===c.id)){PERSO.push({id:c.id||Date.now().toString(36),n:String(c.n).slice(0,60),l:String(c.l||'').slice(0,80),ty:TYPES[c.ty]&&c.ty!=='base'?c.ty:'roche',d:String(c.d||'').slice(0,20),no:String(c.no||'').slice(0,600),la:+c.la,lo:+c.lo});np++}});if(np){savePerso();toast('Importé : rechargement…');setTimeout(()=>location.reload(),700);return}S.forEach(refreshPin);render();if(!$('#myv').hidden)drawMy();toast('Importé')};
+const desc=[nT?`${nT} voyage${nT>1?'s':''}${nT===1?' « '+o.t[0].name+' »':''}`:'',nD?`${nD} site${nD>1?'s':''} plongé${nD>1?'s':''}`:'',nO?`${nO} à faire`:'',nP?`${nP} site${nP>1?'s':''} perso${nP===1?' « '+o.ps[0].n+' »':''}`:''].filter(Boolean).join(', ');
 if(now){apply();return}
 const bx=$('#impb');bx.innerHTML=`<p><b>Importer une liste partagée ?</b><br>${esc(desc||'Liste vide')}</p><div><button type="button" id="impNo">Ignorer</button><button type="button" class="ok" id="impOk">Importer</button></div>`;bx.hidden=false;
 const clr=()=>{bx.hidden=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};$('#impOk').onclick=()=>{apply();clr()};$('#impNo').onclick=clr}
+// ---------- Sites perso et propositions
+function savePerso(){try{localStorage.setItem(PK,JSON.stringify(PERSO))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}}
+function sendText(title,text){if(navigator.share){navigator.share({title,text}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast('Texte copié : envoie-le à la personne qui gère l\'app'),()=>toast('Copie impossible'))}else toast('Partage impossible sur cet appareil')}
+const gmLink=(la,lo)=>`https://maps.google.com/?q=${(+la).toFixed(5)},${(+lo).toFixed(5)}`;
+function propText(c){return`Proposition de nouveau site pour la carte plongée\n\nNom : ${c.n}\nLieu : ${c.l||'?'}\nType : ${TYPES[c.ty]||'?'}\nProfondeur : ${c.d||'?'}\nPosition : ${(+c.la).toFixed(5)}, ${(+c.lo).toFixed(5)}\n${gmLink(c.la,c.lo)}\n\nInfos : ${c.no||'-'}`}
+let pickM=null;
+function showPane(){cur=null;if(route){map.removeLayer(route);route=null}$('#listv').hidden=true;$('#detv').hidden=true;$('#myv').hidden=false;$('#panel').classList.add('my');$('#panel').classList.remove('det');if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')}
+function persoForm(dr){showPane();const tyo=Object.entries(TYPES).filter(([k])=>k!=='base').map(([k,v])=>`<option value="${k}" ${dr.ty===k?'selected':''}>${esc(v)}</option>`).join('');
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pf="cancel">${IC.back}Mes listes</button><p class="grp" style="--c:#8e24aa"><i></i>Site perso</p></div>
+<h2>${dr.id?'Modifier mon site':'Ajouter un site'}</h2><p class="lieu">Enregistré sur cet appareil. Tu pourras le partager ou le proposer pour la carte commune.</p>
+<div class="pf"><label for="pfN">Nom du site *</label><input id="pfN" maxlength="60" value="${esc(dr.n||'')}" placeholder="ex. Carrière de …">
+<label for="pfL">Lieu (ville, pays)</label><input id="pfL" maxlength="80" value="${esc(dr.l||'')}" placeholder="ex. Namur (B)">
+<div class="row2"><div><label for="pfT">Type</label><select id="pfT">${tyo}</select></div><div><label for="pfD">Profondeur max (m)</label><input id="pfD" inputmode="numeric" maxlength="6" value="${esc((dr.d||'').replace(/[^\d]/g,''))}" placeholder="ex. 25"></div></div>
+<label>Position *</label><div class="row2"><input id="pfLa" inputmode="decimal" value="${dr.la!=null?esc(String(dr.la)):''}" placeholder="Latitude"><input id="pfLo" inputmode="decimal" value="${dr.lo!=null?esc(String(dr.lo)):''}" placeholder="Longitude"></div>
+<div class="act"><button type="button" data-pf="pick">📍 Choisir sur la carte</button><button type="button" data-pf="me">Ma position</button></div>
+<label for="pfI">Infos (accès, gonflage, sécurité, niveau…)</label><textarea id="pfI" maxlength="600">${esc(dr.no||'')}</textarea>
+<div class="act" style="margin-top:14px"><button type="button" class="pri" data-pf="save">Enregistrer dans mes sites</button><button type="button" data-pf="prop">Proposer pour la carte commune</button></div>
+<p class="hint">« Proposer » ouvre le partage de ton téléphone : envoie le message à la personne qui gère l'app. Elle vérifie avant d'ajouter le site pour tout le monde.</p></div>`;
+const rd=()=>{const d=$('#pfD').value.replace(/[^\d]/g,'');return{id:dr.id,n:$('#pfN').value.trim(),l:$('#pfL').value.trim(),ty:$('#pfT').value,d:d?d+' m':'',la:parseFloat($('#pfLa').value.replace(',','.')),lo:parseFloat($('#pfLo').value.replace(',','.')),no:$('#pfI').value.trim()}};
+const ok=c=>{if(!c.n){toast('Donne un nom au site');$('#pfN').focus();return false}if(!isFinite(c.la)||!isFinite(c.lo)||Math.abs(c.la)>90||Math.abs(c.lo)>180){toast('Choisis la position sur la carte');return false}return true};
+$('#myv').onclick=e=>{const b=e.target.closest('[data-pf]');if(!b)return;const a=b.dataset.pf;
+if(a==='cancel'){$('#myv').onclick=null;drawMy()}
+else if(a==='me')locate(k=>{if(k){$('#pfLa').value=ME[0].toFixed(5);$('#pfLo').value=ME[1].toFixed(5)}});
+else if(a==='pick'){const c=rd();if(!isDesk())setSheet('min');toast('Touche la carte à l\'endroit du site');map.once('click',ev=>{c.la=+ev.latlng.lat.toFixed(5);c.lo=+ev.latlng.lng.toFixed(5);if(pickM)map.removeLayer(pickM);pickM=L.marker([c.la,c.lo],{icon:L.divIcon({className:'pickpin',html:'<span></span>',iconSize:[22,22]}),interactive:false}).addTo(map);persoForm(c)})}
+else if(a==='prop'){const c=rd();if(ok(c))sendText('Nouveau site : '+c.n,propText(c))}
+else if(a==='save'){const c=rd();if(!ok(c))return;c.n=c.n.slice(0,60);if(c.id){const j=PERSO.findIndex(x=>x.id===c.id);if(j>=0)PERSO[j]=c;else PERSO.push(c)}else{c.id=Date.now().toString(36);PERSO.push(c)}savePerso();try{sessionStorage.setItem('openPerso',c.id)}catch(e){}toast('Site enregistré');setTimeout(()=>location.reload(),500)}};
+}
+function fixForm(s){showPane();const fl=s.f||{};const gaz=fl.on===1?(fl.g||[]).join(', ')||'oui':fl.on===0?'non':'?';
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-fx="cancel">${IC.back}Retour à la fiche</button><p class="grp" style="--c:#0b5f86"><i></i>Proposition</p></div>
+<h2>Corriger ou compléter</h2><p class="lieu">${esc(s.n)} · ${esc(s.l)}</p>
+<div class="pf"><p class="hint">Remplis seulement ce qui change ou ce que tu sais. Infos actuelles : profondeur ${esc(s.d||'?')}, gonflage sur place ${esc(gaz)}.</p>
+<label for="fxD">Profondeur (min-max)</label><input id="fxD" maxlength="30" placeholder="ex. 5-32 m">
+<label for="fxG">Gonflage (sur place, gaz, horaires, prix)</label><input id="fxG" maxlength="120" placeholder="ex. air et nitrox sur place, le week-end">
+<label for="fxA">Accès, centre ou club à contacter, tarif</label><input id="fxA" maxlength="160">
+<label for="fxS">Sécurité (O2, défibrillateur, réseau, caisson)</label><input id="fxS" maxlength="160">
+<label for="fxP">Position corrigée (lat, lon ou lien Google Maps)</label><input id="fxP" maxlength="160">
+<label for="fxO">Autre info ou erreur à corriger</label><textarea id="fxO" maxlength="600"></textarea>
+<div class="act" style="margin-top:14px"><button type="button" class="pri" data-fx="send">Envoyer la proposition</button></div>
+<p class="hint">Ça ouvre le partage de ton téléphone : envoie le message à la personne qui gère l'app. Elle vérifie avant de modifier la carte.</p></div>`;
+$('#myv').onclick=e=>{const b=e.target.closest('[data-fx]');if(!b)return;if(b.dataset.fx==='cancel'){$('#myv').onclick=null;closeMy();open(s.i,false);return}
+const v=id=>$('#'+id).value.trim(),rows=[['Profondeur',v('fxD')],['Gonflage',v('fxG')],['Accès / centre',v('fxA')],['Sécurité',v('fxS')],['Position',v('fxP')],['Autre',v('fxO')]].filter(r=>r[1]);
+if(!rows.length){toast('Remplis au moins un champ');return}
+sendText('Correction : '+s.n,`Proposition de correction pour la carte plongée\n\nSite : ${s.n} (${s.l})\n${gmLink(s.la,s.lo)}\n\n${rows.map(([k,x])=>k+' : '+x).join('\n')}`)}}
+$('#detv').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||cur==null)return;const s=S[cur],a=b.dataset.pa;
+if(a==='fix'){fixForm(s);return}
+const c=PERSO.find(x=>x.id===s.perso);if(!c)return;
+if(a==='edit')persoForm({...c});
+else if(a==='share')shareCode(b64e({v:1,ps:[c]}),'Site de plongée : '+c.n);
+else if(a==='prop')sendText('Nouveau site : '+c.n,propText(c));
+else if(a==='del'){if(b.dataset.c){const j=PERSO.indexOf(c);PERSO.splice(j,1);savePerso();toast('Site supprimé');setTimeout(()=>location.reload(),500)}else{b.dataset.c=1;b.textContent='Confirmer la suppression'}}});
+{let id=null;try{id=sessionStorage.getItem('openPerso');sessionStorage.removeItem('openPerso')}catch(e){}if(id){const s=S.find(x=>x.perso===id);if(s)setTimeout(()=>{open(s.i,false);if(!isDesk())setSheet('mid');focusOn(s)},700)}}
 {const m=location.hash.match(/imp=([\w-]+)/);if(m)setTimeout(()=>tryImport(m[1],false),600)}
 function close(){cur=null;markers.forEach(m=>{const el=m.getElement();if(el)el.classList.remove('on');m.setZIndexOffset(0)});if(route){map.removeLayer(route);route=null}$('#detv').hidden=true;$('#listv').hidden=false;$('#panel').classList.remove('det')}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!=null)close()});
@@ -1236,7 +1304,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (filtre Sans autorisation)';
+const VER='16/12/2026 (sites perso et propositions)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
