@@ -62,6 +62,18 @@ button,input,a{font:inherit;color:inherit}
 #views{position:fixed;top:12px;right:12px;z-index:500;display:flex;gap:6px}
 #vLeg{width:40px;padding:0!important;font-weight:800!important;font-size:17px!important}
 #views button{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0 14px;height:40px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#views #vSat[aria-pressed=true]{background:#0b5f86;color:#fff;border-color:#0b5f86}
+@media (max-width:430px){#views{gap:5px}#views button{padding:0 11px}#views #vSat,#views #vMe,#views #vLeg{padding:0;width:40px}}
+.leaflet-tileP-pane{filter:saturate(1.55) contrast(1.04)}
+@media (prefers-color-scheme:dark){.leaflet-tileP-pane{filter:invert(.9) hue-rotate(180deg) saturate(1.4) brightness(.95)}}
+.sat .leaflet-tileP-pane{filter:saturate(1.12) contrast(1.06)}
+.leaflet-landP-pane svg{filter:drop-shadow(0 0 5px light-dark(rgba(11,95,134,.28),rgba(0,0,0,.55)))}
+#map{background:radial-gradient(120% 90% at 50% 35%,light-dark(#cdeaf3,#10232c) 0%,var(--sea) 60%,light-dark(#a9d6e4,#09161d) 100%)}
+#map::after{content:'';position:absolute;inset:0;z-index:450;pointer-events:none;box-shadow:inset 0 0 90px light-dark(rgba(11,60,90,.18),rgba(0,0,0,.45))}
+.sat .pin span{box-shadow:0 0 0 2px rgba(0,0,0,.25),0 2px 8px rgba(0,0,0,.6)}
+.sat .city{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}.sat .city i{background:#fff}
+.sat .seal{color:#cfefff}
+.leaflet-tile-pane,.leaflet-pane.leaflet-tileP-pane{pointer-events:none}
 #views button:hover{border-color:var(--acc)}
 #vMe{width:40px;padding:0!important;display:grid;place-items:center}
 #brand{position:fixed;top:12px;left:12px;z-index:500;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 4px;border-radius:22px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.15);text-decoration:none;color:var(--ink);font-weight:800;font-size:15px}
@@ -74,7 +86,7 @@ button,input,a{font:inherit;color:inherit}
 </style>
 <div id="map" role="application" aria-label="Carte des sites de plongée"></div>
 <a id="brand" href="#" aria-label="Sites plongée"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2VhIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWZiNWM5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMwYjVmODYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODJhNDUiLz48L2xpbmVhckdyYWRpZW50Pgo8Y2xpcFBhdGggaWQ9InBpbiI+PHBhdGggZD0iTTI1NiA5MmMtNzAgMC0xMjIgNTItMTIyIDEyMCAwIDg2IDEwNCAxOTAgMTIyIDIwOCAxOC0xOCAxMjItMTIyIDEyMi0yMDggMC02OC01Mi0xMjAtMTIyLTEyMHoiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI3NlYSkiLz4KPHBhdGggZD0iTTAgMTUwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMjIiIHN0cm9rZS13aWR0aD0iMTQiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTAgMzkwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI3BpbikiPjxyZWN0IHg9IjEwMCIgeT0iODAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMzYwIiBmaWxsPSIjZTExZDJlIi8+PHBhdGggZD0iTTkwIDEyMCBMMTUwIDgwIEw0NDAgMzgwIEwzODAgNDQwIFoiIGZpbGw9IiNmZmZmZmYiLz48L2c+CjxwYXRoIGQ9Ik0yNTYgOTJjLTcwIDAtMTIyIDUyLTEyMiAxMjAgMCA4NiAxMDQgMTkwIDEyMiAyMDggMTgtMTggMTIyLTEyMiAxMjItMjA4IDAtNjgtNTItMTIwLTEyMi0xMjB6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTI4IiByPSIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEwIi8+PGNpcmNsZSBjeD0iNDIwIiBjeT0iNzgiIHI9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIvPjxjaXJjbGUgY3g9IjM2NCIgY3k9Ijc0IiByPSI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIvPgo8L3N2Zz4K" alt=""><span>Sites plongée</span></a>
-<div id="views"><button id="vBe" type="button">Belgique</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+<div id="views"><button id="vBe" type="button">Belgique</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vSat" type="button" aria-label="Vue satellite" aria-pressed="false" title="Vue satellite"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
 <div id="toast" role="status"></div>
 <div id="impb" hidden></div>
 <div id="legend" hidden></div>
@@ -1073,11 +1085,22 @@ const oriLbl=()=>useMe()?'depuis ta position':useAd()?'depuis '+AD.n:'depuis le 
 function trip(s){const o=oriPt();if(o){const km=Math.max(5,Math.round(hav(o[0],o[1],s.la,s.lo)*1.3/5)*5);const m=estMin(km);return{km,min:m,tl:fmt(m),est:true}}return{km:s.km,min:s.min,tl:s.tl,est:s.est}}
 const origin=()=>{const o=oriPt();return o?[o[0],o[1]]:[HOME.la,HOME.lo]};
 const isDesk=()=>innerWidth>=900;
-const map=L.map('map',{zoomControl:false,minZoom:3,maxZoom:14,zoomSnap:0,zoomDelta:.75,wheelPxPerZoomLevel:90,bounceAtZoomLimits:false,maxBounds:[[8,-50],[76,62]],maxBoundsViscosity:.7,tapTolerance:20});
+const map=L.map('map',{zoomControl:false,minZoom:3,maxZoom:17,zoomSnap:0,zoomDelta:.75,wheelPxPerZoomLevel:90,bounceAtZoomLimits:false,maxBounds:[[8,-50],[76,62]],maxBoundsViscosity:.7,tapTolerance:20});
 if(innerWidth>=900)L.control.zoom({position:'topright'}).addTo(map);
 map.attributionControl.setPrefix(false).addAttribution('Frontières © Natural Earth');
 map.setView([50.4,4.6],8);
-fetch('eu.json').then(r=>r.json()).then(d=>{L.geoJSON({type:'FeatureCollection',features:d.map(p=>({type:'Feature',geometry:{type:'MultiPolygon',coordinates:p}}))},{interactive:false,style:{className:'land',weight:.8,fillOpacity:1}}).addTo(map).bringToBack()}).catch(()=>{});
+map.createPane('landP').style.zIndex=200;map.createPane('tileP').style.zIndex=250;
+// Fond détaillé (eaux en bleu : lacs, carrières, rivières) à partir du zoom régional, ou vue satellite.
+const DK=matchMedia('(prefers-color-scheme: dark)');
+let FOND=(()=>{try{return localStorage.getItem('fond')||'plan'}catch(e){return 'plan'}})(),fondL=null;
+function setFond(f){FOND=f;try{localStorage.setItem('fond',f)}catch(e){}if(fondL)map.removeLayer(fondL);
+fondL=f==='sat'?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'tileP',maxZoom:19,maxNativeZoom:18,attribution:'Imagerie © Esri, Maxar, Earthstar Geographics'})
+:L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png',{pane:'tileP',subdomains:'abcd',minZoom:6,maxZoom:19,attribution:'© OpenStreetMap · © CARTO'});
+fondL.addTo(map);document.body.classList.toggle('sat',f==='sat');const b=document.getElementById('vSat');if(b)b.setAttribute('aria-pressed',f==='sat')}
+setFond(FOND);
+try{DK.addEventListener('change',()=>{if(FOND==='plan')setFond('plan')})}catch(e){}
+document.getElementById('vSat').addEventListener('click',()=>{setFond(FOND==='sat'?'plan':'sat');if(FOND==='sat'&&map.getZoom()<11&&cur!=null){const s=S[cur];map.flyTo([s.la,s.lo],14,{duration:.6})}});
+fetch('eu.json').then(r=>r.json()).then(d=>{L.geoJSON({type:'FeatureCollection',features:d.map(p=>({type:'Feature',geometry:{type:'MultiPolygon',coordinates:p}}))},{interactive:false,pane:'landP',style:{className:'land',weight:.8,fillOpacity:1}}).addTo(map).bringToBack()}).catch(()=>{});
 const SEAS=[['Mer du Nord',56.2,2.4,1],['Manche',50.0,-2.6],['Océan Atlantique',42.5,-18,1],['Golfe de Gascogne',45.2,-4.8],['Mer Méditerranée',35.6,4.5,1],['Mer Tyrrhénienne',39.8,12.0],['Mer Adriatique',43.0,15.1],['Mer Ionienne',37.6,18.8],['Mer Égée',38.4,25.0],['Mer Baltique',57.8,19.8,1]];
 L.layerGroup(SEAS.map(([n,a,b,big])=>L.marker([a,b],{interactive:false,keyboard:false,icon:L.divIcon({className:'seal'+(big?' big':''),html:esc(n),iconSize:null,iconAnchor:[40,8]})}))).addTo(map);
 const cityL=L.layerGroup(CITIES.map(([n,a,b,big])=>L.marker([a,b],{interactive:false,keyboard:false,icon:L.divIcon({className:'city'+(big?' big':''),html:`<i></i>${esc(n)}`,iconSize:null,iconAnchor:[3,8]})}))).addTo(map);
@@ -1380,7 +1403,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (départ depuis une adresse)';
+const VER='16/12/2026 (eaux en bleu et vue satellite)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
