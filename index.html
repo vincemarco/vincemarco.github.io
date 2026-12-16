@@ -1157,6 +1157,17 @@ const S=[
 {n:'Égine',l:'Égine (GR)',g:'gr',la:37.7500,lo:23.4300,s:[],no:"Plongées proches d'Athènes, golfe Saronique. Position approximative.",q:'Aegina'},
 {n:'Samos',l:'Samos (GR)',g:'gr',la:37.7000,lo:26.9500,s:[],no:"Bonne visibilité, beaucoup de poulpes. Position approximative.",q:'Pythagoreio'},
 {n:'Parc sous-marin de Gökçeada',l:'Kaleköy, Gökçeada (TR)',g:'em',la:40.2300,lo:25.9000,s:[],no:"Premier parc national sous-marin de Turquie, au nord de l'Égée. Position approximative.",q:'Kaleköy, Gökçeada'},
+{n:'Zoetersbout',l:'Oosterland, Schouwen-Duiveland (NL)',g:'sc',la:51.6450,lo:4.0600,s:[],no:"Site très accessible de l'Oosterschelde, presque sans courant. Talus couvert de vie : homards, crabes, anguilles ; gobies, dragonnets et jeunes seiches en fin d'été, gros bars près de la jetée. Entrée difficile à marée basse. Chenal de navigation : pas de remontée libre, plonger plutôt vers le sud-ouest. Position approximative.",q:'Zoetersbout, Oosterland'},
+{n:'De Broezel',l:'Oosterland, Schouwen-Duiveland (NL)',g:'sc',la:51.6430,lo:4.0450,s:[],no:"Site peu connu de l'Oosterschelde, bonne visibilité, beaucoup à voir. Plongeable hors étale, parking proche : alternative à Zoetersbout. Position approximative.",q:'Oosterland'},
+{n:'Goudzwaard',l:'Schouwen-Duiveland (NL)',g:'sc',la:51.6350,lo:4.0500,s:[],no:"Site peu connu près de Zoetersbout, au bout d'un bras mort de l'Oosterschelde. Position approximative.",q:'Oosterland'},
+{n:'Kattendijke',l:'Kattendijke, Zuid-Beveland (NL)',g:'sc',la:51.5285,lo:3.9700,d:'jusqu\'à 40 m',s:[],no:"Un des plus beaux sites du sud de l'Oosterschelde : galathées, crabes, étoiles de mer, anémones plumeuses. Entrée par l'escalier du parking ; 7 min de nage à marée basse. Vers l'est à marée haute, vers l'ouest à marée basse. Courants parfois forts, réservé aux plongeurs expérimentés. Position approximative.",q:'Kattendijke'},
+{n:'Sas van Goes',l:'Goes, Zuid-Beveland (NL)',g:'sc',la:51.5400,lo:3.9298,s:[],no:"Grande variété d'espèces. Plongée uniquement à marée basse : à marée haute le courant entraîne vers le large.",q:'Goese Sas, Goes'},
+{n:'Katshoek',l:'Wolphaartsdijk, Zuid-Beveland (NL)',g:'sc',la:51.5560,lo:3.9050,s:[],no:"Site varié de l'Oosterschelde, qui rappelle un récif. Plongée exigeante. Position approximative.",q:'Wolphaartsdijk'},
+{n:'Lokkersnol',l:'Schouwen-Duiveland (NL)',g:'sc',la:51.6250,lo:3.8600,s:[],no:"Site étonnamment riche et varié, mais long trajet à pied jusqu'à l'eau ; possible en bateau. Position approximative.",q:'Zierikzee'},
+{n:'Anna Jacobapolder',l:'Sint Philipsland (NL)',g:'sc',la:51.6200,lo:4.1300,s:[],no:"Paradis des nudibranches : des dizaines d'espèces en une seule plongée du bord. Position approximative.",q:'Anna Jacobapolder'},
+{n:'Galderse Meren',l:'Breda (NL)',g:'dc',la:51.5500,lo:4.7600,s:[],no:"Lac idéal pour apprendre ou travailler ses exercices (parking P2, entrée directe). Petite épave retournée. Position approximative.",q:'Galderse Meren, Breda'},
+{n:'Battenbroek',l:'Walem, Malines (B)',g:'dc',la:51.0700,lo:4.4700,d:'20 m',s:[],no:"Ancienne sablière (grand étang), visibilité correcte mais peu de vie et d'objets : tubes, perches, crabes chinois. Réserve d'oiseaux en été.",q:'Battenbroekstraat 1, Walem',al:"Plongée seulement du 1er novembre au 28 février, après inscription auprès du club de ski nautique de Malines."},
+{n:'Edersee (« Atlantis » de Hesse)',l:'Waldeck, Hesse (D)',g:'dc',la:51.1800,lo:9.0500,d:'~40 m',s:[],no:"Lac de barrage de 1914 (27 km) : ruines du village de Berich, pont, mur de couvent, barques. Plongée uniquement dans les zones balisées de bouées jaunes. Eau plutôt sombre, pour plongeurs confirmés ; meilleure visibilité au printemps, niveau souvent bas en été. Tauchbasis Edersee sur place. Position approximative.",q:'Waldeck, Edersee'},
 {n:'Plansee',l:'Tyrol (A)',g:'ty',la:47.475,lo:10.805,d:'78 m',no:"Voyage « lacs alpins ».",q:'Plansee, Reutte'},
 {n:'Blindsee',l:'Tyrol (A)',g:'ty',la:47.384,lo:10.873,d:'25 m',q:'Blindsee, Biberwier'},
 {n:'Fernsteinsee',l:'Tyrol (A)',g:'ty',la:47.363,lo:10.818,d:'17 m',q:'Fernsteinsee, Nassereith'},
@@ -1721,7 +1732,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (toutes les îles)';
+const VER='16/12/2026 (centres : Benelux et Allemagne)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
