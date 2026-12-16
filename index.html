@@ -1232,6 +1232,20 @@ const S=[
 {n:'Ossiacher See',l:'Carinthie (A)',g:'dc',la:46.6700,lo:13.9800,s:[],no:"Lac de Carinthie pour débutants comme confirmés. Position approximative.",q:'Ossiach'},
 {n:'Klopeiner See',l:'Carinthie (A)',g:'dc',la:46.6050,lo:14.5800,s:[],no:"Rive en pente douce, bonne visibilité, nombreux brochets et silures, objets immergés. Position approximative.",q:'St. Kanzian am Klopeiner See'},
 {n:'Silbersee (Villach)',l:'Villach, Carinthie (A)',g:'dc',la:46.6000,lo:13.8500,s:[],no:"Plan d'eau d'exercice, visibilité faible. Position approximative.",q:'Silbersee, Villach'},
+{n:'MS Seattle',l:'Korsvikfjord, Kristiansand (N)',g:'sc',la:58.1400,lo:8.0700,s:[],no:"Épave d'un cargo de 140 m de la Seconde Guerre mondiale, la plus intéressante de la côte de Kristiansand. One Ocean Dive Resort tout près. Position approximative.",q:'Kristiansand'},
+{n:'Côte de Kristiansand à Søgne',l:'Søgne (N)',g:'sc',la:58.0800,lo:7.9000,s:[],no:"Nombreuses épaves de la Seconde Guerre mondiale (navires et avions), grands tombants, forêts de laminaires, fonds de sable avec coquilles Saint-Jacques. Accès facile par le ferry de Hirtshals. Position approximative.",q:'Søgne'},
+{n:'Épaves d\'Egersund',l:'Egersund (N)',g:'sc',la:58.4500,lo:6.0000,s:[],no:"Seul port naturel entre Stavanger et Hitra : beaucoup de trafic maritime au fil des siècles, donc beaucoup d'épaves. Position approximative.",q:'Egersund'},
+{n:'Route de l\'Atlantique (Atlanterhavsvegen)',l:'Averøy (N)',g:'sc',la:63.0200,lo:7.3500,s:[],no:"Sorties quotidiennes depuis la route de l'Atlantique, eau très claire. Position approximative.",q:'Atlanterhavsvegen'},
+{n:'Gamle Ålbo',l:'Fænø, Lillebælt (DK)',g:'sc',la:55.4800,lo:9.6700,s:[],no:"Ancien port de pêche devenu site de plongée fréquenté toute l'année. Fonds variés : moulières, graviers, pierres couvertes d'éponges et de laminaires. Au large, le Marens Hul descend à environ 82 m. Camping avec gonflage. Position approximative.",q:'Gl. Ålbo, Fredericia'},
+{n:'Nouveau pont du Lillebælt',l:'Middelfart (DK)',g:'sc',la:55.5192,lo:9.7447,d:'0-25 m',s:[],no:"Piles du pont couvertes de vie : grandes anémones plumeuses, ascidies. Courant parfois fort.",q:'Middelfart'},
+{n:'Lyngsodde',l:'Fredericia, Lillebælt (DK)',g:'sc',la:55.5251,lo:9.7411,s:[],no:"Plongée du bord réputée pour les nudibranches.",q:'Lyngsodde, Fredericia'},
+{n:'Sentier sous-marin de Middelfart',l:'Middelfart (DK)',g:'sc',la:55.5050,lo:9.7300,s:[],no:"Récif juste devant le club Marsvinet : entrée par la cale, puis le cercle de pierres. Douches et toilettes au vieux port, gonflage au club aux heures d'ouverture. Position approximative.",q:'Middelfart Gamle Havn'},
+{n:'Kronprins Gustav Adolf',l:'Helsinki (FIN)',g:'sc',la:60.1300,lo:25.0300,s:[],no:"Épave d'un vaisseau de ligne suédois coulé en 1788, dans un parc de plongée près d'Helsinki. Position approximative.",q:'Helsinki'},
+{n:'Parc de plongée de Porkkala',l:'Kirkkonummi (FIN)',g:'sc',la:59.9800,lo:24.4200,s:[],no:"Parc de plongée du golfe de Finlande, épaves bien conservées par l'eau peu salée. Position approximative.",q:'Porkkala'},
+{n:'Parc de plongée de Rauma',l:'Rauma (FIN)',g:'sc',la:61.1300,lo:21.4500,s:[],no:"Parc de plongée de la côte ouest finlandaise. Position approximative.",q:'Rauma'},
+{n:'Canons de Meijerfelt',l:'Hanko (FIN)',g:'sc',la:59.8200,lo:22.9200,d:'12 m',s:[],no:"Canons d'une épave historique près de Hanko, souvent cité comme le meilleur coin de plongée de Finlande. Position approximative.",q:'Hanko'},
+{n:'Pirita',l:'Tallinn (EST)',g:'sc',la:59.4700,lo:24.8300,s:[],no:"Plongées du club Barrakuuda aux portes de Tallinn. Eau de 14-16 °C en été en surface, vers 6 °C sur les épaves profondes. Position approximative.",q:'Pirita, Tallinn'},
+{n:'Phoques de Saaremaa',l:'Saaremaa (EST)',g:'sc',la:58.2500,lo:22.0000,s:[],no:"Plongée avec les phoques autour de Saaremaa. Position approximative.",q:'Kuressaare'},
 {n:'Plansee',l:'Tyrol (A)',g:'ty',la:47.475,lo:10.805,d:'78 m',no:"Voyage « lacs alpins ».",q:'Plansee, Reutte'},
 {n:'Blindsee',l:'Tyrol (A)',g:'ty',la:47.384,lo:10.873,d:'25 m',q:'Blindsee, Biberwier'},
 {n:'Fernsteinsee',l:'Tyrol (A)',g:'ty',la:47.363,lo:10.818,d:'17 m',q:'Fernsteinsee, Nassereith'},
@@ -1796,7 +1810,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (centres : Nord et Alpes)';
+const VER='16/12/2026 (centres : Nord et Baltes)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
