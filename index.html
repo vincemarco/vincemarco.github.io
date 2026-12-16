@@ -1341,6 +1341,13 @@ PERSO.forEach(c=>{if(!c||!c.n||!isFinite(+c.la)||!isFinite(+c.lo))return;let n=c
 const DFS={n:'Dive Factory (Braine-l\'Alleud)',q:'Dive Factory, Braine-l\'Alleud',g:['Air','Nitrox','O2','Trimix','Hélium'],la:50.683,lo:4.372};
 const SEA=new Set(['sc','it','no','gl','fr','es','mt','hr','gr','em','bc','at','pt']);
 const FILL={
+'Grundlsee':{on:1,g:['Air','Nitrox','Trimix'],auto:1,txt:"Station 24 h/24 à la Scuba Academy de Gößl : air, nitrox, trimix. DiveCard obligatoire (valable sur tous les lacs du Salzkammergut)."},
+'Vinkeveense Plassen':{on:1,g:['Air'],auto:1,txt:"Automate à pièces 24 h/24 au Baambrugse Zuwe, Vinkeveen, raccords INT et DIN (Duikersgids, à vérifier)."},
+'Schiefergrube Christine':{on:0,txt:"Gonflage à la Tauchschule Sorpesee, qui gère aussi Nuttlar (avis de plongeur)."},
+'Kalkbergwerk Miltitz':{on:0,txt:"Pas de gonflage sur place : bouteilles regonflées la nuit à Dresde (taucher.net)."},
+'Sundhäuser See':{on:1,g:['Air','Nitrox'],txt:"Base Nord rénovée : air et nitrox (avis de plongeurs, sans date). L'ancienne station Bielen est fermée."},
+'Monte Mare Rheinbach':{on:1,g:['Air'],txt:"Le week-end, l'entrée inclut bouteille et air (avis de plongeur, à vérifier) ; plongée sur réservation, certificat médical demandé."},
+'Dive4Life (Siegburg)':{on:1,g:['Air','Nitrox'],txt:"Station de gonflage du centre, air et nitrox (fiche SSI)."},
 'Épaves du lac Vättern':{on:1,g:['Air'],txt:"Air au club DK Octopus de Motala."},
 'Achensee':{on:1,g:['Air','Nitrox'],txt:"Hotel Post am See à Pertisau (air et nitrox) ; air aussi au camping Schwarzenau."},
 'Capernwray':{on:1,g:['Air','Nitrox'],txt:"Station de gonflage du centre (air et nitrox ; autres mélanges sur rendez-vous)."},
@@ -1933,7 +1940,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (lacs et carrières)';
+const VER='16/12/2026 (gonflage)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
