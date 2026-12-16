@@ -65,6 +65,13 @@ button,input,a{font:inherit;color:inherit}
 #views button{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0 14px;height:40px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #detv .bathy p{margin:0;font-size:14px}#detv button.qb[aria-pressed=true]{background:#0b5f86;color:#fff;border-color:#0b5f86}#detv button.qb[aria-pressed=true] svg{color:#fff}
 #detv .ftgo{text-align:left;border:1px dashed var(--line);background:var(--soft);border-radius:12px;padding:8px 12px;cursor:pointer;color:inherit;font:inherit}#detv .ftgo span{color:light-dark(#0b5f86,#7fd0ec);font-weight:700}
+#detv .pics{margin:-6px 0 14px}
+#detv .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#detv .pgrid a{display:block;text-decoration:none;color:var(--mute);min-width:0}
+#detv .pgrid img,#detv .psk{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--soft)}
+#detv .psk{animation:pskp 1.2s ease-in-out infinite alternate}@keyframes pskp{from{opacity:.55}to{opacity:1}}
+#detv .pgrid small{display:block;font-size:10.5px;line-height:1.3;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#detv .pcap{font-size:12px;color:var(--mute);margin:6px 0 0}
 #views #vSat.on{background:#0b5f86;color:#fff;border-color:#0b5f86}
 #fondM{position:fixed;top:60px;right:12px;z-index:700;width:min(300px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px 10px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
 #fondM p{margin:4px 0 6px;font-size:13px;font-weight:700;color:var(--mute)}
@@ -1244,6 +1251,7 @@ ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]|
 <div class="myb" id="myb"></div><div id="tpick"></div>
 <div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div>${t?`<div id="ftT"><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${esc(oriLbl())}</span></div><div id="ftK"><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div>`:`<button type="button" id="ftT" class="ftgo" style="grid-column:span 2"><b>Trajet</b><span>Choisis ton point de départ ›</span></button>`}</div>
 <div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a>${s.bathy?`<button class="qb" type="button" id="bathyB" aria-pressed="${!!bathyL}" style="grid-column:1/-1;cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6c3-2 6 2 9 0s6-2 9 0"/><path d="M4 11c2 3 5 6 8 6s6-3 8-6"/><path d="M8 13.5c1.5 1 2.6 1.4 4 1.4"/></svg>${bathyL?'Masquer la bathymétrie':'Voir la bathymétrie (fond du lac)'}</button>`:''}</div>
+<div class="pics" id="pics" aria-live="polite"></div>
 ${s.bathy&&bathyL?`<section class="card bathy"><p><b>Bathymétrie officielle (SPW)</b> : couleurs = <b>altitude du fond</b> en mètres, pas la profondeur. Profondeur ≈ niveau du lac le jour de la plongée − altitude du fond. Levé daté, à titre indicatif : le fond évolue.</p><img src="${BATHY_LEG}" alt="Légende de la bathymétrie" loading="lazy" style="max-width:100%;margin-top:6px" onerror="this.remove()"></section>`:''}
 ${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
 <div class="lvl" aria-label="Niveau requis">${level(s).map(([c,t,d])=>`<div class="${c}"><i>${c==='min'?'✓':c==='unk'?'?':'!'}</i><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></div>`).join('')}</div><p class="fine" style="margin:-4px 0 12px">Repères indicatifs (ADIP/CMAS, PADI). Le club ou le centre fixe les conditions d'accès.</p>${s.ubs?`<p class="warn ubs">${esc(UBSTXT)}</p>`:''}
@@ -1257,7 +1265,7 @@ ${secHtml(s)}
 <p class="fine">Temps de route : calcul OpenStreetMap (OSRM) quand la connexion le permet, sinon estimation. Le départ et la destination sont alors envoyés à ce service. Le GPS part de ta position et donne le temps réel. Position sur la carte parfois approximative : vérifie la destination avant de partir.</p>
 <div class="cta"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Waze</a></div>`;
 $('#listv').hidden=true;$('#myv').hidden=true;$('#panel').classList.remove('my');$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det');
-$('#back').addEventListener('click',close);myRow(s);osrm(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const ua=$('#useAd');if(ua)ua.addEventListener('click',()=>oriForm(s.i));const sh=$('#setHm');if(sh)sh.addEventListener('click',()=>oriForm(s.i,'home'));const fg=$('#ftT.ftgo');if(fg)fg.addEventListener('click',()=>oriForm(s.i));const bb=$('#bathyB');if(bb)bb.addEventListener('click',()=>{const on=!bathyL;setBathy(on);open(s.i,false);if(on){if(!isDesk())setSheet('min');setTimeout(()=>map.flyTo([s.la,s.lo],Math.max(map.getZoom(),13),{duration:.7}),60);toast('Bathymétrie affichée : zoome sur le lac')}});const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
+$('#back').addEventListener('click',close);myRow(s);osrm(s);pics(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const ua=$('#useAd');if(ua)ua.addEventListener('click',()=>oriForm(s.i));const sh=$('#setHm');if(sh)sh.addEventListener('click',()=>oriForm(s.i,'home'));const fg=$('#ftT.ftgo');if(fg)fg.addEventListener('click',()=>oriForm(s.i));const bb=$('#bathyB');if(bb)bb.addEventListener('click',()=>{const on=!bathyL;setBathy(on);open(s.i,false);if(on){if(!isDesk())setSheet('min');setTimeout(()=>map.flyTo([s.la,s.lo],Math.max(map.getZoom(),13),{duration:.7}),60);toast('Bathymétrie affichée : zoome sur le lac')}});const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
 if(!isDesk()&&$('#panel').dataset.s==='min')setSheet('mid');
 requestAnimationFrame(()=>focusOn(s));
 }
@@ -1284,6 +1292,33 @@ saveMy();refreshPin(s);myRow(s);render()}}
 function pickTrip(s){const p=$('#tpick');p.innerHTML=`<div class="tpick"><p>Ajouter à un voyage</p>${MY.trips.length?`<div class="chs">${MY.trips.map((t,j)=>`<button type="button" data-j="${j}" aria-pressed="${s.n in t.items}">${esc(t.name)}</button>`).join('')}</div>`:''}<div class="newt"><input id="tnew" placeholder="Nouveau voyage (ex. Saint-Malo juillet)" maxlength="40"><button type="button" id="tadd">Créer</button></div></div>`;
 p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tadd'){const n=$('#tnew').value.trim();if(!n){$('#tnew').focus();return}MY.trips.push({id:Date.now().toString(36),name:n,items:{[s.n]:false}})}else if(b.dataset.j!=null){const t=MY.trips[+b.dataset.j];s.n in t.items?delete t.items[s.n]:t.items[s.n]=false}else return;saveMy();refreshPin(s);myRow(s);pickTrip(s);render()};
 $('#tnew').addEventListener('keydown',e=>{if(e.key==='Enter')$('#tadd').click()})}
+// Photos libres de droits (Wikimedia Commons) prises sur place ou tout près, avec auteur et licence.
+const PIC={};
+const PSTOP=new Set('carriere carrieres lac lacs site sites plongee epave epaves grotte grottes source mine mines de du des la le les l d et sur sous en au aux the of and a lake quarry wreck centre center diving dive base zone reserve parc ile iles cap pointe baie port fosse domaine provincial ancienne ancien barrage'.split(' '));
+const pnorm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const PKEY=/lac|lake|carri[eè]re|quarry|plong|diving|dive|scuba|[ée]pave|wreck|\bsee\b|meer|plas|groeve|steinbruch|baggersee|underwater|sous.?marin|subaqu|barrage|reservoir|stuw|[ée]tang|vijver|pond|gravi[eè]re|grotte|cave|source|r[ée]surgence|tauch/i;
+const PNEG=/[ée]glise|church|kirche|kerk|chapel|kapel|ch[aâ]teau|castle|schloss|kasteel|maison|house|huis|mairie|town hall|gare|station|\brue\b|street|stra[sß]e|monument|cimeti[eè]re|cemetery|calvaire|ferme|farm|[ée]cole|school|blason|coat of arms|wappen|\bmap\b|\bcarte\b|plan |locator|panneau|sign/i;
+const stripH=x=>(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+async function commons(params){const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams(Object.assign({action:'query',format:'json',origin:'*',prop:'imageinfo|coordinates',iiprop:'url|extmetadata|mime',iiurlwidth:'480',iiextmetadatafilter:'Artist|LicenseShortName'},params));
+const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),9000);
+try{const r=await fetch(u,ctl?{signal:ctl.signal}:{});const j=await r.json();return Object.values((j.query&&j.query.pages)||{})}finally{clearTimeout(tm)}}
+function findPics(s){if(PIC[s.i])return PIC[s.i];
+const toks=[...new Set(pnorm(s.n).replace(/\(.*?\)/g,' ').split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!PSTOP.has(w)))];
+const rad=s.sea?3000:1200;
+const jobs=[commons({generator:'geosearch',ggscoord:s.la+'|'+s.lo,ggsradius:String(rad),ggsnamespace:'6',ggslimit:'40'})];
+if(toks.length){const t=toks.sort((a,b)=>b.length-a.length)[0];jobs.push(commons({generator:'search',gsrsearch:'filetype:bitmap intitle:"'+t+'"',gsrnamespace:'6',gsrlimit:'20'}))}
+PIC[s.i]=Promise.allSettled(jobs).then(rs=>{const seen=new Set(),out=[];
+rs.forEach(r=>{if(r.status!=='fulfilled')return;r.value.forEach(p=>{const ii=p.imageinfo&&p.imageinfo[0];if(!ii||!ii.thumburl||!/jpe?g|png|webp/.test(ii.mime||'')||seen.has(p.title))return;
+const c=p.coordinates&&p.coordinates[0];const d=c?hav(s.la,s.lo,c.lat,c.lon):null;if(d==null||d>8)return;
+const t=pnorm(p.title);let sc=0;if(toks.some(w=>t.includes(w)))sc+=3;if(PKEY.test(p.title))sc+=2;if(PNEG.test(p.title))sc-=4;if(sc<1)return;
+seen.add(p.title);const m=ii.extmetadata||{};out.push({src:ii.thumburl,href:ii.descriptionurl,by:stripH(m.Artist&&m.Artist.value).slice(0,40),lic:stripH(m.LicenseShortName&&m.LicenseShortName.value),sc,d})})});
+return out.sort((a,b)=>b.sc-a.sc||a.d-b.d).slice(0,3)}).catch(()=>[]);return PIC[s.i]}
+function pics(s){const box=$('#pics');if(!box)return;const place=s.l.replace(/\s*\([A-Z]+\)\s*$/,'');
+const gl=`<a class="lnk" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(s.n+' '+place)}" target="_blank" rel="noopener">Plus de photos (Google Images)</a>`;
+if(!navigator.onLine){box.innerHTML=gl;return}
+box.innerHTML='<div class="pgrid">'+'<span class="psk"></span>'.repeat(3)+'</div>';
+findPics(s).then(a=>{if(cur!==s.i)return;const b=$('#pics');if(!b)return;
+b.innerHTML=a.length?`<div class="pgrid">${a.map(p=>`<a href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="Photo près de ${esc(s.n)}" loading="lazy" onerror="this.parentNode.remove()"><small>${esc(p.by||'Auteur inconnu')}${p.lic?' · '+esc(p.lic):''}</small></a>`).join('')}</div><p class="pcap">Photos Wikimedia Commons prises sur place ou à proximité : elles ne montrent pas forcément le site de plongée.</p>${gl}`:gl})}
 const RT={};
 function osrm(s){if(!oriPt())return;const o=origin(),d=s.nv||[s.la,s.lo];const k=o.join()+'|'+d.join();const show=r=>{if(cur!==s.i||!r)return;const m=Math.round(r.duration/60/5)*5,km=Math.round(r.distance/1000);$('#ftT').innerHTML=`<b>${esc(fmt(Math.max(5,m)))}</b><span>Route ${esc(oriLbl())} <span class="osm">(OSM)</span></span>`;$('#ftK').innerHTML=`<b>${km}&nbsp;km</b><span>Par la route <span class="osm">(OSM)</span></span>`};
 if(RT[k]){show(RT[k]);return}if(!navigator.onLine)return;
@@ -1440,7 +1475,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (domicile, sans adresse de club)';
+const VER='16/12/2026 (photos des sites)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
