@@ -1219,6 +1219,19 @@ const S=[
 {n:'Arsida (mur et canyon)',l:'Lavrio (GR)',g:'gr',la:37.6800,lo:24.1000,d:'7 à 55 m',s:[],no:"Tombant de 7 à plus de 55 m, abrité des vents du nord, et canyon parmi les plus beaux du golfe Saronique. Position approximative.",q:'Lavrio'},
 {n:'Pontikonisi (Vouliagmeni)',l:'Vouliagmeni, Athènes (GR)',g:'gr',la:37.8000,lo:23.7800,s:[],no:"Îlot au milieu du golfe de Vouliagmeni, tous niveaux. Position approximative.",q:'Vouliagmeni'},
 {n:'2e Limanaki',l:'Vouliagmeni, Athènes (GR)',g:'gr',la:37.8050,lo:23.7850,d:'3-40 m',s:[],no:"Le site du bord le plus connu d'Athènes : récif puis tombant, excellente visibilité. Position approximative.",q:'Vouliagmeni'},
+{n:'The Manacles et SS Mohegan',l:'Péninsule du Lizard, Cornouailles (GB)',g:'sc',la:50.0450,lo:-5.0400,d:'8-80 m (Mohegan 15-29 m)',s:[],no:"Récifs couverts de gorgones, anémones bijoux et mains de mort, avec plus de 110 épaves de 8 à 80 m. Le paquebot SS Mohegan (1898, 106 victimes) repose entre 15 et 29 m. Courants : plonger à l'étale. Position approximative.",q:'Porthoustock'},
+{n:'Chesil Cove',l:'Portland, Dorset (GB)',g:'sc',la:50.5650,lo:-2.4500,s:[],no:"Plongée du bord très utilisée pour la formation, sur la plage de Chesil (Jurassic Coast). Position approximative.",q:'Chiswell, Portland'},
+{n:'Sous-marin M2',l:'Portland, Dorset (GB)',g:'sc',la:50.5700,lo:-2.5500,s:[],no:"Épave d'un sous-marin porte-hydravion, pour plongeurs expérimentés. Plongée limitée par les courants et la marée. Position approximative.",q:'Portland Marina'},
+{n:'Aeolian Sky',l:'Swanage, Dorset (GB)',g:'sc',la:50.5300,lo:-1.9500,s:[],no:"Épave d'un grand cargo, une des plus belles du Dorset, pour plongeurs expérimentés. Position approximative.",q:'Swanage'},
+{n:'Harlyn Bay',l:'Padstow, Cornouailles (GB)',g:'sc',la:50.5400,lo:-4.9950,d:'~14 m',s:[],no:"Baie de la côte nord, environ 14 m à marée haute : idéale pour débutants et intermédiaires. Position approximative.",q:'Harlyn Bay'},
+{n:'Plympton et Hathor',l:'St Agnes, îles Scilly (GB)',g:'sc',la:49.8900,lo:-6.3500,s:[],no:"Deux épaves en une plongée : le Hathor a coulé par-dessus le Plympton. Phoques fréquents aux Scilly. Position approximative.",q:'St Agnes, Scilly'},
+{n:'Släggö',l:'Lysekil (S)',g:'sc',la:58.2700,lo:11.4300,s:[],no:"Peut-être le ponton de plongée le plus populaire de Suède, au bord du Gullmarsfjorden (seul vrai fjord à seuil du pays, réserve marine depuis 1983). Position approximative.",q:'Lysekil'},
+{n:'Ormestad',l:'Gullmarsfjorden (S)',g:'sc',la:58.3800,lo:11.6500,s:[],no:"Site au fond du Gullmarsfjorden, plongée du bord. Pas de toilettes, parking limité : petite redevance au fermier, qui donne le code de la barrière. Position approximative.",q:'Uddevalla'},
+{n:'Smögen',l:'Smögen (S)',g:'sc',la:58.3550,lo:11.2200,s:[],no:"Centre de plongée au bord de l'eau, plongée et snorkeling directement devant la porte. Position approximative.",q:'Smögen'},
+{n:'Grüblsee (Alpenaquarium)',l:'Präbichl, Styrie (A)',g:'dc',la:47.5300,lo:14.9300,s:[],no:"Lac artificiel à 1160 m d'altitude, plus haute base de plongée d'Europe : musée en plein air sous l'eau, poissons apprivoisés, esturgeon blanc. Adapter la décompression à l'altitude. Position approximative.",q:'Präbichl'},
+{n:'Ossiacher See',l:'Carinthie (A)',g:'dc',la:46.6700,lo:13.9800,s:[],no:"Lac de Carinthie pour débutants comme confirmés. Position approximative.",q:'Ossiach'},
+{n:'Klopeiner See',l:'Carinthie (A)',g:'dc',la:46.6050,lo:14.5800,s:[],no:"Rive en pente douce, bonne visibilité, nombreux brochets et silures, objets immergés. Position approximative.",q:'St. Kanzian am Klopeiner See'},
+{n:'Silbersee (Villach)',l:'Villach, Carinthie (A)',g:'dc',la:46.6000,lo:13.8500,s:[],no:"Plan d'eau d'exercice, visibilité faible. Position approximative.",q:'Silbersee, Villach'},
 {n:'Plansee',l:'Tyrol (A)',g:'ty',la:47.475,lo:10.805,d:'78 m',no:"Voyage « lacs alpins ».",q:'Plansee, Reutte'},
 {n:'Blindsee',l:'Tyrol (A)',g:'ty',la:47.384,lo:10.873,d:'25 m',q:'Blindsee, Biberwier'},
 {n:'Fernsteinsee',l:'Tyrol (A)',g:'ty',la:47.363,lo:10.818,d:'17 m',q:'Fernsteinsee, Nassereith'},
@@ -1783,7 +1796,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (centres : Méditerranée)';
+const VER='16/12/2026 (centres : Nord et Alpes)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
