@@ -1067,7 +1067,7 @@ const deep=s=>s.dm>40&&!s.s.includes('hors');
 const REGS=[['Benelux',['BE','NL']],['Îles Britanniques',['UK','IE']],['France',['FRN','FRM','FRI']],['Allemagne, Autriche, Suisse',['DE','AT','CH']],['Sud de l\'Europe',['IT','ES','PT','MT','BAL','GR','CYT']],['Nord et Est de l\'Europe',['DK','SE','NO','FI','EE','LV','LT','PL','SK','HU']]];
 const reg=$('#reg');
 reg.innerHTML=`<option value="all">Toutes les régions (${S.length})</option>`+REGS.map(([t,ks])=>`<optgroup label="${esc(t)}">${ks.filter(k=>G[k]).map(k=>`<option value="${k}">${esc(G[k].n)} (${S.filter(s=>s.g===k).length})</option>`).join('')}</optgroup>`).join('');
-const QF=[['fait','Déjà plongés',s=>isDone(s)],['todo','À faire',s=>isTodo(s)],['gonf','Gonflage sur place',s=>s.f.on===1],['lim','Loisir ≤ 40 m',s=>!cave(s)&&!tech(s)],['ubs','Accès UBS',s=>!!s.ubs]];
+const QF=[['fait','Déjà plongés',s=>isDone(s)],['todo','À faire',s=>isTodo(s)],['gonf','Gonflage sur place',s=>s.f.on===1],['lim','Loisir ≤ 40 m',s=>!cave(s)&&!tech(s)],['libre','Sans autorisation',s=>!s.al],['ubs','Accès UBS',s=>!!s.ubs]];
 const flags=new Set();let typ='all',tripF=null;
 const tsel=$('#typ');tsel.innerHTML=`<option value="all">Tous les types</option>`+Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${esc(v)} (${S.filter(s=>s.ty===k).length})</option>`).join('');
 tsel.addEventListener('change',()=>{typ=tsel.value;tsel.classList.toggle('all',typ==='all');render();fit(vis())});
@@ -1236,7 +1236,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (Slovénie, Slovaquie, pays baltes)';
+const VER='16/12/2026 (filtre Sans autorisation)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
