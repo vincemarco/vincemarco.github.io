@@ -62,6 +62,7 @@ button,input,a{font:inherit;color:inherit}
 #views{position:fixed;top:12px;right:12px;z-index:500;display:flex;gap:6px}
 #vLeg{width:40px;padding:0!important;font-weight:800!important;font-size:17px!important}
 #views button{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0 14px;height:40px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#detv .bathy p{margin:0;font-size:14px}#detv button.qb[aria-pressed=true]{background:#0b5f86;color:#fff;border-color:#0b5f86}#detv button.qb[aria-pressed=true] svg{color:#fff}
 #views #vSat[aria-pressed=true]{background:#0b5f86;color:#fff;border-color:#0b5f86}
 @media (max-width:430px){#views{gap:5px}#views button{padding:0 11px}#views #vSat,#views #vMe,#views #vLeg{padding:0;width:40px}}
 .leaflet-tileP-pane{filter:saturate(1.15) contrast(1.02)}
@@ -297,7 +298,7 @@ const S=[
 {n:'Lac de Nekker',l:'Malines, Anvers (B)',g:'be',la:51.030,lo:4.458,s:[],no:"",q:'De Nekker, Mechelen'},
 {n:'Carrière de Dour',l:'Dour, Hainaut (B)',g:'be',la:50.393,lo:3.770,d:'18-20 m',t:'~40 min (estim.)',s:[],no:"Carrière de craie d'environ 10 ha, plateaux à différentes hauteurs, ponton d'accès. Thermoclines à 8 et 15 m, ~6 °C en profondeur. Esturgeons, carpes, grands brochets, écrevisses. Accès annoncé réservé aux membres de la VZW Appel : à confirmer.",q:'Carrière de Dour, 7370 Dour'},
 {n:'Carrière des Trois Fontaines',l:'Walhain-Saint-Paul, Brabant wallon (B)',g:'be',la:50.624,lo:4.676,t:'~45 min (estim.)',s:[],no:"Ancienne carrière de quartzite gérée par un club de plongée, ponton flottant.",q:'102 Rue des Trois Fontaines, Walhain'},
-{n:"Lacs de l'Eau d'Heure (Plate Taille)",l:'Froidchapelle, Hainaut (B)',g:'be',la:50.193,lo:4.390,t:'~50 min (estim.)',s:[],no:"Plus grand ensemble de lacs artificiels de Belgique. Centre de plongée des Barrages de l'Eau d'Heure (9 clubs) à la Plate Taille. Plongée de nuit en principe interdite.",q:"Centre de plongée de la Plate Taille, Froidchapelle"},
+{n:"Lacs de l'Eau d'Heure (Plate Taille)",l:'Froidchapelle, Hainaut (B)',g:'be',bathy:1,la:50.193,lo:4.390,t:'~50 min (estim.)',s:[],no:"Plus grand ensemble de lacs artificiels de Belgique. Centre de plongée des Barrages de l'Eau d'Heure (9 clubs) à la Plate Taille. Plongée de nuit en principe interdite.",q:"Centre de plongée de la Plate Taille, Froidchapelle"},
 {n:'Carrière de Dongelberg',l:'Jodoigne, Brabant wallon (B)',g:'be',la:50.700,lo:4.822,t:'~50 min (estim.)',s:['verif'],no:"En 2023, la zone de secours se disait favorable au retour des clubs. Accès actuel à vérifier.",q:'Carrière de Dongelberg, Jodoigne'},
 {n:'Carrière du Flato',l:'Floreffe, Namur (B)',g:'be',la:50.432,lo:4.765,d:'13-16 m',t:'~50 min (estim.)',s:[],no:"Carrière noyée en 1984, 280 × 80 m, parois surtout verticales, profondeur selon la nappe (moyenne 8-13 m). Gérée par l'EPN (École Namuroise de Plongée) : passer par eux pour l'accès. Falaises et abords interdits au public.",q:'Carrière du Flato, Floreffe'},
 {n:'Carrière de Vodelée',l:'Vodelée, Philippeville (B)',g:'be',la:50.170,lo:4.737,d:'40 m',t:'~1h15 (estim.)',s:[],no:"Ancienne carrière de marbre rouge d'environ 1,5 ha, exploitée par le RCAS. Centre de plongée profonde sur place.",q:'Centre de Plongée Profonde René Crepin, Route de Gimnée, 5680 Vodelée'},
@@ -1105,6 +1106,11 @@ fondL.addTo(map);tilesCls();document.body.classList.toggle('sat',f==='sat');cons
 setFond(FOND);
 try{DK.addEventListener('change',()=>{if(FOND==='plan')setFond('plan')})}catch(e){}
 document.getElementById('vSat').addEventListener('click',()=>{setFond(FOND==='sat'?'plan':'sat');if(FOND==='sat'&&map.getZoom()<11&&cur!=null){const s=S[cur];map.flyTo([s.la,s.lo],14,{duration:.6})}});
+map.createPane('bathyP').style.zIndex=260;
+// Bathymétrie officielle du SPW (lacs de barrage et voies hydrauliques de Wallonie), chargée seulement à la demande.
+let bathyL=null;
+function setBathy(on){if(on&&!bathyL){bathyL=L.tileLayer.wms('https://geoservices.wallonie.be/arcgis/services/EAU/BATHY/MapServer/WMSServer',{layers:'1',styles:'',format:'image/png',transparent:true,version:'1.3.0',pane:'bathyP',minZoom:10,maxZoom:19,opacity:.9,attribution:'Bathymétrie © SPW'}).addTo(map)}else if(!on&&bathyL){map.removeLayer(bathyL);bathyL=null}}
+const BATHY_LEG='https://geoservices.wallonie.be/arcgis/services/EAU/BATHY/MapServer/WMSServer?request=GetLegendGraphic&version=1.3.0&format=image/png&layer=1';
 fetch('eu.json').then(r=>r.json()).then(d=>{L.geoJSON({type:'FeatureCollection',features:d.map(p=>({type:'Feature',geometry:{type:'MultiPolygon',coordinates:p}}))},{interactive:false,pane:'landP',style:{className:'land',weight:.8,fillOpacity:1}}).addTo(map).bringToBack()}).catch(()=>{});
 const SEAS=[['Mer du Nord',56.2,2.4,1],['Manche',50.0,-2.6],['Océan Atlantique',42.5,-18,1],['Golfe de Gascogne',45.2,-4.8],['Mer Méditerranée',35.6,4.5,1],['Mer Tyrrhénienne',39.8,12.0],['Mer Adriatique',43.0,15.1],['Mer Ionienne',37.6,18.8],['Mer Égée',38.4,25.0],['Mer Baltique',57.8,19.8,1]];
 L.layerGroup(SEAS.map(([n,a,b,big])=>L.marker([a,b],{interactive:false,keyboard:false,icon:L.divIcon({className:'seal'+(big?' big':''),html:esc(n),iconSize:null,iconAnchor:[40,8]})}))).addTo(map);
@@ -1215,7 +1221,8 @@ $('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="b
 ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
 <div class="myb" id="myb"></div><div id="tpick"></div>
 <div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div id="ftT"><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${esc(oriLbl())}</span></div><div id="ftK"><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div></div>
-<div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a></div>
+<div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a>${s.bathy?`<button class="qb" type="button" id="bathyB" aria-pressed="${!!bathyL}" style="grid-column:1/-1;cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6c3-2 6 2 9 0s6-2 9 0"/><path d="M4 11c2 3 5 6 8 6s6-3 8-6"/><path d="M8 13.5c1.5 1 2.6 1.4 4 1.4"/></svg>${bathyL?'Masquer la bathymétrie':'Voir la bathymétrie (fond du lac)'}</button>`:''}</div>
+${s.bathy&&bathyL?`<section class="card bathy"><p><b>Bathymétrie officielle (SPW)</b> : couleurs = <b>altitude du fond</b> en mètres, pas la profondeur. Profondeur ≈ niveau du lac le jour de la plongée − altitude du fond. Levé daté, à titre indicatif : le fond évolue.</p><img src="${BATHY_LEG}" alt="Légende de la bathymétrie" loading="lazy" style="max-width:100%;margin-top:6px" onerror="this.remove()"></section>`:''}
 ${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
 <div class="lvl" aria-label="Niveau requis">${level(s).map(([c,t,d])=>`<div class="${c}"><i>${c==='min'?'✓':c==='unk'?'?':'!'}</i><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></div>`).join('')}</div><p class="fine" style="margin:-4px 0 12px">Repères indicatifs (ADIP/CMAS, PADI). Le club ou le centre fixe les conditions d'accès.</p>${s.ubs?`<p class="warn ubs">${esc(UBSTXT)}</p>`:''}
 ${s.p?`<p class="mine"><b>Tes plongées ici : ${s.p[0]}</b><br>Max ${esc(s.p[1])} m · dernière le ${esc(s.p[2])}</p>`:''}
@@ -1228,7 +1235,7 @@ ${secHtml(s)}
 <p class="fine">Temps de route : calcul OpenStreetMap (OSRM) quand la connexion le permet, sinon estimation. Le départ et la destination sont alors envoyés à ce service. Le GPS part de ta position et donne le temps réel. Position sur la carte parfois approximative : vérifie la destination avant de partir.</p>
 <div class="cta"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Waze</a></div>`;
 $('#listv').hidden=true;$('#myv').hidden=true;$('#panel').classList.remove('my');$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det');
-$('#back').addEventListener('click',close);myRow(s);osrm(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const ua=$('#useAd');if(ua)ua.addEventListener('click',()=>oriForm(s.i));const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
+$('#back').addEventListener('click',close);myRow(s);osrm(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const ua=$('#useAd');if(ua)ua.addEventListener('click',()=>oriForm(s.i));const bb=$('#bathyB');if(bb)bb.addEventListener('click',()=>{const on=!bathyL;setBathy(on);open(s.i,false);if(on){if(!isDesk())setSheet('min');setTimeout(()=>map.flyTo([s.la,s.lo],Math.max(map.getZoom(),13),{duration:.7}),60);toast('Bathymétrie affichée : zoome sur le lac')}});const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
 if(!isDesk()&&$('#panel').dataset.s==='min')setSheet('mid');
 requestAnimationFrame(()=>focusOn(s));
 }
@@ -1408,7 +1415,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (eaux en bleu et vue satellite)';
+const VER='16/12/2026 (bathymétrie Eau d’Heure)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
