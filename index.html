@@ -64,7 +64,8 @@ button,input,a{font:inherit;color:inherit}
 #views button{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0 14px;height:40px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #views #vSat[aria-pressed=true]{background:#0b5f86;color:#fff;border-color:#0b5f86}
 @media (max-width:430px){#views{gap:5px}#views button{padding:0 11px}#views #vSat,#views #vMe,#views #vLeg{padding:0;width:40px}}
-.leaflet-tileP-pane{filter:saturate(1.55) contrast(1.04)}
+.leaflet-tileP-pane{filter:saturate(1.15) contrast(1.02)}
+body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{display:none!important}
 @media (prefers-color-scheme:dark){.leaflet-tileP-pane{filter:invert(.9) hue-rotate(180deg) saturate(1.4) brightness(.95)}}
 .sat .leaflet-tileP-pane{filter:saturate(1.12) contrast(1.06)}
 .leaflet-landP-pane svg{filter:drop-shadow(0 0 5px light-dark(rgba(11,95,134,.28),rgba(0,0,0,.55)))}
@@ -1092,11 +1093,15 @@ map.setView([50.4,4.6],8);
 map.createPane('landP').style.zIndex=200;map.createPane('tileP').style.zIndex=250;
 // Fond détaillé (eaux en bleu : lacs, carrières, rivières) à partir du zoom régional, ou vue satellite.
 const DK=matchMedia('(prefers-color-scheme: dark)');
+// Fond sans clé d'accès : OpenStreetMap, puis Esri Topo si OSM ne répond pas.
+const PLAN=[{u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap'},{u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',z:18,a:'Fond © Esri, contributeurs OpenStreetMap'}];let planI=0;
+const tilesCls=()=>document.body.classList.toggle('tiles',FOND!=='sat'&&map.getZoom()>=6);map.on('zoomend',()=>tilesCls());
 let FOND=(()=>{try{return localStorage.getItem('fond')||'plan'}catch(e){return 'plan'}})(),fondL=null;
 function setFond(f){FOND=f;try{localStorage.setItem('fond',f)}catch(e){}if(fondL)map.removeLayer(fondL);
 fondL=f==='sat'?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'tileP',maxZoom:19,maxNativeZoom:18,attribution:'Imagerie © Esri, Maxar, Earthstar Geographics'})
-:L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png',{pane:'tileP',subdomains:'abcd',minZoom:6,maxZoom:19,attribution:'© OpenStreetMap · © CARTO'});
-fondL.addTo(map);document.body.classList.toggle('sat',f==='sat');const b=document.getElementById('vSat');if(b)b.setAttribute('aria-pressed',f==='sat')}
+:L.tileLayer(PLAN[planI].u,{pane:'tileP',minZoom:6,maxZoom:19,maxNativeZoom:PLAN[planI].z,attribution:PLAN[planI].a});
+if(f!=='sat'){let er=0;fondL.on('tileerror',()=>{if(++er===4&&planI<PLAN.length-1){planI++;setFond('plan')}})}
+fondL.addTo(map);tilesCls();document.body.classList.toggle('sat',f==='sat');const b=document.getElementById('vSat');if(b)b.setAttribute('aria-pressed',f==='sat')}
 setFond(FOND);
 try{DK.addEventListener('change',()=>{if(FOND==='plan')setFond('plan')})}catch(e){}
 document.getElementById('vSat').addEventListener('click',()=>{setFond(FOND==='sat'?'plan':'sat');if(FOND==='sat'&&map.getZoom()<11&&cur!=null){const s=S[cur];map.flyTo([s.la,s.lo],14,{duration:.6})}});
