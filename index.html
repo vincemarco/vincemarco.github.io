@@ -39,7 +39,8 @@ button,input,a{font:inherit;color:inherit}
 .city{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
 .city i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mute);margin-right:4px;vertical-align:middle}
 .pin span{position:relative;display:grid;place-items:center;width:28px;height:28px;margin:6px;border-radius:50%;background:var(--c);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
-.pin.done span::after{content:'';position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#1f9d6b;border:2px solid #fff}
+.pin.done span::after,.pin.todo span::after,.pin.trip span::after{position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;border:2px solid #fff;color:#fff;font:800 9px/15px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pin.done span::after{content:'\2713';background:#1f9d6b}.pin.todo span::after{content:'\2605';background:#f0a000}.pin.trip span::after{content:'\2708\FE0E';background:#8e24aa}
 .clu{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--card);font:800 15px Overpass,sans-serif;border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pin.on span{transform:scale(1.35);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 2px 6px rgba(0,0,0,.4)}
 .home span{display:block;width:18px;height:18px;margin:9px;background:var(--ink);border:3px solid var(--acc);border-radius:4px}
@@ -51,6 +52,7 @@ button,input,a{font:inherit;color:inherit}
 .leaflet-bar a{background:var(--card);color:var(--ink);border-color:var(--line);width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important}
 .leaflet-top.leaflet-right{top:58px}
 #views{position:fixed;top:12px;right:12px;z-index:500;display:flex;gap:6px}
+#vLeg{width:40px;padding:0!important;font-weight:800!important;font-size:17px!important}
 #views button{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0 14px;height:40px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #views button:hover{border-color:var(--acc)}
 #vMe{width:40px;padding:0!important;display:grid;place-items:center}
@@ -64,20 +66,22 @@ button,input,a{font:inherit;color:inherit}
 </style>
 <div id="map" role="application" aria-label="Carte des sites de plongée"></div>
 <a id="brand" href="#" aria-label="Sites plongée"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2VhIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWZiNWM5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMwYjVmODYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODJhNDUiLz48L2xpbmVhckdyYWRpZW50Pgo8Y2xpcFBhdGggaWQ9InBpbiI+PHBhdGggZD0iTTI1NiA5MmMtNzAgMC0xMjIgNTItMTIyIDEyMCAwIDg2IDEwNCAxOTAgMTIyIDIwOCAxOC0xOCAxMjItMTIyIDEyMi0yMDggMC02OC01Mi0xMjAtMTIyLTEyMHoiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI3NlYSkiLz4KPHBhdGggZD0iTTAgMTUwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMjIiIHN0cm9rZS13aWR0aD0iMTQiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTAgMzkwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI3BpbikiPjxyZWN0IHg9IjEwMCIgeT0iODAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMzYwIiBmaWxsPSIjZTExZDJlIi8+PHBhdGggZD0iTTkwIDEyMCBMMTUwIDgwIEw0NDAgMzgwIEwzODAgNDQwIFoiIGZpbGw9IiNmZmZmZmYiLz48L2c+CjxwYXRoIGQ9Ik0yNTYgOTJjLTcwIDAtMTIyIDUyLTEyMiAxMjAgMCA4NiAxMDQgMTkwIDEyMiAyMDggMTgtMTggMTIyLTEyMiAxMjItMjA4IDAtNjgtNTItMTIwLTEyMi0xMjB6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTI4IiByPSIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEwIi8+PGNpcmNsZSBjeD0iNDIwIiBjeT0iNzgiIHI9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIvPjxjaXJjbGUgY3g9IjM2NCIgY3k9Ijc0IiByPSI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIvPgo8L3N2Zz4K" alt=""><span>Sites plongée</span></a>
-<div id="views"><button id="vBe" type="button">Belgique</button><button id="vAll" type="button">Tout voir</button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+<div id="views"><button id="vBe" type="button">Belgique</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
 <div id="toast" role="status"></div>
 <div id="impb" hidden></div>
+<div id="legend" hidden></div>
 
 <style>
 #panel{position:fixed;z-index:600;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.16);display:flex;flex-direction:column;height:52dvh;transition:height .25s ease}
-#panel[data-s=min]{height:132px}#panel[data-s=max]{height:calc(100dvh - 64px)}#panel.drag{transition:none}
+#panel[data-s=min]{height:150px}#panel[data-s=max]{height:calc(100dvh - 64px)}#panel.drag{transition:none}
 #grab{padding:10px 20px 4px;cursor:grab;touch-action:none;user-select:none}
 #grab .bar{display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .hrow{display:flex;align-items:baseline;gap:10px}
 #panel.det .hrow{display:none}
 @media(max-width:899px){#panel[data-s=min] #listv>:not(.srch){visibility:hidden}#panel[data-s=min] #listv{overflow:hidden}}
 h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;flex:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cnt{font-size:14px;color:var(--mute);white-space:nowrap}
+#cnt{display:block;font-size:13px;color:var(--mute);white-space:nowrap;margin-top:2px}
+.ht{flex:1;min-width:0}
 .pane{flex:1;overflow-y:auto;padding:0 20px 28px;overscroll-behavior:contain}
 .srch{position:relative;margin:6px 0 12px}
 .srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute);pointer-events:none}
@@ -108,7 +112,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 #list .t em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--mute)}
 .tags{grid-column:2;display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--soft);color:var(--ink);line-height:1.5}
-.tag.done{background:color-mix(in srgb,#1f5fbf 16%,var(--card));color:light-dark(#174a96,#9cc2ff)}
+.tag.done{background:color-mix(in srgb,#1f9d6b 18%,var(--card));color:light-dark(#11663f,#8fe0b9)}
 .tag.gas{background:color-mix(in srgb,#1f9d6b 16%,var(--card));color:light-dark(#11663f,#8fe0b9)}
 .tag.deep,.tag.hors{background:color-mix(in srgb,#c2361f 14%,var(--card));color:light-dark(#8e2414,#ffab9c)}
 .empty{padding:28px 4px;text-align:center;color:var(--mute)}
@@ -121,7 +125,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 }
 </style>
 <aside id="panel" data-s="min" aria-label="Liste des sites">
-<div id="grab"><span class="bar"></span><div class="hrow"><h1>Sites de plongée</h1><span id="cnt"></span><button type="button" id="myBtn" class="mybtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Mes listes</button></div></div>
+<div id="grab"><span class="bar"></span><div class="hrow"><div class="ht"><h1>Sites de plongée</h1><span id="cnt"></span></div><button type="button" id="myBtn" class="mybtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Mes listes</button></div></div>
 <div class="pane" id="listv">
 <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Site, ville, région…" autocomplete="off" aria-label="Chercher un site"></div>
 <div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label><label class="selw"><span class="sr">Type</span><select id="typ" class="all" aria-label="Type de site"></select></label></div>
@@ -139,7 +143,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 .dtop{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .back{border:0;background:var(--soft);border-radius:22px;height:44px;padding:0 16px 0 12px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .back svg{width:18px;height:18px}
-.grp{font-size:13px;font-weight:700;color:var(--c);margin:0;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.04em}
+.grp{font-size:13px;font-weight:700;color:var(--mute);margin:0;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.04em}
 .grp i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacing:-.01em}
 .lieu{color:var(--mute);margin:0 0 12px;font-size:15px}
@@ -210,6 +214,12 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 </style>
 
 <style>
+#legend{position:fixed;z-index:700;top:64px;right:12px;width:230px;background:var(--card);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:12px 14px;font-size:14px}
+#legend h4{margin:0 0 6px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+#legend ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}#legend ul:last-child{margin:0}
+#legend li{display:flex;align-items:center;gap:8px}
+#legend .lc{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;flex:none}
+#legend .lb{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font:800 10px/1 system-ui,sans-serif;flex:none;margin:0 3px}
 .hrow{align-items:center}
 .mybtn{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700;cursor:pointer}
 .mybtn b{background:var(--ink);color:var(--card);border-radius:9px;font-size:12px;padding:0 6px;line-height:18px}
@@ -218,13 +228,13 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 .myb button{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px}
 .myb button[aria-pressed=true]{border-color:transparent}
 .myb [data-my=done][aria-pressed=true]{background:#1f9d6b;color:#fff}
-.myb [data-my=todo][aria-pressed=true]{background:#e0a100;color:#fff}
-.myb [data-my=trip][aria-pressed=true]{background:#0b5f86;color:#fff}
+.myb [data-my=todo][aria-pressed=true]{background:#f0a000;color:#fff}
+.myb [data-my=trip][aria-pressed=true]{background:#8e24aa;color:#fff}
 .tpick{border:1px solid var(--line);border-radius:14px;padding:12px;margin:-4px 0 12px;background:var(--soft)}
 .tpick p{margin:0 0 8px;font-size:14px;font-weight:700}
 .tpick .chs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .tpick .chs button{height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:14px;font-weight:600;cursor:pointer}
-.tpick .chs button[aria-pressed=true]{background:#0b5f86;color:#fff;border-color:#0b5f86}
+.tpick .chs button[aria-pressed=true]{background:#8e24aa;color:#fff;border-color:#8e24aa}
 .newt{display:flex;gap:8px}
 .newt input,.imp textarea{flex:1;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
 .newt button,.act button{height:42px;border-radius:12px;border:0;background:var(--ink);color:var(--card);font-weight:700;font-size:14px;padding:0 14px;cursor:pointer}
@@ -238,10 +248,9 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 .tl button{border:0;background:none;padding:6px 0;text-align:left;font-size:15px;font-weight:600;cursor:pointer;flex:1;color:var(--ink)}
 .tl small{color:var(--mute);font-size:12px;white-space:nowrap}
 .imp textarea{height:70px;padding:10px 12px;width:100%;resize:vertical;font-size:14px}
-.pin.todo span::after{content:'';position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#e0a100;border:2px solid #fff}
-.tag.todo{background:color-mix(in srgb,#e0a100 18%,var(--card));color:light-dark(#7a5600,#ffd166)}
-.tag.trip{background:color-mix(in srgb,#0b5f86 15%,var(--card));color:light-dark(#0b5f86,#7fd0ec)}
-.tripf{background:#0b5f86!important;color:#fff!important;border-color:#0b5f86!important}
+.tag.todo{background:color-mix(in srgb,#f0a000 20%,var(--card));color:light-dark(#7a5600,#ffd166)}
+.tag.trip{background:color-mix(in srgb,#8e24aa 15%,var(--card));color:light-dark(#6a1b80,#e1a6f0)}
+.tripf{background:#8e24aa!important;color:#fff!important;border-color:#8e24aa!important}
 #impb{position:fixed;z-index:800;left:12px;right:12px;top:64px;max-width:420px;margin:0 auto;background:var(--card);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:14px 16px}
 #impb p{margin:0 0 10px;font-size:15px}#impb div{display:flex;gap:8px}
 #impb button{flex:1;height:44px;border-radius:12px;border:0;font-weight:700;cursor:pointer;background:var(--soft);color:var(--ink)}#impb button.ok{background:#0b5f86;color:#fff}
@@ -251,7 +260,7 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 <script src="vendor/leaflet.markercluster.js"></script>
 <script>
 {
-const G={be:{n:'Belgique et voisins',c:'#1f5fbf'},wk:{n:'Week-end technique',c:'#d6127e'},ov:{n:'Cave et mines',c:'#a8551b'},ty:{n:'Tyrol et Bavière',c:'#6a3fb5'},ch:{n:'Suisse',c:'#c2361f'},sk:{n:'Salzkammergut',c:'#0e7f93'},dc:{n:'Allemagne centrale',c:'#a87900'},lo:{n:'Lointains',c:'#56606b'},nl:{n:'Pays-Bas',c:'#e0661a'},sm:{n:'Saint-Malo (SMPE)',c:'#6b7f00'},it:{n:'Italie',c:'#0096c7'},no:{n:'Épaves Normandie',c:'#455a64'},gl:{n:'Glénan',c:'#5b8c1a'},fr:{n:'Méditerranée française',c:'#3949ab'},es:{n:'Espagne',c:'#b71c1c'},mt:{n:'Malte',c:'#7b1fa2'},hr:{n:'Adriatique',c:'#00897b'},gr:{n:'Grèce',c:'#0277bd'},em:{n:'Chypre et Turquie',c:'#6d4c41'},bc:{n:'Côte belge',c:'#f9a825'},at:{n:'Atlantique et Manche',c:'#2e7d32'},pt:{n:'Portugal',c:'#00695c'}};
+const G={BE:{n:'Belgique et Luxembourg',c:'#1f5fbf'},NL:{n:'Pays-Bas',c:'#f9a825'},FRN:{n:'France · Manche et Atlantique',c:'#2e7d32'},FRM:{n:'France · Méditerranée et Corse',c:'#00838f'},FRI:{n:'France · intérieur',c:'#ef6c00'},DE:{n:'Allemagne',c:'#a87900'},AT:{n:'Autriche',c:'#6a3fb5'},CH:{n:'Suisse',c:'#ad1457'},IT:{n:'Italie',c:'#0096c7'},ES:{n:'Espagne',c:'#c62828'},PT:{n:'Portugal',c:'#558b2f'},MT:{n:'Malte',c:'#ec407a'},BAL:{n:'Slovénie, Croatie et Balkans',c:'#00695c'},GR:{n:'Grèce',c:'#283593'},CYT:{n:'Chypre et Turquie',c:'#6d4c41'}};
 const UBSTXT="Accès UBS : membres de l'Union belge de spéléologie et leurs invités, ou organisme autorisé. Clé via la Commission plongée souterraine (demande du président de club), matériel minimum imposé, ni cours ni activité commerciale.";
 const ST={ubs:'Accès UBS',fait:'Plongé',envie:'Envie',verif:'À vérifier',hors:'Certification requise'};
 const HOME={n:'Braine-le-Comte',la:50.6086,lo:4.14};
@@ -757,10 +766,14 @@ roche:'<path d="M3 20l5-11 3 5 3-7 7 13z"/>',
 zone:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
 riviere:'<path d="M8 3c4 4-4 5 0 9s-4 5 0 9M16 3c4 4-4 5 0 9s-4 5 0 9"/>',
 base:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/>'};
+const TYC={carriere:'#795548',lac:'#0288d1',mine:'#37474f',grotte:'#ad1457',epave:'#e65100',roche:'#00897b',zone:'#3949ab',riviere:'#00acc1',base:'#c62828'};
 const tyIc=(k,w)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TYI[k]}</svg>`;
 S.forEach(s=>{s.ty=typeOf(s)});
+const RMAP={B:'BE',L:'BE',NL:'NL',D:'DE',A:'AT',CH:'CH',I:'IT',E:'ES',P:'PT',MT:'MT',HR:'BAL',SLO:'BAL',MNE:'BAL',AL:'BAL',GR:'GR',CY:'CYT',TR:'CYT',MC:'FRM'};
+S.forEach(s=>{s.g0=s.g;s.sea=SEA.has(s.g)||s.g==='sm';s.ovh=s.g==='ov';const m=s.l.match(/\(([^()]+)\)\s*$/);const c=m?m[1]:'';
+let r=RMAP[c];if(c==='F')r=['sm','no','gl','at'].includes(s.g)?'FRN':(s.g==='fr'||/port-miou/i.test(s.n))?'FRM':'FRI';if(!r&&/D \/ A \/ CH/.test(s.l))r='DE';s.g=r||'BE'});
 const LV=[[20,'Niveau 1 / Open Water'],[30,'Niveau 2 / Advanced Open Water'],[40,'Niveau 3 / Deep (40 m)']];
-const cave=s=>s.g==='ov'||!!s.ubs||(s.s.includes('hors')&&(s.ty==='grotte'||s.ty==='mine'||/sous plafond/i.test(s.no||'')));
+const cave=s=>s.ovh||!!s.ubs||(s.s.includes('hors')&&(s.ty==='grotte'||s.ty==='mine'||/sous plafond/i.test(s.no||'')));
 const part=s=>!cave(s)&&/sous plafond/i.test(s.no||'');
 const tech=s=>!cave(s)&&(s.dm>40||s.s.includes('hors')||/\btech|trimix/i.test(s.no||''));
 function level(s){const out=[];const nums=s.d?s.d.match(/\d+/g).map(Number):[];const dmin=nums.length?nums[0]:null;
@@ -795,7 +808,8 @@ let MY=(()=>{try{return JSON.parse(localStorage.getItem(MYK))||{}}catch(e){retur
 const saveMy=()=>{try{localStorage.setItem(MYK,JSON.stringify(MY))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}};
 const isDone=s=>!!MY.done[s.n]||s.s.includes('fait');const isTodo=s=>!!MY.todo[s.n];
 const tripsOf=s=>MY.trips.filter(t=>s.n in t.items);
-const pinIcon=s=>L.divIcon({className:'pin'+(isDone(s)?' done':isTodo(s)?' todo':''),html:`<span style="--c:${G[s.g].c}">${tyIc(s.ty,14)}</span>`,iconSize:[40,40]});
+const stOf=s=>isDone(s)?'done':tripsOf(s).length?'trip':isTodo(s)?'todo':'';
+const pinIcon=s=>L.divIcon({className:'pin '+stOf(s),html:`<span style="--c:${TYC[s.ty]}">${tyIc(s.ty,14)}</span>`,iconSize:[40,40]});
 const refreshPin=s=>{try{markers[s.i].setIcon(pinIcon(s));if(cur===s.i){const el=markers[s.i].getElement();if(el)el.classList.add('on')}}catch(e){}};
 const markers=S.map(s=>{const m=L.marker([s.la,s.lo],{icon:pinIcon(s),title:s.n,riseOnHover:true});m.bindTooltip(esc(s.n),{direction:'top',offset:[0,-10]});m.on('click',()=>open(s.i,true));return m});
 const pinL=L.markerClusterGroup({maxClusterRadius:z=>z<5?80:z<7?60:44,disableClusteringAtZoom:10,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clu">${c.getChildCount()}</div>`,iconSize:[42,42]})}).addTo(map);
@@ -826,7 +840,7 @@ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg>'};
 const deep=s=>s.dm>40&&!s.s.includes('hors');
 
-const REGS=[['Belgique et proches',['be','bc','nl','wk','dc','ov']],['Alpes',['ty','ch','sk']],['France',['sm','no','gl','at','fr']],['Sud de l\'Europe',['es','pt','it','mt','hr','gr','em']],['Plus loin',['lo']]];
+const REGS=[['Benelux',['BE','NL']],['France',['FRN','FRM','FRI']],['Allemagne, Autriche, Suisse',['DE','AT','CH']],['Sud de l\'Europe',['IT','ES','PT','MT','BAL','GR','CYT']]];
 const reg=$('#reg');
 reg.innerHTML=`<option value="all">Toutes les régions (${S.length})</option>`+REGS.map(([t,ks])=>`<optgroup label="${esc(t)}">${ks.filter(k=>G[k]).map(k=>`<option value="${k}">${esc(G[k].n)} (${S.filter(s=>s.g===k).length})</option>`).join('')}</optgroup>`).join('');
 const QF=[['fait','Déjà plongés',s=>isDone(s)],['todo','À faire',s=>isTodo(s)],['gonf','Gonflage sur place',s=>s.f.on===1],['lim','Loisir ≤ 40 m',s=>!cave(s)&&!tech(s)],['ubs','Accès UBS',s=>!!s.ubs]];
@@ -851,7 +865,7 @@ const v=vis().map(s=>(s._t=trip(s),s)).sort((a,b)=>a._t.min-b._t.min);
 pinL.clearLayers();pinL.addLayers(v.filter(s=>!s.nopin).map(s=>markers[s.i]));
 $('#cnt').textContent=`${v.length} site${v.length>1?'s':''}`;
 const any=tripF||grp!=='all'||typ!=='all'||flags.size||query;
-$('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${G[s.g].c}"><span class="dot" title="${esc(TYPES[s.ty])}">${tyIc(s.ty,16)}</span><b>${esc(s.n)}</b><span class="t">${esc(s._t.tl)}${s._t.est?'<em>estim.</em>':''}</span><small>${esc(s.l)}</small><span class="tags">${tagsOf(s).map(([c,x])=>`<span class="tag ${c}">${esc(x)}</span>`).join('')}</span></button></li>`).join(''):`<li class="empty">Aucun site ne correspond.${any?'<br><button class="pill" type="button" id="reset">Effacer les filtres</button>':''}</li>`;
+$('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${TYC[s.ty]}"><span class="dot" title="${esc(TYPES[s.ty])}">${tyIc(s.ty,16)}</span><b>${esc(s.n)}</b><span class="t">${esc(s._t.tl)}${s._t.est?'<em>estim.</em>':''}</span><small>${esc(s.l)}</small><span class="tags">${tagsOf(s).map(([c,x])=>`<span class="tag ${c}">${esc(x)}</span>`).join('')}</span></button></li>`).join(''):`<li class="empty">Aucun site ne correspond.${any?'<br><button class="pill" type="button" id="reset">Effacer les filtres</button>':''}</li>`;
 const r=$('#reset');if(r)r.addEventListener('click',resetF);
 }
 function resetF(){flags.clear();tripF=null;$('#filters').querySelectorAll('button[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));query='';$('#q').value='';typ='all';tsel.value='all';tsel.classList.add('all');setReg('all')}
@@ -875,10 +889,10 @@ const warn=[];if(s.al)warn.push(['',s.al]);
 
 const bd=(s.ubs?['ubs']:[]).concat(s.s);
 const ctr=ctrOf(s);const place=s.l.replace(/\s*\([A-Z]+\)\s*$/,'');
-const sea=SEA.has(s.g)||s.g==='sm';
+const sea=s.sea;
 const ctrHtml=(ctr?`<ul class="ctr">${ctr.map(([n,d,q])=>`<li><a href="${gsearch(q)}" target="_blank" rel="noopener">${esc(n)}</a><small>${esc(d)}</small></li>`).join('')}</ul>`:sea?'<p>Plongée en bateau : réserve avec un centre local, qui fournit le bateau, le guide et les blocs.</p>':s.ubs?'<p>Accès via un club membre de l\'UBS.</p>':'<p>Accès et conditions : voir la description et le site du gestionnaire.</p>')+`<a class="lnk" href="${gsearch((sea?'centre de plongée ':'plongée ')+place)}" target="_blank" rel="noopener">Chercher des centres autour</a>`;
-$('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="back">${IC.back}Liste</button><p class="grp" style="--c:${g.c}"><i></i>${esc(g.n)}</p></div>
-<p class="tyl" style="--c:${g.c}"><span>${tyIc(s.ty,15)}</span>${esc(TYPES[s.ty])}</p>
+$('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="back">${IC.back}Liste</button><p class="grp">${esc(g.n)}</p></div>
+<p class="tyl" style="--c:${TYC[s.ty]}"><span>${tyIc(s.ty,15)}</span>${esc(TYPES[s.ty])}</p>
 <h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>
 ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
 <div class="myb" id="myb"></div><div id="tpick"></div>
@@ -895,7 +909,7 @@ ${secHtml(s)}
 <p class="fine">Temps de route : calcul OpenStreetMap (OSRM) quand la connexion le permet, sinon estimation. Le départ et la destination sont alors envoyés à ce service. Le GPS part de ta position et donne le temps réel. Position sur la carte parfois approximative : vérifie la destination avant de partir.</p>
 <div class="cta"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Waze</a></div>`;
 $('#listv').hidden=true;$('#myv').hidden=true;$('#panel').classList.remove('my');$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det');
-$('#back').addEventListener('click',close);myRow(s);osrm(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('sm')});
+$('#back').addEventListener('click',close);myRow(s);osrm(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
 if(!isDesk()&&$('#panel').dataset.s==='min')setSheet('mid');
 requestAnimationFrame(()=>focusOn(s));
 }
@@ -905,7 +919,7 @@ let alt='';if(f.alt){const a=f.alt,km=a.la?` · ~${Math.round(hav(s.la,s.lo,a.la
 return card('gas','Gonflage',`${ch?`<div class="gzs">${ch}</div>`:''}<p>${esc(f.txt)}</p>${alt}`,st)}
 function secHtml(s){const c=ctry(s);let txt=SEC[s.n]||'';
 if(s.ubs)txt=(txt?txt+' ':'')+"Sous plafond : le secours passe par le Spéléo-Secours belge, déclenché via le 112.";
-const sea=SEA.has(s.g)||s.g==='sm';
+const sea=s.sea;
 const known=!!txt;
 const nr=CH.map(x=>({x,d:hav(s.la,s.lo,x[1],x[2])})).sort((a,b)=>a.d-b.d).slice(0,2);
 const chl=nr.map(n=>`<li><a href="${gmap(n.x[3])}" target="_blank" rel="noopener">${esc(n.x[0])}</a><span>~${Math.max(5,Math.round(n.d*1.3/5)*5)} km</span></li>`).join('');
@@ -920,7 +934,7 @@ else if(k==='todo'){MY.todo[s.n]?delete MY.todo[s.n]:MY.todo[s.n]=1}
 else{const p=$('#tpick');if(p.innerHTML){p.innerHTML='';return}pickTrip(s);return}
 saveMy();refreshPin(s);myRow(s);render()}}
 function pickTrip(s){const p=$('#tpick');p.innerHTML=`<div class="tpick"><p>Ajouter à un voyage</p>${MY.trips.length?`<div class="chs">${MY.trips.map((t,j)=>`<button type="button" data-j="${j}" aria-pressed="${s.n in t.items}">${esc(t.name)}</button>`).join('')}</div>`:''}<div class="newt"><input id="tnew" placeholder="Nouveau voyage (ex. Saint-Malo juillet)" maxlength="40"><button type="button" id="tadd">Créer</button></div></div>`;
-p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tadd'){const n=$('#tnew').value.trim();if(!n){$('#tnew').focus();return}MY.trips.push({id:Date.now().toString(36),name:n,items:{[s.n]:false}})}else if(b.dataset.j!=null){const t=MY.trips[+b.dataset.j];s.n in t.items?delete t.items[s.n]:t.items[s.n]=false}else return;saveMy();myRow(s);pickTrip(s);render()};
+p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tadd'){const n=$('#tnew').value.trim();if(!n){$('#tnew').focus();return}MY.trips.push({id:Date.now().toString(36),name:n,items:{[s.n]:false}})}else if(b.dataset.j!=null){const t=MY.trips[+b.dataset.j];s.n in t.items?delete t.items[s.n]:t.items[s.n]=false}else return;saveMy();refreshPin(s);myRow(s);pickTrip(s);render()};
 $('#tnew').addEventListener('keydown',e=>{if(e.key==='Enter')$('#tadd').click()})}
 const RT={};
 function osrm(s){const o=origin(),d=s.nv||[s.la,s.lo];const k=o.join()+'|'+d.join();const show=r=>{if(cur!==s.i||!r)return;const m=Math.round(r.duration/60/5)*5,km=Math.round(r.distance/1000);$('#ftT').innerHTML=`<b>${esc(fmt(Math.max(5,m)))}</b><span>Route ${useMe()?'depuis ta position':'depuis le club'} <span class="osm">(OSM)</span></span>`;$('#ftK').innerHTML=`<b>${km}&nbsp;km</b><span>Par la route <span class="osm">(OSM)</span></span>`};
@@ -952,7 +966,7 @@ else if(a==='go'){const s=S.find(x=>x.n===b.dataset.n);if(s){closeMy();open(s.i,
 else if(a==='tshow'){closeMy();tripF=t;render();fit(vis())}
 else if(a==='tshare')shareCode(b64e({v:1,t:[{name:t.name,items:Object.keys(t.items)}]}),'Voyage plongée : '+t.name);
 else if(a==='tren'){const inp=document.createElement('input');inp.value=t.name;inp.maxLength=40;b.closest('section').querySelector('h3').replaceWith(inp);inp.style.cssText='width:100%;height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;margin-bottom:8px';inp.focus();const done=()=>{const v=inp.value.trim();if(v)t.name=v;saveMy();drawMy();render()};inp.addEventListener('blur',done);inp.addEventListener('keydown',e=>{if(e.key==='Enter')inp.blur()})}
-else if(a==='tdel'){if(b.dataset.c){MY.trips.splice(j,1);if(tripF===t)tripF=null;saveMy();drawMy();render()}else{b.dataset.c=1;b.textContent='Confirmer la suppression'}}
+else if(a==='tdel'){if(b.dataset.c){MY.trips.splice(j,1);if(tripF===t)tripF=null;saveMy();S.forEach(refreshPin);drawMy();render()}else{b.dataset.c=1;b.textContent='Confirmer la suppression'}}
 else if(a==='tnew'){const n=$('#tnew2').value.trim();if(!n){$('#tnew2').focus();return}MY.trips.push({id:Date.now().toString(36),name:n,items:{}});saveMy();drawMy();render()}
 else if(a==='imp'){const v=$('#impT').value.trim(),m=v.match(/imp=([\w-]+)/)||v.match(/^([\w-]{8,})$/);if(!m){toast('Lien non reconnu');return}tryImport(m[1],true)}
 else if(a==='backup')shareCode(b64e({v:1,d:Object.keys(MY.done),o:Object.keys(MY.todo),t:MY.trips.map(x=>({name:x.name,items:Object.keys(x.items),ok:Object.keys(x.items).filter(n=>x.items[n])}))}),'Mes listes de plongée')});
@@ -969,12 +983,12 @@ const clr=()=>{bx.hidden=true;try{history.replaceState(null,'',location.pathname
 function close(){cur=null;markers.forEach(m=>{const el=m.getElement();if(el)el.classList.remove('on');m.setZIndexOffset(0)});if(route){map.removeLayer(route);route=null}$('#detv').hidden=true;$('#listv').hidden=false;$('#panel').classList.remove('det')}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!=null)close()});
 
-const sheetH=()=>{if(isDesk())return 0;const s=$('#panel').dataset.s;return s==='min'?132:s==='max'?innerHeight-64:innerHeight*.52};
+const sheetH=()=>{if(isDesk())return 0;const s=$('#panel').dataset.s;return s==='min'?150:s==='max'?innerHeight-64:innerHeight*.52};
 function focusOn(s){const z=Math.max(map.getZoom(),11);const p=map.project([s.la,s.lo],z).add(isDesk()?L.point(-200,0):L.point(0,sheetH()/2-20));map.flyTo(map.unproject(p,z),z,{duration:.6})}
 function fit(list){if(!list.length)return;const b=L.latLngBounds(list.map(s=>[s.la,s.lo]));if(list.length===1)b.extend([HOME.la,HOME.lo]);map.flyToBounds(b,{paddingTopLeft:[isDesk()?420:30,70],paddingBottomRight:[30,isDesk()?30:sheetH()+20],maxZoom:10,duration:.6})}
 $('#vAll').addEventListener('click',()=>fit(S));
 let ME=null,meM=null;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
-$('#brand').addEventListener('click',e=>{e.preventDefault();fit(S.filter(s=>s.g==='be'))});
+$('#brand').addEventListener('click',e=>{e.preventDefault();fit(S.filter(s=>s.g==='BE'&&!s.sea))});
 function locate(done,quiet){try{if(!navigator.geolocation)throw 0;if(!quiet)toast('Recherche de ta position…');navigator.geolocation.getCurrentPosition(p=>{ME=[p.coords.latitude,p.coords.longitude];if(meM)map.removeLayer(meM);meM=L.marker(ME,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[36,36]}),interactive:false,zIndexOffset:1200}).addTo(map);if(!quiet)toast('Position trouvée');done&&done(true)},()=>{if(!quiet)toast('Position indisponible : autorise la localisation pour cette app');done&&done(false)},{enableHighAccuracy:false,timeout:12000,maximumAge:300000})}catch(e){if(!quiet)toast('Position indisponible ici');done&&done(false)}}
 function syncOri(){const e=useMe()?'me':'club';$('#ori').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===e))}
 function setOri(o){if(o==='me'&&!ME){locate(ok=>{if(ok)setOri('me')});return}ORI=o;try{localStorage.setItem('ori',o)}catch(e){}syncOri();render();if(cur!=null)open(cur,true)}
@@ -982,7 +996,7 @@ $('#ori').addEventListener('click',e=>{const b=e.target.closest('button[data-o]'
 $('#vMe').addEventListener('click',()=>locate(ok=>{if(!ok)return;map.flyTo(ME,Math.max(map.getZoom(),9),{duration:.6});setOri('me')}));
 if(ORI==='me'){const go=()=>locate(ok=>{syncOri();render();if(cur!=null)open(cur,true)},true);try{navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')go()}).catch(()=>{})}catch(e){}}
 syncOri();
-$('#vBe').addEventListener('click',()=>fit(S.filter(s=>s.g==='be')));
+$('#vBe').addEventListener('click',()=>fit(S.filter(s=>s.g==='BE'&&!s.sea)));
 const zc=()=>{const z=map.getZoom(),m=$('#map');m.classList.toggle('z9',z>=9);m.classList.toggle('cbig',z>=4.3);m.classList.toggle('call',z>=6.3);m.classList.toggle('sea',z<7.5);m.classList.toggle('mid',z>=5.2)};map.on('zoomend',zc);zc();
 $('#map').addEventListener('touchstart',e=>{if(!isDesk()&&st!=='min'&&e.touches.length>1)setSheet('min')},{passive:true});
 
@@ -994,16 +1008,19 @@ if(isDesk())return;const y0=e.clientY,h0=panel.getBoundingClientRect().height;pa
 const mv=ev=>{panel.style.height=Math.max(120,Math.min(innerHeight-50,h0+y0-ev.clientY))+'px'};
 const up=ev=>{grab.removeEventListener('pointermove',mv);grab.removeEventListener('pointerup',up);grab.removeEventListener('pointercancel',up);const h=panel.getBoundingClientRect().height;panel.classList.remove('drag');panel.style.height='';
 if(Math.abs(ev.clientY-y0)<6){setSheet(st==='min'?'mid':st==='mid'?'max':'mid');return}
-const H=innerHeight,o={min:132,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduce((a,b)=>Math.abs(o[b]-h)<Math.abs(o[a]-h)?b:a))};
+const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduce((a,b)=>Math.abs(o[b]-h)<Math.abs(o[a]-h)?b:a))};
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (mes listes et voyages)';
+const VER='16/12/2026 (régions par pays, couleurs par type)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
+$('#legend').innerHTML=`<h4>Types de site</h4><ul>${Object.entries(TYPES).map(([k,v])=>`<li><span class="lc" style="--c:${TYC[k]}">${tyIc(k,13)}</span>${esc(v)}</li>`).join('')}</ul><h4>Mes repères</h4><ul><li><span class="lb" style="background:#1f9d6b">\u2713</span>Déjà plongé</li><li><span class="lb" style="background:#f0a000">\u2605</span>À faire</li><li><span class="lb" style="background:#8e24aa">\u2708\uFE0E</span>Dans un voyage</li></ul>`;
+$('#vLeg').addEventListener('click',e=>{e.stopPropagation();const l=$('#legend');l.hidden=!l.hidden;$('#vLeg').setAttribute('aria-expanded',!l.hidden)});
+document.addEventListener('click',e=>{if(!$('#legend').hidden&&!e.target.closest('#legend,#vLeg')){$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false')}});
 render();
-map.whenReady(()=>setTimeout(()=>fit(S.filter(s=>s.g==='be')),50));
+map.whenReady(()=>setTimeout(()=>fit(S.filter(s=>s.g==='BE'&&!s.sea)),50));
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{});let d=0;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d&&had&&!location.hash.includes("imp=")){d=1;location.reload()}})})</script>
