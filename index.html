@@ -79,6 +79,19 @@ button,input,a{font:inherit;color:inherit}
 #fondM .fseg button{flex:1;border:0;background:none;height:38px;border-radius:9px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
 #fondM .fseg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #fondM small{display:block;font-size:12px;color:var(--mute);line-height:1.35}
+#zoneM{position:fixed;top:60px;right:12px;z-index:700;width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 80px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px 10px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+#zoneM p{margin:6px 0;font-size:13px;font-weight:700;color:var(--mute)}#zoneM p b{color:var(--ink)}
+#zoneM .fseg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:8px}
+#zoneM .fseg button{flex:1;border:0;background:none;height:38px;border-radius:9px;font-weight:700;font-size:13px;color:var(--mute);cursor:pointer;padding:0 2px}
+#zoneM .fseg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#zoneM small{display:block;font-size:12px;color:var(--mute);line-height:1.35;margin:4px 0}
+#zoneM #zInfo{font-size:13px;color:var(--ink)}
+#zoneM input[type=range]{width:100%;accent-color:#0b5f86;height:32px}
+#zoneM input[type=search]{width:100%;box-sizing:border-box;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--card);color:var(--ink)}
+#zRes{list-style:none;margin:6px 0;padding:0}#zRes button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:8px 2px;font:inherit;font-size:14px;cursor:pointer}#zRes small{margin:0}
+#zoneM .zrow{display:flex;justify-content:space-between}
+#zoneM .fx{border:0;background:none;color:light-dark(#0b5f86,#7fd0ec);font-weight:700;cursor:pointer;height:34px}
+#zoneM .fx[data-zx=off]{color:var(--mute)}
 #fondM .fx{display:block;margin:8px 0 0 auto;border:0;background:none;color:light-dark(#0b5f86,#7fd0ec);font-weight:700;cursor:pointer;height:34px}
 @media (max-width:430px){#views{gap:5px}#views button{padding:0 11px}#views #vSat,#views #vMe,#views #vLeg{padding:0;width:40px}}
 .leaflet-tileP-pane{filter:saturate(1.15) contrast(1.02)}
@@ -104,10 +117,14 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 </style>
 <div id="map" role="application" aria-label="Carte des sites de plongée"></div>
 <a id="brand" href="#" aria-label="Sites plongée"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2VhIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWZiNWM5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMwYjVmODYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODJhNDUiLz48L2xpbmVhckdyYWRpZW50Pgo8Y2xpcFBhdGggaWQ9InBpbiI+PHBhdGggZD0iTTI1NiA5MmMtNzAgMC0xMjIgNTItMTIyIDEyMCAwIDg2IDEwNCAxOTAgMTIyIDIwOCAxOC0xOCAxMjItMTIyIDEyMi0yMDggMC02OC01Mi0xMjAtMTIyLTEyMHoiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI3NlYSkiLz4KPHBhdGggZD0iTTAgMTUwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMjIiIHN0cm9rZS13aWR0aD0iMTQiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTAgMzkwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI3BpbikiPjxyZWN0IHg9IjEwMCIgeT0iODAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMzYwIiBmaWxsPSIjZTExZDJlIi8+PHBhdGggZD0iTTkwIDEyMCBMMTUwIDgwIEw0NDAgMzgwIEwzODAgNDQwIFoiIGZpbGw9IiNmZmZmZmYiLz48L2c+CjxwYXRoIGQ9Ik0yNTYgOTJjLTcwIDAtMTIyIDUyLTEyMiAxMjAgMCA4NiAxMDQgMTkwIDEyMiAyMDggMTgtMTggMTIyLTEyMiAxMjItMjA4IDAtNjgtNTItMTIwLTEyMi0xMjB6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTI4IiByPSIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEwIi8+PGNpcmNsZSBjeD0iNDIwIiBjeT0iNzgiIHI9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIvPjxjaXJjbGUgY3g9IjM2NCIgY3k9Ijc0IiByPSI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIvPgo8L3N2Zz4K" alt=""><span>Sites plongée</span></a>
-<div id="views"><button id="vBe" type="button">Belgique</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vSat" type="button" aria-label="Fond de carte et langue" aria-expanded="false" aria-controls="fondM" title="Fond de carte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+<div id="views"><button id="vHome" type="button">Domicile</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vSat" type="button" aria-label="Fond de carte et langue" aria-expanded="false" aria-controls="fondM" title="Fond de carte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
 <div id="toast" role="status"></div>
 <div id="impb" hidden></div>
 <div id="legend" hidden></div>
+<div id="zoneM" hidden role="dialog" aria-label="Zone de recherche"><p>Centre de la zone</p><div class="fseg" id="zC"><button type="button" data-zc="me">Ma position</button><button type="button" data-zc="home">Domicile</button><button type="button" data-zc="addr">Adresse</button><button type="button" data-zc="pt">Carte</button></div>
+<div id="zAd" hidden><input id="zQ" type="search" placeholder="Ville ou adresse…" autocomplete="off" aria-label="Adresse du centre"><ul id="zRes"></ul><small>La recherche passe par OpenStreetMap (Nominatim) : le texte tapé est envoyé à ce service.</small></div>
+<small id="zInfo"></small><p>Rayon : <b id="zKm">50 km</b></p><input id="zRad" type="range" min="0" max="17" step="1" value="7" aria-label="Rayon en kilomètres">
+<small>Astuce : reste appuyé sur la carte pour centrer la zone à cet endroit.</small><div class="zrow"><button type="button" class="fx" data-zx="off">Retirer la zone</button><button type="button" class="fx" data-zx="ok">OK</button></div></div>
 <div id="fondM" hidden role="dialog" aria-label="Fond de carte"><p>Fond de carte</p><div class="fseg"><button type="button" data-fo="plan">Plan</button><button type="button" data-fo="sat">Satellite</button></div>
 <p>Langue des noms</p><div class="fseg"><button type="button" data-la="fr">Français</button><button type="button" data-la="loc">Locale</button><button type="button" data-la="en">English</button></div>
 <small>« Locale » : noms dans la langue du pays. Les noms absents en français restent dans la langue locale.</small><button type="button" class="fx" data-x="1">Fermer</button></div>
@@ -175,7 +192,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 <div id="grab"><span class="bar"></span><div class="hrow"><div class="ht"><h1>Sites de plongée</h1><span id="cnt"></span></div><button type="button" id="myBtn" class="mybtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Mes listes</button></div></div>
 <div class="pane" id="listv">
 <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Site, ville, région…" autocomplete="off" aria-label="Chercher un site"></div>
-<div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label><label class="selw"><span class="sr">Type</span><select id="typ" class="all" aria-label="Type de site"></select></label></div>
+<div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label><label class="selw"><span class="sr">Type</span><select id="typ" class="all" aria-label="Type de site"></select></label><button type="button" id="zoneBtn" aria-pressed="false" aria-haspopup="dialog">◎ Zone</button></div>
 <div class="seg" id="ori"><span>Trajets depuis</span><div role="group" aria-label="Trajets depuis"><button type="button" data-o="home" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Domicile</button><button type="button" data-o="me" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Ma position</button><button type="button" data-o="addr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b id="oriAdN">Adresse</b></button></div></div>
 <ul id="list"></ul>
 <p class="fine" id="ver"></p>
@@ -1491,7 +1508,7 @@ const isDesk=()=>innerWidth>=900;
 const map=L.map('map',{zoomControl:false,minZoom:3,maxZoom:17,zoomSnap:0,zoomDelta:.75,wheelPxPerZoomLevel:90,bounceAtZoomLimits:false,maxBounds:[[8,-50],[76,62]],maxBoundsViscosity:.7,tapTolerance:20});
 if(innerWidth>=900)L.control.zoom({position:'topright'}).addTo(map);
 map.attributionControl.setPrefix(false).addAttribution('Frontières © Natural Earth');
-map.setView([50.4,4.6],8);
+map.setView(HM?[HM.la,HM.lo]:[50.4,4.6],8);
 map.createPane('landP').style.zIndex=200;map.createPane('tileP').style.zIndex=250;
 // Fond détaillé (eaux en bleu : lacs, carrières, rivières) à partir du zoom régional, ou vue satellite.
 const DK=matchMedia('(prefers-color-scheme: dark)');
@@ -1590,7 +1607,10 @@ $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();r
 $('#q').addEventListener('focus',()=>{if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')});
 
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const vis=()=>S.filter(s=>(!tripF||s.n in tripF.items)&&(grp==='all'||s.g===grp)&&(typ==='all'||s.ty===typ)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n+' '+TYPES[s.ty]).includes(norm(query))));
+const ZK=[5,10,15,20,25,30,40,50,60,75,100,125,150,200,250,300,400,500];
+let ZN=(()=>{try{const z=JSON.parse(localStorage.getItem('zone')||'null');return z&&isFinite(z.la)&&isFinite(z.lo)&&z.r?z:null}catch(e){return null}})();
+const inZone=s=>!ZN||hav(ZN.la,ZN.lo,s.la,s.lo)<=ZN.r;
+const vis=()=>S.filter(s=>(!tripF||s.n in tripF.items)&&inZone(s)&&(grp==='all'||s.g===grp)&&(typ==='all'||s.ty===typ)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n+' '+TYPES[s.ty]).includes(norm(query))));
 function tagsOf(s){const t=[];if(s.perso)t.push(['trip','Mon site']);if(s.d)t.push(['',s.d]);if(isDone(s))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);else if(isTodo(s))t.push(['todo','À faire']);tripsOf(s).forEach(x=>t.push(['trip',x.name]));if(s.f.on===1)t.push(['gas','Gonflage']);if(cave(s))t.push(['hors',s.ubs?'Souterrain · UBS':'Souterrain']);else if(tech(s))t.push(['deep','Tech']);if(part(s))t.push(['deep','Sous plafond']);if(s.al)t.push(['hors',/interdite/i.test(s.al)?'Interdit':/déconseill/i.test(s.al)?'Déconseillé':/fermé|suspendu/i.test(s.al)?'Fermé ?':'Autorisation']);return t}
 function render(){
 $('#filters').querySelectorAll('button[data-f]').forEach(b=>{const q=QF.find(x=>x[0]===b.dataset.f);b.querySelector('span').textContent=S.filter(q[2]).length});
@@ -1599,11 +1619,11 @@ const mc=MY.trips.length+Object.keys(MY.todo).length;$('#myBtn').innerHTML=$('#m
 const v=vis().map(s=>(s._t=trip(s),s)).sort((a,b)=>a._t&&b._t?a._t.min-b._t.min:a.n.localeCompare(b.n,'fr'));
 pinL.clearLayers();pinL.addLayers(v.filter(s=>!s.nopin).map(s=>markers[s.i]));
 $('#cnt').textContent=`${v.length} site${v.length>1?'s':''}`;
-const any=tripF||grp!=='all'||typ!=='all'||flags.size||query;
+const any=ZN||tripF||grp!=='all'||typ!=='all'||flags.size||query;
 $('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${TYC[s.ty]}"><span class="dot" title="${esc(TYPES[s.ty])}">${tyIc(s.ty,16)}</span><b>${esc(s.n)}</b><span class="t">${s._t?esc(s._t.tl)+(s._t.est?'<em>estim.</em>':''):''}</span><small>${esc(s.l)}</small><span class="tags">${tagsOf(s).map(([c,x])=>`<span class="tag ${c}">${esc(x)}</span>`).join('')}</span></button></li>`).join(''):`<li class="empty">Aucun site ne correspond.${any?'<br><button class="pill" type="button" id="reset">Effacer les filtres</button>':''}</li>`;
 const r=$('#reset');if(r)r.addEventListener('click',resetF);
 }
-function resetF(){flags.clear();tripF=null;$('#filters').querySelectorAll('button[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));query='';$('#q').value='';typ='all';tsel.value='all';tsel.classList.add('all');setReg('all')}
+function resetF(){flags.clear();tripF=null;if(ZN){ZN=null;saveZone();drawZone();syncZone()}$('#filters').querySelectorAll('button[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));query='';$('#q').value='';typ='all';tsel.value='all';tsel.classList.add('all');setReg('all')}
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i,false)});
 
 const ico='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5z"/></svg>';
@@ -1818,7 +1838,7 @@ function focusOn(s){const z=Math.max(map.getZoom(),11);const p=map.project([s.la
 function fit(list){if(!list.length)return;const b=L.latLngBounds(list.map(s=>[s.la,s.lo]));map.flyToBounds(b,{paddingTopLeft:[isDesk()?420:30,70],paddingBottomRight:[30,isDesk()?30:sheetH()+20],maxZoom:10,duration:.6})}
 $('#vAll').addEventListener('click',()=>fit(S));
 let ME=null,meM=null;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
-$('#brand').addEventListener('click',e=>{e.preventDefault();fit(S.filter(s=>s.g==='BE'&&!s.sea))});
+$('#brand').addEventListener('click',e=>{e.preventDefault();if(HM)goHome();else fit(S)});
 function locate(done,quiet){try{if(!navigator.geolocation)throw 0;if(!quiet)toast('Recherche de ta position…');navigator.geolocation.getCurrentPosition(p=>{ME=[p.coords.latitude,p.coords.longitude];if(meM)map.removeLayer(meM);meM=L.marker(ME,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[36,36]}),interactive:false,zIndexOffset:1200}).addTo(map);if(!quiet)toast('Position trouvée');done&&done(true)},()=>{if(!quiet)toast('Position indisponible : autorise la localisation pour cette app');done&&done(false)},{enableHighAccuracy:false,timeout:12000,maximumAge:300000})}catch(e){if(!quiet)toast('Position indisponible ici');done&&done(false)}}
 function syncOri(){const e=useMe()?'me':useAd()?'addr':useHm()?'home':'';$('#ori').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===e));$('#oriAdN').textContent=useAd()?AD.n:'Adresse'}
 function applyAd(a){AD={n:a.n,f:a.f||'',la:+a.la,lo:+a.lo};let R=[];try{R=JSON.parse(localStorage.getItem('oriAdR')||'[]')}catch(e){}R=[AD].concat(R.filter(x=>x.n!==AD.n||x.f!==AD.f)).slice(0,6);ORI='addr';try{localStorage.setItem('oriAd',JSON.stringify(AD));localStorage.setItem('oriAdR',JSON.stringify(R));localStorage.setItem('ori','addr')}catch(e){}syncOri();render()}
@@ -1852,7 +1872,39 @@ $('#ori').addEventListener('click',e=>{const b=e.target.closest('button[data-o]'
 $('#vMe').addEventListener('click',()=>locate(ok=>{if(!ok)return;map.flyTo(ME,Math.max(map.getZoom(),9),{duration:.6});setOri('me')}));
 if(ORI==='me'){const go=()=>locate(ok=>{syncOri();render();if(cur!=null)open(cur,true)},true);try{navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')go()}).catch(()=>{})}catch(e){}}
 syncOri();
-$('#vBe').addEventListener('click',()=>fit(S.filter(s=>s.g==='BE'&&!s.sea)));
+$('#vHome').addEventListener('click',e=>{e.stopPropagation();goHome()});
+function goHome(){if(!HM){toast('Enregistre ton domicile : il reste sur cet appareil');oriForm(cur,'home');return}if(ZN&&ZN.c==='home'){fitZone();return}map.flyTo([HM.la,HM.lo],Math.max(map.getZoom(),9),{duration:.6})}
+let zCirc=null,zDot=null,lpAt=0;
+function saveZone(){try{ZN?localStorage.setItem('zone',JSON.stringify(ZN)):localStorage.removeItem('zone')}catch(e){}}
+function drawZone(){if(zCirc){map.removeLayer(zCirc);map.removeLayer(zDot);zCirc=zDot=null}if(!ZN)return;zCirc=L.circle([ZN.la,ZN.lo],{radius:ZN.r*1000,color:'#0b5f86',weight:2,dashArray:'6 6',fillColor:'#1fb5c9',fillOpacity:.07,interactive:false}).addTo(map);zDot=L.circleMarker([ZN.la,ZN.lo],{radius:5,color:'#fff',weight:2,fillColor:'#0b5f86',fillOpacity:1,interactive:false}).addTo(map)}
+function fitZone(){if(!zCirc)return;map.flyToBounds(zCirc.getBounds(),{paddingTopLeft:[isDesk()?420:20,70],paddingBottomRight:[20,isDesk()?20:sheetH()+10],duration:.6})}
+const zIdx=r=>{let k=0;ZK.forEach((v,j)=>{if(Math.abs(v-r)<Math.abs(ZK[k]-r))k=j});return k};
+function syncZone(){const b=$('#zoneBtn');b.setAttribute('aria-pressed',!!ZN);b.textContent=ZN?`◎ ${ZN.r} km · ${ZN.n}`:'◎ Zone';const m=$('#zoneM');m.querySelectorAll('[data-zc]').forEach(x=>x.setAttribute('aria-pressed',!!ZN&&x.dataset.zc===ZN.c));const r=ZN?ZN.r:ZK[+$('#zRad').value];$('#zKm').textContent=r+' km';if(ZN)$('#zRad').value=zIdx(ZN.r);$('#zInfo').textContent=ZN?`Autour de ${ZN.c==='pt'?'ce point':ZN.n} : ${S.filter(inZone).length} site${S.filter(inZone).length>1?'s':''}`:'Choisis un centre : seuls les sites dans le rayon resteront affichés.'}
+function setZone(c,la,lo,n){ZN={c,la:+la,lo:+lo,n,r:ZN?ZN.r:ZK[+$('#zRad').value]};saveZone();drawZone();syncZone();render();fitZone()}
+function zoneDlg(on){const m=$('#zoneM');m.hidden=!on;$('#zoneBtn').setAttribute('aria-expanded',on);if(!on)$('#zAd').hidden=true;else syncZone()}
+$('#zoneBtn').addEventListener('click',e=>{e.stopPropagation();zoneDlg($('#zoneM').hidden)});
+$('#zoneM').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const c=b.dataset.zc,x=b.dataset.zx;
+ if(c==='me')locate(ok=>{if(ok)setZone('me',ME[0],ME[1],'ma position')});
+ else if(c==='home'){if(HM)setZone('home',HM.la,HM.lo,'mon domicile');else{zoneDlg(false);toast('Enregistre ton domicile : il reste sur cet appareil');oriForm(cur,'home')}}
+ else if(c==='addr'){$('#zAd').hidden=false;$('#zQ').focus()}
+ else if(c==='pt'){zoneDlg(false);if(!isDesk())setSheet('min');toast('Reste appuyé sur la carte à l\'endroit voulu')}
+ else if(b.dataset.zi!=null){const a=zRes[+b.dataset.zi];if(a){$('#zAd').hidden=true;$('#zQ').value='';$('#zRes').innerHTML='';setZone('addr',a.la,a.lo,a.n)}}
+ else if(x==='off'){ZN=null;saveZone();drawZone();syncZone();render();zoneDlg(false)}
+ else if(x==='ok')zoneDlg(false)});
+$('#zRad').addEventListener('input',()=>{const r=ZK[+$('#zRad').value];if(ZN){ZN.r=r;zCirc.setRadius(r*1000);render()}syncZone()});
+$('#zRad').addEventListener('change',()=>{if(ZN){saveZone();fitZone()}});
+let zRes=[],zTm=null;
+$('#zQ').addEventListener('input',()=>{clearTimeout(zTm);const t=$('#zQ').value.trim();if(t.length<3){$('#zRes').innerHTML='';return}zTm=setTimeout(()=>{fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=fr&q='+encodeURIComponent(t)).then(r=>r.json()).then(j=>{zRes=j.map(x=>({n:x.name||x.display_name.split(',')[0],f:x.display_name,la:+x.lat,lo:+x.lon}));$('#zRes').innerHTML=zRes.length?zRes.map((a,i)=>`<li><button type="button" data-zi="${i}">${esc(a.n)}<small>${esc(a.f)}</small></button></li>`).join(''):'<li><small>Aucun résultat</small></li>'}).catch(()=>{$('#zRes').innerHTML='<li><small>Recherche indisponible</small></li>'})},500)});
+document.addEventListener('click',e=>{if(!$('#zoneM').hidden&&Date.now()-lpAt>800&&!e.target.closest('#zoneM,#zoneBtn'))zoneDlg(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#zoneM').hidden)zoneDlg(false)});
+function zoneAt(ll){lpAt=Date.now();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}setZone('pt',ll.lat,ll.lng,'point choisi');zoneDlg(true)}
+map.on('contextmenu',e=>{if(e.originalEvent)e.originalEvent.preventDefault();if(Date.now()-lpAt>1500)zoneAt(e.latlng)});
+{let tm=null,p0=null;const mc=$('#map'),stop=()=>{clearTimeout(tm);tm=null};
+ mc.addEventListener('touchstart',e=>{stop();if(e.touches.length!==1||e.target.closest('.leaflet-marker-icon,.leaflet-control'))return;const t=e.touches[0];p0=[t.clientX,t.clientY];tm=setTimeout(()=>{tm=null;zoneAt(map.mouseEventToLatLng(t))},650)},{passive:true});
+ mc.addEventListener('touchmove',e=>{if(tm&&e.touches.length===1){const t=e.touches[0];if(Math.hypot(t.clientX-p0[0],t.clientY-p0[1])>10)stop()}else stop()},{passive:true});
+ mc.addEventListener('touchend',stop,{passive:true});mc.addEventListener('touchcancel',stop,{passive:true})}
+if(ZN&&ZN.c==='home'&&HM){ZN.la=HM.la;ZN.lo=HM.lo}
+drawZone();syncZone();if(ZN)render();
 const zc=()=>{const z=map.getZoom(),m=$('#map');m.classList.toggle('z9',z>=9);m.classList.toggle('cbig',z>=4.3);m.classList.toggle('call',z>=6.3);m.classList.toggle('sea',z<7.5);m.classList.toggle('mid',z>=5.2)};map.on('zoomend',zc);zc();
 $('#map').addEventListener('touchstart',e=>{if(!isDesk()&&st!=='min'&&e.touches.length>1)setSheet('min')},{passive:true});
 
