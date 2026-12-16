@@ -93,7 +93,11 @@ h1{font-size:22px;font-weight:800;line-height:1.1;margin:0;flex:1;letter-spacing
 .selw select.all{background:var(--card);color:var(--ink);border-color:var(--line)}
 .selw::after{content:'';position:absolute;right:14px;top:15px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);pointer-events:none;color:var(--card)}
 .selw:has(select.all)::after{color:var(--ink)}
-.sortl{font-size:13px;color:var(--mute);margin:2px 0 4px}
+.seg{display:flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:13px;color:var(--mute)}
+.seg div{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;height:32px;padding:0 12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.seg button svg{width:14px;height:14px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #list{list-style:none;margin:0;padding:0}
 #list button{width:100%;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 14px;align-items:start;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;cursor:pointer}
 #list button:hover{background:var(--soft)}
@@ -122,7 +126,7 @@ h1{font-size:22px;font-weight:800;line-height:1.1;margin:0;flex:1;letter-spacing
 <div class="pane" id="listv">
 <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Site, ville, région…" autocomplete="off" aria-label="Chercher un site"></div>
 <div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label></div>
-<p class="sortl" id="sortl">Du plus proche au plus loin de Braine-le-Comte</p>
+<div class="seg" id="ori"><span>Trajets depuis</span><div role="group" aria-label="Trajets depuis"><button type="button" data-o="club" aria-pressed="true">Le club</button><button type="button" data-o="me" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Ma position</button></div></div>
 <ul id="list"></ul>
 <p class="fine" id="ver"></p>
 <p class="fine">Trajets depuis Braine-le-Comte, sans trafic : « estim. » = estimation. Le GPS donne le temps réel. Nitrox, O2 et trimix : gonflés seulement sur présentation du brevet correspondant.</p>
@@ -680,6 +684,11 @@ const fmt=m=>m<60?`${m} min`:`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2
 const parseT=t=>{const m=t&&t.match(/(\d+)(?:\s*h\s*(\d+)?|\s*min)/);if(!m)return null;return /min/.test(m[0])?+m[1]:m[1]*60+(+m[2]||0)};
 S.forEach((s,i)=>{s.f=FILL[s.n]||{on:null,ctr:SEA.has(s.g)||s.g==='sm',txt:SEA.has(s.g)?"Plongée en bateau avec un centre : bouteilles et gonflage fournis par le centre de départ.":s.g==='sm'?"Plongée encadrée par le club : bouteilles et gonflage à voir avec SMPE.":s.g==='ov'?"Hors formation : gonflage non recherché.":"Pas d'info trouvée."};s.i=i;s.km=Math.round(hav(HOME.la,HOME.lo,s.la,s.lo)*1.3/5)*5;const sp=s.km<80?70:s.km<250?85:95;const est=Math.round(s.km/sp*60/5)*5;s.min=parseT(s.t)??est;s.est=!s.t||/estim/.test(s.t);s.tl=s.t?s.t.replace(/\s*\(estim\.\)/,'').replace(/^~/,''):fmt(est);s.dm=s.d?Math.max(...s.d.match(/\d+/g).map(Number)):null;s.s=s.s||[]});
 
+let ORI=(()=>{try{return localStorage.getItem('ori')||'club'}catch(e){return 'club'}})();
+const estMin=km=>{const sp=km<80?70:km<250?85:95;return Math.max(5,Math.round(km/sp*60/5)*5)};
+const useMe=()=>ORI==='me'&&!!ME;
+function trip(s){if(useMe()){const km=Math.max(5,Math.round(hav(ME[0],ME[1],s.la,s.lo)*1.3/5)*5);const m=estMin(km);return{km,min:m,tl:fmt(m),est:true}}return{km:s.km,min:s.min,tl:s.tl,est:s.est}}
+const origin=()=>useMe()?[ME[0],ME[1]]:[HOME.la,HOME.lo];
 const isDesk=()=>innerWidth>=900;
 const map=L.map('map',{zoomControl:false,minZoom:3,maxZoom:14,zoomSnap:0,zoomDelta:.75,wheelPxPerZoomLevel:90,bounceAtZoomLimits:false,maxBounds:[[8,-50],[76,62]],maxBoundsViscosity:.7,tapTolerance:20});
 if(innerWidth>=900)L.control.zoom({position:'topright'}).addTo(map);
@@ -736,11 +745,11 @@ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const vis=()=>S.filter(s=>(grp==='all'||s.g===grp)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n).includes(norm(query))));
 function tagsOf(s){const t=[];if(s.d)t.push(['',s.d]);if(s.s.includes('fait'))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);if(s.f.on===1)t.push(['gas','Gonflage']);if(s.ubs)t.push(['hors','Accès UBS']);else if(s.s.includes('hors'))t.push(['hors','Hors niveau']);else if(deep(s))t.push(['deep','> 40 m']);if(s.al)t.push(['hors','Fermé ?']);return t}
 function render(){
-const v=vis().sort((a,b)=>a.min-b.min);
+const v=vis().map(s=>(s._t=trip(s),s)).sort((a,b)=>a._t.min-b._t.min);
 pinL.clearLayers();pinL.addLayers(v.filter(s=>!s.nopin).map(s=>markers[s.i]));
 $('#cnt').textContent=`${v.length} site${v.length>1?'s':''}`;
 const any=grp!=='all'||flags.size||query;
-$('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${G[s.g].c}"><span class="dot${s.g==='ov'?' ov':''}"></span><b>${esc(s.n)}</b><span class="t">${esc(s.tl)}${s.est?'<em>estim.</em>':''}</span><small>${esc(s.l)}</small><span class="tags">${tagsOf(s).map(([c,x])=>`<span class="tag ${c}">${esc(x)}</span>`).join('')}</span></button></li>`).join(''):`<li class="empty">Aucun site ne correspond.${any?'<br><button class="pill" type="button" id="reset">Effacer les filtres</button>':''}</li>`;
+$('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${G[s.g].c}"><span class="dot${s.g==='ov'?' ov':''}"></span><b>${esc(s.n)}</b><span class="t">${esc(s._t.tl)}${s._t.est?'<em>estim.</em>':''}</span><small>${esc(s.l)}</small><span class="tags">${tagsOf(s).map(([c,x])=>`<span class="tag ${c}">${esc(x)}</span>`).join('')}</span></button></li>`).join(''):`<li class="empty">Aucun site ne correspond.${any?'<br><button class="pill" type="button" id="reset">Effacer les filtres</button>':''}</li>`;
 const r=$('#reset');if(r)r.addEventListener('click',resetF);
 }
 function resetF(){flags.clear();$('#filters').querySelectorAll('button[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));query='';$('#q').value='';setReg('all')}
@@ -755,7 +764,7 @@ const s=S[i];cur=i;
 markers.forEach((m,j)=>{const el=m.getElement();if(el)el.classList.remove('on');m.setZIndexOffset(0)});map.once('moveend',()=>{const k=s.nopin?S.findIndex(x=>x.base):i;const el=markers[k].getElement();if(el&&cur===i)el.classList.add('on')});
 markers[i].setZIndexOffset(900);
 if(route)map.removeLayer(route);
-route=L.polyline([[HOME.la,HOME.lo],[s.la,s.lo]],{className:'rte',dashArray:'2 7',interactive:false}).addTo(map);
+const t=trip(s);route=L.polyline([origin(),[s.la,s.lo]],{className:'rte',dashArray:'2 7',interactive:false}).addTo(map);
 const g=G[s.g],dst=encodeURIComponent(s.q);
 const gm=`https://www.google.com/maps/dir/?api=1&destination=${dst}&travelmode=driving`;
 const wz=`https://waze.com/ul?ll=${(s.nv||[s.la,s.lo]).join(',')}&q=${dst}&navigate=yes`;
@@ -770,7 +779,7 @@ const ctrHtml=(ctr?`<ul class="ctr">${ctr.map(([n,d,q])=>`<li><a href="${gsearch
 $('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="back">${IC.back}Liste</button><p class="grp" style="--c:${g.c}"><i></i>${esc(g.n)}</p></div>
 <h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>
 ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
-<div class="facts"><div class="${deep(s)||s.s.includes('hors')?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div><b>${esc(s.tl)}</b><span>Trajet${s.est?' estimé':''}</span></div><div><b>${s.km}&nbsp;km</b><span>${ME?'~'+Math.round(hav(ME[0],ME[1],s.la,s.lo)*1.3/5)*5+' km d\'ici':'Route, estim.'}</span></div></div>
+<div class="facts"><div class="${deep(s)||s.s.includes('hors')?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${useMe()?'depuis ta position':'depuis le club'}</span></div><div><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div></div>
 <div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a></div>
 ${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
 ${s.p?`<p class="mine"><b>Tes plongées ici : ${s.p[0]}</b><br>Max ${esc(s.p[1])} m · dernière le ${esc(s.p[2])}</p>`:''}
@@ -778,11 +787,11 @@ ${s.no?`<section class="card about"><p>${esc(s.no)}</p>${s.base?'<button class="
 ${card('dive','Plonger ici',ctrHtml)}
 ${fillHtml(s)}
 ${secHtml(s)}
-<div class="more"><a class="lnk" href="${fromClub}" target="_blank" rel="noopener">Trajet depuis Braine-le-Comte</a></div>
+<div class="more">${ME?`<a class="lnk" href="https://www.google.com/maps/dir/?api=1&origin=${ME[0].toFixed(5)},${ME[1].toFixed(5)}&destination=${dst}&travelmode=driving" target="_blank" rel="noopener">Itinéraire depuis ma position</a>`:'<button class="lnk" type="button" id="useMe" style="border:0;background:none;padding:0;cursor:pointer">Calculer depuis ma position</button>'}<a class="lnk" href="${fromClub}" target="_blank" rel="noopener">Trajet depuis Braine-le-Comte</a></div>
 <p class="fine">Le GPS part de ta position et donne le temps réel. Position sur la carte parfois approximative : vérifie la destination avant de partir.</p>
 <div class="cta"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Waze</a></div>`;
 $('#listv').hidden=true;$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det');
-$('#back').addEventListener('click',close);const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('sm')});
+$('#back').addEventListener('click',close);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('sm')});
 if(!isDesk()&&$('#panel').dataset.s==='min')setSheet('mid');
 requestAnimationFrame(()=>focusOn(s));
 }
@@ -809,7 +818,13 @@ function fit(list){if(!list.length)return;const b=L.latLngBounds(list.map(s=>[s.
 $('#vAll').addEventListener('click',()=>fit(S));
 let ME=null,meM=null;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
 $('#brand').addEventListener('click',e=>{e.preventDefault();fit(S.filter(s=>s.g==='be'))});
-$('#vMe').addEventListener('click',()=>{try{if(!navigator.geolocation)throw 0;toast('Recherche de ta position…');navigator.geolocation.getCurrentPosition(p=>{ME=[p.coords.latitude,p.coords.longitude];if(meM)map.removeLayer(meM);meM=L.marker(ME,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[36,36]}),interactive:false,zIndexOffset:1200}).addTo(map);map.flyTo(ME,Math.max(map.getZoom(),9),{duration:.6});toast('Position trouvée');if(cur!=null)open(cur,true)},()=>toast('Position indisponible ici'),{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}catch(e){toast('Position indisponible ici')}});
+function locate(done,quiet){try{if(!navigator.geolocation)throw 0;if(!quiet)toast('Recherche de ta position…');navigator.geolocation.getCurrentPosition(p=>{ME=[p.coords.latitude,p.coords.longitude];if(meM)map.removeLayer(meM);meM=L.marker(ME,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[36,36]}),interactive:false,zIndexOffset:1200}).addTo(map);if(!quiet)toast('Position trouvée');done&&done(true)},()=>{if(!quiet)toast('Position indisponible : autorise la localisation pour cette app');done&&done(false)},{enableHighAccuracy:false,timeout:12000,maximumAge:300000})}catch(e){if(!quiet)toast('Position indisponible ici');done&&done(false)}}
+function syncOri(){const e=useMe()?'me':'club';$('#ori').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===e))}
+function setOri(o){if(o==='me'&&!ME){locate(ok=>{if(ok)setOri('me')});return}ORI=o;try{localStorage.setItem('ori',o)}catch(e){}syncOri();render();if(cur!=null)open(cur,true)}
+$('#ori').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;setOri(b.dataset.o);if(b.dataset.o==='me'&&cur==null){const f=()=>{if(ME)map.flyTo(ME,Math.max(map.getZoom(),8),{duration:.6})};ME?f():setTimeout(f,1500)}});
+$('#vMe').addEventListener('click',()=>locate(ok=>{if(!ok)return;map.flyTo(ME,Math.max(map.getZoom(),9),{duration:.6});setOri('me')}));
+if(ORI==='me'){const go=()=>locate(ok=>{syncOri();render();if(cur!=null)open(cur,true)},true);try{navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')go()}).catch(()=>{})}catch(e){}}
+syncOri();
 $('#vBe').addEventListener('click',()=>fit(S.filter(s=>s.g==='be')));
 const zc=()=>{const z=map.getZoom(),m=$('#map');m.classList.toggle('z9',z>=9);m.classList.toggle('cbig',z>=4.3);m.classList.toggle('call',z>=6.3);m.classList.toggle('sea',z<7.5);m.classList.toggle('mid',z>=5.2)};map.on('zoomend',zc);zc();
 $('#map').addEventListener('touchstart',e=>{if(!isDesk()&&st!=='min'&&e.touches.length>1)setSheet('min')},{passive:true});
@@ -826,7 +841,7 @@ const H=innerHeight,o={min:132,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (carte élargie)';
+const VER='16/12/2026 (trajets depuis ma position)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
