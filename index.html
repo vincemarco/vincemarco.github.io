@@ -38,11 +38,10 @@ button,input,a{font:inherit;color:inherit}
 .seal{display:none;font:italic 600 13px/1 Overpass,sans-serif;color:light-dark(#3f7f96,#6fa6b8);letter-spacing:.06em;white-space:nowrap;pointer-events:none;opacity:.85}.sea .seal.big,.sea.call .seal,.sea.mid .seal{display:block}
 .city{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
 .city i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mute);margin-right:4px;vertical-align:middle}
-.pin span{display:block;width:18px;height:18px;margin:9px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
-.pin.done span::after{content:'';display:block;width:6px;height:6px;margin:2.5px;border-radius:50%;background:#fff}
+.pin span{position:relative;display:grid;place-items:center;width:28px;height:28px;margin:6px;border-radius:50%;background:var(--c);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
+.pin.done span::after{content:'';position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#1f9d6b;border:2px solid #fff}
 .clu{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--card);font:800 15px Overpass,sans-serif;border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.pin.ov span{background:#fff;border:4px solid var(--c)}
-.pin.on span{transform:scale(1.6);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 2px 6px rgba(0,0,0,.4)}
+.pin.on span{transform:scale(1.35);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 2px 6px rgba(0,0,0,.4)}
 .home span{display:block;width:18px;height:18px;margin:9px;background:var(--ink);border:3px solid var(--acc);border-radius:4px}
 .leaflet-tooltip{font:600 13px/1.3 Overpass,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.18);padding:3px 8px}
 .leaflet-tooltip-top:before{border-top-color:var(--card)}
@@ -99,10 +98,9 @@ h1{font-size:22px;font-weight:800;line-height:1.1;margin:0;flex:1;letter-spacing
 .seg button svg{width:14px;height:14px}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #list{list-style:none;margin:0;padding:0}
-#list button{width:100%;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 14px;align-items:start;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;cursor:pointer}
+#list button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 14px;align-items:start;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;cursor:pointer}
 #list button:hover{background:var(--soft)}
-#list .dot{width:12px;height:12px;border-radius:50%;background:var(--c);grid-row:1/4;margin-top:6px}
-#list .dot.ov{background:none;border:3px solid var(--c)}
+#list .dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;grid-row:1/4;margin-top:1px}
 #list b{font-weight:700;font-size:16px;line-height:1.3}
 #list small{grid-column:2;font-size:14px;color:var(--mute);line-height:1.35}
 #list .t{grid-row:1/3;grid-column:3;text-align:right;font-weight:800;font-size:15px;white-space:nowrap;line-height:1.3}
@@ -125,7 +123,7 @@ h1{font-size:22px;font-weight:800;line-height:1.1;margin:0;flex:1;letter-spacing
 <div id="grab"><span class="bar"></span><div class="hrow"><h1>Sites de plongée</h1><span id="cnt"></span></div></div>
 <div class="pane" id="listv">
 <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Site, ville, région…" autocomplete="off" aria-label="Chercher un site"></div>
-<div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label></div>
+<div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label><label class="selw"><span class="sr">Type</span><select id="typ" class="all" aria-label="Type de site"></select></label></div>
 <div class="seg" id="ori"><span>Trajets depuis</span><div role="group" aria-label="Trajets depuis"><button type="button" data-o="club" aria-pressed="true">Le club</button><button type="button" data-o="me" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Ma position</button></div></div>
 <ul id="list"></ul>
 <p class="fine" id="ver"></p>
@@ -143,6 +141,7 @@ h1{font-size:22px;font-weight:800;line-height:1.1;margin:0;flex:1;letter-spacing
 .grp i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacing:-.01em}
 .lieu{color:var(--mute);margin:0 0 12px;font-size:15px}
+.tyl{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:700}.tyl span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .bd{font-size:13px;font-weight:700;padding:4px 10px;border-radius:10px;background:var(--soft)}
 .bd.envie{background:color-mix(in srgb,#d6127e 14%,var(--card));color:light-dark(#a00d5e,#ff8cc8)}
@@ -158,6 +157,14 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 .warn{display:flex;gap:10px;border-radius:14px;background:color-mix(in srgb,#c2361f 10%,var(--card));padding:12px 14px;font-size:15px;line-height:1.45;margin:0 0 10px}
 .warn::before{content:'!';flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c2361f;color:#fff;font-weight:800;font-size:14px;margin-top:1px}
 .warn.ubs{background:color-mix(in srgb,#a8551b 12%,var(--card))}.warn.ubs::before{background:#a8551b}
+.lvl{border-radius:16px;margin:0 0 12px;overflow:hidden;border:1px solid var(--line)}
+.lvl div{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}.lvl div:first-child{border-top:0}
+.lvl i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;font-weight:800;font-size:13px;background:var(--soft)}
+.lvl b{display:block;font-size:15px;line-height:1.3}.lvl small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:2px}
+.lvl .min i{background:color-mix(in srgb,#1f9d6b 18%,var(--card));color:light-dark(#11663f,#8fe0b9)}
+.lvl .cave,.lvl .tech{background:color-mix(in srgb,#c2361f 8%,var(--card))}.lvl .cave i,.lvl .tech i{background:#c2361f;color:#fff}
+.lvl .part{background:color-mix(in srgb,#e0a100 10%,var(--card))}.lvl .part i{background:#e0a100;color:#fff}
+.lvl .unk i{background:color-mix(in srgb,#e0a100 20%,var(--card))}
 .card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
 .card h3{margin:0 0 8px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
 .card h3 .ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--soft)}
@@ -206,7 +213,7 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 {
 const G={be:{n:'Belgique et voisins',c:'#1f5fbf'},wk:{n:'Week-end technique',c:'#d6127e'},ov:{n:'Cave et mines',c:'#a8551b'},ty:{n:'Tyrol et Bavière',c:'#6a3fb5'},ch:{n:'Suisse',c:'#c2361f'},sk:{n:'Salzkammergut',c:'#0e7f93'},dc:{n:'Allemagne centrale',c:'#a87900'},lo:{n:'Lointains',c:'#56606b'},nl:{n:'Pays-Bas',c:'#e0661a'},sm:{n:'Saint-Malo (SMPE)',c:'#6b7f00'},it:{n:'Italie',c:'#0096c7'},no:{n:'Épaves Normandie',c:'#455a64'},gl:{n:'Glénan',c:'#5b8c1a'},fr:{n:'Méditerranée française',c:'#3949ab'},es:{n:'Espagne',c:'#b71c1c'},mt:{n:'Malte',c:'#7b1fa2'},hr:{n:'Adriatique',c:'#00897b'},gr:{n:'Grèce',c:'#0277bd'},em:{n:'Chypre et Turquie',c:'#6d4c41'},bc:{n:'Côte belge',c:'#f9a825'},at:{n:'Atlantique et Manche',c:'#2e7d32'},pt:{n:'Portugal',c:'#00695c'}};
 const UBSTXT="Accès UBS : membres de l'Union belge de spéléologie et leurs invités, ou organisme autorisé. Clé via la Commission plongée souterraine (demande du président de club), matériel minimum imposé, ni cours ni activité commerciale.";
-const ST={ubs:'Accès UBS',fait:'Plongé',envie:'Envie',verif:'À vérifier',hors:'Hors formation actuelle'};
+const ST={ubs:'Accès UBS',fait:'Plongé',envie:'Envie',verif:'À vérifier',hors:'Certification requise'};
 const HOME={n:'Braine-le-Comte',la:50.6086,lo:4.14};
 const S=[
 {n:'Carrière de Scouffleny',l:'Écaussinnes, Hainaut (B)',g:'be',la:50.565,lo:4.172,s:['fait'],no:"Ancienne carrière de pierre bleue, plusieurs plateformes. ",q:'Carrière de Scouffleny, Écaussinnes'},
@@ -229,7 +236,7 @@ const S=[
 {n:'See im Berg',l:'Messinghausen, Brilon, Sauerland (D)',g:'wk',la:51.386,lo:8.622,d:'45 m',t:'~3h45',s:['envie'],no:"Ancienne carrière fermée en 1984, lac presque rond, eau froide même l'été. Base See im Berg : plongées le week-end et jours fériés, remplissage sur place, sa-di 10h-18h (à reconfirmer sur see-im-berg.de). Chemin de gravier très raide jusqu'au lac, entrée par un ponton. Parois verticales, épave signalée vers 35 m.",q:'See im Berg, Messinghausen, Brilon'},
 {n:'Gravière du Fort',l:'Holtzheim, Alsace (F)',g:'wk',la:48.556,lo:7.636,s:['fait'],no:"",q:'Gravière du Fort, Holtzheim'},
 {n:'Carrière de Bécon-les-Granits',l:'Maine-et-Loire (F)',g:'wk',la:47.497,lo:-0.802,d:'50 m',t:'~5h',s:['envie'],no:"Plus profonde carrière de France, épaves et structures. Idéale pour les validations tek.",q:'Carrière de Bécon-les-Granits'},
-{n:'Kreidesee Hemmoor',l:'Hemmoor, Basse-Saxe (D)',g:'wk',la:53.699,lo:9.139,d:'60 m',t:'~6h (estim.)',s:['fait'],no:"L'incontournable d'Europe du Nord. Lieu possible pour l'Essentials of Tech 2027.",q:'Kreidesee Hemmoor'},
+{n:'Kreidesee Hemmoor',l:'Hemmoor, Basse-Saxe (D)',g:'wk',la:53.699,lo:9.139,d:'60 m',t:'~6h (estim.)',s:['fait'],no:"L'incontournable d'Europe du Nord.",q:'Kreidesee Hemmoor'},
 {n:'Warmifontaine / Dourbes',l:'Ardennes (B)',g:'ov',la:49.810,lo:5.540,t:'~1h30-2h',s:['hors','verif'],no:"Ardoisière de Warmifontaine et mine de Dourbes. Accès ponctuels via des accès locaux, à vérifier.",q:'Ardoisière de Warmifontaine, Neufchâteau'},
 {n:'Bergwerk Felicitas',l:'Schmallenberg, Sauerland (D)',g:'ov',la:51.140,lo:8.290,t:'~3h30',s:['hors'],no:"Ancienne mine d'ardoise, galeries historiques.",q:'Bergwerk Felicitas, Schmallenberg'},
 {n:'Schieferbau Nuttlar',l:'Bestwig, Sauerland (D)',g:'ov',la:51.366,lo:8.428,t:'~3h30',s:['hors'],no:"Plus de 12 km de galeries, eau à 7-8 °C, rails et berlines.",q:'Schieferbau Nuttlar, Bestwig'},
@@ -248,7 +255,7 @@ const S=[
 {n:'La Malogne',l:'Cuesmes, Mons (B)',g:'ov',ubs:1,la:50.432,lo:3.925,s:['hors'],no:"Anciennes carrières souterraines de craie phosphatée. Plongées citées par le club spéléo de Namur. Accès à vérifier. Repère approximatif.",q:'La Malogne, Cuesmes'},
 {n:'Schiefergrube Schwalefeld',l:'Willingen, Hesse (D)',g:'ov',la:51.300,lo:8.640,s:['hors'],no:"Mine d'ardoise noyée, accès via un club. Eau à 7-9 °C.",q:'Schwalefeld, Willingen'},
 {n:'Kalkbergwerk Miltitz',l:'Meissen, Saxe (D)',g:'ov',la:51.140,lo:13.420,d:'65 m',s:['hors'],no:"Mine de calcaire noyée. Réservée aux plongeurs cave certifiés, d'octobre à avril.",q:'Kalkbergwerk Miltitz'},
-{n:'Felsendome Rabenstein',l:'Chemnitz, Saxe (D)',g:'ov',la:50.848,lo:12.820,d:'18 m',s:['hors'],no:"Mine de calcaire visitable. Plongée cavern guidée possible au 3e niveau via l'exploitant. Rester dans un cadre guidé tant que tu n'as pas la formation.",q:'Felsendome Rabenstein, Weg nach dem Kalkwerk, Chemnitz'},
+{n:'Felsendome Rabenstein',l:'Chemnitz, Saxe (D)',g:'ov',la:50.848,lo:12.820,d:'18 m',s:['hors'],no:"Mine de calcaire visitable. Plongée cavern guidée possible au 3e niveau via l'exploitant. Rester dans un cadre guidé sans formation cave.",q:'Felsendome Rabenstein, Weg nach dem Kalkwerk, Chemnitz'},
 {n:'Steinbruch Crottendorf',l:'Erzgebirge, Saxe (D)',g:'ov',la:50.515,lo:12.945,s:['hors'],no:"Galeries sous le lac d'une carrière de marbre. Accès via l'exploitant ou un club.",q:'Marmorbruch Crottendorf'},
 {n:'Blautopf',l:'Blaubeuren, Bade-Wurtemberg (D)',g:'ov',la:48.416,lo:9.785,s:['hors'],no:"Source karstique célèbre. Exploration scientifique seulement : non ouvert aux plongeurs.",q:'Blautopf, Blaubeuren'},
 {n:'Gouffre de Saint-Sauveur',l:'Calès, Lot (F)',g:'ov',la:44.7906,lo:1.5705,s:['hors'],no:"Site majeur du Lot, très profond (-186 m). Accès sous conditions.",q:'Gouffre de Saint-Sauveur, Calès'},
@@ -417,7 +424,7 @@ const S=[
 {n:'LBV Baie de Seine 1',l:'Baie de Seine, Normandie (F)',g:'no',la:49.4300,lo:-0.4200,nv:[49.3330,-0.4570],s:[],no:"Barge de 25 m à 5,8 milles au nord de Bernières-sur-Mer. Profondeur non trouvée. Position approximative : coordonnées exactes dans la fiche du Drassm (archeologie.culture.gouv.fr). Sortie avec un club local.",q:'Port de Courseulles-sur-Mer'},
 {n:'HMS Pylades',l:'Baie de Seine, Normandie (F)',g:'no',la:49.4200,lo:-0.2500,d:'25 m',nv:[49.2830,-0.2490],s:[],no:"Dragueur de mines de 67 m, à 8 milles au nord de Ouistreham. Position approximative : coordonnées exactes dans la fiche du Drassm (archeologie.culture.gouv.fr). Sortie avec un club local.",q:'Port de Ouistreham'},
 {n:'HNMS Svenner',l:'Baie de Seine, Normandie (F)',g:'no',la:49.4600,lo:-0.2200,d:'~33 m',nv:[49.2830,-0.2490],s:[],no:"Destroyer norvégien de 110 m coulé le 6 juin 1944, à 11 milles de Ouistreham. Position approximative : coordonnées exactes dans la fiche du Drassm (archeologie.culture.gouv.fr). Sortie avec un club local.",q:'Port de Ouistreham'},
-{n:'Léopoldville',l:'Cherbourg, Normandie (F)',g:'no',la:49.7500,lo:-1.5670,d:'~55 m (à vérifier)',nv:[49.6430,-1.6200],s:['hors'],no:"Paquebot belge torpillé à 5 milles de Cherbourg en décembre 1944. Plongée profonde, au-delà de ton niveau. Position approximative : coordonnées exactes dans la fiche du Drassm (archeologie.culture.gouv.fr). Sortie avec un club local.",q:'Port de Cherbourg'},
+{n:'Léopoldville',l:'Cherbourg, Normandie (F)',g:'no',la:49.7500,lo:-1.5670,d:'~55 m (à vérifier)',nv:[49.6430,-1.6200],s:['hors'],no:"Paquebot belge torpillé à 5 milles de Cherbourg en décembre 1944. Plongée profonde. Position approximative : coordonnées exactes dans la fiche du Drassm (archeologie.culture.gouv.fr). Sortie avec un club local.",q:'Port de Cherbourg'},
 {n:'Centre International de Plongée des Glénan (CIP)',l:'Île Saint-Nicolas, Glénan (F)',g:'gl',la:47.7220,lo:-3.9970,nv:[47.8720,-3.9170],s:[],no:"Centre historique de l'archipel, ouvert d'avril à fin octobre. Formation et stages, compresseurs sur l'île. Bateaux vers tous les sites de l'archipel. Archipel à environ 10 milles de Concarneau : sortie en bateau avec un club ou le CIP.",q:'Port de Concarneau, vedettes pour les Glénan'},
 {n:'Laon Egen Hir',l:'Archipel des Glénan (F)',g:'gl',la:47.7000,lo:-3.9300,d:'0-18 m',nv:[47.8720,-3.9170],s:[],no:"Le site phare des Glénan, au sud-est : chapelet de grottes couvertes d'anémones bijoux. Position approximative. Archipel à environ 10 milles de Concarneau : sortie en bateau avec un club ou le CIP.",q:'Port de Concarneau, vedettes pour les Glénan'},
 {n:'Les Bluiniers (Pic Jules Bonnot)',l:'Archipel des Glénan (F)',g:'gl',la:47.7350,lo:-4.0500,d:'20-40 m',nv:[47.8720,-3.9170],s:[],no:"Plateau à l'ouest de l'archipel, avec des « marmites de sorcière ». Pour plongeurs confirmés. Position approximative. Archipel à environ 10 milles de Concarneau : sortie en bateau avec un club ou le CIP.",q:'Port de Concarneau, vedettes pour les Glénan'},
@@ -425,7 +432,7 @@ const S=[
 {n:'Le Charbonnier de Laon Egen Taer',l:'Archipel des Glénan (F)',g:'gl',la:47.7000,lo:-3.9400,d:'10-35 m',nv:[47.8720,-3.9170],s:[],no:"Épave cassée en deux, étalée sur le flanc de la roche. Position approximative. Archipel à environ 10 milles de Concarneau : sortie en bateau avec un club ou le CIP.",q:'Port de Concarneau, vedettes pour les Glénan'},
 {n:'Alja',l:'Archipel des Glénan (F)',g:'gl',la:47.7000,lo:-3.9800,d:'~38 m',nv:[47.8720,-3.9170],s:[],no:"Cargo hollandais de 43 m perdu en 1940, proue retournée. Position non trouvée : repère placé au hasard dans l'archipel. Archipel à environ 10 milles de Concarneau : sortie en bateau avec un club ou le CIP.",q:'Port de Concarneau, vedettes pour les Glénan'},
 {n:'Mustang et Ellé',l:'Archipel des Glénan (F)',g:'gl',la:47.7150,lo:-4.0100,d:'5-20 m',nv:[47.8720,-3.9170],s:[],no:"Deux vapeurs : le Mustang entre 5 et 15 m, l'Ellé entre 10 et 20 m. Position non trouvée : repère placé au hasard dans l'archipel. Archipel à environ 10 milles de Concarneau : sortie en bateau avec un club ou le CIP.",q:'Port de Concarneau, vedettes pour les Glénan'},
-{n:'Donator',l:'Porquerolles, Var (F)',g:'fr',la:42.9850,lo:6.2150,d:'~50-55 m',s:['hors'],no:"Cargo de 1945, couvert de gorgones rouges et jaunes. Épave mythique mais profonde : au-delà de ton niveau actuel. Position approximative.",q:'Port de Porquerolles'},
+{n:'Donator',l:'Porquerolles, Var (F)',g:'fr',la:42.9850,lo:6.2150,d:'~50-55 m',s:['hors'],no:"Cargo de 1945, couvert de gorgones rouges et jaunes. Épave mythique et profonde. Position approximative.",q:'Port de Porquerolles'},
 {n:'Le Grec',l:'Porquerolles, Var (F)',g:'fr',la:42.9900,lo:6.2350,d:'~40 m',s:[],no:"Épave voisine du Donator, dans le parc national de Port-Cros. Position approximative.",q:'Port de Porquerolles'},
 {n:'Sec de la Gabinière',l:'Port-Cros, Var (F)',g:'fr',la:42.9900,lo:6.3900,d:'15-40 m et plus',s:[],no:"Îlot au sud-ouest de Port-Cros : mérous, barracudas, courants. Réglementation du parc national à respecter. Position approximative.",q:'Port-Cros'},
 {n:'Sous-marin Rubis',l:'Cap Camarat, Var (F)',g:'fr',la:43.1800,lo:6.7000,d:'~40 m',s:[],no:"Sous-marin mouilleur de mines de la Seconde Guerre mondiale, au sud du cap Camarat. Position approximative.",q:'Saint-Tropez plongée'},
@@ -440,7 +447,7 @@ const S=[
 {n:'Chapeau du Gendarme',l:'Saint-Florent, Corse (F)',g:'fr',la:42.7000,lo:9.2800,d:'25-38 m',s:[],no:"Grand classique du golfe de Saint-Florent. Position approximative.",q:'Port de Saint-Florent'},
 {n:'Punta Mucchilina',l:'Golfe de Porto, Corse (F)',g:'fr',la:42.3350,lo:8.6000,s:[],no:"Une des plus belles plongées de Corse, en bordure de la réserve de Scandola. Annulée par vent d'ouest. Position approximative.",q:'Porto, Corse'},
 {n:'Capo Rosso',l:'Golfe de Porto, Corse (F)',g:'fr',la:42.2350,lo:8.5400,s:[],no:"Face au large : liches et barracudas. Position approximative.",q:'Porto, Corse'},
-{n:'Cova del Dofí (îles Medes)',l:'L\'Estartit, Catalogne (E)',g:'es',la:42.0460,lo:3.2240,s:[],no:"Tunnel qui traverse la Meda Petita, avec une grande salle éclairée par des ouvertures. Passage sous plafond : en partie hors de ta formation. Position approximative.",q:'L\'Estartit'},
+{n:'Cova del Dofí (îles Medes)',l:'L\'Estartit, Catalogne (E)',g:'es',la:42.0460,lo:3.2240,s:[],no:"Tunnel qui traverse la Meda Petita, avec une grande salle éclairée par des ouvertures. Passages sous plafond. Position approximative.",q:'L\'Estartit'},
 {n:'Tascó Gros (îles Medes)',l:'L\'Estartit, Catalogne (E)',g:'es',la:42.0480,lo:3.2280,s:[],no:"Montagne sous-marine : gros mérous, langoustes et nudibranches. Position approximative.",q:'L\'Estartit'},
 {n:'La Vaca (îles Medes)',l:'L\'Estartit, Catalogne (E)',g:'es',la:42.0450,lo:3.2260,d:'28 m',s:[],no:"Tunnels et mérous dans la réserve. Position approximative.",q:'L\'Estartit'},
 {n:'Pedra de Deu (îles Medes)',l:'L\'Estartit, Catalogne (E)',g:'es',la:42.0420,lo:3.2220,d:'35 m',s:[],no:" Position approximative.",q:'L\'Estartit'},
@@ -464,13 +471,13 @@ const S=[
 {n:'Baron Gautsch',l:'Rovinj, Istrie (HR)',g:'hr',la:44.9400,lo:13.5800,d:'28-42 m',s:[],no:"Paquebot coulé sur une mine en 1914, l'épave la plus célèbre de l'Adriatique. Pont supérieur à 28 m. Position approximative.",q:'Rovinj'},
 {n:'HMS Coriolanus',l:'Novigrad, Istrie (HR)',g:'hr',la:45.3210,lo:13.3900,d:'11-28 m',s:[],no:"Dragueur de mines britannique coulé en 1945. Bonne initiation à l'épave. Position approximative.",q:'Novigrad'},
 {n:'Parc sous-marin de Lošinj (Čikat)',l:'Lošinj (HR)',g:'hr',la:44.5350,lo:14.4450,d:'~14 m',s:[],no:"Parc avec statues immergées et copies historiques. Position approximative.",q:'Mali Lošinj'},
-{n:'Grotte de Lučice',l:'Brač (HR)',g:'hr',la:43.2700,lo:16.5600,d:'3-42 m',s:['hors'],no:"Entrée à 3 m, deux salles à 37 et 42 m. Sous plafond : hors de ta formation. Position approximative.",q:'Milna, Brač'},
+{n:'Grotte de Lučice',l:'Brač (HR)',g:'hr',la:43.2700,lo:16.5600,d:'3-42 m',s:['hors'],no:"Entrée à 3 m, deux salles à 37 et 42 m, sous plafond. Position approximative.",q:'Milna, Brač'},
 {n:'Mur de Rasip',l:'Kornati (HR)',g:'hr',la:43.7800,lo:15.2900,s:[],no:"Tombant couvert d'éponges dans le parc national des Kornati. Position approximative.",q:'Murter'},
 {n:'Grotte bleue de Biševo',l:'Vis (HR)',g:'hr',la:42.9770,lo:16.0150,s:[],no:"Entrée par l'ouverture des bateaux touristiques, sortie par l'ouverture profonde. Position approximative.",q:'Komiža, Vis'},
 {n:'SS Tomislav',l:'Lokrum, Dubrovnik (HR)',g:'hr',la:42.6250,lo:18.1200,s:[],no:"Épave presque intacte à 10 minutes de Dubrovnik. Position approximative.",q:'Dubrovnik'},
 {n:'Mamula et baie de Kotor',l:'Herceg Novi (MNE)',g:'hr',la:42.3950,lo:18.5600,s:[],no:"Entrée de la baie de Kotor, au Monténégro. Position approximative.",q:'Herceg Novi'},
-{n:'HMHS Britannic',l:'Kéa (GR)',g:'gr',la:37.7000,lo:24.2850,d:'~120 m',s:['hors'],no:"Navire-hôpital jumeau du Titanic. Plongée trimix avec autorisation : hors de portée. Position approximative.",q:'Korissia, Kea'},
-{n:'Elephant\'s Cave',l:'Crète (GR)',g:'gr',la:35.4500,lo:24.2500,s:['hors'],no:"Grotte profonde et complexe : plongée sous plafond, hors de ta formation. Position approximative.",q:'Chania'},
+{n:'HMHS Britannic',l:'Kéa (GR)',g:'gr',la:37.7000,lo:24.2850,d:'~120 m',s:['hors'],no:"Navire-hôpital jumeau du Titanic. Plongée trimix avec autorisation. Position approximative.",q:'Korissia, Kea'},
+{n:'Elephant\'s Cave',l:'Crète (GR)',g:'gr',la:35.4500,lo:24.2500,s:['hors'],no:"Grotte profonde et complexe, sous plafond. Position approximative.",q:'Chania'},
 {n:'Schinaria',l:'Crète (GR)',g:'gr',la:35.1800,lo:24.4300,s:[],no:"Baie calme près de Plakias, eau claire, tous niveaux. Position approximative.",q:'Plakias'},
 {n:'HMS Perseus',l:'Céphalonie (GR)',g:'gr',la:38.1200,lo:20.8100,d:'~52 m',s:[],no:"Sous-marin britannique. L'essentiel de la plongée se fait vers 40 m. Position approximative.",q:'Argostoli'},
 {n:'Grottes de Keri',l:'Zante (GR)',g:'gr',la:37.6550,lo:20.8100,s:[],no:"Grottes et arches au sud-ouest de l'île, tortues caouannes. Position approximative.",q:'Keri, Zakynthos'},
@@ -478,13 +485,13 @@ const S=[
 {n:'Taxiarchis et Palia Kameni',l:'Santorin (GR)',g:'gr',la:36.4000,lo:25.3900,s:[],no:"Épave et coulées volcaniques dans la caldeira. Position approximative.",q:'Santorini dive center'},
 {n:'Épave antique de Peristera',l:'Alonissos (GR)',g:'gr',la:39.1900,lo:23.9800,s:[],no:"Épave du Ve siècle av. J.-C., premier musée sous-marin de Grèce. Visite encadrée uniquement. Position approximative.",q:'Steni Vala, Alonissos'},
 {n:'Paleokastritsa',l:'Corfou (GR)',g:'gr',la:39.6750,lo:19.7050,s:[],no:"Côte ouest de Corfou : grottes et tombants. Position approximative.",q:'Paleokastritsa'},
-{n:'Zenobia',l:'Larnaca (CY)',g:'em',la:34.8920,lo:33.6550,d:'16-42 m',s:[],no:"Ferry de 172 m coulé en 1980 avec 104 camions. Parmi les plus belles épaves du monde. Le flanc est à 16 m : reste au-dessus de 40 m. Position approximative.",q:'Larnaca Marina'},
+{n:'Zenobia',l:'Larnaca (CY)',g:'em',la:34.8920,lo:33.6550,d:'16-42 m',s:[],no:"Ferry de 172 m coulé en 1980 avec 104 camions. Parmi les plus belles épaves du monde. Le flanc est à 16 m, le fond à 42 m. Position approximative.",q:'Larnaca Marina'},
 {n:'MV Elpida',l:'Larnaca (CY)',g:'em',la:34.9500,lo:33.6600,d:'10-30 m',s:[],no:"Épave de 63 m. Position approximative.",q:'Larnaca Marina'},
 {n:'HMS Cricket',l:'Protaras (CY)',g:'em',la:35.0100,lo:34.0700,d:'27 m',s:[],no:"Épave de 37 m. Position approximative.",q:'Protaras'},
 {n:'Grottes du cap Greco',l:'Ayia Napa (CY)',g:'em',la:34.9600,lo:34.0800,s:[],no:"Grottes et arches au pied du cap. Position approximative.",q:'Ayia Napa'},
 {n:'Canyon et épave Dimitri',l:'Kaş (TR)',g:'em',la:36.1900,lo:29.6400,d:'4-30 m',s:[],no:"Faille de 4 à 20 m, puis l'épave Dimitri (cargo naufragé en 1968). Position approximative.",q:'Kaş'},
 {n:'Neptun Reef',l:'Kaş (TR)',g:'em',la:36.1800,lo:29.6200,d:'12-40 m',s:[],no:"Récif facile, amphores, parfois des tortues. Garde-côte coulé volontairement. Position approximative.",q:'Kaş'},
-{n:'Avion italien (Flying Fish)',l:'Kaş (TR)',g:'em',la:36.1700,lo:29.5900,d:'57-70 m',s:['hors'],no:"Bombardier italien de la Seconde Guerre mondiale. Le récif autour se plonge entre 25 et 35 m, l'avion est bien au-delà de ton niveau. Position approximative.",q:'Kaş'},
+{n:'Avion italien (Flying Fish)',l:'Kaş (TR)',g:'em',la:36.1700,lo:29.5900,d:'57-70 m',s:['hors'],no:"Bombardier italien de la Seconde Guerre mondiale. Le récif autour se plonge entre 25 et 35 m, l'avion est une plongée tech. Position approximative.",q:'Kaş'},
 {n:'Cristo degli Abissi',l:'San Fruttuoso, Portofino (I)',g:'it',la:44.3160,lo:9.1750,d:'17 m',s:[],no:"Statue du Christ immergée dans la baie de San Fruttuoso. Position approximative.",q:'Portofino Divers'},
 {n:'Secca dell\'Isuela',l:'Portofino (I)',g:'it',la:44.3080,lo:9.1680,d:'18-40 m',s:[],no:"Haut-fond couvert de gorgones rouges, courants. Position approximative.",q:'Portofino Divers'},
 {n:'Scoglietto di Portoferraio',l:'Île d\'Elbe (I)',g:'it',la:42.8250,lo:10.3250,s:[],no:"Îlot devant Portoferraio, poissons très familiers. Position approximative.",q:'Portoferraio'},
@@ -535,7 +542,7 @@ const S=[
 {n:'Réserve de La Graciosa',l:'Canaries (E)',g:'es',la:29.2500,lo:-13.5000,s:[],no:"Réserve marine au nord de Lanzarote. Position approximative.",q:'Órzola, Lanzarote'},
 {n:'Islas Columbretes',l:'Castellón (E)',g:'es',la:39.9000,lo:0.6900,s:[],no:"Îlots volcaniques, plongée très réglementée par la réserve. Position approximative.",q:'Castellón de la Plana'},
 {n:'Es Vedrà',l:'Ibiza, Baléares (E)',g:'es',la:38.8700,lo:1.2000,s:[],no:"Îlot spectaculaire au sud-ouest d'Ibiza. Position approximative.",q:'Cala d\'Hort, Ibiza'},
-{n:'Pont d\'en Gil',l:'Minorque, Baléares (E)',g:'es',la:40.0100,lo:3.7900,s:[],no:"Arche et grottes de la côte ouest : parties sous plafond hors de ta formation. Position approximative.",q:'Ciutadella'},
+{n:'Pont d\'en Gil',l:'Minorque, Baléares (E)',g:'es',la:40.0100,lo:3.7900,s:[],no:"Arche et grottes de la côte ouest : parties sous plafond. Position approximative.",q:'Ciutadella'},
 {n:'Côte Bleue',l:'Carry-le-Rouet, Bouches-du-Rhône (F)',g:'fr',la:43.3300,lo:5.1500,s:[],no:"Parc marin, sentiers et récifs artificiels. Position approximative.",q:'Carry-le-Rouet'},
 {n:'Île Verte',l:'La Ciotat (F)',g:'fr',la:43.1600,lo:5.6200,s:[],no:"Tombants et gorgones. Position approximative.",q:'Port de La Ciotat'},
 {n:'Cap Sicié',l:'Six-Fours, Var (F)',g:'fr',la:43.0400,lo:5.8600,s:[],no:"Tombants profonds et gorgones. Position approximative.",q:'Le Brusc'},
@@ -545,7 +552,7 @@ const S=[
 {n:'Réserve du Larvotto',l:'Monaco (MC)',g:'fr',la:43.7500,lo:7.4400,s:[],no:"Réserve marine de Monaco. Position approximative.",q:'Monaco'},
 {n:'Îles Sanguinaires',l:'Ajaccio, Corse (F)',g:'fr',la:41.8800,lo:8.5900,s:[],no:"Tombants à l'entrée du golfe d'Ajaccio. Position approximative.",q:'Ajaccio'},
 {n:'Îles Cerbicale',l:'Porto-Vecchio, Corse (F)',g:'fr',la:41.5500,lo:9.3700,s:[],no:"Réserve naturelle au sud de Porto-Vecchio. Position approximative.",q:'Porto-Vecchio'},
-{n:'Grotta di Nereo',l:'Capo Caccia, Alghero (I)',g:'it',la:40.5600,lo:8.1600,s:['hors'],no:"Plus grande grotte marine de Méditerranée : plongée sous plafond, hors de ta formation. Position approximative.",q:'Alghero'},
+{n:'Grotta di Nereo',l:'Capo Caccia, Alghero (I)',g:'it',la:40.5600,lo:8.1600,s:['hors'],no:"Plus grande grotte marine de Méditerranée : plongée sous plafond. Position approximative.",q:'Alghero'},
 {n:'Punta Chiappa',l:'Camogli, Ligurie (I)',g:'it',la:44.3300,lo:9.1500,s:[],no:"Parc marin de Portofino. Position approximative.",q:'Camogli'},
 {n:'Isola di Bergeggi',l:'Ligurie (I)',g:'it',la:44.2400,lo:8.4400,s:[],no:"Aire marine protégée. Position approximative.",q:'Bergeggi'},
 {n:'Cinque Terre',l:'Ligurie (I)',g:'it',la:44.1000,lo:9.7300,s:[],no:"Aire marine protégée. Position approximative.",q:'La Spezia'},
@@ -553,13 +560,13 @@ const S=[
 {n:'Riviera del Conero',l:'Ancône (I)',g:'it',la:43.5500,lo:13.6200,s:[],no:"Côte rocheuse de l'Adriatique centrale. Position approximative.",q:'Numana'},
 {n:'Torre Guaceto',l:'Brindisi, Pouilles (I)',g:'it',la:40.7200,lo:17.7900,s:[],no:"Aire marine protégée. Position approximative.",q:'Carovigno'},
 {n:'Vassilios T',l:'Vis (HR)',g:'hr',la:43.0000,lo:16.1000,s:[],no:"Cargo grec de 105 m échoué en 1939 au cap Stupišće, près de Komiža. Profondeur non vérifiée. Position approximative.",q:'Komiža, Vis'},
-{n:'B-17 de Vis',l:'Vis (HR)',g:'hr',la:43.0200,lo:16.2000,d:'72 m',s:['hors'],no:"Bombardier presque intact à 150 m du cap Polivalo. Plongée tech : hors de ton niveau. Position approximative.",q:'Rukavac, Vis'},
-{n:'B-24 Liberator',l:'Vis (HR)',g:'hr',la:43.0300,lo:16.2500,d:'~40 m',s:[],no:"Bombardier coulé en décembre 1944. Pile à la limite de ton niveau. Position approximative.",q:'Vis'},
-{n:'Brioni',l:'Ravnik, Vis (HR)',g:'hr',la:43.0000,lo:16.2100,d:'40-65 m',s:['hors'],no:"Vapeur échoué en 1930. Hors de ton niveau. Position approximative.",q:'Vis'},
+{n:'B-17 de Vis',l:'Vis (HR)',g:'hr',la:43.0200,lo:16.2000,d:'72 m',s:['hors'],no:"Bombardier presque intact à 150 m du cap Polivalo. Plongée tech. Position approximative.",q:'Rukavac, Vis'},
+{n:'B-24 Liberator',l:'Vis (HR)',g:'hr',la:43.0300,lo:16.2500,d:'~40 m',s:[],no:"Bombardier coulé en décembre 1944. Juste à 40 m. Position approximative.",q:'Vis'},
+{n:'Brioni',l:'Ravnik, Vis (HR)',g:'hr',la:43.0000,lo:16.2100,d:'40-65 m',s:['hors'],no:"Vapeur échoué en 1930. Position approximative.",q:'Vis'},
 {n:'Cap Ploča',l:'Hvar (HR)',g:'hr',la:43.1300,lo:16.7500,d:'10-40 m',s:[],no:"Formations rocheuses et grottes marines au sud de Hvar. Position approximative.",q:'Hvar'},
 {n:'Hans Schmidt',l:'Pula, Istrie (HR)',g:'hr',la:44.8600,lo:13.8000,s:[],no:"Cargo coulé en 1943, cassé en deux. Position approximative.",q:'Pula'},
 {n:'Cap Kamenjak',l:'Premantura, Istrie (HR)',g:'hr',la:44.7700,lo:13.9100,s:[],no:"Réserve naturelle au sud de l'Istrie. Position approximative.",q:'Premantura'},
-{n:'Katedrala',l:'Premuda (HR)',g:'hr',la:44.3300,lo:14.6000,s:[],no:"Grotte éclairée par des ouvertures dans la voûte. Passage sous plafond : hors de ta formation. Position approximative.",q:'Zadar'},
+{n:'Katedrala',l:'Premuda (HR)',g:'hr',la:44.3300,lo:14.6000,s:[],no:"Grotte éclairée par des ouvertures dans la voûte. Passage sous plafond. Position approximative.",q:'Zadar'},
 {n:'Telašćica',l:'Dugi Otok (HR)',g:'hr',la:43.8800,lo:15.1700,s:[],no:"Parc naturel, falaises plongeantes. Position approximative.",q:'Sali, Dugi Otok'},
 {n:'Mljet',l:'Mljet (HR)',g:'hr',la:42.7500,lo:17.4000,s:[],no:"Parc national, grottes et tombants. Position approximative.",q:'Pomena, Mljet'},
 {n:'Strunjan',l:'Strunjan (SLO)',g:'hr',la:45.5300,lo:13.6000,s:[],no:"Réserve naturelle de la petite côte slovène. Position approximative.",q:'Strunjan'},
@@ -682,8 +689,51 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const fmt=m=>m<60?`${m} min`:`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}`;
 const parseT=t=>{const m=t&&t.match(/(\d+)(?:\s*h\s*(\d+)?|\s*min)/);if(!m)return null;return /min/.test(m[0])?+m[1]:m[1]*60+(+m[2]||0)};
-S.forEach((s,i)=>{s.f=FILL[s.n]||{on:null,ctr:SEA.has(s.g)||s.g==='sm',txt:SEA.has(s.g)?"Plongée en bateau avec un centre : bouteilles et gonflage fournis par le centre de départ.":s.g==='sm'?"Plongée encadrée par le club : bouteilles et gonflage à voir avec SMPE.":s.g==='ov'?"Hors formation : gonflage non recherché.":"Pas d'info trouvée."};s.i=i;s.km=Math.round(hav(HOME.la,HOME.lo,s.la,s.lo)*1.3/5)*5;const sp=s.km<80?70:s.km<250?85:95;const est=Math.round(s.km/sp*60/5)*5;s.min=parseT(s.t)??est;s.est=!s.t||/estim/.test(s.t);s.tl=s.t?s.t.replace(/\s*\(estim\.\)/,'').replace(/^~/,''):fmt(est);s.dm=s.d?Math.max(...s.d.match(/\d+/g).map(Number)):null;s.s=s.s||[]});
+S.forEach((s,i)=>{s.f=FILL[s.n]||{on:null,ctr:SEA.has(s.g)||s.g==='sm',txt:SEA.has(s.g)?"Plongée en bateau avec un centre : bouteilles et gonflage fournis par le centre de départ.":s.g==='sm'?"Plongée encadrée par le club : bouteilles et gonflage à voir avec SMPE.":s.g==='ov'?"Plongée souterraine : gonflage non recherché.":"Pas d'info trouvée."};s.i=i;s.km=Math.round(hav(HOME.la,HOME.lo,s.la,s.lo)*1.3/5)*5;const sp=s.km<80?70:s.km<250?85:95;const est=Math.round(s.km/sp*60/5)*5;s.min=parseT(s.t)??est;s.est=!s.t||/estim/.test(s.t);s.tl=s.t?s.t.replace(/\s*\(estim\.\)/,'').replace(/^~/,''):fmt(est);s.dm=s.d?Math.max(...s.d.match(/\d+/g).map(Number)):null;s.s=s.s||[]});
 
+const TYPES={carriere:'Carrière',lac:'Lac',mine:'Mine',grotte:'Grotte et source',epave:'Épave',roche:'Tombant et roche',zone:'Zone et réserve',riviere:'Rivière',base:'Centre de plongée'};
+const SEAG=new Set(['it','no','gl','fr','es','mt','hr','gr','em','bc','at','pt','sm']);
+function typeOf(s){const n=s.n,no=s.no||'',t=n+' '+no;
+if(s.base||/^(Argentario Divers|Orca Diving|Centre International de Plongée)/.test(n))return'base';
+if(/^Carrière de Rhisnes/.test(n))return'carriere';
+if(s.g==='ov'||s.ubs){if(/warmifontaine/i.test(n))return'mine';if(/source|résurgence|goul|émergence|grott|blautopf|font|douix|bèze|creux|loue|lison|gourneyras|durzon|port-miou|orbe|rinquelle|kessel|hirschbrunn|divje|pozo|gologone|bue marino|oliero|elefante|gorgazzo|cabouy|ressel|landenouse|meyraguet|oule|truffe|dragonni|goule|bätterich|gelbe|trou du diable|gouffre|rupt-du-puits/i.test(n))return'grotte';return'mine'}
+if(/grott|cave|cova|katedrala|pont d'en gil|lučice|elephant|cathédrales|xlendi|biševo|grottes/i.test(n))return'grotte';
+if(/verzasca|rivière|fluss/i.test(n))return'riviere';
+if(/^(Épave|Épaves|Cargo|Paquebot|Pétrolier|Superpétrolier|Sous-marin|Destroyer|Ferry|Remorqueur|Patrouilleur|Dragueur|Torpilleur|Barge|Bateau-phare|Navire|Bombardier|Avion|Vapeur|Chars?\b|Char |Mouilleur|Brise|Frégate|Chalutier|Deux épaves|Vapeurs|Sablière|Ancien ferry)/i.test(no)||/épave|wreck|relitto|^(SS|HMS|HNMS|HMT|USS|MV|LST|LBV|U-|B-17|B-24|RO21|M4600|Haven|Zenobia|Donator|Le Grec|Rubis|Liban|Amoco|Léopoldville|Laplace|Fetlar|Frémur|Helge|Princess Ena|Claus|Walther|Hinrich|Hilda|Nasim|Anna Bianca|Kent|Valfiorita|Laura C|Isonzo|KT12|Junker|Lombardo|Elviscot|Mohawk|Baron Gautsch|Vassilios|Brioni|Hans Schmidt|Pietro Orseolo|Alja|Mustang|Guido|Sperrbrecher|Birkenfels|Bourrasque|Um El Faroud|P29|Rozi|El Naranjito|River Gurara|Ocean Revival|Empire|Char|Chars|Avion|Bateau-phare|Kilmore|Taxiarchis)/i.test(n))return'epave';
+if(/carrière|steinbruch|gravière|kreidesee|hunsfels|see im berg|todi|baggersee|scouffleny|malogne|ardoisière|put van/i.test(n))return'carriere';
+if(!SEAG.has(s.g)){if(/lac|see|meer|plassen|lacs|weiher|nekker|eau d'heure|bodensee|viroi|capo d'acqua|zeeland|grevelingen|oosterschelde|den osse|scharendijke|dreischor|gorishoek|bergse/i.test(n))return'lac';}
+if(/^(Tascó|La Vaca|Pedra de Deu|Mur de Rasip)/.test(n))return'roche';
+if(/zeelandbrug|bergse|gorishoek/i.test(n))return'zone';
+if(/parc|réserve|reserve|museo|musée|cristo|baia sommersa|archipel|îles|islas|isola|marine park|lošinj|corniche|côte bleue|cinque terre|riviera|telašćica|mljet|kassandra|kalymnos|milos|mykonos|kallithea|paleokastritsa|cap de creus|cabo de gata|columbretes|graciosa|restinga|garajau|berlengas|ouessant|molène|sept-îles|bréhat|yeu|crozon|karaburun|strunjan|kamenjak|sanguinaires|cerbicale|larvotto|miramare|conero|guaceto|capo carbonara|capo rizzuto|punta campanella|cabrera|toro|mamula|dynamo|kornati|rasip/i.test(n))return'zone';
+if(SEAG.has(s.g))return'roche';
+return'lac'}
+const TYI={
+carriere:'<path d="M3 20h18M5 20v-4h4v-4h4V8h4v12"/>',
+lac:'<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+mine:'<path d="M4 20v-8a8 8 0 0116 0v8M2 20h20M9 20v-5h6v5"/>',
+grotte:'<path d="M2 20h20M4 20c0-7 3.5-12 8-12s8 5 8 12M9 20c0-3 1.3-5 3-5s3 2 3 5"/>',
+epave:'<path d="M3 13h18l-2.5 6h-13zM7 13V8h7l3 5M10 8V4"/>',
+roche:'<path d="M3 20l5-11 3 5 3-7 7 13z"/>',
+zone:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+riviere:'<path d="M8 3c4 4-4 5 0 9s-4 5 0 9M16 3c4 4-4 5 0 9s-4 5 0 9"/>',
+base:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/>'};
+const tyIc=(k,w)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TYI[k]}</svg>`;
+S.forEach(s=>{s.ty=typeOf(s)});
+const LV=[[20,'Niveau 1 / Open Water'],[30,'Niveau 2 / Advanced Open Water'],[40,'Niveau 3 / Deep (40 m)']];
+const cave=s=>s.g==='ov'||!!s.ubs||(s.s.includes('hors')&&(s.ty==='grotte'||s.ty==='mine'||/sous plafond/i.test(s.no||'')));
+const part=s=>!cave(s)&&/sous plafond/i.test(s.no||'');
+const tech=s=>!cave(s)&&(s.dm>40||s.s.includes('hors')||/\btech|trimix/i.test(s.no||''));
+function level(s){const out=[];const nums=s.d?s.d.match(/\d+/g).map(Number):[];const dmin=nums.length?nums[0]:null;
+if(cave(s))out.push(['cave','Certification plongée souterraine requise',s.ty==='mine'?'Plongée en mine noyée : formation cavern/cave (ou mine) et matériel adapté.':'Plongée sous plafond : formation cavern ou cave selon la pénétration.']);
+if(s.ubs)out.push(['cave','Accès réservé aux membres de l\'UBS','Via un club affilié à l\'Union belge de spéléologie.']);
+if(part(s))out.push(['part','Passages sous plafond','Formation cavern recommandée pour y entrer ; sinon rester hors des zones couvertes.']);
+if(tech(s)){const deepN=s.dm||0;out.push(['tech',deepN>55?'Certification tech trimix requise':'Certification tech requise',deepN>40?`Fond à ${deepN} m : au-delà de 40 m, plongée tech${deepN>55?' au trimix':' (déco, mélanges)'}.`:'Plongée technique : profondeur, déco ou pénétration.'])}
+if(!cave(s)&&nums.length){const shallow=nums.length>1?nums[0]:(['lac','carriere','riviere','zone','roche'].includes(s.ty)?0:nums[0]);
+if(shallow<=40){const lv=d=>(LV.find(([x])=>d<=x)||LV[2])[1];const min=lv(Math.max(shallow,1));const top=Math.min(s.dm,40);const rec=lv(top);
+const det=[];if(nums.length===1&&shallow===0)det.push('Zones peu profondes');if(rec!==min)det.push(`jusqu'à ${top} m : ${rec}`);
+out.unshift(['min','Niveau minimum : '+min,det.length?det.join(' · ').replace(/^j/,'J')+'.':''])}}
+if(!out.length)out.push(['unk','Niveau requis : à vérifier','Profondeur non connue : demande au club ou au centre.']);
+return out}
 let ORI=(()=>{try{return localStorage.getItem('ori')||'club'}catch(e){return 'club'}})();
 const estMin=km=>{const sp=km<80?70:km<250?85:95;return Math.max(5,Math.round(km/sp*60/5)*5)};
 const useMe=()=>ORI==='me'&&!!ME;
@@ -700,7 +750,7 @@ L.layerGroup(SEAS.map(([n,a,b,big])=>L.marker([a,b],{interactive:false,keyboard:
 const cityL=L.layerGroup(CITIES.map(([n,a,b,big])=>L.marker([a,b],{interactive:false,keyboard:false,icon:L.divIcon({className:'city'+(big?' big':''),html:`<i></i>${esc(n)}`,iconSize:null,iconAnchor:[3,8]})}))).addTo(map);
 L.marker([HOME.la,HOME.lo],{icon:L.divIcon({className:'home',html:'<span></span>',iconSize:[36,36]}),zIndexOffset:1000}).bindTooltip('Départ : Braine-le-Comte (club)',{direction:'top',offset:[0,-10]}).addTo(map);
 
-const markers=S.map(s=>{const m=L.marker([s.la,s.lo],{icon:L.divIcon({className:'pin'+(s.g==='ov'?' ov':'')+(s.s.includes('fait')?' done':''),html:`<span style="--c:${G[s.g].c}"></span>`,iconSize:[36,36]}),title:s.n,riseOnHover:true});m.bindTooltip(esc(s.n),{direction:'top',offset:[0,-10]});m.on('click',()=>open(s.i,true));return m});
+const markers=S.map(s=>{const m=L.marker([s.la,s.lo],{icon:L.divIcon({className:'pin'+(s.s.includes('fait')?' done':''),html:`<span style="--c:${G[s.g].c}">${tyIc(s.ty,14)}</span>`,iconSize:[40,40]}),title:s.n,riseOnHover:true});m.bindTooltip(esc(s.n),{direction:'top',offset:[0,-10]});m.on('click',()=>open(s.i,true));return m});
 const pinL=L.markerClusterGroup({maxClusterRadius:z=>z<5?80:z<7?60:44,disableClusteringAtZoom:10,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clu">${c.getChildCount()}</div>`,iconSize:[42,42]})}).addTo(map);
 let route=null,cur=null,grp='all',query='';
 
@@ -732,8 +782,10 @@ const deep=s=>s.dm>40&&!s.s.includes('hors');
 const REGS=[['Belgique et proches',['be','bc','nl','wk','dc','ov']],['Alpes',['ty','ch','sk']],['France',['sm','no','gl','at','fr']],['Sud de l\'Europe',['es','pt','it','mt','hr','gr','em']],['Plus loin',['lo']]];
 const reg=$('#reg');
 reg.innerHTML=`<option value="all">Toutes les régions (${S.length})</option>`+REGS.map(([t,ks])=>`<optgroup label="${esc(t)}">${ks.filter(k=>G[k]).map(k=>`<option value="${k}">${esc(G[k].n)} (${S.filter(s=>s.g===k).length})</option>`).join('')}</optgroup>`).join('');
-const QF=[['fait','Déjà plongés',s=>s.s.includes('fait')],['gonf','Gonflage sur place',s=>s.f.on===1],['lim','≤ 40 m',s=>!s.s.includes('hors')&&!s.ubs&&!(s.dm>40)],['ubs','Accès UBS',s=>!!s.ubs]];
-const flags=new Set();
+const QF=[['fait','Déjà plongés',s=>s.s.includes('fait')],['gonf','Gonflage sur place',s=>s.f.on===1],['lim','Loisir ≤ 40 m',s=>!cave(s)&&!tech(s)],['ubs','Accès UBS',s=>!!s.ubs]];
+const flags=new Set();let typ='all';
+const tsel=$('#typ');tsel.innerHTML=`<option value="all">Tous les types</option>`+Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${esc(v)} (${S.filter(s=>s.ty===k).length})</option>`).join('');
+tsel.addEventListener('change',()=>{typ=tsel.value;tsel.classList.toggle('all',typ==='all');render();fit(vis())});
 $('#filters').insertAdjacentHTML('beforeend',QF.map(([k,t,f])=>`<button type="button" data-f="${k}" aria-pressed="false">${esc(t)} <span>${S.filter(f).length}</span></button>`).join(''));
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;const k=b.dataset.f;flags.has(k)?flags.delete(k):flags.add(k);b.setAttribute('aria-pressed',flags.has(k));render();fit(vis())});
 reg.addEventListener('change',()=>{grp=reg.value;reg.classList.toggle('all',grp==='all');render();fit(vis())});
@@ -742,17 +794,17 @@ $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();r
 $('#q').addEventListener('focus',()=>{if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')});
 
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const vis=()=>S.filter(s=>(grp==='all'||s.g===grp)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n).includes(norm(query))));
-function tagsOf(s){const t=[];if(s.d)t.push(['',s.d]);if(s.s.includes('fait'))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);if(s.f.on===1)t.push(['gas','Gonflage']);if(s.ubs)t.push(['hors','Accès UBS']);else if(s.s.includes('hors'))t.push(['hors','Hors niveau']);else if(deep(s))t.push(['deep','> 40 m']);if(s.al)t.push(['hors','Fermé ?']);return t}
+const vis=()=>S.filter(s=>(grp==='all'||s.g===grp)&&(typ==='all'||s.ty===typ)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n+' '+TYPES[s.ty]).includes(norm(query))));
+function tagsOf(s){const t=[];if(s.d)t.push(['',s.d]);if(s.s.includes('fait'))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);if(s.f.on===1)t.push(['gas','Gonflage']);if(cave(s))t.push(['hors',s.ubs?'Souterrain · UBS':'Souterrain']);else if(tech(s))t.push(['deep','Tech']);if(part(s))t.push(['deep','Sous plafond']);if(s.al)t.push(['hors','Fermé ?']);return t}
 function render(){
 const v=vis().map(s=>(s._t=trip(s),s)).sort((a,b)=>a._t.min-b._t.min);
 pinL.clearLayers();pinL.addLayers(v.filter(s=>!s.nopin).map(s=>markers[s.i]));
 $('#cnt').textContent=`${v.length} site${v.length>1?'s':''}`;
-const any=grp!=='all'||flags.size||query;
-$('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${G[s.g].c}"><span class="dot${s.g==='ov'?' ov':''}"></span><b>${esc(s.n)}</b><span class="t">${esc(s._t.tl)}${s._t.est?'<em>estim.</em>':''}</span><small>${esc(s.l)}</small><span class="tags">${tagsOf(s).map(([c,x])=>`<span class="tag ${c}">${esc(x)}</span>`).join('')}</span></button></li>`).join(''):`<li class="empty">Aucun site ne correspond.${any?'<br><button class="pill" type="button" id="reset">Effacer les filtres</button>':''}</li>`;
+const any=grp!=='all'||typ!=='all'||flags.size||query;
+$('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${G[s.g].c}"><span class="dot" title="${esc(TYPES[s.ty])}">${tyIc(s.ty,16)}</span><b>${esc(s.n)}</b><span class="t">${esc(s._t.tl)}${s._t.est?'<em>estim.</em>':''}</span><small>${esc(s.l)}</small><span class="tags">${tagsOf(s).map(([c,x])=>`<span class="tag ${c}">${esc(x)}</span>`).join('')}</span></button></li>`).join(''):`<li class="empty">Aucun site ne correspond.${any?'<br><button class="pill" type="button" id="reset">Effacer les filtres</button>':''}</li>`;
 const r=$('#reset');if(r)r.addEventListener('click',resetF);
 }
-function resetF(){flags.clear();$('#filters').querySelectorAll('button[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));query='';$('#q').value='';setReg('all')}
+function resetF(){flags.clear();$('#filters').querySelectorAll('button[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));query='';$('#q').value='';typ='all';tsel.value='all';tsel.classList.add('all');setReg('all')}
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i,false)});
 
 const ico='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5z"/></svg>';
@@ -769,19 +821,20 @@ const g=G[s.g],dst=encodeURIComponent(s.q);
 const gm=`https://www.google.com/maps/dir/?api=1&destination=${dst}&travelmode=driving`;
 const wz=`https://waze.com/ul?ll=${(s.nv||[s.la,s.lo]).join(',')}&q=${dst}&navigate=yes`;
 const fromClub=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Braine-le-Comte')}&destination=${dst}&travelmode=driving`;
-const warn=[];if(s.al)warn.push(['',s.al]);if(s.ubs)warn.push(['ubs',UBSTXT]);
-if(s.s.includes('hors'))warn.push(['',/sous plafond|grotte|tunnel|mine|caverne|résurgence/i.test(s.no+s.l+g.n)?"Plongée sous plafond : hors de ta formation actuelle. À garder pour après Overhead Protocols et CAVE.":"Hors de ton niveau actuel (profondeur ou plongée tech)."]);
-else if(deep(s))warn.push(['',`Plus profond que ta limite : reste dans les 40 premiers mètres (N2/N3).`]);
+const warn=[];if(s.al)warn.push(['',s.al]);
+
 const bd=(s.ubs?['ubs']:[]).concat(s.s);
 const ctr=ctrOf(s);const place=s.l.replace(/\s*\([A-Z]+\)\s*$/,'');
 const sea=SEA.has(s.g)||s.g==='sm';
 const ctrHtml=(ctr?`<ul class="ctr">${ctr.map(([n,d,q])=>`<li><a href="${gsearch(q)}" target="_blank" rel="noopener">${esc(n)}</a><small>${esc(d)}</small></li>`).join('')}</ul>`:sea?'<p>Plongée en bateau : réserve avec un centre local, qui fournit le bateau, le guide et les blocs.</p>':s.ubs?'<p>Accès via un club membre de l\'UBS.</p>':'<p>Accès et conditions : voir la description et le site du gestionnaire.</p>')+`<a class="lnk" href="${gsearch((sea?'centre de plongée ':'plongée ')+place)}" target="_blank" rel="noopener">Chercher des centres autour</a>`;
 $('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="back">${IC.back}Liste</button><p class="grp" style="--c:${g.c}"><i></i>${esc(g.n)}</p></div>
+<p class="tyl" style="--c:${g.c}"><span>${tyIc(s.ty,15)}</span>${esc(TYPES[s.ty])}</p>
 <h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>
 ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
-<div class="facts"><div class="${deep(s)||s.s.includes('hors')?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${useMe()?'depuis ta position':'depuis le club'}</span></div><div><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div></div>
+<div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${useMe()?'depuis ta position':'depuis le club'}</span></div><div><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div></div>
 <div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a></div>
 ${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
+<div class="lvl" aria-label="Niveau requis">${level(s).map(([c,t,d])=>`<div class="${c}"><i>${c==='min'?'✓':c==='unk'?'?':'!'}</i><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></div>`).join('')}</div><p class="fine" style="margin:-4px 0 12px">Repères indicatifs (ADIP/CMAS, PADI). Le club ou le centre fixe les conditions d'accès.</p>${s.ubs?`<p class="warn ubs">${esc(UBSTXT)}</p>`:''}
 ${s.p?`<p class="mine"><b>Tes plongées ici : ${s.p[0]}</b><br>Max ${esc(s.p[1])} m · dernière le ${esc(s.p[2])}</p>`:''}
 ${s.no?`<section class="card about"><p>${esc(s.no)}</p>${s.base?'<button class="back" type="button" id="seeSm" style="margin-top:10px">Voir les sites du club</button>':''}</section>`:''}
 ${card('dive','Plonger ici',ctrHtml)}
@@ -841,7 +894,7 @@ const H=innerHeight,o={min:132,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (trajets depuis ma position)';
+const VER='16/12/2026 (icônes et niveaux requis)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
