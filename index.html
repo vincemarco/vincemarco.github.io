@@ -112,6 +112,10 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 #brand img{width:32px;height:32px;border-radius:9px}
 @media(max-width:899px){#brand span{display:none}#brand{padding:0 4px}}
 @media(min-width:900px){#brand{left:414px}}
+#offb{position:fixed;top:60px;left:12px;z-index:500;background:var(--ink);color:var(--card);border-radius:14px;padding:5px 12px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2);max-width:calc(100vw - 24px)}
+@media(min-width:900px){#offb{left:414px}}
+#inst{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 6px 8px 12px;border-radius:12px;background:var(--soft);font-size:13.5px;line-height:1.35}#inst[hidden]{display:none}#inst span{flex:1}
+#inst button{flex:none;border:0;font:inherit;font-weight:700;cursor:pointer;min-height:40px;border-radius:10px}#inst .go{background:#0b5f86;color:#fff;padding:0 14px}#inst .no{background:none;color:var(--mute);width:40px;font-size:18px}
 #toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:700;background:var(--ink);color:var(--card);padding:8px 14px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 .me span{display:block;width:16px;height:16px;margin:10px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
@@ -119,6 +123,7 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 <div id="map" role="application" aria-label="Carte des sites de plongée"></div>
 <a id="brand" href="#" aria-label="Sites plongée"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2VhIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWZiNWM5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMwYjVmODYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODJhNDUiLz48L2xpbmVhckdyYWRpZW50Pgo8Y2xpcFBhdGggaWQ9InBpbiI+PHBhdGggZD0iTTI1NiA5MmMtNzAgMC0xMjIgNTItMTIyIDEyMCAwIDg2IDEwNCAxOTAgMTIyIDIwOCAxOC0xOCAxMjItMTIyIDEyMi0yMDggMC02OC01Mi0xMjAtMTIyLTEyMHoiLz48L2NsaXBQYXRoPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI3NlYSkiLz4KPHBhdGggZD0iTTAgMTUwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMjIiIHN0cm9rZS13aWR0aD0iMTQiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTAgMzkwYzYwLTIyIDExMC0yMiAxNzAgMHMxMTAgMjIgMTcwIDAgMTEwLTIyIDE3MiAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI3BpbikiPjxyZWN0IHg9IjEwMCIgeT0iODAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMzYwIiBmaWxsPSIjZTExZDJlIi8+PHBhdGggZD0iTTkwIDEyMCBMMTUwIDgwIEw0NDAgMzgwIEwzODAgNDQwIFoiIGZpbGw9IiNmZmZmZmYiLz48L2c+CjxwYXRoIGQ9Ik0yNTYgOTJjLTcwIDAtMTIyIDUyLTEyMiAxMjAgMCA4NiAxMDQgMTkwIDEyMiAyMDggMTgtMTggMTIyLTEyMiAxMjItMjA4IDAtNjgtNTItMTIwLTEyMi0xMjB6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTI4IiByPSIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEwIi8+PGNpcmNsZSBjeD0iNDIwIiBjeT0iNzgiIHI9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIvPjxjaXJjbGUgY3g9IjM2NCIgY3k9Ijc0IiByPSI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIvPgo8L3N2Zz4K" alt=""><span>Sites plongée</span></a>
 <div id="views"><button id="vHome" type="button">Domicile</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vSat" type="button" aria-label="Fond de carte et langue" aria-expanded="false" aria-controls="fondM" title="Fond de carte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+<div id="offb" role="status" hidden></div>
 <div id="toast" role="status"></div>
 <div id="impb" hidden></div>
 <div id="legend" hidden></div>
@@ -198,6 +203,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 <div class="frow" id="filt2" role="toolbar" aria-label="Profondeur, niveau et accès"><label class="selw"><span class="sr">Profondeur maximale</span><select id="fPro" class="all" aria-label="Profondeur maximale"></select></label><label class="selw"><span class="sr">Niveau</span><select id="fNiv" class="all" aria-label="Niveau requis"></select></label><label class="selw"><span class="sr">Accès</span><select id="fAcc" class="all" aria-label="Accès du bord ou en bateau"></select></label></div>
 <p id="fNote" role="status" hidden></p>
 <div class="seg" id="ori"><span>Trajets depuis</span><div role="group" aria-label="Trajets depuis"><button type="button" data-o="home" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Domicile</button><button type="button" data-o="me" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Ma position</button><button type="button" data-o="addr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b id="oriAdN">Adresse</b></button></div></div>
+<div id="inst" hidden></div>
 <ul id="list"></ul>
 <p class="fine" id="ver"></p>
 <p class="fine">Trajets depuis ton domicile, ta position ou une adresse, sans trafic : « estim. » = estimation. Le GPS donne le temps réel. Nitrox, O2 et trimix : gonflés seulement sur présentation du brevet correspondant.</p>
@@ -1536,18 +1542,30 @@ map.createPane('landP').style.zIndex=200;map.createPane('tileP').style.zIndex=25
 const DK=matchMedia('(prefers-color-scheme: dark)');
 // Fonds sans clé d'accès. Langue des noms : français (OSM France), noms locaux (OSM) ou anglais (Esri Topo).
 const PLAN={fr:{u:'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap · fond OSM France'},loc:{u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap'},en:{u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',z:18,a:'Fond © Esri, contributeurs OpenStreetMap'}};
-const tilesCls=()=>document.body.classList.toggle('tiles',FOND!=='sat'&&map.getZoom()>=6);map.on('zoomend',()=>tilesCls());
+let OFF=!navigator.onLine,noTiles=false;
+// Vrai test du réseau : navigator.onLine reste vrai avec un wifi ou un signal qui ne passe pas.
+async function netOk(){if(!navigator.onLine)return false;if(!document.querySelector('link[rel=manifest]'))return true;
+const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{await fetch('manifest.webmanifest',{method:'HEAD',cache:'no-store',signal:c.signal});return true}catch(e){return false}finally{clearTimeout(t)}}
+let offT=0;
+function calcNT(){noTiles=OFF&&!fondL?.getContainer()?.querySelector('.leaflet-tile-loaded');tilesCls()}
+function offUI(){const b=document.getElementById('offb');b.hidden=!OFF;b.textContent=OFF?(FOND==='sat'?'Hors ligne : satellite indisponible':'Hors ligne : fiches disponibles'):''}
+function setOff(o){const was=OFF;OFF=o;clearTimeout(offT);if(o)offT=setTimeout(checkNet,30000);offUI();if(o&&!was)calcNT();if(was&&!o){noTiles=false;planK=LANG;setFond(FOND)}}
+async function checkNet(){const ok=await netOk();setOff(!ok);return ok}
+addEventListener('offline',()=>setOff(true));addEventListener('online',checkNet);
+const tilesCls=()=>document.body.classList.toggle('tiles',FOND!=='sat'&&map.getZoom()>=6&&!noTiles);map.on('zoomend',()=>tilesCls());
 const ls=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let FOND=ls('fond','plan'),LANG=ls('lang','fr');if(!PLAN[LANG])LANG='fr';let planK=LANG,fondL=null;
 function setFond(f){FOND=f;ss('fond',f);if(fondL)map.removeLayer(fondL);
 const P=PLAN[planK];
 fondL=f==='sat'?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'tileP',maxZoom:19,maxNativeZoom:18,attribution:'Imagerie © Esri, Maxar, Earthstar Geographics'})
-:L.tileLayer(P.u,{pane:'tileP',minZoom:6,maxZoom:19,maxNativeZoom:P.z,attribution:P.a});
-if(f!=='sat'){let er=0;fondL.on('tileerror',()=>{if(++er===4){const ord=[LANG,'loc','en','fr'].filter((k,i,a)=>a.indexOf(k)===i);const nx=ord[ord.indexOf(planK)+1];if(nx){planK=nx;setFond('plan')}}})}
-fondL.addTo(map);tilesCls();document.body.classList.toggle('sat',f==='sat');syncFondM()}
+:L.tileLayer(P.u,{pane:'tileP',minZoom:6,maxZoom:19,maxNativeZoom:P.z,attribution:P.a,...(P.u.includes('openstreetmap')?{crossOrigin:'anonymous'}:{})});
+const FL=fondL;FL.on('load',calcNT);
+if(f==='sat'){let er=0;FL.on('tileerror',()=>{if(++er===4&&!OFF)checkNet()})}
+if(f!=='sat'){let er=0,busy=false;FL.on('tileerror',async()=>{if(OFF||busy)return;if(++er>=4){busy=true;const ok=await checkNet();busy=false;er=0;if(!ok||FL!==fondL)return;const ord=[LANG,'loc','en','fr'].filter((k,i,a)=>a.indexOf(k)===i);const nx=ord[ord.indexOf(planK)+1];if(nx){planK=nx;setFond('plan')}}})}
+fondL.addTo(map);tilesCls();document.body.classList.toggle('sat',f==='sat');offUI();syncFondM()}
 function setLang(l){LANG=l;planK=l;ss('lang',l);if(FOND!=='sat')setFond('plan');else syncFondM()}
 function syncFondM(){const m=document.getElementById('fondM');if(!m)return;m.querySelectorAll('button[data-fo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fo===FOND));m.querySelectorAll('button[data-la]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.la===LANG));const b=document.getElementById('vSat');if(b)b.classList.toggle('on',FOND==='sat')}
-setFond(FOND);
+setFond(FOND);setOff(OFF);
 try{DK.addEventListener('change',()=>{if(FOND==='plan')setFond('plan')})}catch(e){}
 {const btn=document.getElementById('vSat'),m=document.getElementById('fondM');
 const show=o=>{m.hidden=!o;btn.setAttribute('aria-expanded',o)};
@@ -1968,10 +1986,19 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='19/12/2026 (accès, toutes les régions)';
+const VER='19/12/2026 (utilisable hors ligne)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
-if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
-$('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
+if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
+$('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
+// Proposer l'installation (Android et PC : invite du navigateur ; iPhone : explication), masquable une fois pour toutes
+{const box=$('#inst'),alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let ev=null;
+const show=(t,go)=>{if(ls('instNo',''))return;box.innerHTML=`<span>${t}</span>${go?'<button type="button" class="go">Installer</button>':''}<button type="button" class="no" aria-label="Masquer">×</button>`;box.hidden=false};
+if(alone){try{navigator.storage?.persist?.()?.catch(()=>{})}catch(e){}}
+else if(document.querySelector('link[rel=manifest]')){
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;show("Installe l'application pour l'avoir sans réseau au bord de l'eau.",true)});
+addEventListener('appinstalled',()=>{box.hidden=true});
+if('standalone' in navigator&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1))show("Pour l'avoir sans réseau au bord de l'eau : touche Partager, puis « Sur l'écran d'accueil ».",false)}
+box.addEventListener('click',async e=>{if(e.target.closest('.no')){ss('instNo','1');box.hidden=true}else if(e.target.closest('.go')&&ev){const x=ev;ev=null;box.hidden=true;x.prompt()}})}
 $('#legend').innerHTML=`<h4>Types de site</h4><ul>${Object.entries(TYPES).map(([k,v])=>`<li><span class="lc" style="--c:${TYC[k]}">${tyIc(k,13)}</span>${esc(v)}</li>`).join('')}</ul><h4>Mes repères</h4><ul><li><span class="lb" style="background:#1f9d6b">\u2713</span>Déjà plongé</li><li><span class="lb" style="background:#f0a000">\u2605</span>À faire</li><li><span class="lb" style="background:#8e24aa">\u2708\uFE0E</span>Dans un voyage</li></ul>`;
 $('#vLeg').addEventListener('click',e=>{e.stopPropagation();const l=$('#legend');l.hidden=!l.hidden;$('#vLeg').setAttribute('aria-expanded',!l.hidden)});
 document.addEventListener('click',e=>{if(!$('#legend').hidden&&!e.target.closest('#legend,#vLeg')){$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false')}});
@@ -1979,6 +2006,6 @@ render();
 map.whenReady(()=>setTimeout(()=>fit(S.filter(s=>s.g==='BE'&&!s.sea)),50));
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{});let d=0;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d&&had&&!location.hash.includes("imp=")){d=1;location.reload()}})})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let d=0;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d&&had&&!location.hash.includes("imp=")){d=1;location.reload()}})})</script>
 </body>
 </html>
