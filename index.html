@@ -156,6 +156,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 .selw select.all{background:var(--card);color:var(--ink);border-color:var(--line)}
 .selw::after{content:'';position:absolute;right:14px;top:15px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);pointer-events:none;color:var(--card)}
 .selw:has(select.all)::after{color:var(--ink)}
+#filters{padding-bottom:4px}#filt2{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;overflow:visible}#filt2 select{width:100%;max-width:none;padding:0 24px 0 12px}#filt2 .selw::after{right:11px}#fNote{margin:0 0 10px;font-size:13px;line-height:1.4;color:var(--mute)}#fNote button{border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:light-dark(#0b5f86,#7fd0ec);cursor:pointer}
 .seg{display:flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:13px;color:var(--mute)}
 .seg div{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
 .seg button{border:0;background:none;height:32px;padding:0 12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
@@ -194,6 +195,8 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 <div class="pane" id="listv">
 <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Site, ville, région…" autocomplete="off" aria-label="Chercher un site"></div>
 <div class="frow" id="filters" role="toolbar" aria-label="Filtres"><label class="selw"><span class="sr">Région</span><select id="reg" class="all" aria-label="Région"></select></label><label class="selw"><span class="sr">Type</span><select id="typ" class="all" aria-label="Type de site"></select></label><button type="button" id="zoneBtn" aria-pressed="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>Zone</button></div>
+<div class="frow" id="filt2" role="toolbar" aria-label="Profondeur, niveau et accès"><label class="selw"><span class="sr">Profondeur maximale</span><select id="fPro" class="all" aria-label="Profondeur maximale"></select></label><label class="selw"><span class="sr">Niveau</span><select id="fNiv" class="all" aria-label="Niveau requis"></select></label><label class="selw"><span class="sr">Accès</span><select id="fAcc" class="all" aria-label="Accès du bord ou en bateau"></select></label></div>
+<p id="fNote" role="status" hidden></p>
 <div class="seg" id="ori"><span>Trajets depuis</span><div role="group" aria-label="Trajets depuis"><button type="button" data-o="home" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Domicile</button><button type="button" data-o="me" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Ma position</button><button type="button" data-o="addr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b id="oriAdN">Adresse</b></button></div></div>
 <ul id="list"></ul>
 <p class="fine" id="ver"></p>
@@ -1629,7 +1632,31 @@ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const ZK=[5,10,15,20,25,30,40,50,60,75,100,125,150,200,250,300,400,500];
 let ZN=(()=>{try{const z=JSON.parse(localStorage.getItem('zone')||'null');return z&&isFinite(z.la)&&isFinite(z.lo)&&z.r?z:null}catch(e){return null}})();
 const inZone=s=>!ZN||hav(ZN.la,ZN.lo,s.la,s.lo)<=ZN.r;
-const vis=()=>S.filter(s=>(!tripF||s.n in tripF.items)&&inZone(s)&&(grp==='all'||s.g===grp)&&(typ==='all'||s.ty===typ)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n+' '+TYPES[s.ty]).includes(norm(query))));
+// Profondeur, niveau, accès : true = correspond, false = non, null = info absente de la fiche
+const OPEN=/et plus|plus de|>|^dès|sommet|\(pont\)|mât/i;
+const depOk=(s,m)=>!s.d||s.dm==null?null:s.dm>m?false:OPEN.test(s.d)?null:true;
+const LVX=[[3,/niveau 3|PE40/i],[2,/niveau 2\b|advanced|(niveau|brevet) avancé|niveau (intermédiaire|expérimenté|confirmé)|plongeurs (plus |très )?(expérimentés|confirmés)|pas pour (les grands )?débutants|déconseillée?s? aux débutants/i]];
+// 1-3 = niveau minimum de la fiche, 4 = tech, 5 = souterrain, 0 = inconnu. Lacs, carrières et fosses profonds restent accessibles dans la limite du niveau.
+function lvlN(s){if(cave(s))return 5;const no=s.no||'';if(tech(s)&&(s.s.includes('hors')||/\btech|trimix/i.test(no)||!['lac','carriere','fosse','riviere'].includes(s.ty)))return 4;
+const m=level(s).find(x=>x[0]==='min');if(!m)return 0;const n=LV.findIndex(x=>m[1].endsWith(x[1]))+1;return LVX.reduce((a,[k,r])=>r.test(no)?Math.max(a,k):a,n)}
+const ACB=/\bdu bord\b|depuis le bord|\bbord ou (en )?bateau|(entrée (par|de)|mise à l'eau sur|directement depuis) la plage/i,ACO=/\b(en|avec un|depuis le) bateau\b|bord ou bateau|\bmin(utes)? de bateau\b|quelques minutes de bateau/i;
+function accOf(s){const t=(s.no||'').replace(/(\d\s*k?m|près) du bord/gi,'');return(ACB.test(t)?'b':'')+(ACO.test(t)?'o':'')}
+S.forEach(s=>{s.lv=lvlN(s);s.ac=accOf(s)});
+const F2={fPro:['Profondeur',[10,20,30,40,60].map(m=>[m,`Max ${m} m`]),(s,v)=>depOk(s,+v)],
+fNiv:['Niveau',[[1,'N1 · Open Water'],[2,'N2 · Advanced'],[3,'N3 · Deep (40 m)'],[4,'Tech'],[5,'Souterrain']],(s,v)=>!s.lv?null:+v>3?s.lv===+v:s.lv<=+v],
+fAcc:['Accès',[['b','Du bord'],['o','En bateau']],(s,v)=>s.ac?s.ac.includes(v):null]};
+const f2v={};let f2inc=false;
+Object.entries(F2).forEach(([id,[t,o,f]])=>{const e=$('#'+id);e.innerHTML=`<option value="all">${t}</option>`+o.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+e.addEventListener('change',()=>{if(e.value==='all')delete f2v[id];else f2v[id]=e.value;e.classList.toggle('all',e.value==='all');render();fit(vis())})});
+const f2ok=s=>{let r=true;for(const id in f2v){const x=F2[id][2](s,f2v[id]);if(x===false)return false;if(x==null)r=null}return r};
+function f2note(){const p=$('#fNote'),ids=Object.keys(f2v);p.hidden=!ids.length;if(!ids.length)return;
+const x=vis0().filter(s=>f2ok(s)===null),n=x.length,pl=n>1?'s':'';
+if(n)$('#cnt').textContent+=f2inc?` dont ${n} sans info`:` · ${n} exclu${pl}`;
+const det=ids.map(id=>[F2[id][0].toLowerCase(),x.filter(s=>F2[id][2](s,f2v[id])==null).length]).filter(d=>d[1]).map(d=>d[0]+' '+d[1]).join(', ');
+p.innerHTML=(n?`<b>${n} site${pl} ${f2inc?`affiché${pl} malgré une info manquante`:`exclu${pl} car info manquante`}</b> (${det}). <button type="button">${f2inc?'Exclure':'Afficher aussi'}</button>`:'Aucun site exclu pour info manquante.')+(f2v.fNiv?'<br>Niveau indicatif, à vérifier avec le club ou le centre.':'')}
+$('#fNote').addEventListener('click',e=>{if(!e.target.closest('button'))return;f2inc=!f2inc;render();fit(vis())});
+const vis=()=>vis0().filter(s=>{const r=f2ok(s);return r===true||(r===null&&f2inc)});
+const vis0=()=>S.filter(s=>(!tripF||s.n in tripF.items)&&inZone(s)&&(grp==='all'||s.g===grp)&&(typ==='all'||s.ty===typ)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n+' '+TYPES[s.ty]).includes(norm(query))));
 function tagsOf(s){const t=[];if(s.perso)t.push(['trip','Mon site']);if(s.d)t.push(['',s.d]);if(isDone(s))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);else if(isTodo(s))t.push(['todo','À faire']);tripsOf(s).forEach(x=>t.push(['trip',x.name]));if(s.f.on===1)t.push(['gas','Gonflage']);if(cave(s))t.push(['hors',s.ubs?'Souterrain · UBS':'Souterrain']);else if(tech(s))t.push(['deep','Tech']);if(part(s))t.push(['deep','Sous plafond']);if(s.al)t.push(['hors',/interdite/i.test(s.al)?'Interdit':/déconseill/i.test(s.al)?'Déconseillé':/fermé|suspendu/i.test(s.al)?'Fermé ?':'Autorisation']);return t}
 function render(){
 $('#filters').querySelectorAll('button[data-f]').forEach(b=>{const q=QF.find(x=>x[0]===b.dataset.f);b.querySelector('span').textContent=S.filter(q[2]).length});
@@ -1638,11 +1665,11 @@ const mc=MY.trips.length+Object.keys(MY.todo).length;$('#myBtn').innerHTML=$('#m
 const v=vis().map(s=>(s._t=trip(s),s)).sort((a,b)=>a._t&&b._t?a._t.min-b._t.min:a.n.localeCompare(b.n,'fr'));
 pinL.clearLayers();pinL.addLayers(v.filter(s=>!s.nopin).map(s=>markers[s.i]));
 $('#cnt').textContent=`${v.length} site${v.length>1?'s':''}`;
-const any=ZN||tripF||grp!=='all'||typ!=='all'||flags.size||query;
+f2note();const any=Object.keys(f2v).length||ZN||tripF||grp!=='all'||typ!=='all'||flags.size||query;
 $('#list').innerHTML=v.length?v.map(s=>`<li><button type="button" data-i="${s.i}" style="--c:${TYC[s.ty]}"><span class="dot" title="${esc(TYPES[s.ty])}">${tyIc(s.ty,16)}</span><b>${esc(s.n)}</b><span class="t">${s._t?esc(s._t.tl)+(s._t.est?'<em>estim.</em>':''):''}</span><small>${esc(s.l)}</small><span class="tags">${tagsOf(s).map(([c,x])=>`<span class="tag ${c}">${esc(x)}</span>`).join('')}</span></button></li>`).join(''):`<li class="empty">Aucun site ne correspond.${any?'<br><button class="pill" type="button" id="reset">Effacer les filtres</button>':''}</li>`;
 const r=$('#reset');if(r)r.addEventListener('click',resetF);
 }
-function resetF(){flags.clear();tripF=null;if(ZN){ZN=null;saveZone();drawZone();syncZone()}$('#filters').querySelectorAll('button[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));query='';$('#q').value='';typ='all';tsel.value='all';tsel.classList.add('all');setReg('all')}
+function resetF(){flags.clear();f2inc=false;Object.keys(F2).forEach(id=>{delete f2v[id];const e=$('#'+id);e.value='all';e.classList.add('all')});tripF=null;if(ZN){ZN=null;saveZone();drawZone();syncZone()}$('#filters').querySelectorAll('button[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));query='';$('#q').value='';typ='all';tsel.value='all';tsel.classList.add('all');setReg('all')}
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i,false)});
 
 const ico='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5z"/></svg>';
@@ -1941,7 +1968,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='16/12/2026 (Saint-Malo, punaises)';
+const VER='18/12/2026 (filtres profondeur, niveau, accès)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button>');
 $('#upd').addEventListener('click',async()=>{toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
