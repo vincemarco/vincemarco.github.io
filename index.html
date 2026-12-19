@@ -48,8 +48,8 @@ button,input,a{font:inherit;color:inherit}
 .city{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
 .city i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mute);margin-right:4px;vertical-align:middle}
 .pin span{position:relative;display:grid;place-items:center;width:28px;height:28px;margin:6px;border-radius:50%;background:var(--c);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
-.pin.done span::after,.pin.todo span::after,.pin.trip span::after{position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;border:2px solid #fff;color:#fff;font:800 9px/15px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.pin.done span::after{content:'\2713';background:#1f9d6b}.pin.todo span::after{content:'\2605';background:#f0a000}.pin.trip span::after{content:'\2708\FE0E';background:#8e24aa}
+.pbd{position:absolute;top:-10px;right:-10px;width:21px;height:21px;border-radius:50%;border:2px solid #fff;color:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pbd svg{width:13px;height:13px}.pbd.done{background:#0f9d4f}.pbd.todo{background:#1565e0}.pbd.trip{background:#8e24aa;top:auto;bottom:-10px}
 .clu{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--card);font:800 15px Overpass,sans-serif;border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pin.on span{transform:scale(1.35);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 2px 6px rgba(0,0,0,.4)}
 .home span{display:block;width:18px;height:18px;margin:9px;background:var(--ink);border:3px solid var(--acc);border-radius:4px}
@@ -293,6 +293,7 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 #legend ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}#legend ul:last-child{margin:0}
 #legend li{display:flex;align-items:center;gap:8px}
 #legend .lc{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;flex:none}
+#legend .lbp{position:relative;width:24px;height:22px;flex:none}#legend .pbd{top:0;right:1px;bottom:auto}
 #legend .lb{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font:800 10px/1 system-ui,sans-serif;flex:none;margin:0 3px}
 .hrow{align-items:center}
 .mybtn{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700;cursor:pointer}
@@ -302,7 +303,7 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 .myb button{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px}
 .myb button[aria-pressed=true]{border-color:transparent}
 .myb [data-my=done][aria-pressed=true]{background:#1f9d6b;color:#fff}
-.myb [data-my=todo][aria-pressed=true]{background:#f0a000;color:#fff}
+.myb [data-my=todo][aria-pressed=true]{background:#1565e0;color:#fff}
 .myb [data-my=trip][aria-pressed=true]{background:#8e24aa;color:#fff}
 .tpick{border:1px solid var(--line);border-radius:14px;padding:12px;margin:-4px 0 12px;background:var(--soft)}
 .tpick p{margin:0 0 8px;font-size:14px;font-weight:700}
@@ -322,7 +323,27 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 .tl button{border:0;background:none;padding:6px 0;text-align:left;font-size:15px;font-weight:600;cursor:pointer;flex:1;color:var(--ink)}
 .tl small{color:var(--mute);font-size:12px;white-space:nowrap}
 .imp textarea{height:70px;padding:10px 12px;width:100%;resize:vertical;font-size:14px}
-.tag.todo{background:color-mix(in srgb,#f0a000 20%,var(--card));color:light-dark(#7a5600,#ffd166)}
+.tag.todo{background:color-mix(in srgb,#1565e0 14%,var(--card));color:light-dark(#0f4bab,#a9c8ff)}
+.vpf h3{margin:22px 0 8px;font-size:17px}#myv .vpf input:not([type=checkbox]),#myv .vpf select{background:var(--card);color:var(--ink)}
+.vpf .chs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.vpf .chs button{height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:14px;font-weight:600;cursor:pointer}.vpf .chs button[aria-pressed=true]{background:#8e24aa;color:#fff;border-color:#8e24aa}
+#myv .pf .vck{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:600;font-size:15px;cursor:pointer}#myv .pf .vck input{width:22px;min-height:22px;height:22px;flex:none;accent-color:#8e24aa;padding:0}
+.vet{margin:0 0 8px;padding:0;list-style:none;counter-reset:e}.vet li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);min-height:46px;counter-increment:e}.vet li::before{content:counter(e);flex:none;width:24px;height:24px;border-radius:50%;background:#8e24aa;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-right:8px}.vet span{flex:1;font-weight:600}.vet button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--mute)}
+.vday h3{flex-wrap:nowrap;align-items:flex-start}.vday h3 small{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--mute)}.vj{flex:none;background:#8e24aa;color:#fff;border-radius:9px;padding:2px 8px;font-size:13px}.vday.r .vj{background:#0f7a43}.vday.v .vj{background:var(--mute);color:var(--card)}
+.vrt{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px!important}.vrt svg{flex:none}.vsi{padding:8px 0;border-top:1px solid var(--line)}.vsi .lgs{display:block;border:0;background:none;padding:0;font-weight:700;font-size:16px;text-align:left;cursor:pointer;color:var(--ink)}.vsi small{display:block;color:var(--mute);font-size:13px}
+.card .vw{font-size:13.5px;margin:6px 0 0;line-height:1.4}.vad{border:0;background:none;padding:4px 0;font-weight:700;color:light-dark(#0b5f86,#7fd0ec);cursor:pointer;text-align:left}.vln{display:inline-flex;align-items:center;height:38px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;font-size:13px;padding:0 14px;text-decoration:none}.vfr{font-size:14px;color:var(--mute);margin:0 0 12px}
+.vnum b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#6a1b80;border:2px solid #8e24aa;font:800 11px/1 system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.lgadd{width:100%;min-height:46px;border:1px dashed var(--mute);border-radius:12px;background:none;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;margin:0 0 12px}
+.act button.pri{background:#0b5f86;color:#fff}
+.lgl{list-style:none;margin:0;padding:0}.lgl>li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.lgl>li:last-child{border-bottom:0}.lgl small{display:block;color:var(--mute);font-size:13px}
+.lgl .lgs{display:block;border:0;background:none;padding:0 0 2px;font-weight:700;font-size:16px;text-align:left;cursor:pointer;color:var(--ink)}.lgl span.lgs{cursor:default}
+.lgl .lgn{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mute);font-size:14px;line-height:1.45}
+.lgl .act{margin-top:6px}.lgy{margin:18px 0 8px;font-size:18px}
+#myv .lgf input,#myv .lgf textarea,#myv .imd select,#myv .iml input{background:var(--card);color:var(--ink)}#myv .pf input[type=date],#myv .pf input[type=time]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+.imd summary{font-weight:800;font-size:16px;cursor:pointer;min-height:28px}.imd summary .st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:9px;margin-left:6px}.imd p{margin:8px 0}
+.iml{list-style:none;margin:0;padding:0}.iml>li{padding:12px 0;border-top:1px solid var(--line)}.iml b{display:block;font-size:15px;overflow-wrap:anywhere}.iml>li>small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.iml select,.iml input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px}.iml input{margin-top:8px}
+.imo{margin:10px 0 0!important}.imo .hint{margin:0 0 6px}.imo .chs:last-child{margin:0}.imc{grid-template-columns:1fr}.imc .btn{border:0;cursor:pointer}
+#myv .warn{margin-bottom:12px}#myv:has(.imc){padding-bottom:0}
 .tag.trip{background:color-mix(in srgb,#8e24aa 15%,var(--card));color:light-dark(#6a1b80,#e1a6f0)}
 .tripf{background:#8e24aa!important;color:#fff!important;border-color:#8e24aa!important}
 #impb{position:fixed;z-index:800;left:12px;right:12px;top:64px;max-width:420px;margin:0 auto;background:var(--card);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:14px 16px}
@@ -1588,10 +1609,22 @@ let homeM=null;const drawHome=()=>{if(homeM){map.removeLayer(homeM);homeM=null}i
 const MYK='plongee-my-v1';
 let MY=(()=>{try{return JSON.parse(localStorage.getItem(MYK))||{}}catch(e){return{}}})();MY.done=MY.done||{};MY.todo=MY.todo||{};MY.trips=MY.trips||[];
 const saveMy=()=>{try{localStorage.setItem(MYK,JSON.stringify(MY))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}};
-const isDone=s=>!!MY.done[s.n]||s.s.includes('fait');const isTodo=s=>!!MY.todo[s.n];
+// Carnet : [{id,n:site,l:lieu,p:id du site perso,u:1 si pas relié à la carte,o:nom dans le dive log,dt:AAAA-MM-JJ,tm,d:max m,da:moy,du:min,tw,ta,gz,p1,p2,cy,bu,vi,no,m:modifié le}]
+const LGK='plongee-log-v1';
+const readLog=()=>{try{const a=JSON.parse(localStorage.getItem(LGK));return Array.isArray(a)?a.filter(x=>x&&x.id&&x.n&&x.dt):[]}catch(e){return[]}};
+let LOG=readLog(),LGN=new Set();const idxLog=()=>{LGN=new Set(LOG.filter(x=>!x.u).map(x=>x.p?'p:'+x.p:x.n))};idxLog();
+// Relit avant d'écrire : deux onglets ouverts ne s'effacent pas l'un l'autre.
+function saveLog(fn){const a=readLog();fn(a);try{localStorage.setItem(LGK,JSON.stringify(a))}catch(e){toast("Impossible d'enregistrer sur cet appareil");return false}LOG=a;idxLog();try{navigator.storage?.persist?.()?.catch(()=>{})}catch(e){}return true}
+const hasDive=s=>s.perso?LGN.has('p:'+s.perso):LGN.has(s.n);
+const lgSort=(a,b)=>b.dt.localeCompare(a.dt)||(b.tm||'').localeCompare(a.tm||'')||(b.m||0)-(a.m||0);
+const divesOf=s=>LOG.filter(x=>!x.u&&(x.p?x.p===s.perso:x.n===s.n&&!s.perso)).sort(lgSort);
+const lgSite=x=>x.u?null:x.p?S.find(s=>s.perso===x.p)||null:S.find(s=>s.n===x.n&&!s.perso)||null;
+const isDone=s=>!!MY.done[s.n]||hasDive(s)||s.s.includes('fait');const isTodo=s=>!!MY.todo[s.n];
 const tripsOf=s=>MY.trips.filter(t=>s.n in t.items);
-const stOf=s=>isDone(s)?'done':tripsOf(s).length?'trip':isTodo(s)?'todo':'';
-const pinIcon=s=>L.divIcon({className:'pin '+stOf(s),html:`<span style="--c:${TYC[s.ty]}">${tyIc(s.ty,14)}</span>`,iconSize:[40,40]});
+const BDG={done:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13l5 5L19.5 6.5"/></svg>',todo:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l3.2 6.8 7.3 1-5.3 5.2 1.3 7.4L12 18.3l-6.5 3.6 1.3-7.4L1.5 9.3l7.3-1z"/></svg>',trip:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 16v-2l-8.5-5V3.5a1.5 1.5 0 00-3 0V9L2 14v2l8.5-2.5V19L8 20.5V22l4-1 4 1v-1.5L13.5 19v-5.5z"/></svg>'};
+const bdg=k=>`<i class="pbd ${k}" aria-hidden="true">${BDG[k]}</i>`;
+const stOf=s=>[isDone(s)?'done':isTodo(s)?'todo':'',tripsOf(s).length?'trip':''].filter(Boolean);
+const pinIcon=s=>L.divIcon({className:'pin '+stOf(s).join(' '),html:`<span style="--c:${TYC[s.ty]}">${tyIc(s.ty,14)}${stOf(s).map(bdg).join('')}</span>`,iconSize:[40,40]});
 const refreshPin=s=>{try{markers[s.i].setIcon(pinIcon(s));if(cur===s.i){const el=markers[s.i].getElement();if(el)el.classList.add('on')}}catch(e){}};
 const markers=S.map(s=>{const m=L.marker([s.la,s.lo],{icon:pinIcon(s),title:s.n,riseOnHover:true});m.bindTooltip(esc(s.n),{direction:'top',offset:[0,-10]});m.on('click',()=>open(s.i,true));return m});
 const pinL=L.markerClusterGroup({maxClusterRadius:z=>z<5?80:z<7?60:44,disableClusteringAtZoom:10,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clu">${c.getChildCount()}</div>`,iconSize:[42,42]})}).addTo(map);
@@ -1677,6 +1710,7 @@ const vis=()=>vis0().filter(s=>{const r=f2ok(s);return r===true||(r===null&&f2in
 const vis0=()=>S.filter(s=>(!tripF||s.n in tripF.items)&&inZone(s)&&(grp==='all'||s.g===grp)&&(typ==='all'||s.ty===typ)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n+' '+TYPES[s.ty]).includes(norm(query))));
 function tagsOf(s){const t=[];if(s.perso)t.push(['trip','Mon site']);if(s.d)t.push(['',s.d]);if(isDone(s))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);else if(isTodo(s))t.push(['todo','À faire']);tripsOf(s).forEach(x=>t.push(['trip',x.name]));if(s.f.on===1)t.push(['gas','Gonflage']);if(cave(s))t.push(['hors',s.ubs?'Souterrain · UBS':'Souterrain']);else if(tech(s))t.push(['deep','Tech']);if(part(s))t.push(['deep','Sous plafond']);if(s.al)t.push(['hors',/interdite/i.test(s.al)?'Interdit':/déconseill/i.test(s.al)?'Déconseillé':/fermé|suspendu/i.test(s.al)?'Fermé ?':'Autorisation']);return t}
 function render(){
+if(vpL&&tripF!==vpT){map.removeLayer(vpL);vpL=null}
 $('#filters').querySelectorAll('button[data-f]').forEach(b=>{const q=QF.find(x=>x[0]===b.dataset.f);b.querySelector('span').textContent=S.filter(q[2]).length});
 const tb=$('#tripChip');if(tripF){if(!tb)$('#filters').insertAdjacentHTML('afterbegin',`<button type="button" id="tripChip" class="tripf" aria-pressed="true"></button>`);$('#tripChip').textContent='✕ Voyage : '+tripF.name}else if(tb)tb.remove();
 const mc=MY.trips.length+Object.keys(MY.todo).length;$('#myBtn').innerHTML=$('#myBtn').innerHTML.replace(/<b>.*<\/b>/,'')+(mc?`<b>${mc}</b>`:'');
@@ -1713,7 +1747,7 @@ $('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="b
 <p class="tyl" style="--c:${TYC[s.ty]}"><span>${tyIc(s.ty,15)}</span>${esc(TYPES[s.ty])}</p>
 <h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>${s.perso?`<section class="card perso"><h3>Mon site perso</h3><p>Visible seulement sur cet appareil.</p><div class="act"><button type="button" data-pa="edit">Modifier</button><button type="button" data-pa="share">Partager</button><button type="button" class="pri" data-pa="prop">Proposer pour la carte commune</button><button type="button" data-pa="del">Supprimer</button></div></section>`:''}
 ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
-<div class="myb" id="myb"></div><div id="tpick"></div>
+<div class="myb" id="myb"></div><div id="tpick"></div><div id="lgd"></div>
 <div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div>${t?`<div id="ftT"><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${esc(oriLbl())}</span></div><div id="ftK"><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div>`:`<button type="button" id="ftT" class="ftgo" style="grid-column:span 2"><b>Trajet</b><span>Choisis ton point de départ ›</span></button>`}</div>
 <div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a>${s.bathy?`<button class="qb" type="button" id="bathyB" aria-pressed="${!!bathyL}" style="grid-column:1/-1;cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6c3-2 6 2 9 0s6-2 9 0"/><path d="M4 11c2 3 5 6 8 6s6-3 8-6"/><path d="M8 13.5c1.5 1 2.6 1.4 4 1.4"/></svg>${bathyL?'Masquer la bathymétrie':'Voir la bathymétrie (fond du lac)'}</button>`:''}</div>
 <div class="pics" id="pics" aria-live="polite"></div>
@@ -1748,9 +1782,9 @@ const dan=DAN[c]||'+39 06 4211 5685',danL=DAN[c]?(c==='CH'?'DAN Suisse (REGA)':'
 const n=[['112','Urgences']];if(sea&&SEANUM[c])n.push(SEANUM[c]);if(c==='CH')n.push(['144','Ambulance'],['1414','REGA']);n.push([dan,danL]);
 const onsite=known?esc(txt):sea?"À demander au centre en réservant : O2 et VHF à bord, procédure d'urgence.":'À compléter : O2, défibrillateur, équipe de sécurité, réseau mobile.';
 return card('sos','Sécurité',`<p><b>Sur place :</b> ${onsite}</p><div class="nums">${n.map(([x,l])=>`<a href="tel:${x.replace(/ /g,'')}"><b>${esc(x)}</b><span>${esc(l)}</span></a>`).join('')}</div>${sea?'<p>Depuis un bateau : VHF canal 16.</p>':''}<p><b>Caissons les plus proches connus</b></p><ul class="chl">${chl}</ul><p class="fine" style="margin-top:8px">Liste indicative. Appelle d'abord le 112 (ou le numéro en mer) puis DAN : ils t'orientent vers le caisson ouvert.</p>`,known?['ok','Infos sur place']:sea?['unk','À demander']:['unk','À compléter'])}
-function myRow(s){const tr=tripsOf(s).length;$('#myb').innerHTML=`<button type="button" data-my="done" aria-pressed="${!!MY.done[s.n]||s.s.includes('fait')}">✓ Plongé</button><button type="button" data-my="todo" aria-pressed="${isTodo(s)}">☆ À faire</button><button type="button" data-my="trip" aria-pressed="${tr>0}">＋ Voyage${tr?' ('+tr+')':''}</button>`;
+function myRow(s){const tr=tripsOf(s).length;lgBox(s);$('#myb').innerHTML=`<button type="button" data-my="done" aria-pressed="${isDone(s)}">✓ Plongé</button><button type="button" data-my="todo" aria-pressed="${isTodo(s)}">☆ À faire</button><button type="button" data-my="trip" aria-pressed="${tr>0}">＋ Voyage${tr?' ('+tr+')':''}</button>`;
 $('#myb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.my;
-if(k==='done'){if(s.s.includes('fait')&&!MY.done[s.n]){toast('Déjà marqué comme plongé');return}MY.done[s.n]?delete MY.done[s.n]:(MY.done[s.n]=new Date().toISOString().slice(0,10),delete MY.todo[s.n]);MY.trips.forEach(t=>{if(s.n in t.items)t.items[s.n]=!!MY.done[s.n]})}
+if(k==='done'){if(hasDive(s)){toast('Plongé : il y a une plongée dans ton carnet');return}if(s.s.includes('fait')&&!MY.done[s.n]){toast('Déjà marqué comme plongé');return}MY.done[s.n]?delete MY.done[s.n]:(MY.done[s.n]=new Date().toISOString().slice(0,10),delete MY.todo[s.n]);MY.trips.forEach(t=>{if(s.n in t.items)t.items[s.n]=!!MY.done[s.n]})}
 else if(k==='todo'){MY.todo[s.n]?delete MY.todo[s.n]:MY.todo[s.n]=1}
 else{const p=$('#tpick');if(p.innerHTML){p.innerHTML='';return}pickTrip(s);return}
 saveMy();refreshPin(s);myRow(s);render()}}
@@ -1808,20 +1842,23 @@ const appUrl=()=>location.origin+location.pathname;
 function shareCode(code,title){const url=appUrl()+'#imp='+code;if(navigator.share){navigator.share({title,url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Lien copié'),()=>toast(url))}else toast(url)}
 function openMy(){cur=null;if(route){map.removeLayer(route);route=null}$('#listv').hidden=true;$('#detv').hidden=true;$('#myv').hidden=false;$('#panel').classList.add('my');if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max');drawMy()}
 function closeMy(){$('#myv').hidden=true;$('#listv').hidden=false;$('#panel').classList.remove('my')}
-function drawMy(){const nd=Object.keys(MY.done).length+S.filter(s=>s.s.includes('fait')&&!MY.done[s.n]).length,nt=Object.keys(MY.todo).length;
+function drawMy(){const nd=Object.keys(MY.done).length+S.filter(s=>isDone(s)&&!MY.done[s.n]).length,lst=[...LOG].sort(lgSort)[0],nt=Object.keys(MY.todo).length;
 const byN=n=>S.find(s=>s.n===n);
 $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-a="close">${IC.back}Liste</button><p class="grp" style="--c:#0b5f86"><i></i>Mes listes</p></div>
 <h2>Mes listes</h2><p class="lieu">Enregistrées sur cet appareil uniquement. Pense à les sauvegarder.</p>
-<section class="card"><h3>✓ Déjà plongés <span class="st ok">${nd}</span></h3><p>Coche « Plongé » dans la fiche d'un site.</p><div class="act"><button type="button" data-a="show" data-f="fait">Voir sur la carte</button></div></section>
+<section class="card"><h3>📖 Mon carnet <span class="st ok">${LOG.length}</span></h3><p>${lst?'Dernière plongée : '+esc(lgDt(lst.dt))+', '+esc(lst.n)+'.':'Importe le fichier CSV de ton ordinateur ou logiciel de plongée : les sites déjà plongés seront cochés sur la carte.'}</p><div class="act">${csvBtn}<button type="button" data-lg="book">Ouvrir mon carnet</button></div></section>
+<section class="card"><h3>✓ Déjà plongés <span class="st ok">${nd}</span></h3><p>Les sites de ton carnet, et ceux cochés « Plongé » dans leur fiche.</p><div class="act"><button type="button" data-a="show" data-f="fait">Voir sur la carte</button></div></section>
 <section class="card"><h3>☆ À faire <span class="st unk">${nt}</span></h3><p>Tes envies de sites, toutes régions confondues.</p><div class="act"><button type="button" data-a="show" data-f="todo">Voir sur la carte</button></div></section>
 <section class="card"><h3>📍 Mes sites perso <span class="st unk">${PERSO.length}</span></h3><p>Tes propres sites, visibles seulement sur cet appareil. Tu peux les partager ou les proposer pour la carte commune.</p>${PERSO.length?`<ul class="tl">${PERSO.map(c=>`<li><button type="button" data-a="pgo" data-id="${esc(c.id)}">${esc(c.n)}</button><small>${esc(c.l||'')}</small></li>`).join('')}</ul>`:''}<div class="act"><button type="button" class="pri" data-a="padd">＋ Ajouter un site</button></div></section>
 <h3 style="margin:18px 0 8px;font-size:18px">Mes voyages</h3>
-${MY.trips.map((t,j)=>{const ks=Object.keys(t.items),ok=ks.filter(n=>t.items[n]).length;return`<section class="card"><h3>${esc(t.name)}<span class="st ${ok===ks.length&&ks.length?'ok':'unk'}">${ok}/${ks.length}</span></h3><div class="prog"><i style="width:${ks.length?ok/ks.length*100:0}%"></i></div>${ks.length?`<ul class="tl">${ks.map(n=>{const s=byN(n);return`<li><input type="checkbox" data-a="chk" data-j="${j}" data-n="${esc(n)}" ${t.items[n]?'checked':''} aria-label="Fait : ${esc(n)}"><button type="button" data-a="go" data-n="${esc(n)}">${esc(n)}</button><small>${s?esc(s.d||''):'site retiré'}</small></li>`}).join('')}</ul>`:'<p>Ajoute des sites avec « ＋ Voyage » dans leur fiche.</p>'}<div class="act"><button type="button" data-a="tshow" data-j="${j}">Voir sur la carte</button><button type="button" data-a="tshare" data-j="${j}">Partager</button><button type="button" data-a="tren" data-j="${j}">Renommer</button><button type="button" class="danger" data-a="tdel" data-j="${j}">Supprimer</button></div></section>`}).join('')}
-<div class="newt" style="margin-bottom:16px"><input id="tnew2" placeholder="Nouveau voyage" maxlength="40"><button type="button" data-a="tnew">Créer</button></div>
-<section class="card imp"><h3>Importer ou sauvegarder</h3><p>Colle un lien de liste reçu d'un ami (ou ta sauvegarde).</p><textarea id="impT" placeholder="https://…#imp=…"></textarea><div class="act"><button type="button" data-a="imp">Importer</button><button type="button" data-a="backup">Sauvegarder toutes mes listes</button></div></section>`;}
+<section class="card"><p>Choisis un départ, des étapes et un nombre de jours : l'app propose un itinéraire avec des sites et des jours de repos.</p><div class="act"><button type="button" class="pri" data-vp="new">Planifier un voyage</button></div></section>
+${MY.trips.map((t,j)=>{const ks=Object.keys(t.items),ok=ks.filter(n=>t.items[n]).length;return`<section class="card"><h3>${esc(t.name)}<span class="st ${ok===ks.length&&ks.length?'ok':'unk'}">${ok}/${ks.length}</span></h3><div class="prog"><i style="width:${ks.length?ok/ks.length*100:0}%"></i></div>${ks.length?`<ul class="tl">${ks.map(n=>{const s=byN(n);return`<li><input type="checkbox" data-a="chk" data-j="${j}" data-n="${esc(n)}" ${t.items[n]?'checked':''} aria-label="Fait : ${esc(n)}"><button type="button" data-a="go" data-n="${esc(n)}">${esc(n)}</button><small>${s?esc(s.d||''):'site retiré'}</small></li>`}).join('')}</ul>`:'<p>Ajoute des sites avec « ＋ Voyage » dans leur fiche.</p>'}<div class="act">${ks.length?`<button type="button" class="pri" data-vp="open" data-j="${j}">Plan par jour</button>`:''}<button type="button" data-a="tshow" data-j="${j}">Voir sur la carte</button><button type="button" data-a="tshare" data-j="${j}">Partager</button><button type="button" data-a="tren" data-j="${j}">Renommer</button><button type="button" class="danger" data-a="tdel" data-j="${j}">Supprimer</button></div></section>`}).join('')}
+<div class="newt" style="margin-bottom:16px"><input id="tnew2" placeholder="Nouvelle liste vide" maxlength="40"><button type="button" data-a="tnew">Créer</button></div>
+${bakCard()}
+<section class="card imp"><h3>Partager par lien</h3><p>Pour échanger des listes avec un ami. Le carnet n'est pas dans le lien. Colle ici un lien reçu :</p><textarea id="impT" placeholder="https://…#imp=…"></textarea><div class="act"><button type="button" data-a="imp">Importer</button><button type="button" data-a="backup">Partager toutes mes listes</button></div></section>`;}
 $('#myv').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,j=+b.dataset.j,t=MY.trips[j];
 if(a==='close')closeMy();
-else if(a==='show'){closeMy();flags.clear();flags.add(b.dataset.f);$('#filters').querySelectorAll('button[data-f]').forEach(x=>x.setAttribute('aria-pressed',flags.has(x.dataset.f)));render();fit(vis())}
+else if(a==='show'){closeMy();query='';$('#q').value='';flags.clear();flags.add(b.dataset.f);$('#filters').querySelectorAll('button[data-f]').forEach(x=>x.setAttribute('aria-pressed',flags.has(x.dataset.f)));render();fit(vis())}
 else if(a==='chk'){t.items[b.dataset.n]=b.checked;if(b.checked){MY.done[b.dataset.n]=MY.done[b.dataset.n]||new Date().toISOString().slice(0,10);delete MY.todo[b.dataset.n]}const s=S.find(x=>x.n===b.dataset.n);saveMy();if(s)refreshPin(s);drawMy();render()}
 else if(a==='padd')persoForm({});
 else if(a==='pgo'){const s=S.find(x=>x.perso===b.dataset.id);if(s){closeMy();open(s.i,false)}}
@@ -1832,16 +1869,419 @@ else if(a==='tren'){const inp=document.createElement('input');inp.value=t.name;i
 else if(a==='tdel'){if(b.dataset.c){MY.trips.splice(j,1);if(tripF===t)tripF=null;saveMy();S.forEach(refreshPin);drawMy();render()}else{b.dataset.c=1;b.textContent='Confirmer la suppression'}}
 else if(a==='tnew'){const n=$('#tnew2').value.trim();if(!n){$('#tnew2').focus();return}MY.trips.push({id:Date.now().toString(36),name:n,items:{}});saveMy();drawMy();render()}
 else if(a==='imp'){const v=$('#impT').value.trim(),m=v.match(/imp=([\w-]+)/)||v.match(/^([\w-]{8,})$/);if(!m){toast('Lien non reconnu');return}tryImport(m[1],true)}
-else if(a==='backup')shareCode(b64e({v:1,d:Object.keys(MY.done),o:Object.keys(MY.todo),t:MY.trips.map(x=>({name:x.name,items:Object.keys(x.items),ok:Object.keys(x.items).filter(n=>x.items[n])})),ps:PERSO}),'Mes listes de plongée')});
+else if(a==='backup')shareCode(b64e({v:1,d:[...new Set(Object.keys(MY.done).concat(S.filter(hasDive).map(s=>s.n)))],o:Object.keys(MY.todo),t:MY.trips.map(x=>({name:x.name,items:Object.keys(x.items),ok:Object.keys(x.items).filter(n=>x.items[n])})),ps:PERSO}),'Mes listes de plongée')});
 $('#myBtn').addEventListener('click',e=>{e.stopPropagation();openMy()});
 $('#myBtn').addEventListener('pointerdown',e=>e.stopPropagation());
 function tryImport(code,now){let o;try{o=b64d(code)}catch(e){toast('Lien non reconnu');return}
 const nT=(o.t||[]).length,nD=(o.d||[]).length,nO=(o.o||[]).length,nP=(o.ps||[]).length;
-const apply=()=>{(o.d||[]).forEach(n=>{if(!MY.done[n])MY.done[n]=new Date().toISOString().slice(0,10)});(o.o||[]).forEach(n=>MY.todo[n]=1);(o.t||[]).forEach(t=>{const items={};(t.items||[]).forEach(n=>items[n]=(t.ok||[]).includes(n));MY.trips.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:t.name||'Voyage importé',items})});saveMy();let np=0;(o.ps||[]).forEach(c=>{if(c&&c.n&&isFinite(+c.la)&&isFinite(+c.lo)&&!PERSO.some(x=>x.id===c.id)){PERSO.push({id:c.id||Date.now().toString(36),n:String(c.n).slice(0,60),l:String(c.l||'').slice(0,80),ty:TYPES[c.ty]&&c.ty!=='base'?c.ty:'roche',d:String(c.d||'').slice(0,20),no:String(c.no||'').slice(0,600),la:+c.la,lo:+c.lo});np++}});if(np){savePerso();toast('Importé : rechargement…');setTimeout(()=>location.reload(),700);return}S.forEach(refreshPin);render();if(!$('#myv').hidden)drawMy();toast('Importé')};
+const apply=()=>{(o.d||[]).forEach(n=>{if(!MY.done[n])MY.done[n]=new Date().toISOString().slice(0,10)});(o.o||[]).forEach(n=>MY.todo[n]=1);(o.t||[]).forEach(t=>{const items={};(t.items||[]).forEach(n=>items[n]=(t.ok||[]).includes(n));MY.trips.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:t.name||'Voyage importé',items})});saveMy();const np=addPerso(o.ps);if(np){savePerso();toast('Importé : rechargement…');setTimeout(()=>location.reload(),700);return}S.forEach(refreshPin);render();if(!$('#myv').hidden)drawMy();toast('Importé')};
 const desc=[nT?`${nT} voyage${nT>1?'s':''}${nT===1?' « '+o.t[0].name+' »':''}`:'',nD?`${nD} site${nD>1?'s':''} plongé${nD>1?'s':''}`:'',nO?`${nO} à faire`:'',nP?`${nP} site${nP>1?'s':''} perso${nP===1?' « '+o.ps[0].n+' »':''}`:''].filter(Boolean).join(', ');
 if(now){apply();return}
 const bx=$('#impb');bx.innerHTML=`<p><b>Importer une liste partagée ?</b><br>${esc(desc||'Liste vide')}</p><div><button type="button" id="impNo">Ignorer</button><button type="button" class="ok" id="impOk">Importer</button></div>`;bx.hidden=false;
 const clr=()=>{bx.hidden=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};$('#impOk').onclick=()=>{apply();clr()};$('#impNo').onclick=clr}
+function addPerso(l){let np=0;(Array.isArray(l)?l:[]).forEach(c=>{if(c&&c.n&&isFinite(+c.la)&&isFinite(+c.lo)&&!PERSO.some(x=>x.id===c.id)){PERSO.push({id:String(c.id||Date.now().toString(36)+np),n:String(c.n).slice(0,60),l:String(c.l||'').slice(0,80),ty:TYPES[c.ty]&&c.ty!=='base'?c.ty:'roche',d:String(c.d||'').slice(0,20),no:String(c.no||'').slice(0,600),la:+c.la,lo:+c.lo});np++}});return np}
+// ---------- Carnet
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const lgDt=t=>t.split('-').reverse().join('/'),fr=v=>String(Math.round(v*10)/10).replace('.',','),pl=(n,a,b)=>n+' '+(n>1?b||a+'s':a);
+const lgInfo=x=>[x.tm,x.du!=null?fmt(Math.round(x.du)):'',x.d!=null?fr(x.d)+' m'+(x.da!=null?` (moy. ${fr(x.da)} m)`:''):'',x.tw!=null?`eau ${fr(x.tw)} °C`:'',x.ta!=null?`air ${fr(x.ta)} °C`:'',x.gz,x.p1!=null&&x.p2!=null?`${Math.round(x.p1)} → ${Math.round(x.p2)} bar`:'',x.cy!=null?`bloc ${fr(x.cy)} L`:'',x.vi?`visibilité ${x.vi}`:'',x.bu?`avec ${x.bu}`:''].filter(Boolean);
+function lgLi(x,site){const t=lgSite(x),i=lgInfo(x);
+return `<li>${site?(t?`<button type="button" class="lgs" data-lg="go" data-id="${esc(x.id)}">${esc(t.n)}</button>`:`<span class="lgs">${esc(x.n)}</span>`):''}<b>${esc(lgDt(x.dt))}</b>${i.length?' · '+esc(i.join(' · ')):''}${site&&!t?`<small>${x.l?esc(x.l)+' · ':''}pas relié à un site de la carte</small>`:''}${x.no?`<p class="lgn">${esc(x.no)}</p>`:''}<div class="act"><button type="button" data-lg="edit" data-id="${esc(x.id)}">${site&&!t?'Modifier ou relier':'Modifier'}</button><button type="button" class="danger" data-lg="del" data-id="${esc(x.id)}">Supprimer</button></div></li>`}
+let lgAll=null;
+function lgBox(s){const a=divesOf(s),add='<button type="button" class="lgadd" data-lg="add"'+(a.length?' style="margin:8px 0 0"':'')+'>＋ Noter une plongée ici</button>';
+$('#lgd').innerHTML=a.length?`<section class="card"><h3>📖 Mes plongées ici <span class="st ok">${a.length}</span></h3><ul class="lgl">${a.slice(0,lgAll===s.i?1e9:3).map(x=>lgLi(x)).join('')}</ul>${a.length>3&&lgAll!==s.i?`<div class="act"><button type="button" data-lg="all">Voir les ${a.length} plongées</button></div>`:''}${add}</section>`:add}
+const csvBtn='<button type="button" class="pri" data-lg="csv">Importer mon dive log (CSV)</button>';
+function drawLog(){showPane();$('#myv').onclick=null;$('#myv').scrollTop=0;const a=[...LOG].sort(lgSort),ds=a.filter(x=>x.d!=null).map(x=>x.d),du=a.reduce((t,x)=>t+(x.du||0),0),ns=new Set(a.map(x=>(x.u?'u:':'')+(x.p||x.n))).size;let y='';
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="lists">${IC.back}Mes listes</button><p class="grp" style="--c:#0b5f86"><i></i>Carnet</p></div>
+<h2>Mon carnet</h2><p class="lieu">${a.length?[pl(a.length,'plongée'),pl(ns,'site'),ds.length?'max '+fr(Math.max(...ds))+' m':'',du?fmt(Math.round(du))+' sous l\'eau':''].filter(Boolean).join(' · '):'Aucune plongée pour l\'instant. Importe ton dive log, ou ouvre la fiche d\'un site puis « Noter une plongée ici ».'}</p>
+<div class="act" style="margin:0 0 12px">${csvBtn}</div>
+${a.map(x=>{const k=x.dt.slice(0,4),t=k!==y?(y?'</ul>':'')+`<h3 class="lgy">${esc(k)}</h3><ul class="lgl">`:'';y=k;return t+lgLi(x,true)}).join('')}${a.length?'</ul>':''}
+<div style="height:16px"></div>${bakCard()}`}
+let lgF=null;
+function diveForm(s,x,from){lgF={s,x,from,pick:s};showPane();$('#myv').onclick=null;$('#myv').scrollTop=0;
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="cancel">${IC.back}${from==='book'?'Mon carnet':'Retour à la fiche'}</button><p class="grp" style="--c:#0b5f86"><i></i>Carnet</p></div>
+<h2>${x?'Modifier la plongée':'Noter une plongée'}</h2><p class="lieu" id="lgSn">${esc(s?s.n:x.n)}</p>
+<div class="pf lgf">${s?'':`<label for="lgQ">Relier à un site de la carte</label><input id="lgQ" type="search" autocomplete="off" placeholder="Nom du site ou ville" data-lq="form"><ul class="ofl" data-lr="form"></ul>`}
+<div class="row2"><div><label for="lgDt">Date *</label><input id="lgDt" type="date" max="${today()}" value="${esc(x?x.dt:today())}"></div><div><label for="lgTm">Heure</label><input id="lgTm" type="time" value="${esc(x&&x.tm||'')}"></div></div>
+<div class="row2"><div><label for="lgP">Profondeur max (m)</label><input id="lgP" inputmode="decimal" maxlength="6" autocomplete="off" value="${x&&x.d!=null?esc(fr(x.d)):''}" placeholder="ex. 18,5"></div><div><label for="lgDu">Durée (min)</label><input id="lgDu" inputmode="numeric" maxlength="4" autocomplete="off" value="${x&&x.du!=null?Math.round(x.du):''}" placeholder="ex. 45"></div></div>
+<label for="lgNo">Remarques</label><textarea id="lgNo" maxlength="2000" placeholder="Visibilité, température, binôme, faune…">${esc(x?x.no||'':'')}</textarea>
+<div class="act" style="margin-top:14px"><button type="button" class="pri" data-lg="save">Enregistrer</button></div>
+<p class="hint">Enregistré sur cet appareil uniquement.</p></div>`}
+function lgBack(){const f=lgF;lgF=null;if(f&&f.from!=='book'&&f.s)open(f.s.i,false);else drawLog()}
+const linkTo=(x,s)=>{delete x.u;delete x.p;if(x.n!==s.n)x.o=x.o||x.n;x.n=s.n;x.l=s.l;if(s.perso)x.p=s.perso;return x};
+// Un site plongé quitte « À faire » et est coché dans les voyages.
+function markDone(ns){let ch=false;ns.forEach(n=>{if(MY.todo[n]){delete MY.todo[n];ch=true}MY.trips.forEach(t=>{if(n in t.items&&!t.items[n]){t.items[n]=true;ch=true}})});if(ch)saveMy()}
+function lgSave(){const f=lgF,dt=$('#lgDt').value,num=v=>{v=v.trim().replace(',','.').replace(/\s*(m|min)$/i,'');return v===''?null:+v},d=num($('#lgP').value),du=num($('#lgDu').value);
+if(!/^\d{4}-\d\d-\d\d$/.test(dt)||dt>today()||dt<'1940'){toast('Vérifie la date');$('#lgDt').focus();return}
+if(d!==null&&!(d>0&&d<=350)){toast('Vérifie la profondeur');$('#lgP').focus();return}
+if(du!==null&&!(du>0&&du<=1440)){toast('Vérifie la durée');$('#lgDu').focus();return}
+const x=f.x?{...f.x}:linkTo({id:newId(),n:f.s.n},f.s);if(f.x&&f.pick&&f.pick!==f.s)linkTo(x,f.pick);
+x.dt=dt;x.tm=$('#lgTm').value||undefined;if(d===null||!f.x||f.x.d==null||fr(f.x.d)!==fr(d))x.d=d;if(du===null||!f.x||f.x.du==null||Math.round(f.x.du)!==du)x.du=du;x.no=$('#lgNo').value.trim();x.m=Date.now();
+if(!saveLog(a=>{const j=a.findIndex(y=>y.id===x.id);j>=0?a[j]=x:a.push(x)}))return;
+const s=lgSite(x);if(s&&(!f.x||!f.s))markDone([s.n]);if(s)refreshPin(s);render();toast(f.x?'Plongée modifiée':'Plongée notée');lgBack()}
+// Recherche d'un site (relier une plongée)
+const findS=t=>{const w=norm(t).split(/\s+/).filter(Boolean);if(!w.length)return[];return S.filter(s=>{const h=norm(s.n+' '+s.l);return w.every(k=>h.includes(k))}).sort((a,b)=>norm(b.n).includes(w[0])-norm(a.n).includes(w[0])||a.n.localeCompare(b.n,'fr')).slice(0,8)};
+$('#myv').addEventListener('input',e=>{const q=e.target.closest('[data-lq]');if(!q)return;const r=$('#myv').querySelector(`[data-lr="${q.dataset.lq}"]`),a=findS(q.value);r.innerHTML=q.value.trim().length<2?'':a.length?a.map(s=>`<li><button type="button" data-lg="pick" data-k="${q.dataset.lq}" data-i="${s.i}">${esc(s.n)}<small>${esc(s.l)}</small></button></li>`).join(''):'<li class="hint">Aucun site trouvé</li>'});
+function lgClick(e){const b=e.target.closest('[data-lg]');if(!b)return;const a=b.dataset.lg,x=LOG.find(y=>y.id===b.dataset.id),s=cur!=null?S[cur]:null;
+if(a==='add'&&s)diveForm(s,null,'fiche');
+else if(a==='all'&&s){lgAll=s.i;lgBox(s)}
+else if(a==='book')drawLog();
+else if(a==='lists'){$('#myv').scrollTop=0;drawMy()}
+else if(a==='cancel')lgBack();
+else if(a==='save')lgSave();
+else if(a==='edit'&&x)diveForm(s||lgSite(x),x,s?'fiche':'book');
+else if(a==='go'&&x){const t=lgSite(x);if(t){closeMy();open(t.i,false)}}
+else if(a==='pick'){const t=S[+b.dataset.i];if(b.dataset.k==='form'){lgF.pick=t;$('#lgSn').textContent='Relié à : '+t.n;$('#lgQ').value='';b.closest('ul').innerHTML=''}else{const g=IM.gr[+b.dataset.k];if(!g.c.some(c=>c.s===t))g.c.push({s:t,sc:0});g.to=t.i;g.find=false;drawImp(true)}}
+else if(a==='del'&&x){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer la suppression';return}
+const t=lgSite(x);if(!saveLog(l=>{const j=l.findIndex(y=>y.id===x.id);if(j>=0)l.splice(j,1)}))return;if(t)refreshPin(t);render();if(s)myRow(s);else drawLog();toast('Plongée supprimée')}
+else if(a==='exp')bakExport();
+else if(a==='imp')bakPick();
+else if(a==='csv')csvPick();
+else if(a==='csvno'){IM=null;drawLog()}
+else if(a==='csvok')impApply()}
+$('#myv').addEventListener('click',lgClick);$('#detv').addEventListener('click',lgClick);
+addEventListener('storage',e=>{if(e.key===LGK){LOG=readLog();idxLog();S.forEach(refreshPin);render()}});
+function pickFile(accept,cb){document.getElementById('fileP')?.remove();const i=document.createElement('input');i.type='file';i.id='fileP';i.hidden=true;if(accept)i.accept=accept;document.body.appendChild(i);i.addEventListener('change',()=>{const f=i.files[0];i.remove();if(f)cb(f)});i.click()}
+// ---------- Import d'un dive log CSV. Le fichier est lu sur l'appareil, rien n'est envoyé.
+// Colonnes reconnues par leur nom (anglais, français, allemand, néerlandais, italien, espagnol), dans l'ordre de préférence.
+const CF={
+date:['Date',/^(dive |start |entry )?date( (and |et |und |en )?(time|heure|uhrzeit|tijd))?$/,/^datetime$/,/^(datum|fecha|data)\b/,/^date\b/,/^start(ed)? (time|at)$/],
+tm:['Heure',/^(start|entry|dive start) time$/,/^time( in| of day)?$/,/^heure( (de |d )?(debut|entree|depart|immersion|mise a l eau))?$/,/^(uhrzeit|startzeit|beginn|einstieg|tijd|starttijd|hora|ora)\b/],
+site:['Site',/^(dive ?)?site( name)?$/,/^(nom (du |de )?site|site (de )?plongee|lieu de plongee|spot|dive ?spot)/,/^(tauchplatz|duikplaats|duikstek|duiklocatie|sito|punto di immersione|punto de (buceo|inmersion)|lugar)/,/^(location|dive location|lieu|endroit|place)$/,/^(title|titre|titel|titolo|titulo)$/],
+loc:['Ville ou région',/^(location|dive location|lieu|endroit|place|city|ville|commune|ort|stadt|plaats|stad|localita|ciudad)$/,/^(region|area|state|province|body of water|water ?body|gewasser)$/],
+cty:['Pays',/^(country|pays|land|paese|pais)$/],
+gps:['Position GPS',/^(gps|coord\w*|gps (coord\w*|position|location)|position|geo ?location)$/],
+la:['Latitude',/^(gps |site |start |dive site |entry )?lat(itude)?$/,/^breitengrad$/],
+lo:['Longitude',/^(gps |site |start |dive site |entry )?(lon|lng|long|longitude)$/,/^langengrad$/],
+d:['Profondeur max',/^(max ?depth|maximum depth|depth max|maxtiefe|max tiefe|maximale tiefe|tiefe max|max diepte|maximale diepte|maxdiepte)/,/^(prof(ondeur)? max\w*|max prof\w*|profond\w* massima|prof\w* maxima|profundidad max\w*)/,/^(depth|profondeur|prof|tiefe|diepte|profondita|profundidad)$/],
+da:['Profondeur moyenne',/^(avg|average|mean|moy\w*|durchschnitt\w*|mittlere|gemiddelde) ?(depth|prof\w*|tiefe|diepte)/,/^prof\w* (moy\w*|media)/],
+du:['Durée',/^(dive ?time|total dive time|dive duration|duration|duree( (de |de la |totale|plongee).*)?|temps (de |total )?plongee|tauchzeit|tauchdauer|dauer|duiktijd|duikduur|duur|durata|duracion)\b/,/^(bottom time|temps (de )?fond|run ?time|total time|temps total|grundzeit|temps$)/],
+tw:['Température eau',/^(water ?temp\w*|temp\w* (de l |d )?eau|eau temp\w*|wassertemp\w*|watertemp\w*|temp\w* (acqua|agua))/,/^((min\w*|bottom|low\w*) ?temp\w*|temp\w* (min\w*|low\w*|fond|bottom))/,/^temp(erature|eratur|eratura)?$/],
+ta:['Température air',/^(air ?temp\w*|temp\w* (de l )?air|lufttemp\w*|luchttemp\w*|surface temp\w*)/],
+o2:['O2 (%)',/^(o2|fo2|oxygen|oxygene|sauerstoff|ean|nitrox|o2 percent)\b/],he:['Hélium (%)',/^(he|fhe|helium)\b/],
+gz:['Gaz',/^(gas(es)?|gaz|gas ?mix\w*|mix|melange|gemisch|gasgemisch|breathing gas)$/],
+p1:['Pression début',/^(start ?press\w*|press\w* (start|begin|debut|de depart|initiale)|(tank|cylinder) ?(start|begin)\w*( press\w*)?|startdruck|druck start|begindruk|bar start)/],
+p2:['Pression fin',/^(end ?press\w*|press\w* (end|fin\w*)|(tank|cylinder) ?end\w*( press\w*)?|enddruck|druck ende|einddruk|bar end)/],
+cy:['Volume du bloc',/^((cylinder|tank) ?(size|volume|vol)|volume (du )?bloc|bloc|flaschengrosse|flesinhoud)/],
+bu:['Binôme',/^(budd(y|ies)|dive budd(y|ies)|binomes?|partenaires?|palanquee|tauchpartner|partner|compagn\w*|companeros?)/],
+vi:['Visibilité',/^(vis|visibility|visibilite|sichtweite|sicht|zicht|visibilita|visibilidad)$/],
+no:['Remarques',/^(dive )?(notes?|remarks?|remarques?|comments?|commentaires?|bemerkung\w*|opmerking\w*|notizen|observations?|description|notas)$/],
+ty:['Type d\'activité',/^(activity type|type d activite|aktivitatstyp|activiteittype|activiteitstype|tipo (di |de )?(attivita|actividad))$/]};
+const unitOf=t=>{const m=String(t).match(/[\[(]\s*([^\])]+?)\s*[\])]\s*$/);const u=(m?m[1]:'').toLowerCase().replace('°','');return/^(ft|feet|pieds?|fuss)$/.test(u)?'ft':/^(f|fahrenheit)$/.test(u)?'F':/^psi$/.test(u)?'psi':/^(s|sec|seconds?|secondes?)$/.test(u)?'s':/^min/.test(u)?'min':/^(cuft|cu ft|ft3)$/.test(u)?'cuft':u?'m':''};
+const hk=t=>norm(String(t)).replace(/[\[(][^\])]*[\])]/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/ \d$/,'');
+function csvText(buf){const u=new Uint8Array(buf);if(u[0]===0xff&&u[1]===0xfe)return new TextDecoder('utf-16le').decode(u);if(u[0]===0xfe&&u[1]===0xff)return new TextDecoder('utf-16be').decode(u);
+try{return new TextDecoder('utf-8',{fatal:true}).decode(u)}catch(e){return new TextDecoder('windows-1252').decode(u)}}
+function csvRows(t,sep){const out=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+else if(c==='"'&&!f.trim()){q=true;f=''}else if(c===sep){r.push(f.trim());f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f.trim());f='';if(r.some(Boolean))out.push(r);r=[]}else f+=c}
+r.push(f.trim());if(r.some(Boolean))out.push(r);return out}
+function csvMap(h){const k=h.map(hk),m={},used=new Set();for(const[id,[,...rs]]of Object.entries(CF)){for(const r of rs){const j=k.findIndex((x,i)=>x&&!used.has(i)&&r.test(x));if(j>=0){m[id]=j;used.add(j);break}}}return m}
+// Séparateur et ligne d'en-tête : la combinaison qui reconnaît le plus de colonnes (certains fichiers commencent par un titre ou « sep=; »).
+function csvRead(t){t=t.replace(/^\uFEFF/,'');let best=null;[',',';','\t','|'].forEach(sep=>{const rows=csvRows(t,sep);rows.slice(0,15).forEach((h,i)=>{if(h.length<2)return;const n=Object.keys(csvMap(h)).length*100+(i?0:50)+Math.min(h.length,40);if(!best||n>best.n)best={n,sep,h,rows:rows.slice(i+1)}})});return best}
+const MON=[/^(jan|gen|ene)/,/^f[ei][bv]/,/^(mar(?!di)|mrz|maa|mae)/,/^(apr|avr|abr)/,/^(mai|may|mag|mei)/,/^(jun|juin|giu)/,/^(jul|juil|lug)/,/^(aug|aou|ago)/,/^se[pt]/,/^(o[ck]t|ott|out)/,/^nov/,/^(de[cz]|dic|des)/];
+function dateP(v){v=String(v||'').trim();let m,tm='';const h=v.match(/(\d{1,2})[:h](\d{2})(?::\d{2})?(?:[.,]\d+)?\s*([ap])?\.?\s*m?\b/i);if(h&&+h[1]<24&&+h[2]<60){let H=+h[1]%(h[3]?12:24);if(h[3]&&/p/i.test(h[3]))H+=12;tm=String(H).padStart(2,'0')+':'+h[2]}
+if(m=v.match(/^(\d{4})[-/. ](\d{1,2})[-/. ](\d{1,2})/))return{y:+m[1],a:+m[2],b:+m[3],k:'iso',tm};
+if(m=v.match(/^(\d{4})(\d{2})(\d{2})(?:\D|$)/))return{y:+m[1],a:+m[2],b:+m[3],k:'iso',tm};
+if(m=v.match(/^(\d{1,2})([-/. ])(\d{1,2})\2(\d{4}|\d{2})(?!\d)/)){let y=+m[4];if(y<100)y+=y>(new Date().getFullYear()%100)?1900:2000;return{y,a:+m[1],b:+m[3],k:m[2]==='.'?'dmy':'?',tm}}
+const w=norm(v).replace(/[.,]/g,' ');const mi=(w.match(/[a-z]+/g)||[]).map(x=>MON.findIndex(r=>r.test(x))).find(i=>i>=0);
+if(mi!=null){const y=w.match(/\b(19|20)\d{2}\b/),d=w.replace(/\b(19|20)\d{2}\b/,'').match(/\b(\d{1,2})(st|nd|rd|th|er)?\b(?!\s*[:h])/);if(y&&d)return{y:+y[0],a:mi+1,b:+d[1],k:'iso',tm}}
+if(/^\d{5}([.,]\d+)?$/.test(v)){const n=+v.replace(',','.'),d=new Date(Math.round((n-25569)*864e5));return{y:d.getUTCFullYear(),a:d.getUTCMonth()+1,b:d.getUTCDate(),k:'iso',tm:n%1?d.toISOString().slice(11,16):''}}
+return null}
+const mkDt=(p,dmy)=>{const[mo,d]=p.k==='iso'||(p.k==='?'&&!dmy)?[p.a,p.b]:[p.b,p.a],t=new Date(Date.UTC(p.y,mo-1,d));return t.getUTCMonth()===mo-1&&t.getUTCDate()===d&&p.y>1940?t.toISOString().slice(0,10):null};
+const numP=v=>{v=String(v??'').trim();if(/\d\.\d{3},\d/.test(v))v=v.replace(/\./g,'');else if(/\d,\d{3}\.\d/.test(v))v=v.replace(/,/g,'');const m=v.replace(/(\d),(\d)/,'$1.$2').match(/-?\d+(\.\d+)?/);return m?+m[0]:null};
+const cellU=(v,re)=>re.test(String(v||''));
+// Durée en minutes. c = {sec, hm} déduits de toute la colonne.
+function durP(v,c){v=String(v||'').trim().toLowerCase();if(!v||/^-+$/.test(v))return null;let m;
+if(m=v.match(/^(\d+):(\d{1,2}):(\d{1,2})/))return +m[1]*60+ +m[2]+m[3]/60;
+if(m=v.match(/^(\d+):(\d{1,2})/))return c.hm?+m[1]*60+ +m[2]:+m[1]+m[2]/60;
+if(m=v.match(/^(\d+)\s*h[a-z]*\s*(\d{1,2})?/))return +m[1]*60+(+m[2]||0);
+if(m=v.match(/^(\d+)\s*(min\w*|['’′])\s*(\d{1,2})?/))return +m[1]+(+m[3]||0)/60;
+const n=numP(v);return n==null?null:c.sec||/\d\s*s/.test(v)?n/60:n}
+function gpsP(v){v=String(v||'').trim();if(!v)return null;const one=t=>{const n=(t.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>+x.replace(',','.'));if(!n.length)return null;let d=n[0]+(n[1]||0)/60+(n[2]||0)/3600;if(/[SWO]/i.test(t.replace(/[^a-z]/gi,''))||/^\s*-/.test(t))d=-d;return d};
+let m=v.match(/^\(?\s*(-?\d{1,2}(?:[.]\d+)?)\s*[,;\s/]\s*(-?\d{1,3}(?:[.]\d+)?)\s*\)?$/);if(m)return[+m[1],+m[2]];
+m=v.match(/^([^NS]*[NS])[,;\s]*([^EWO]*[EWO])$/i)||v.match(/^([NS][^EWO]*?)[,;\s]*([EWO].*)$/i);if(m){const a=one(m[1]),b=one(m[2]);if(a!=null&&b!=null)return[a,b]}return null}
+const coordP=v=>/^-?\d+([.,]\d+)?$/.test(v)?+v.replace(',','.'):((v.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>+x.replace(',','.')).reduce((a,n,i)=>a+n/60**i,0)*(/[SWO]\s*$|^\s*[-SWO]/i.test(v)?-1:1));
+const okPt=p=>p&&isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180&&(p[0]||p[1])?p:null;
+const DIV=/\bdiv(e|ing)|plong|tauch|\bapn|buce|immersion|duik|scuba/;
+// Transforme les lignes en plongées selon IM.map, IM.dmy (jour en premier) et IM.ft (pieds)
+function impDives(){const{rows,h,map:m}=IM,g=(r,k)=>m[k]!=null?(r[m[k]]??'').trim():'',col=k=>m[k]!=null?rows.map(r=>r[m[k]]||''):[],un=k=>m[k]!=null?unitOf(h[m[k]]):'';
+const dp=rows.map(r=>dateP(g(r,'date'))),sl=dp.filter(p=>p&&p.k==='?');IM.amb=sl.length>0&&!sl.some(p=>p.a>12||p.b>12);if(!IM.amb)IM.dmy=!sl.some(p=>p.b>12);else if(IM.dmy==null)IM.dmy=true;
+const ftH=un('d')==='ft'||col('d').some(v=>cellU(v,/\d\s*(ft|feet|')/i)),mH=un('d')==='m'||col('d').some(v=>cellU(v,/\d\s*m\b/i));IM.unk=!ftH&&!mH&&m.d!=null;const ft=ftH||(IM.unk&&!!IM.ft);
+// Garmin : « Time » est la durée, l'heure est déjà dans la date
+let kT='tm',kD='du';if(m.du==null&&m.tm!=null&&dp.filter(p=>p&&p.tm).length>rows.length/2){kD='tm';kT=null}
+const dv=col(kD),two=dv.map(v=>v.match(/^\s*(\d+):(\d{1,2})\s*$/)).filter(Boolean),nums=dv.filter(v=>/^\s*\d+([.,]\d+)?\s*$/.test(v)).map(numP).sort((a,b)=>a-b);
+const dc={hm:two.length>0&&un(kD)!=='min'&&!two.some(x=>+x[1]>6),sec:un(kD)==='s'||(nums.length>0&&un(kD)!=='min'&&nums[nums.length>>1]>400)};
+const len=v=>{const n=numP(v);return n==null||n<=0?null:Math.round((ft?n/3.28084:n)*10)/10};
+const temp=(v,k)=>{const n=numP(v);if(n==null)return null;const f=un(k)==='F'||cellU(v,/°?\s*F\b/)||(!un(k)&&!cellU(v,/C\b/)&&(ft||n>45));const c=f?(n-32)/1.8:n>200?n-273.15:n;return c<-40||(c<-5&&k==='tw')||c>50?null:Math.round(c*10)/10};
+const bar=(v,k)=>{const n=numP(v);return n==null||n<=0?null:Math.round(un(k)==='psi'||cellU(v,/psi/i)||n>400?n/14.5038:n)};
+const k5=h.some(t=>hk(t)==='rating');IM.skip={date:0,act:0};const act=m.ty!=null&&col('ty').some(v=>DIV.test(norm(v)));const out=[],max=today();
+rows.forEach((r,i)=>{if(act&&!DIV.test(norm(g(r,'ty')))){IM.skip.act++;return}
+const p=dp[i],dt=p&&mkDt(p,IM.dmy);if(!dt||dt>max){IM.skip.date++;return}
+const x={dt},put=(k,v)=>{if(v!=null&&v!=='')x[k]=v},tx=(k,n)=>g(r,k).replace(/\s+/g,' ').slice(0,n);
+const t2=kT&&g(r,kT)?dateP('2000-01-01 '+g(r,kT)):null;put('tm',(t2&&t2.tm)||p.tm);
+put('d',len(g(r,'d')));if(x.d>350)delete x.d;put('da',len(g(r,'da')));const du=durP(g(r,kD),dc);if(du>0&&du<=1440)put('du',Math.max(1,Math.round(du)));
+put('tw',temp(g(r,'tw'),'tw'));put('ta',temp(g(r,'ta'),'ta'));put('p1',bar(g(r,'p1'),'p1'));put('p2',bar(g(r,'p2'),'p2'));
+const cy=numP(g(r,'cy'));if(cy>0&&cy<=40&&un('cy')!=='cuft')put('cy',cy);
+let o=numP(g(r,'o2')),e=numP(g(r,'he'));if(o>0&&o<=1)o*=100;if(e>0&&e<1)e*=100;o=o&&Math.round(o);e=e&&Math.round(e);put('gz',e>0&&e<=100&&o?`Trimix ${o}/${e}`:o>=99&&o<=100?'O2':o>22&&o<99?'Nitrox '+o:o>=20&&o<=22?'Air':tx('gz',40));
+put('bu',tx('bu',120));const vi=tx('vi',40);put('vi',/^\d+$/.test(vi)&&k5?(+vi?vi+'/5':''):vi);put('no',g(r,'no').slice(0,2000));
+const loc=tx('loc',100),cty=tx('cty',50),site=tx('site',120)||loc;const pt=okPt(gpsP(g(r,'gps')))||okPt(m.la!=null&&m.lo!=null&&g(r,'la')&&g(r,'lo')?[coordP(g(r,'la')),coordP(g(r,'lo'))]:null);
+out.push({x,site,loc:loc===site?'':loc,cty,pt})});
+return out}
+// ---------- Rapprochement avec les sites : nom (mots rares plus importants) + lieu + GPS
+const CTY={BE:'belgique belgium belgie belgien belgio belgica',NL:'netherlands nederland niederlande holland hollande',FR:'france frankreich frankrijk francia corse corsica',DE:'allemagne germany deutschland duitsland germania alemania',LU:'luxembourg luxemburg',AT:'autriche austria osterreich oostenrijk',CH:'suisse switzerland schweiz zwitserland svizzera suiza',IT:'italie italy italien italia sardaigne sardinia sicile sicily',ES:'espagne spain spanien spanje espana spagna canaries baleares',PT:'portugal acores madere azores madeira',MT:'malte malta gozo',HR:'croatie croatia kroatien kroatie croazia hrvatska',SI:'slovenie slovenia slowenien',GR:'grece greece griechenland griekenland grecia crete',CY:'chypre cyprus zypern cipro',TR:'turquie turkey turkiye turkei',GB:'uk england scotland wales angleterre ecosse grossbritannien',IE:'irlande ireland irland ierland',PL:'pologne poland polen polska',AL:'albanie albania',ME:'montenegro',BG:'bulgarie bulgaria',RO:'roumanie romania',HU:'hongrie hungary ungarn',CZ:'tchequie czechia czech tschechien',IS:'islande iceland island ijsland',MC:'monaco',SE:'suede sweden schweden zweden sverige',NO:'norvege norway norwegen noorwegen norge',DK:'danemark denmark denemarken danmark',FI:'finlande finland',EE:'estonie estonia',SK:'slovaquie slovakia',LV:'lettonie latvia'};
+const CTW={};Object.entries(CTY).forEach(([k,v])=>v.split(' ').forEach(w=>CTW[w]=k));
+// Destinations hors de la carte : jamais reliées toutes seules à un site d'Europe
+const FAR=/egypt|agypten|egitto|mer rouge|red sea|rotes meer|dahab|hurghada|marsa alam|sharm|mexi|maldiv|thail|indones|\bbali\b|philipp|malais|malays|curacao|bonaire|\bcuba\b|martinique|guadeloupe|caraib|caribb|polynes|australi|jordan|soudan|sudan|\boman\b|belize|hondur|floride|florida|\busa\b|canada|japon|japan|seychell|mauric|mauriti|madagascar|tanzan|zanzib|afrique|africa|maroc|tunis/;
+const ISO2={S:'SE',N:'NO',DK:'DK',FIN:'FI',EST:'EE',SK:'SK',LV:'LV'};
+const siteC=s=>ctry(s)||ISO2[(s.l.match(/\(([A-Z]+)/)||[])[1]]||'';
+const GEN=new Set('plongee plongees dive dives diving scuba tauchen tauchplatz duiken open water exercice exercices formation training nuit night sortie club bord bateau boat shore from with avec at im am der die das den het een van von di da il lo el los las un une steinbruch gravier graviere groeve steengroeve see put plan eau gas gaz single multi gauge'.split(' '));
+const tkz=t=>[...new Set(pnorm(String(t).replace(/œ/g,'oe').replace(/ß/g,'ss')).split(/[^a-z0-9]+/).filter(w=>(w.length>1||/^\d$/.test(w))&&!PSTOP.has(w)&&!GEN.has(w)))];
+// Même mot à une lettre près (5 lettres et plus)
+const near=(a,b)=>{if(a===b)return true;if(a.length<5||b.length<5||a[0]!==b[0]||Math.abs(a.length-b.length)>1||/\d/.test(a+b))return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};
+let SX=null;
+function siteIdx(){if(SX)return SX;const df={};const a=S.map(s=>{const v=[tkz(s.n.replace(/\(.*?\)|«|»/g,' ')),tkz(s.n)].filter((x,i,r)=>x.length&&(!i||x.join()!==r[0].join()));const all=new Set(v.flat());all.forEach(w=>df[w]=(df[w]||0)+1);return{s,v,pl:tkz(s.l+' '+s.n),c:siteC(s)}});const N=Math.log(S.length);return SX={a,w:t=>Math.max(.25,1-Math.log(df[t]||1)/N)}}
+const simT=(q,t,w)=>{let sh=0,qs=0,ts=0;q.forEach(x=>{qs+=w(x);if(t.some(y=>near(x,y)))sh+=w(x)});t.forEach(x=>ts+=w(x));return qs&&ts?2*sh/(qs+ts):0};
+function match(g){const X=siteIdx(),txt=norm(g.site+' '+g.loc+' '+g.cty),all=tkz(g.site),lt=tkz(g.loc).filter(t=>!CTW[t]);
+const cs=new Set(pnorm(g.cty+' '+g.loc+' '+g.site).split(/[^a-z]+/).map(w=>CTW[w]).filter(Boolean)),far=!g.pt&&FAR.test(txt);
+const parts=[g.site,...g.site.split(/\s+[-–]\s+|[,;/|()]/)].map(tkz).filter((x,i,a)=>x.length&&(!i||a.length>1));
+const r=[];X.a.forEach(e=>{const s=e.s;if(s.base)return;const ap=/approximative/i.test(s.no||''),dist=g.pt?hav(g.pt[0],g.pt[1],s.la,s.lo):null;if(dist!=null&&dist>40)return;
+let sc=0;parts.forEach(q=>e.v.forEach(t=>{const v=simT(q,t,X.w);if(v>sc)sc=v}));
+let sure=sc>=.9;
+// Mots du fichier absents du nom : ils doivent décrire le même endroit, sinon on demande
+if(all.some(x=>!CTW[x]&&!e.pl.some(y=>near(x,y))))sure=false;
+if(!g.pt){if(lt.length&&!lt.some(x=>e.pl.some(y=>near(x,y)))&&!cs.has(e.c))sure=false;if(cs.size&&e.c&&!cs.has(e.c)){sc*=.5;sure=false}}
+if(dist!=null){if(dist>(ap?15:5))sure=false;if(dist<.5)sc=Math.max(sc,.62);else if(dist<2)sc=Math.max(sc,.5);else if(dist<8&&!all.length)sc=Math.max(sc,.42);sc+=Math.max(0,.1-dist/100);if(!all.length&&dist<.3&&!ap)sure=true}
+if(sc>=.42)r.push({s,sc,sure:sure&&!far,dist})});
+r.sort((a,b)=>b.sc-a.sc);const c=r.slice(0,5).filter(x=>x.sc>=r[0].sc*.55),ok=!!c[0]&&c[0].sure&&!(c[1]&&(c[1].sure||c[1].sc>c[0].sc-.1));return{c:far&&!(c[0]&&c[0].sc>=.9)?[]:c,ok}}
+const ALK='plongee-alias-v1',readAl=()=>{try{const a=JSON.parse(localStorage.getItem(ALK));return a&&typeof a==='object'?a:{}}catch(e){return{}}};
+let IM=null;
+function csvPick(){pickFile('',async f=>{let t;try{if(f.size>2e7)throw 0;const b=await f.arrayBuffer(),u=new Uint8Array(b);if(u[0]===0x50&&u[1]===0x4b){toast('Fichier Excel ou zip : enregistre-le d\'abord en CSV');return}t=csvText(b)}catch(e){toast('Fichier illisible');return}
+if(/^\s*\uFEFF?\s*<[?!a-z]/i.test(t)){toast('Fichier XML ou UDDF : choisis l\'export CSV de ton logiciel');return}
+if(t.includes('\0')){toast('Ce fichier n\'est pas un CSV');return}
+impStart(t,f.name)})}
+function impStart(t,name){const r=csvRead(t);if(!r||!r.rows.length){toast('Aucune plongée trouvée dans ce fichier');return}
+const k=r.h.map(hk),map=csvMap(r.h),prof=k.some(x=>/^sample\b/.test(x))||(map.date==null&&k.some(x=>/depth|prof|tiefe/.test(x))&&(k.some(x=>/^(sec|dive time|time|elapsed)/.test(x))||r.rows.length>300));
+IM={...r,name,map,prof,ft:false,dmy:null,al:readAl()};impCalc();drawImp()}
+function impCalc(){const old={};(IM.gr||[]).forEach(g=>old[g.k]=g);IM.dv=IM.map.date!=null&&!IM.prof?impDives():[];const by=new Map();
+IM.dv.forEach(d=>{const nm=tkz(d.site).join(' ')||norm(d.site),k=nm+'|'+norm(d.loc)+'|'+norm(d.cty)+(d.pt?'|'+d.pt.map(v=>v.toFixed(nm?1:3)).join():'');let g=by.get(k);if(!g)by.set(k,g={k,site:d.site,loc:d.loc,cty:d.cty,pt:d.pt,a:[]});g.a.push(d);d.g=g});
+IM.gr=[...by.values()].sort((a,b)=>b.a.length-a.a.length);IM.gr.forEach(g=>{const o=old[g.k];if(o&&o.touch){Object.assign(g,{c:o.c,to:o.to,kind:o.kind,touch:true});return}
+if(!g.site&&!g.pt){g.c=[];g.to=null;g.kind='none';return}
+const m=match(g),al=IM.al[g.k],as=al&&S.find(s=>s.n===al);g.c=m.c;if(as){if(!g.c.some(c=>c.s===as))g.c.unshift({s:as,sc:1});g.to=as.i;g.kind='auto'}else if(al===0){g.to=null;g.kind='none'}else if(m.ok){g.to=m.c[0].s.i;g.kind='auto'}else{g.to=m.c.length?undefined:null;g.kind=m.c.length?'ask':'none'}});
+impDup()}
+// Déjà au carnet : même jour et même heure (± 10 min), sinon même profondeur et durée. Chaque plongée du carnet ne sert qu'une fois.
+const mins=t=>+t.slice(0,2)*60+ +t.slice(3);
+function impDup(){const day={};readLog().forEach(x=>(day[x.dt]=day[x.dt]||[]).push(x));const used=new Set();IM.dv.forEach(d=>{const n=d.x,s=d.g.to!=null?S[d.g.to]:null;d.old=(day[n.dt]||[]).find(o=>{if(used.has(o.id))return false;if(o.tm&&n.tm)return Math.abs(mins(o.tm)-mins(n.tm))<=10;
+const dd=o.d!=null&&n.d!=null?Math.abs(o.d-n.d):null,tt=o.du!=null&&n.du!=null?Math.abs(o.du-n.du):null;if(dd==null&&tt==null)return(!!s&&o.n===s.n)||o.n===d.site;return(dd==null||dd<=1)&&(tt==null||tt<=3)});if(d.old)used.add(d.old.id)})}
+function impRow(g,j){const o=c=>`<option value="${c.s.i}" ${g.to===c.s.i?'selected':''}>${esc(c.s.n)} · ${esc(c.s.l)}${c.dist!=null?' · '+(c.dist<1?Math.round(c.dist*1000)+' m':fr(c.dist)+' km'):''}</option>`;
+const n=g.a.length;return `<li><b>${esc(g.site||'Site non indiqué')}</b><small>${[g.loc,g.cty,pl(n,'plongée')+(n===1?' le '+lgDt(g.a[0].x.dt):'')].filter(Boolean).map(esc).join(' · ')}</small>
+<select data-ig="${j}" aria-label="Site de la carte pour ${esc(g.site)}">${g.to===undefined?'<option value="" selected>Choisir le bon site…</option>':''}${g.c.map(o).join('')}<option value="no" ${g.to===null?'selected':''}>Aucun site de la carte</option><option value="find" ${g.find?'selected':''}>Chercher un autre site…</option></select>
+${g.find?`<input type="search" data-lq="${j}" placeholder="Nom du site ou ville" autocomplete="off" aria-label="Chercher un site"><ul class="ofl" data-lr="${j}"></ul>`:''}</li>`}
+function drawImp(keep){const top=keep?$('#myv').scrollTop:0,op=keep?[...$('#myv').querySelectorAll('details')].filter(d=>d.open).map(d=>d.id):[];if(!keep){showPane();$('#myv').onclick=null}impDup();
+const m=IM.map,N=IM.dv.length,dup=IM.dv.filter(d=>d.old).length,G=k=>IM.gr.map((g,j)=>[g,j]).filter(([g])=>g.kind===k),ask=G('ask'),au=G('auto'),no=G('none'),left=ask.filter(([g])=>g.to===undefined).length;
+const bad=m.date==null||!N,noS=m.site==null&&m.loc==null&&m.gps==null&&m.la==null,e=IM.dv[0];
+const colSel=k=>`<label for="im_${k}">${CF[k][0]}</label><select id="im_${k}" data-im="${k}"><option value="">(absente)</option>${IM.h.map((t,i)=>`<option value="${i}" ${m[k]===i?'selected':''}>${esc(t||'Colonne '+(i+1))}</option>`).join('')}</select>`;
+const seg=(t,k,a,b,v)=>`<p class="hint">${t}</p><div class="chs"><button type="button" data-is="${k}" data-v="1" aria-pressed="${v}">${a}</button><button type="button" data-is="${k}" data-v="" aria-pressed="${!v}">${b}</button></div>`;
+const list=(id,t,p,a,o)=>a.length?`<details class="card imd" id="${id}" ${o||op.includes(id)?'open':''}><summary>${t} <span class="st ${id==='idB'?'ok':'unk'}">${a.length}</span></summary><p>${p}</p><ul class="iml">${a.map(([g,j])=>impRow(g,j)).join('')}</ul></details>`:'';
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="csvno">${IC.back}Annuler</button><p class="grp" style="--c:#0b5f86"><i></i>Import</p></div>
+<h2>${bad?'Fichier à vérifier':pl(N,'plongée')+' trouvée'+(N>1?'s':'')}</h2><p class="lieu">${esc(IM.name)} · lu sur cet appareil, rien n'est envoyé</p>
+${IM.prof?'<p class="warn">Ce fichier ressemble au profil d\'une plongée (profondeur minute par minute), pas à la liste de tes plongées. Dans ton logiciel, choisis l\'export de la liste ou du résumé des plongées.</p>':''}
+${bad&&!IM.prof?`<p class="warn">${m.date==null?'Je ne trouve pas la colonne de la date. Indique-la ci-dessous.':'Aucune ligne avec une date valide. Vérifie la colonne de la date ci-dessous.'}</p>`:''}
+${!bad&&noS?'<p class="warn">Ce fichier ne contient ni nom de site ni position GPS. Les plongées iront dans ton carnet, tu pourras les relier ensuite.</p>':''}
+${bad?'':`<p class="lieu">${[dup?`${dup} déjà dans ton carnet, pas de doublon`:'',IM.skip.date?pl(IM.skip.date,'ligne')+' sans date valide, ignorée'+(IM.skip.date>1?'s':''):'',IM.skip.act?pl(IM.skip.act,'autre activité','autres activités')+' ignorée'+(IM.skip.act>1?'s':''):''].filter(Boolean).join(' · ')}</p>
+<section class="card"><h3>Première ligne, pour vérifier</h3><p><b>${esc(e.site||'Site non indiqué')}</b><br>${esc([lgDt(e.x.dt),...lgInfo(e.x)].join(' · '))}</p>${IM.amb||IM.unk?`<div class="tpick imo">${IM.amb?seg('Les dates du fichier sont écrites :','dmy','jour/mois','mois/jour',IM.dmy):''}${IM.unk?seg('Profondeurs du fichier en :','mt','mètres','pieds',!IM.ft):''}</div>`:''}</section>`}
+${bad?'':list('idA','À confirmer','Plusieurs sites possibles, ou nom un peu différent. Sans choix, la plongée va au carnet sans être reliée à la carte.',ask,true)+list('idB','Sites reconnus','Reliés tout seuls. Tu peux corriger.',au)+list('idC','Pas trouvés sur la carte','Ces plongées iront au carnet sans repère sur la carte.',no)}
+<details class="card imd pf" id="idM" ${(bad&&!IM.prof)||op.includes('idM')?'open':''}><summary>Colonnes du fichier</summary><p>À corriger seulement si une info est mal lue.</p>${Object.keys(CF).filter(k=>k!=='ty').map(colSel).join('')}</details>
+${bad?'':`<div class="cta imc"><button type="button" class="btn gm" data-lg="csvok">Importer ${pl(N,'plongée')}${left?` (${left} à confirmer)`:''}</button></div>`}`;
+$('#myv').scrollTop=top}
+$('#myv').addEventListener('change',e=>{if(!IM)return;const t=e.target;if(t.dataset.im){const k=t.dataset.im;if(t.value==='')delete IM.map[k];else{Object.keys(IM.map).forEach(o=>{if(IM.map[o]===+t.value)delete IM.map[o]});IM.map[k]=+t.value}IM.prof=false;impCalc();drawImp(true)}
+else if(t.dataset.ig){const g=IM.gr[+t.dataset.ig];g.touch=true;g.find=t.value==='find';if(!g.find)g.to=t.value==='no'?null:t.value===''?undefined:+t.value;drawImp(true);if(g.find)$(`#myv [data-lq="${t.dataset.ig}"]`).focus()}});
+$('#myv').addEventListener('click',e=>{const b=e.target.closest('[data-is]');if(!b||!IM)return;if(b.dataset.is==='dmy')IM.dmy=!!b.dataset.v;else IM.ft=!b.dataset.v;impCalc();drawImp(true)});
+function impApply(){impDup();let add=0,upd=0;const al=readAl(),names=new Set();
+const ok=saveLog(a=>IM.dv.forEach(({x,g,old,site,loc,cty})=>{const s=g.to!=null?S[g.to]:null,l=[loc,cty].filter(Boolean).join(', ');if(s)names.add(s.n);
+const o=old&&a.find(y=>y.id===old.id);
+if(o){let ch=false;Object.keys(x).forEach(k=>{if((o[k]==null||o[k]==='')&&x[k]!=null){o[k]=x[k];ch=true}});if(o.u&&s){linkTo(o,s);ch=true}if(ch){o.m=Date.now();upd++}return}
+const n={id:newId(),n:site||'Site non indiqué',l,...x,m:Date.now()};if(s)linkTo(n,s);else n.u=1;a.push(n);add++}));if(!ok)return;
+// Choix retenus pour le prochain import du même dive log
+IM.gr.forEach(g=>{if(!g.site&&!g.pt)return;if(g.to!=null)al[g.k]=S[g.to].n;else if(g.to===null&&g.touch)al[g.k]=0});ss(ALK,JSON.stringify(al));
+markDone(names);IM=null;S.forEach(refreshPin);render();drawLog();toast([pl(add,'plongée')+' ajoutée'+(add>1?'s':''),upd?`${upd} complétée${upd>1?'s':''}`:'',pl(names.size,'site')+' sur la carte'].filter(Boolean).join(', '))}
+// ---------- Sauvegarde dans un fichier (carnet, listes, voyages, sites perso ; jamais le domicile ni les adresses)
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const bakCard=()=>{const t=ls('sauv','');return`<section class="card"><h3>💾 Sauvegarde</h3><p>Carnet, listes, voyages et sites perso sont seulement sur cet appareil. Garde une copie dans un fichier, pour un nouveau téléphone ou si les données du navigateur sont effacées.</p>${IOS&&navigator.standalone!==true?'<p><b>Sur iPhone et iPad :</b> ajoute l\'app à l\'écran d\'accueil avant de remplir ton carnet. Sinon Safari peut effacer ces données après 7 jours sans visite.</p>':''}<p>${t?'Dernière sauvegarde : '+esc(lgDt(t))+'.':'Pas encore de sauvegarde.'}</p><div class="act"><button type="button" data-lg="exp">Enregistrer un fichier</button><button type="button" data-lg="imp">Restaurer un fichier</button></div></section>`};
+const bakRedraw=()=>{if($('#myv').hidden)return;if($('#myv [data-lg=lists]'))drawLog();else if($('#myv [data-a=backup]'))drawMy()};
+async function bakExport(){const o={app:'sites-plongee',v:1,le:today(),carnet:readLog(),plonges:MY.done,afaire:Object.keys(MY.todo),voyages:MY.trips,perso:PERSO,alias:readAl()};
+const nom='sites-plongee-'+today()+'.json',f=new File([JSON.stringify(o,null,1)],nom,{type:'application/json'}),ok=()=>{ss('sauv',today());bakRedraw()};
+if(IOS&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});ok();return}catch(e){if(e.name==='AbortError')return}}
+const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);ok();toast('Fichier enregistré : '+nom)}
+function bakPick(){pickFile('.json,application/json',async f=>{let o=null;try{if(f.size<2e7)o=JSON.parse(await f.text())}catch(e){}if(!o||o.app!=='sites-plongee'){toast('Ce fichier n\'est pas une sauvegarde de l\'app');return}bakAsk(o)})}
+const strs=a=>(Array.isArray(a)?a:[]).filter(n=>typeof n==='string'&&n).map(n=>n.slice(0,120));
+const objs=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.entries(o):[];
+function bakLog(a){const T={l:120,p:40,o:120,tm:5,gz:40,bu:120,vi:40,no:2000},D=['d','da','du','tw','ta','p1','p2','cy'];return(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&x.n&&/^\d{4}-\d\d-\d\d$/.test(x.dt)).map(x=>{const y={id:String(x.id).slice(0,40),n:String(x.n).slice(0,120),dt:x.dt,m:+x.m||0};for(const k in T)if(x[k])y[k]=String(x[k]).slice(0,T[k]);D.forEach(k=>{if(x[k]!=null&&isFinite(+x[k]))y[k]=+x[k]});if(x.u)y.u=1;return y})}
+function bakAsk(o){const lg=bakLog(o.carnet),tr=(Array.isArray(o.voyages)?o.voyages:[]).filter(t=>t&&t.name),ps=Array.isArray(o.perso)?o.perso:[],dn=objs(o.plonges),td=strs(o.afaire);
+const desc=[[lg,'plongée au carnet','plongées au carnet'],[dn,'site plongé','sites plongés'],[td,'site à faire','sites à faire'],[tr,'voyage'],[ps,'site perso','sites perso']].filter(x=>x[0].length).map(([a,s,p])=>pl(a.length,s,p)).join(', ');
+const bx=$('#impb');bx.innerHTML=`<p><b>Restaurer cette sauvegarde${/^\d{4}-\d\d-\d\d$/.test(o.le)?' du '+esc(lgDt(o.le)):''} ?</b><br>${esc(desc||'Sauvegarde vide')}.<br>Elle s'ajoute à ce qui est déjà sur cet appareil, rien n'est effacé.</p><div><button type="button" id="impNo">Annuler</button><button type="button" class="ok" id="impOk">Restaurer</button></div>`;bx.hidden=false;
+$('#impNo').onclick=()=>{bx.hidden=true};
+$('#impOk').onclick=()=>{bx.hidden=true;
+// Même plongée des deux côtés : la version modifiée en dernier est gardée.
+if(!saveLog(a=>lg.forEach(x=>{const j=a.findIndex(y=>y.id===x.id);if(j<0)a.push(x);else if(x.m>(a[j].m||0))a[j]=x})))return;
+dn.forEach(([n,d])=>{if(!MY.done[n])MY.done[n]=String(d).slice(0,10)});td.forEach(n=>{if(!MY.done[n]&&!LGN.has(n))MY.todo[n]=1});
+tr.forEach(t=>{const it=objs(t.items),id=String(t.id||'').slice(0,40),e=id&&MY.trips.find(x=>x.id===id);if(e)it.forEach(([n,v])=>{e.items[n]=!!(e.items[n]||v)});else{const pl=plClean(t.pl);MY.trips.push({id:id||newId(),name:String(t.name).slice(0,40),items:Object.fromEntries(it.map(([n,v])=>[n,!!v])),...(pl?{pl}:{})})}});
+const al=readAl();objs(o.alias).forEach(([k,v])=>{if(!(k in al)&&(v===0||typeof v==='string'))al[k]=v});ss(ALK,JSON.stringify(al));
+saveMy();if(addPerso(ps)){savePerso();toast('Restauré : rechargement…');setTimeout(()=>location.reload(),700);return}
+S.forEach(refreshPin);render();bakRedraw();toast('Sauvegarde restaurée')}}
+// ---------- Planificateur de voyage : formulaire guidé, plan par jour, export vers les GPS.
+// t.pl = {c:réglages, seq:[sites dans l'ordre], legs:[{m:minutes,k:km}] (retour compris), out:[sites laissés de côté], osm:1 si temps OSRM}
+const VD={j:7,rep:3,fin:true,pj:2,rt:5,ray:100,ret:true,dep:null,et:[],ty:[],dm:'',nv:'',bord:false,gon:false,aut:false,neuf:true,tech:false,inc:false,date:'',v:0};
+let VF=null,vpT=null,vpL=null,vpBusy=false;
+const VPI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.500 19H15a3.500 3.500 0 000-7H9a3.500 3.500 0 010-7h6.500"/></svg>';
+const vS=n=>S.find(s=>s.n===n),vPt=s=>s.nv||[s.la,s.lo];
+const vKm=(a,b)=>hav(a[0],a[1],b[0],b[1])*1.3,vMin=(a,b)=>{const k=vKm(a,b);return k<3?5:estMin(k)};
+const closedS=s=>/interdite?|déconseill|fermé|suspendu/i.test(s.al||'');
+// Sites acceptés par les critères cochés. Une info absente écarte le site, sauf si « inc ».
+function vOk(s,c){if(s.base||closedS(s))return false;if(!c.tech&&(cave(s)||s.lv===4||s.lv===5||s.s.includes('hors')))return false;if(c.neuf&&isDone(s))return false;if(c.aut&&s.al)return false;if(c.ty.length&&!c.ty.includes(s.ty))return false;
+const r=[];if(c.dm)r.push(depOk(s,+c.dm));if(c.nv)r.push(!s.lv?null:s.lv<=+c.nv);if(c.bord)r.push(s.ac?s.ac.includes('b'):null);if(c.gon)r.push(s.f.on===1?true:s.f.on===0?false:null);
+return !r.includes(false)&&(c.inc||!r.includes(null))}
+const inEt=(s,e,c)=>e.r?s.g===e.r:hav(e.la,e.lo,s.la,s.lo)<=c.ray;
+// Intérêt d'un site pour une proposition : envies d'abord, puis fiches bien renseignées. Aucune note de qualité n'est inventée.
+const vSc=s=>(isTodo(s)?3:0)+(s.d?1:0)+(s.f.on===1?1:0)+(s.ac?.5:0)-(s.al?1:0)-(/approximative/i.test(s.no||'')?.3:0);
+function vPick(c,keep,n){const out=[],used=new Set(keep.map(s=>s.n)),old=new Set(c.vu||[]),E=c.et,dep=c.dep?[c.dep.la,c.dep.lo]:null;if(!E.length)return out;
+const ctr=e=>{if(!e.r)return[e.la,e.lo];const a=S.filter(s=>s.g===e.r&&!s.base);return[a.reduce((t,s)=>t+s.la,0)/a.length,a.reduce((t,s)=>t+s.lo,0)/a.length]},C=E.map(ctr);
+E.forEach((e,j)=>{const q=Math.max(1,Math.floor(n/E.length)+(j<n%E.length?1:0)),pool=S.filter(s=>!used.has(s.n)&&inEt(s,e,c)&&vOk(s,c)),me=[...keep.filter(s=>inEt(s,e,c))];let nb=0;
+const prev=out.length?vPt(out[out.length-1].s):j?C[j-1]:dep,next=C[j+1]||(c.ret?dep:null);
+while(nb<q&&pool.length){let b=-1,bv=-1e9;pool.forEach((s,i)=>{let v=vSc(s)-(old.has(s.n)?4:0);const p=[s.la,s.lo];
+if(me.length)v-=Math.min(...me.map(x=>hav(x.la,x.lo,s.la,s.lo)))/60+(me.filter(x=>x.ty===s.ty).length>1?.3:0);
+else{v-=((prev?hav(prev[0],prev[1],...p):0)+(next?hav(...p,next[0],next[1]):0))/300;if(!e.r)v-=hav(e.la,e.lo,...p)/c.ray*2}
+if(v>bv){bv=v;b=i}});const s=pool.splice(b,1)[0];used.add(s.n);me.push(s);out.push({s,g:j});nb++}});return out}
+// Temps de route entre tous les points : OSRM (OpenStreetMap) si possible, sinon estimation
+async function vMatrix(P){const n=P.length,est=()=>P.map(a=>P.map(b=>a===b?{m:0,k:0}:{m:vMin(a,b),k:Math.round(vKm(a,b))}));const E=est();if(!navigator.onLine||n>90||n<2)return{M:E,osm:0};
+const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(`https://router.project-osrm.org/table/v1/driving/${P.map(p=>p[1].toFixed(5)+','+p[0].toFixed(5)).join(';')}?annotations=duration,distance`,{signal:ctl.signal}),j=await r.json();if(j.code!=='Ok'||!j.durations)return{M:E,osm:0};
+return{M:E.map((l,i)=>l.map((e,k)=>{const d=j.durations[i][k],x=j.distances&&j.distances[i][k];return d==null?{m:Math.round(e.m*1.5),k:e.k}:{m:Math.round(d/60),k:x!=null?Math.round(x/1000):e.k}})),osm:1}}catch(e){return{M:E,osm:0}}finally{clearTimeout(tm)}}
+// Ordre de passage : plus proche voisin puis 2-opt, sans mélanger les étapes (leur ordre est choisi par l'utilisateur)
+function vOrder(it,M,hasDep,ret){const D=hasDep?0:null,cost=o=>{let t=0,p=D;o.forEach(x=>{if(p!=null)t+=M[p][x.i].m;p=x.i});if(ret&&D!=null&&p!=null)t+=M[p][D].m;return t};
+let best=null;const G=[...new Set(it.map(x=>x.g))].sort((a,b)=>a-b);const build=first=>{let o=[],p=D;G.forEach((g,gi)=>{const l=it.filter(x=>x.g===g);if(!gi&&first){l.splice(l.indexOf(first),1);o.push(first);p=first.i}while(l.length){let k=0;if(p!=null)l.forEach((x,i)=>{if(M[p][x.i].m<M[p][l[k].i].m)k=i});const x=l.splice(k,1)[0];o.push(x);p=x.i}});
+let c=cost(o),go=true,n=0;while(go&&n++<40){go=false;for(let i=0;i<o.length-1;i++)for(let j=i+1;j<o.length&&o[j].g===o[i].g;j++){const t=[...o.slice(0,i),...o.slice(i,j+1).reverse(),...o.slice(j+1)],v=cost(t);if(v<c-.5){o=t;c=v;go=true}}
+for(let i=0;i<o.length;i++)for(let j=0;j<o.length;j++){if(i===j||o[i].g!==o[j].g)continue;const t=[...o],x=t.splice(i,1)[0];t.splice(j,0,x);const v=cost(t);if(v<c-.5){o=t;c=v;go=true}}}
+if(!best||c<best.c)best={o,c}};
+const g0=it.filter(x=>x.g===G[0]);if(D!=null||g0.length>25)build(null);else g0.forEach(build);return best?best.o:[]}
+// Répartit les sites sur les jours. legs[i] = route vers le site i, legs[n] = retour.
+function vDays(sites,legs,c,spd){const R=c.rt*60,days=[];let d=null,row=0;const nw=k=>{d={k,m:0,s:[],from:null};days.push(d);return d};
+const rest=()=>c.rep&&row>=c.rep;
+sites.forEach((s,i)=>{let m=legs[i]?legs[i].m:0;if(d&&d.k==='d'&&d.s.length<spd&&m<=45&&d.m+m<=R){d.s.push({s,i});d.m+=m;return}
+if(rest()){nw('r');const x=Math.min(m,R);d.m=x;if(x)d.to=i;m-=x;row=0}
+while(m>R){nw('v');d.m=R;d.to=i;m-=R;row=0}
+nw('d');d.m=m;d.s.push({s,i});row++});
+days.forEach(x=>{if(x.k==='d')x.n=x.m>240?1:x.m>120?Math.min(2,c.pj):c.pj;if(x.k==='d')x.n=Math.max(x.n,x.s.length)});
+let m=c.ret&&legs[sites.length]?legs[sites.length].m:0;if(m){if(d&&d.k==='d'&&!c.fin&&m<=120&&d.m+m<=R){d.back=m;d.m+=m}else while(m>0){nw('v');d.m=Math.min(m,R);d.to=sites.length;m-=d.m}}else if(c.fin&&d&&d.k==='d')nw('r');
+return days}
+const vPlan=t=>{const p=t.pl,s=p.seq.map(vS),a=vDays(s,p.legs,p.c,1);return a.length<=p.c.j||p.c.pj<2?a:vDays(s,p.legs,p.c,2)};
+// Enlève le site qui coûte le plus de route tant que le voyage est trop long
+async function vBuild(t,c,names,fill){const keep=names.map(vS).filter(Boolean),E=c.et;let it=keep.map(s=>{let g=0;if(E.length){let b=1e9;E.forEach((e,j)=>{const d=e.r?(s.g===e.r?0:9e3):hav(e.la,e.lo,s.la,s.lo);if(d<b){b=d;g=j}})}return{s,g}});
+if(fill){const dj=c.rep?Math.ceil(c.j*c.rep/(c.rep+1)):c.j,need=Math.max(E.length,dj-(c.fin?1:0))-it.length;if(need>0)it=it.concat(vPick(c,keep,need))}
+if(!it.length)return null;it=it.slice(0,80);const dep=c.dep?[c.dep.la,c.dep.lo]:null,P=(dep?[dep]:[]).concat(it.map(x=>vPt(x.s)));it.forEach((x,i)=>x.i=i+(dep?1:0));
+const{M,osm}=await vMatrix(P),out=[];let o,legs,tm=0;
+const mk=()=>{o=vOrder(it,M,!!dep,c.ret);legs=o.map((x,i)=>i?M[o[i-1].i][x.i]:dep?M[0][x.i]:{m:0,k:0});if(dep&&c.ret&&o.length)legs.push(M[o[o.length-1].i][0])};mk();
+const fits=()=>{const s=o.map(x=>x.s);return vDays(s,legs,c,1).length<=c.j||(c.pj>1&&vDays(s,legs,c,2).length<=c.j)};
+while(o.length>1&&!fits()&&tm++<80){let b=0,bv=-1e9;o.forEach((x,i)=>{const p=i?o[i-1].i:dep?0:null,n=i<o.length-1?o[i+1].i:dep&&c.ret?0:null;let v=(p!=null?M[p][x.i].m:0)+(n!=null?M[x.i][n].m:0)-(p!=null&&n!=null?M[p][n].m:0)-vSc(x.s)*10;if(E.length>1&&o.filter(y=>y.g===x.g).length===1)v-=1e4;if(v>bv){bv=v;b=i}});const x=o[b];if(names.includes(x.s.n))out.push(x.s.n);it=it.filter(y=>y!==x);mk()}
+t.pl={c:{...c,et:E.map(e=>({...e}))},seq:o.map(x=>x.s.n),legs:legs.map(x=>({m:x.m,k:x.k})),out,osm};
+const its={};t.pl.seq.forEach(n=>its[n]=!!t.items[n]);out.forEach(n=>its[n]=!!t.items[n]);t.items=its;return t}
+// ---------- Formulaire
+function vpForm(t){const had=t&&t.pl;VF={t,liste:t?Object.keys(t.items).filter(vS):[],nom:t?t.name:'',c:{...VD,...(had?t.pl.c:{}),et:had?t.pl.c.et.map(e=>({...e})):[],ty:had?[...t.pl.c.ty]:[]},q:null,res:[]};if(!VF.c.dep&&!had&&HM)VF.c.dep={k:'home',n:'Domicile',la:HM.la,lo:HM.lo};vpDraw0()}
+const chk=(k,t,v)=>`<label class="vck"><input type="checkbox" data-vc="${k}" ${v?'checked':''}><span>${t}</span></label>`;
+const sel=(id,t,o,v)=>`<div><label for="vp_${id}">${t}</label><select id="vp_${id}" data-vs="${id}">${o.map(([k,l])=>`<option value="${k}" ${String(v)===String(k)?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+function vpDraw0(keep){const top=keep?$('#myv').scrollTop:0;showPane();$('#myv').onclick=null;const c=VF.c,d=c.dep;
+const srch=(k,ph)=>`<div class="vsr"><input type="search" data-vq="${k}" placeholder="${ph}" autocomplete="off" aria-label="${ph}"><ul class="ofl" data-vr="${k}"></ul></div>`;
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-vp="lists">${IC.back}Mes listes</button><p class="grp" style="--c:#8e24aa"><i></i>Voyage</p></div>
+<h2>Planifier un voyage</h2>
+<div class="pf vpf"><label for="vpN">Nom du voyage</label><input id="vpN" maxlength="40" value="${esc(VF.nom)}" placeholder="ex. Lacs et carrières allemands">
+<h3>1. Départ</h3><div class="chs">${[['home','Domicile'],['me','Ma position'],['ville','Autre ville'],['no','Sans départ']].map(([k,l])=>`<button type="button" data-vp="dep" data-k="${k}" aria-pressed="${VF.q==='dep'?k==='ville':d?d.k===k:k==='no'}">${l}</button>`).join('')}</div>
+${d&&d.k==='ville'?`<p class="hint">Départ : <b>${esc(d.n)}</b></p>`:''}${VF.q==='dep'?srch('dep','Ville ou adresse de départ'):''}${d?chk('ret','Revenir au point de départ',c.ret):''}
+<h3>2. Où aller</h3>${VF.liste.length?`<p class="hint">Les ${VF.liste.length} sites de ta liste sont pris en compte. Tu peux ajouter des étapes pour avoir d'autres idées en route.</p>`:'<p class="hint">Ajoute tes étapes dans l\'ordre : région, ville ou site. Exemple : Hemmoor, puis Munich.</p>'}
+${c.et.length?`<ol class="vet">${c.et.map((e,j)=>`<li><span>${esc(e.n)}</span>${j?`<button type="button" data-vp="up" data-j="${j}" aria-label="Monter ${esc(e.n)}">↑</button>`:''}<button type="button" data-vp="rm" data-j="${j}" aria-label="Retirer ${esc(e.n)}">×</button></li>`).join('')}</ol>`:''}${srch('et','Ajouter une étape')}
+${c.et.some(e=>!e.r)?`<div class="row2">${sel('ray','Sites autour des étapes',[[50,'À moins de 50 km'],[100,'À moins de 100 km'],[150,'À moins de 150 km'],[250,'À moins de 250 km']],c.ray)}</div>`:''}
+<h3>3. Rythme</h3><div class="row2"><div><label for="vp_j">Nombre de jours</label><input id="vp_j" data-vs="j" type="number" inputmode="numeric" min="1" max="60" value="${c.j}"></div><div><label for="vpDa">Premier jour</label><input id="vpDa" data-vs="date" type="date" value="${esc(c.date)}"></div></div>
+<div class="row2">${sel('pj','Plongées par jour',[[1,'1'],[2,'2 au plus'],[3,'3 au plus']],c.pj)}${sel('rt','Route par jour',[2,3,4,5,6,8,10].map(h=>[h,h+' h au plus']),c.rt)}</div>
+<div class="row2">${sel('rep','Jour de repos sans plongée',[[0,'Aucun'],[1,'1 jour sur 2'],[2,'Après 2 jours de plongée'],[3,'Après 3 jours de plongée'],[4,'Après 4 jours de plongée'],[5,'Après 5 jours de plongée']],c.rep)}</div>${chk('fin','Dernier jour sans plongée (avion, col de montagne)',c.fin)}
+<h3>4. Critères${VF.liste.length?' pour les sites ajoutés':''}</h3><div class="chs">${Object.entries(TYPES).filter(([k])=>k!=='base').map(([k,v])=>`<button type="button" data-vp="ty" data-k="${k}" aria-pressed="${c.ty.includes(k)}">${esc(v)}</button>`).join('')}</div><p class="hint">Aucun type coché : tous les types.</p>
+<div class="row2">${sel('dm','Profondeur',[['','Toutes'],[10,'Max 10 m'],[20,'Max 20 m'],[30,'Max 30 m'],[40,'Max 40 m']],c.dm)}${sel('nv','Niveau',[['','Tous'],[1,'N1 · Open Water'],[2,'N2 · Advanced'],[3,'N3 · Deep (40 m)']],c.nv)}</div>
+${chk('bord','Accès du bord',c.bord)}${chk('gon','Gonflage sur place',c.gon)}${chk('aut','Sans autorisation à demander',c.aut)}${chk('neuf','Seulement des sites pas encore plongés',c.neuf)}${chk('tech','Inclure souterrain et tech (brevet requis)',c.tech)}${chk('inc','Accepter les sites dont une de ces infos manque',c.inc)}
+<p class="hint">${vpCount()}</p><p class="hint">Les temps de route viennent d'OpenStreetMap (OSRM) : le départ et les sites sont envoyés à ce service. Sans réseau, ce sont des estimations.</p></div>
+<div class="cta imc"><button type="button" class="btn gm" data-vp="go">Proposer un plan</button></div>`;$('#myv').scrollTop=top}
+function vpCount(){const c=VF.c;if(!c.et.length)return'';const n=S.filter(s=>c.et.some(e=>inEt(s,e,c))&&vOk(s,c)).length;return n?`<b>${pl(n,'site')}</b> correspond${n>1?'ent':''} à tes étapes et critères.`:'<b>Aucun site ne correspond.</b> Élargis la distance ou les critères.'}
+function vpRead(){const n=$('#vpN');if(n)VF.nom=n.value.trim()}
+const vpAdd=(k,e)=>{vpRead();if(k==='dep'){VF.c.dep={k:'ville',n:e.n,la:e.la,lo:e.lo};VF.q=null}else if(VF.c.et.length<8)VF.c.et.push(e);else toast('8 étapes au plus');vpDraw0(true)};
+function vpFind(k,t){const q=norm(t),r=[];if(q.length<2)return r;if(k==='et')Object.entries(G).forEach(([id,g])=>{if(norm(g.n).includes(q))r.push({n:g.n,s:'Région',r:id})});CITIES.forEach(([n,la,lo])=>{if(norm(n).startsWith(q))r.push({n,s:'Ville',la,lo})});findS(t).slice(0,5).forEach(s=>r.push({n:s.n,s:s.l,la:s.la,lo:s.lo}));return r}
+const vpResHtml=k=>VF.res.map((e,i)=>`<li><button type="button" data-vp="res" data-k="${k}" data-i="${i}">${esc(e.n)}<small>${esc(e.s||'')}</small></button></li>`).join('');
+$('#myv').addEventListener('input',e=>{const q=e.target.closest('[data-vq]');if(!q||!VF)return;const k=q.dataset.vq,r=$('#myv').querySelector(`[data-vr="${k}"]`);VF.res=vpFind(k,q.value);r.innerHTML=q.value.trim().length<2?'':vpResHtml(k)+`<li><button type="button" data-vp="osm" data-k="${k}">Chercher « ${esc(q.value.trim())} »<small>Ville, région ou adresse, par OpenStreetMap (le texte est envoyé à ce service)</small></button></li>`});
+async function vpOsm(k){const q=$(`#myv [data-vq="${k}"]`).value.trim(),r=$('#myv').querySelector(`[data-vr="${k}"]`);r.innerHTML='<li class="hint">Recherche…</li>';const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
+try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=fr&q='+encodeURIComponent(q),{signal:ctl.signal})).json();VF.res=j.map(x=>({n:adName(x),s:x.display_name,la:+x.lat,lo:+x.lon}));r.innerHTML=vpResHtml(k)||'<li class="hint">Aucun résultat</li>'}catch(e){r.innerHTML='<li class="hint">Recherche impossible pour le moment (connexion ?).</li>'}finally{clearTimeout(tm)}}
+$('#myv').addEventListener('change',e=>{if(!VF)return;const t=e.target,c=VF.c;if(t.dataset.vc){c[t.dataset.vc]=t.checked}else if(t.dataset.vs){const k=t.dataset.vs;c[k]=['j','rep','pj','rt','ray'].includes(k)?+t.value:t.value;if(k==='j')t.value=c.j=Math.max(1,Math.min(60,Math.round(c.j)||7))}else return;vpRead();vpDraw0(true)});
+async function vpGo(again){if(vpBusy)return;const c=VF.c;vpRead();if(!VF.liste.length&&!c.et.length){toast('Ajoute au moins une étape');const q=$('#myv [data-vq=et]');if(q)q.focus();return}
+let t=VF.t;const neu=!t;if(!t)t={id:newId(),name:'',items:{}};const al=[...VF.liste];vpBusy=true;toast('Calcul du trajet…');let r=null;try{r=await vBuild(t,c,al,c.et.length>0)}catch(e){console.error(e)}vpBusy=false;
+if(!r){toast('Aucun site ne correspond : élargis tes critères');return}
+t.name=VF.nom||(c.et.length?c.et.map(e=>e.n).join(', ').slice(0,40):'Mon voyage');t.pl.src=al;if(neu)MY.trips.push(t);saveMy();S.forEach(refreshPin);VF=null;vpShow(t);$('#myv').scrollTop=0}
+// ---------- Plan affiché
+const hm=m=>fmt(Math.max(5,Math.round(m/5)*5));
+const vDate=(c,i)=>{if(!/^\d{4}-\d\d-\d\d$/.test(c.date||''))return'';const d=new Date(c.date+'T12:00:00');d.setDate(d.getDate()+i);return d.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'short'})};
+const vStops=t=>{const p=t.pl,d=p.c.dep,a=p.seq.map(vS).filter(Boolean).map(s=>({n:s.n,p:vPt(s),s}));const D=d?{n:d.k==='home'?'Domicile':d.n,p:[d.la,d.lo]}:null;return(D?[D]:[]).concat(a,D&&p.c.ret?[D]:[])};
+const ll=p=>p[0].toFixed(5)+','+p[1].toFixed(5);
+// Google Maps : 3 étapes au plus par lien sur mobile, 9 sur ordinateur (doc « Maps URLs »)
+function gmLinks(st){const mx=(isDesk()?9:3)+1,o=[];if(st.length<2)return st.length?[gmap(ll(st[0].p))]:[];for(let i=0;i<st.length-1;i+=mx){const a=st.slice(i,i+mx+1),w=a.slice(1,-1).map(x=>ll(x.p)).join('|');o.push(`https://www.google.com/maps/dir/?api=1&origin=${ll(a[0].p)}&destination=${ll(a[a.length-1].p)}${w?'&waypoints='+encodeURIComponent(w):''}&travelmode=driving`)}return o}
+const wzL=p=>`https://waze.com/ul?ll=${ll(p)}&navigate=yes`;
+const abrp=st=>'https://abetterrouteplanner.com/?destinations='+encodeURIComponent(JSON.stringify(st.map(x=>({address:x.n,lat:+x.p[0].toFixed(5),lon:+x.p[1].toFixed(5)}))));
+function vpShow(t){const gone=t.pl.seq.filter(n=>!vS(n));if(gone.length){t.pl.seq=t.pl.seq.filter(vS);t.pl.legs=vEst(t)}
+showPane();$('#myv').onclick=null;const p=t.pl,c=p.c,D=vPlan(t),km=p.legs.reduce((a,x)=>a+x.k,0),mn=p.legs.reduce((a,x)=>a+x.m,0),nd=D.filter(d=>d.k==='d').length,st=vStops(t),dn=c.dep?(c.dep.k==='home'?'Domicile':c.dep.n):'',nm=i=>i<0?dn:i>=p.seq.length?dn:p.seq[i];vpT=t;tripF=t;render();
+const warn=s=>[cave(s)?'Souterrain : brevet adapté requis.':tech(s)&&s.lv>=4?'Plongée tech : brevet adapté requis.':'',s.dm>30?`Fond jusqu'à ${s.dm} m : à faire en premier ce jour-là, dans la limite de ton brevet.`:'',!s.d?'Profondeur inconnue : à vérifier.':'',s.al?s.al:'',s.sea?'Site en mer : réserve avec un centre, qui donne le lieu de rendez-vous.':''].filter(Boolean);
+const day=(d,i)=>{const dt=vDate(c,i),i0=d.s.length?d.s[0].i:d.to,route=d.m?`<p class="vrt">${VPI}<span>${d.k==='d'||d.k==='r'&&d.to!=null||d.k==='v'?'Vers '+esc(nm(i0)):''} · ${hm(d.back?d.m-d.back:d.m)} de route</span></p>`:'';
+// Le plus profond d'abord
+const sites=[...d.s].sort((a,b)=>(b.s.dm||0)-(a.s.dm||0)),n=d.n||0,base=Math.floor(n/Math.max(1,sites.length));
+const alt=d.k==='d'&&sites.length===1&&n>1?S.filter(x=>!p.seq.includes(x.n)&&vOk(x,c)&&hav(x.la,x.lo,sites[0].s.la,sites[0].s.lo)<30).sort((a,b)=>vSc(b)-vSc(a))[0]:null;
+return`<section class="card vday ${d.k}"><h3><span class="vj">J${i+1}</span>${d.k==='d'?esc(sites.map(x=>x.s.n).join(' + ')):d.k==='r'?'Repos, sans plongée':i===D.length-1&&c.ret?'Retour':'Journée de route'}${dt?`<small>${esc(dt)}</small>`:''}</h3>${route}
+${sites.map(({s},k)=>{const q=base+(k<n%sites.length?1:0);return`<div class="vsi"><button type="button" class="lgs" data-vp="site" data-i="${s.i}">${esc(s.n)}</button><small>${esc(s.l)} · ${s.d?esc(s.d):'profondeur ?'} · ${q} plongée${q>1?'s':''}${q>1?' au plus':''}</small>${warn(s).map(w=>`<p class="vw">${esc(w)}</p>`).join('')}<div class="act"><a class="vln" href="${wzL(vPt(s))}" target="_blank" rel="noopener">Waze</a><a class="vln" href="${gmap(ll(vPt(s)))}" target="_blank" rel="noopener">Google Maps</a><button type="button" class="danger" data-vp="del" data-n="${esc(s.n)}" aria-label="Retirer ${esc(s.n)}">Retirer</button></div></div>`}).join('')}
+${alt?`<p class="vw">Autre idée tout près : <button type="button" class="vad" data-vp="add" data-n="${esc(alt.n)}">＋ ${esc(alt.n)}</button> (${Math.round(hav(alt.la,alt.lo,sites[0].s.la,sites[0].s.lo))} km)</p>`:''}
+${d.back?`<p class="vrt">${VPI}<span>Retour · ${hm(d.back)} de route</span></p>`:''}${d.k!=='d'&&d.to!=null&&d.to>=p.seq.length&&c.dep?`<div class="act"><a class="vln" href="${wzL([c.dep.la,c.dep.lo])}" target="_blank" rel="noopener">Waze</a></div>`:''}</section>`};
+const L=gmLinks(st),free=c.j-D.length;
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-vp="lists">${IC.back}Mes listes</button><p class="grp" style="--c:#8e24aa"><i></i>Voyage</p></div>
+<h2>${esc(t.name)}</h2><p class="lieu">${pl(D.length,'jour')}, dont ${nd} de plongée · ${pl(p.seq.length,'site')} · ${km} km · ${hm(mn)} de route${p.osm?' (OSM)':' (estim.)'}</p>
+<div class="act" style="margin:0 0 12px"><button type="button" class="pri" data-vp="map">Voir sur la carte</button><button type="button" data-vp="edit">Changer les critères</button>${c.et.length?'<button type="button" data-vp="again">Autre proposition</button>':''}</div>
+${free<0?`<p class="warn">Il faut ${pl(D.length,'jour')} pour ce voyage, pas ${c.j}. Ajoute des jours, augmente la route par jour ou retire un site.</p>`:free>0?`<p class="hint vfr">${pl(free,'jour')} encore libre${free>1?'s':''} : reste plus longtemps sur un site, ou ajoute une étape.</p>`:''}
+${D.filter(d=>d.k==='v').length>nd?'<p class="hint vfr">Ce plan compte plus de jours de route que de plongée. Augmente la route par jour, ajoute des jours ou rapproche les étapes.</p>':''}
+<p class="warn" id="vpFer" hidden></p>${p.out.length?`<p class="warn">Laissé${p.out.length>1?'s':''} de côté, faute de temps : ${esc(p.out.join(', '))}.</p>`:''}
+${D.map(day).join('')}
+<section class="card"><h3>Envoyer vers un GPS</h3><div class="act">${L.map((u,i)=>`<a class="vln" href="${esc(u)}" target="_blank" rel="noopener">Google Maps${L.length>1?` ${i+1}/${L.length}`:''}</a>`).join('')}<a class="vln" href="${esc(abrp(st))}" target="_blank" rel="noopener">ABRP (électrique)</a><button type="button" data-vp="gpx">Fichier GPX</button><button type="button" data-vp="copy">Copier les étapes</button></div>
+<p class="fine">Waze ne prend qu'une destination à la fois : utilise le bouton de chaque site. Pour Chargemap, copie les étapes et saisis-les dans son planificateur. Le GPX s'ouvre dans les GPS et apps de navigation qui l'acceptent.</p></section>
+<section class="card"><h3>Repères prudents</h3><p>Plan indicatif, sans calcul de décompression. Suis ton ordinateur, ton brevet et les consignes du centre. Fais la plongée la plus profonde en premier.</p><p>Avant un avion, <a href="https://dan.org/health-medicine/health-resource/health-safety-guidelines/guidelines-for-flying-after-diving/" target="_blank" rel="noopener">DAN</a> recommande au moins 12 h après une seule plongée sans palier, 18 h après plusieurs plongées ou plusieurs jours, et nettement plus après des paliers. La montagne compte aussi : renseigne-toi avant de passer un col après une plongée.</p><p>Lac de montagne : la plongée en altitude a ses propres règles. Règle ton ordinateur sur l'altitude et renseigne-toi sur place.</p><p>Vérifie les horaires, l'ouverture et les autorisations de chaque site avant de partir.</p></section>`;vpDraw(t)}
+const vEst=t=>{const st=vStops(t).map(x=>x.p),o=[];if(!t.pl.c.dep)o.push({m:0,k:0});for(let i=1;i<st.length;i++)o.push({m:vMin(st[i-1],st[i]),k:Math.round(vKm(st[i-1],st[i]))});t.pl.osm=0;return o};
+// Trace sur la carte, tant que le voyage est affiché
+function vpDraw(t){if(vpL){map.removeLayer(vpL);vpL=null}const st=vStops(t);if(!st.length)return;const g=L.layerGroup();const line=p=>L.polyline(p,{color:'#8e24aa',weight:4,opacity:.75,interactive:false});let ln=line(st.map(x=>x.p)).addTo(g);ln.setStyle({dashArray:'4 8'});
+t.pl.seq.forEach((n,i)=>{const s=vS(n);if(s)L.marker([s.la,s.lo],{interactive:false,keyboard:false,zIndexOffset:950,icon:L.divIcon({className:'vnum',html:`<b>${i+1}</b>`,iconSize:[20,20],iconAnchor:[26,26]})}).addTo(g)});g.addTo(map);vpL=g;
+if(navigator.onLine&&st.length>1&&st.length<=90)fetch(`https://router.project-osrm.org/route/v1/driving/${st.map(x=>x.p[1].toFixed(5)+','+x.p[0].toFixed(5)).join(';')}?overview=simplified&geometries=geojson&steps=true`).then(r=>r.json()).then(j=>{if(vpL!==g||j.code!=='Ok')return;const fer=j.routes[0].legs.map((l,i)=>(l.steps||[]).some(s=>s.mode==='ferry')?i+1:0).filter(Boolean),fe=$('#vpFer');if(fe&&vpT===t&&fer.length){fe.hidden=false;fe.textContent=`Ferry compris dans la route vers ${[...new Set(fer.map(i=>st[i].n))].join(', ')} : vérifie les horaires et réserve.`}g.removeLayer(ln);ln=line(j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])).addTo(g)}).catch(()=>{})}
+function vpGpx(t){const x=v=>esc(v).replace(/&#39;/g,'&apos;'),st=vStops(t),D=vPlan(t),jr={};D.forEach((d,i)=>d.s.forEach(({s})=>jr[s.n]=i+1));
+const pt=(g,s)=>`<${g} lat="${s.p[0].toFixed(5)}" lon="${s.p[1].toFixed(5)}"><name>${x((jr[s.n]?'J'+jr[s.n]+' ':'')+s.n)}</name>${s.s?`<desc>${x(s.s.l)}</desc>`:''}</${g}>`;
+const b=new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Sites plongée" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${x(t.name)}</name></metadata>\n${st.filter(s=>s.s).map(s=>pt('wpt',s)).join('\n')}\n<rte><name>${x(t.name)}</name>\n${st.map(s=>pt('rtept',s)).join('\n')}\n</rte>\n</gpx>`],{type:'application/gpx+xml'}),a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=(pnorm(t.name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'voyage')+'.gpx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Fichier GPX enregistré')}
+async function vpRedo(t,names){const c={...t.pl.c};vpBusy=true;try{const src=t.pl.src;await vBuild(t,c,names,false);t.pl.src=src}finally{vpBusy=false}saveMy();S.forEach(refreshPin);const y=$('#myv').scrollTop;vpShow(t);$('#myv').scrollTop=y}
+$('#myv').addEventListener('click',e=>{const b=e.target.closest('[data-vp]');if(!b)return;const a=b.dataset.vp,k=b.dataset.k,t=vpT;
+if(a==='lists'){VF=null;$('#myv').scrollTop=0;drawMy()}
+else if(a==='new')vpForm(null);
+else if(a==='open'){const x=MY.trips[+b.dataset.j];if(x.pl&&x.pl.seq.some(vS)&&Object.keys(x.items).filter(vS).every(n=>x.pl.seq.includes(n)||x.pl.out.includes(n))&&x.pl.seq.every(n=>n in x.items))vpShow(x);else vpForm(x);$('#myv').scrollTop=0}
+else if(a==='go')vpGo();
+else if(VF&&a==='dep'){vpRead();const set=d=>{if(!VF)return;VF.c.dep=d;VF.q=null;vpDraw0(true)};if(k==='no')set(null);else if(k==='home'){if(HM)set({k,n:'Domicile',la:HM.la,lo:HM.lo});else toast('Enregistre d\'abord ton domicile avec le bouton « Domicile » de la carte, ou choisis une ville')}else if(k==='me')locate(ok=>{if(ok)set({k,n:'Ma position',la:ME[0],lo:ME[1]})});else{VF.q='dep';vpDraw0(true);$('#myv [data-vq=dep]').focus()}}
+else if(VF&&a==='res'){const x=VF.res[+b.dataset.i];if(x)vpAdd(k,{n:x.n,la:x.la,lo:x.lo,r:x.r})}
+else if(VF&&a==='osm')vpOsm(k);
+else if(VF&&a==='rm'){vpRead();VF.c.et.splice(+b.dataset.j,1);vpDraw0(true)}
+else if(VF&&a==='up'){vpRead();const j=+b.dataset.j,x=VF.c.et.splice(j,1)[0];VF.c.et.splice(j-1,0,x);vpDraw0(true)}
+else if(VF&&a==='ty'){vpRead();const i=VF.c.ty.indexOf(k);i<0?VF.c.ty.push(k):VF.c.ty.splice(i,1);vpDraw0(true)}
+else if(!t||vpBusy)return;
+else if(a==='map'){closeMy();if(!isDesk())setSheet('min');fit(vStops(t).map(x=>({la:x.p[0],lo:x.p[1]})))}
+else if(a==='edit'){vpForm(t);VF.liste=(t.pl.src||[]).filter(n=>n in t.items);if(!VF.liste.length&&!t.pl.c.et.length)VF.liste=Object.keys(t.items).filter(vS);vpDraw0()}
+else if(a==='again'){vpForm(t);VF.liste=(t.pl.src||[]).filter(n=>n in t.items);VF.c.vu=[...new Set([...(t.pl.c.vu||[]),...t.pl.seq])].slice(-150);vpGo()}
+else if(a==='del'){const n=b.dataset.n;if(t.pl.seq.length<2){toast('Il faut garder au moins un site');return}delete t.items[n];t.pl.src=(t.pl.src||[]).filter(x=>x!==n);vpRedo(t,t.pl.seq.filter(x=>x!==n))}
+else if(a==='add'){t.items[b.dataset.n]=false;vpRedo(t,[...t.pl.seq,b.dataset.n])}
+else if(a==='site'){closeMy();open(+b.dataset.i,false)}
+else if(a==='gpx')vpGpx(t);
+else if(a==='copy'){const x=vStops(t).map((s,i)=>`${i+1}. ${s.n}${s.s?' ('+s.s.l.replace(/\s*\([A-Z]+\)$/,'')+')':''} : ${ll(s.p)}`).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(x).then(()=>toast('Étapes copiées'),()=>toast('Copie impossible'));else toast('Copie impossible')}});
+// Réglages d'un voyage relus depuis une sauvegarde
+function plClean(p){if(!p||typeof p!=='object'||!p.c||!Array.isArray(p.seq)||!Array.isArray(p.legs))return null;const n=(v,a,b,d)=>isFinite(+v)&&+v>=a&&+v<=b?+v:d,pt=e=>e&&isFinite(+e.la)&&isFinite(+e.lo)?{n:String(e.n||'').slice(0,80),la:+e.la,lo:+e.lo}:null,c=p.c;
+const o={...VD,j:n(c.j,1,60,7),rep:n(c.rep,0,5,3),pj:n(c.pj,1,3,2),rt:n(c.rt,2,10,5),ray:n(c.ray,10,500,100),dm:n(c.dm,1,100,''),nv:n(c.nv,1,3,''),date:/^\d{4}-\d\d-\d\d$/.test(c.date)?c.date:''};['fin','ret','bord','gon','aut','neuf','tech','inc'].forEach(k=>o[k]=!!c[k]);if(!+c.dm)o.dm='';if(!+c.nv)o.nv='';
+const d=pt(c.dep);o.dep=d?{...d,k:['home','me','ville'].includes(c.dep.k)?c.dep.k:'ville'}:null;o.et=(Array.isArray(c.et)?c.et:[]).slice(0,8).map(e=>e&&G[e.r]?{n:G[e.r].n,r:e.r}:pt(e)).filter(Boolean);o.ty=strs(c.ty).filter(k=>TYPES[k]);
+const q={c:o,seq:strs(p.seq).slice(0,80),out:strs(p.out),src:strs(p.src),legs:p.legs.slice(0,81).map(x=>({m:n(x&&x.m,0,1e5,0),k:n(x&&x.k,0,1e5,0)})),osm:p.osm?1:0};return q.legs.length===q.seq.length+(o.dep&&o.ret?1:0)?q:null}
 // ---------- Sites perso et propositions
 function savePerso(){try{localStorage.setItem(PK,JSON.stringify(PERSO))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}}
 function sendText(title,text){if(navigator.share){navigator.share({title,text}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast('Texte copié : envoie-le à la personne qui gère l\'app'),()=>toast('Copie impossible'))}else toast('Partage impossible sur cet appareil')}
@@ -1986,7 +2426,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='19/12/2026 (utilisable hors ligne)';
+const VER='19/12/2026 (carnet et voyages)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
@@ -1999,7 +2439,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;show("Install
 addEventListener('appinstalled',()=>{box.hidden=true});
 if('standalone' in navigator&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1))show("Pour l'avoir sans réseau au bord de l'eau : touche Partager, puis « Sur l'écran d'accueil ».",false)}
 box.addEventListener('click',async e=>{if(e.target.closest('.no')){ss('instNo','1');box.hidden=true}else if(e.target.closest('.go')&&ev){const x=ev;ev=null;box.hidden=true;x.prompt()}})}
-$('#legend').innerHTML=`<h4>Types de site</h4><ul>${Object.entries(TYPES).map(([k,v])=>`<li><span class="lc" style="--c:${TYC[k]}">${tyIc(k,13)}</span>${esc(v)}</li>`).join('')}</ul><h4>Mes repères</h4><ul><li><span class="lb" style="background:#1f9d6b">\u2713</span>Déjà plongé</li><li><span class="lb" style="background:#f0a000">\u2605</span>À faire</li><li><span class="lb" style="background:#8e24aa">\u2708\uFE0E</span>Dans un voyage</li></ul>`;
+$('#legend').innerHTML=`<h4>Types de site</h4><ul>${Object.entries(TYPES).map(([k,v])=>`<li><span class="lc" style="--c:${TYC[k]}">${tyIc(k,13)}</span>${esc(v)}</li>`).join('')}</ul><h4>Mes repères</h4><ul>${[['done','Déjà plongé'],['todo','À faire'],['trip','Dans un voyage']].map(([k,t])=>`<li><span class="lbp">${bdg(k)}</span>${t}</li>`).join('')}</ul>`;
 $('#vLeg').addEventListener('click',e=>{e.stopPropagation();const l=$('#legend');l.hidden=!l.hidden;$('#vLeg').setAttribute('aria-expanded',!l.hidden)});
 document.addEventListener('click',e=>{if(!$('#legend').hidden&&!e.target.closest('#legend,#vLeg')){$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false')}});
 render();
