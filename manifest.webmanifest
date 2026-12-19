@@ -1,6 +1,6 @@
 {
-  "name": "Sites plongée",
-  "short_name": "Plongée",
+  "name": "DiveAtlas Europe",
+  "short_name": "DiveAtlas",
   "description": "Carte des sites de plongée : fiches, gonflage, sécurité et itinéraire Google Maps ou Waze.",
   "lang": "fr",
   "start_url": "./",
