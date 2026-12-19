@@ -1,4 +1,4 @@
-const V='plongee-v77';
+const V='plongee-v78';
 // Tuiles de carte déjà affichées : cache séparé, gardé d'une version à l'autre.
 const TUILES='plongee-tuiles-1',TMAX=1200,TAGE=7*864e5;
 const FILES=['./','index.html','eu.json','manifest.webmanifest','vendor/leaflet.js','vendor/leaflet.css','vendor/leaflet.markercluster.js','vendor/MarkerCluster.css','icons/icon-192.png','icons/icon-512.png','icons/favicon-64.png','icons/apple-touch-icon.png','fonts/overpass-latin-400-normal.woff2','fonts/overpass-latin-600-normal.woff2','fonts/overpass-latin-800-normal.woff2','fonts/overpass-latin-ext-400-normal.woff2','fonts/overpass-latin-ext-600-normal.woff2','fonts/overpass-latin-ext-800-normal.woff2'];
