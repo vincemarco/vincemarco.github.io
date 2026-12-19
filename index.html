@@ -2644,9 +2644,11 @@ const d=pt(c.dep);o.dep=d?{...d,k:['home','me','ville'].includes(c.dep.k)?c.dep.
 const q={c:o,seq:strs(p.seq).slice(0,80),out:strs(p.out),src:strs(p.src),legs:p.legs.slice(0,81).map(x=>({m:n(x&&x.m,0,1e5,0),k:n(x&&x.k,0,1e5,0)})),osm:p.osm?1:0};return q.legs.length===q.seq.length+(o.dep&&o.ret?1:0)?q:null}
 // ---------- Sites perso et propositions
 function savePerso(){try{localStorage.setItem(PK,JSON.stringify(PERSO))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}}
-function sendText(title,text){if(navigator.share){navigator.share({title,text}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast('Texte copié : envoie-le à la personne qui gère l\'app'),()=>toast('Copie impossible'))}else toast('Partage impossible sur cet appareil')}
+// Formulaire Google ouvert déjà rempli : rien n'est envoyé tant que la personne ne touche pas « Envoyer » dans le formulaire.
+const FORM={"u": "https://docs.google.com/forms/d/e/1FAIpQLSetLbjEQ3_21V4IAnALY8vNX-PyJmIMm8vXYQwGsKXWDIaXag/viewform", "t": "entry.1458182073", "s": "entry.468599081", "i": "entry.1188006677", "p": "entry.92024838"};
+function sendForm(nouveau,site,infos,pos){if(!navigator.onLine){toast('Pas de connexion : réessaie avec du réseau');return}const q=new URLSearchParams({usp:'pp_url',[FORM.t]:nouveau?'Nouveau site':'Correction ou info',[FORM.s]:site,[FORM.i]:infos.slice(0,2500),[FORM.p]:pos||''});const a=document.createElement('a');a.href=FORM.u+'?'+q;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
+const propForm=c=>sendForm(true,c.n+(c.l?' ('+c.l+')':''),`Type : ${TYPES[c.ty]||'?'}\nProfondeur : ${c.d||'?'}\nInfos : ${c.no||'-'}`,`${(+c.la).toFixed(5)}, ${(+c.lo).toFixed(5)}`);
 const gmLink=(la,lo)=>`https://maps.google.com/?q=${(+la).toFixed(5)},${(+lo).toFixed(5)}`;
-function propText(c){return`Proposition de nouveau site pour la carte plongée\n\nNom : ${c.n}\nLieu : ${c.l||'?'}\nType : ${TYPES[c.ty]||'?'}\nProfondeur : ${c.d||'?'}\nPosition : ${(+c.la).toFixed(5)}, ${(+c.lo).toFixed(5)}\n${gmLink(c.la,c.lo)}\n\nInfos : ${c.no||'-'}`}
 let pickM=null;
 function showPane(){cur=null;if(route){map.removeLayer(route);route=null}$('#listv').hidden=true;$('#detv').hidden=true;$('#myv').hidden=false;$('#panel').classList.add('my');$('#panel').classList.remove('det');if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')}
 function persoForm(dr){showPane();const tyo=Object.entries(TYPES).filter(([k])=>k!=='base').map(([k,v])=>`<option value="${k}" ${dr.ty===k?'selected':''}>${esc(v)}</option>`).join('');
@@ -2659,14 +2661,14 @@ $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-p
 <div class="act"><button type="button" data-pf="pick">📍 Choisir sur la carte</button><button type="button" data-pf="me">Ma position</button></div>
 <label for="pfI">Infos (accès, gonflage, sécurité, niveau…)</label><textarea id="pfI" maxlength="600">${esc(dr.no||'')}</textarea>
 <div class="act" style="margin-top:14px"><button type="button" class="pri" data-pf="save">Enregistrer dans mes sites</button><button type="button" data-pf="prop">Proposer pour la carte commune</button></div>
-<p class="hint">« Proposer » ouvre le partage de ton téléphone : envoie le message à la personne qui gère l'app. Elle vérifie avant d'ajouter le site pour tout le monde.</p></div>`;
+<p class="hint">« Proposer » ouvre un formulaire Google déjà rempli, sans compte. Relis puis touche « Envoyer ». Les infos sont vérifiées avant d'être ajoutées pour tout le monde.</p></div>`;
 const rd=()=>{const d=$('#pfD').value.replace(/[^\d]/g,'');return{id:dr.id,n:$('#pfN').value.trim(),l:$('#pfL').value.trim(),ty:$('#pfT').value,d:d?d+' m':'',la:parseFloat($('#pfLa').value.replace(',','.')),lo:parseFloat($('#pfLo').value.replace(',','.')),no:$('#pfI').value.trim()}};
 const ok=c=>{if(!c.n){toast('Donne un nom au site');$('#pfN').focus();return false}if(!isFinite(c.la)||!isFinite(c.lo)||Math.abs(c.la)>90||Math.abs(c.lo)>180){toast('Choisis la position sur la carte');return false}return true};
 $('#myv').onclick=e=>{const b=e.target.closest('[data-pf]');if(!b)return;const a=b.dataset.pf;
 if(a==='cancel'){$('#myv').onclick=null;if(LA&&!dr.id){LA=null;lmOpen=true;drawLog()}else drawMy()}
 else if(a==='me')locate(k=>{if(k){$('#pfLa').value=ME[0].toFixed(5);$('#pfLo').value=ME[1].toFixed(5)}});
 else if(a==='pick'){const c=rd();if(!isDesk())setSheet('min');toast('Touche la carte à l\'endroit du site');if(LA&&!isFinite(c.la))lmZoom(LA);map.once('click',ev=>{c.la=+ev.latlng.lat.toFixed(5);c.lo=+ev.latlng.lng.toFixed(5);if(pickM)map.removeLayer(pickM);pickM=L.marker([c.la,c.lo],{icon:L.divIcon({className:'pickpin',html:'<span></span>',iconSize:[22,22]}),interactive:false}).addTo(map);persoForm(c)})}
-else if(a==='prop'){const c=rd();if(ok(c))sendText('Nouveau site : '+c.n,propText(c))}
+else if(a==='prop'){const c=rd();if(ok(c))propForm(c)}
 else if(a==='save'){const c=rd();if(!ok(c))return;c.n=c.n.slice(0,60);if(c.id){const j=PERSO.findIndex(x=>x.id===c.id);if(j>=0)PERSO[j]=c;else PERSO.push(c)}else{c.id=Date.now().toString(36);PERSO.push(c);if(LA){lmLink(LA,c);LA=null;if(lgMiss().some(g=>!g.ids.some(i=>LOG.find(y=>y.id===i).p===c.id)))openBook()}}savePerso();try{if(!sessionStorage.getItem('openLog'))sessionStorage.setItem('openPerso',c.id)}catch(e){}toast('Site enregistré');setTimeout(()=>location.reload(),500)}};
 }
 function fixForm(s){showPane();const fl=s.f||{};const gaz=fl.on===1?(fl.g||[]).join(', ')||'oui':fl.on===0?'non':'?';
@@ -2679,18 +2681,18 @@ $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-f
 <label for="fxS">Sécurité (O2, défibrillateur, réseau, caisson)</label><input id="fxS" maxlength="160">
 <label for="fxP">Position corrigée (lat, lon ou lien Google Maps)</label><input id="fxP" maxlength="160">
 <label for="fxO">Autre info ou erreur à corriger</label><textarea id="fxO" maxlength="600"></textarea>
-<div class="act" style="margin-top:14px"><button type="button" class="pri" data-fx="send">Envoyer la proposition</button></div>
-<p class="hint">Ça ouvre le partage de ton téléphone : envoie le message à la personne qui gère l'app. Elle vérifie avant de modifier la carte.</p></div>`;
+<div class="act" style="margin-top:14px"><button type="button" class="pri" data-fx="send">Ouvrir le formulaire</button></div>
+<p class="hint">Ça ouvre un formulaire Google déjà rempli, sans compte. Relis puis touche « Envoyer ». Les infos sont vérifiées avant de modifier la carte.</p></div>`;
 $('#myv').onclick=e=>{const b=e.target.closest('[data-fx]');if(!b)return;if(b.dataset.fx==='cancel'){$('#myv').onclick=null;closeMy();open(s.i,false);return}
 const v=id=>$('#'+id).value.trim(),rows=[['Profondeur',v('fxD')],['Gonflage',v('fxG')],['Accès / centre',v('fxA')],['Sécurité',v('fxS')],['Position',v('fxP')],['Autre',v('fxO')]].filter(r=>r[1]);
 if(!rows.length){toast('Remplis au moins un champ');return}
-sendText('Correction : '+s.n,`Proposition de correction pour la carte plongée\n\nSite : ${s.n} (${s.l})\n${gmLink(s.la,s.lo)}\n\n${rows.map(([k,x])=>k+' : '+x).join('\n')}`)}}
+sendForm(false,s.n+' ('+s.l+')',rows.filter(r=>r[0]!=='Position').map(([k,x])=>k+' : '+x).join('\n')||'Position à corriger',v('fxP'))}}
 $('#detv').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||cur==null)return;const s=S[cur],a=b.dataset.pa;
 if(a==='fix'){fixForm(s);return}
 const c=PERSO.find(x=>x.id===s.perso);if(!c)return;
 if(a==='edit')persoForm({...c});
 else if(a==='share')shareCode(b64e({v:1,ps:[c]}),'Site de plongée : '+c.n);
-else if(a==='prop')sendText('Nouveau site : '+c.n,propText(c));
+else if(a==='prop')propForm(c);
 else if(a==='del'){if(b.dataset.c){const j=PERSO.indexOf(c);PERSO.splice(j,1);savePerso();toast('Site supprimé');setTimeout(()=>location.reload(),500)}else{b.dataset.c=1;b.textContent='Confirmer la suppression'}}});
 {let id=null;try{id=sessionStorage.getItem('openPerso');sessionStorage.removeItem('openPerso')}catch(e){}if(id){const s=S.find(x=>x.perso===id);if(s)setTimeout(()=>{open(s.i,false);if(!isDesk())setSheet('mid');focusOn(s)},700)}}
 {let o=null;try{o=sessionStorage.getItem('openLog');sessionStorage.removeItem('openLog')}catch(e){}if(o)setTimeout(()=>{lmOpen=true;drawLog()},600)}
@@ -2787,7 +2789,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='19/12/2026 (infos pratiques autour des sites)';
+const VER='19/12/2026 (formulaire pour les corrections)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
