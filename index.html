@@ -349,6 +349,7 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 .lgadd{width:100%;min-height:46px;border:1px dashed var(--mute);border-radius:12px;background:none;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;margin:0 0 12px}
 .act button.pri{background:#0b5f86;color:#fff}
 .lgl{list-style:none;margin:0;padding:0}.lgl>li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.lgl>li:last-child{border-bottom:0}.lgl small{display:block;color:var(--mute);font-size:13px}
+.nbp{display:table;background:var(--soft);color:var(--mute);border-radius:8px;padding:1px 8px;margin:0 0 3px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}h2 .nbp{font-size:15px;padding:3px 10px;margin:0 0 6px}
 .lgl .lgs{display:block;border:0;background:none;padding:0 0 2px;font-weight:700;font-size:16px;text-align:left;cursor:pointer;color:var(--ink)}.lgl span.lgs{cursor:default}
 .lgl .lgn{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mute);font-size:14px;line-height:1.45}
 .lgl .act{margin-top:6px}.lgy{margin:18px 0 8px;font-size:18px}
@@ -416,6 +417,41 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 [data-coul=dalt] .warn:not(.ubs)::before{background:#a84800}
 [data-coul=dalt] .lvl .part i{background:#ffb000;color:#101010}
 [data-coul=dalt] .prog i{background:#0a5fc0}[data-coul=dalt] .tl input{accent-color:#0a5fc0}[data-coul=dalt] .vday.r .vj{background:#0a5fc0}
+/* Mode daltonien, interface complète : bleu franc pour l'action, orange pour l'attention, noir pour les voyages. Chaque état garde aussi un signe ou un trait, jamais la couleur seule. */
+:root[data-coul=dalt]{--pri:#0a4fb0;--acc:#f28c00;--sea:light-dark(#a9d3f5,#0b1a33);--land:light-dark(#fbf8ec,#262c36);--border:light-dark(#5a3d10,#c9a86a);--soft:light-dark(#e6effb,#1b2c47);--line:light-dark(#c3d3ea,#35507a);--card:light-dark(#fff,#111d30);--lien:light-dark(#0a4fb0,#9ccaff);--at:light-dark(#fff0d9,#3b2a10)}
+:root[data-coul=dalt][data-contr=fort]{--pri:#063a86;--card:light-dark(#fff,#000);--line:light-dark(#4a628a,#8fb0e0);--lien:light-dark(#063a86,#b9dbff)}
+[data-coul=dalt] #map{background:radial-gradient(120% 90% at 50% 35%,light-dark(#bfe0fa,#10233f) 0%,var(--sea) 60%,light-dark(#8fc3ee,#081226) 100%)}
+[data-coul=dalt] :is(#myv .pf .act button.pri,#detv button.pri,.act button.pri,#inst .go,#impb button.ok,#views #vSat.on,#detv button.qb[aria-pressed=true]){background:var(--pri);border-color:var(--pri);color:#fff}
+[data-coul=dalt] #myv [style*="background:#0b5f86"]{background:var(--pri)!important}
+[data-coul=dalt] .grp[style*="#0b5f86"]{--c:#0a4fb0!important}[data-coul=dalt] .grp[style*="#8e24aa"]{--c:light-dark(#26262b,#e4e4ea)!important}
+[data-coul=dalt] :is(.lnk,.vad,.qb svg,#detv .ftgo span,#zoneM .fx:not([data-zx=off]),#fondM .fx,#fNote button,#myv .ofl button[aria-current=true],.ctr small .aw){color:var(--lien)}
+[data-coul=dalt] :is(#fondM .fseg,#zoneM .fseg,.seg) button[aria-pressed=true]{background:var(--pri);color:#fff;box-shadow:none}
+[data-coul=dalt] :is(.frow button[aria-pressed=true]:not(#tripChip),.jry button[aria-pressed=true],.selw select:not(.all)){background:var(--pri);border-color:var(--pri);color:#fff}
+[data-coul=dalt] .selw:not(:has(select.all))::after{color:#fff}
+[data-coul=dalt] #zoneM input[type=range]{accent-color:var(--pri)}
+[data-coul=dalt] .gm{background:#0a4fb0}[data-coul=dalt] .wz{background:#ffb000;color:#101010}
+[data-coul=dalt] .gz{background:color-mix(in srgb,#0a5fc0 14%,var(--card));border:1px solid var(--line)}
+/* Voyages : noir et blanc au lieu du violet */
+[data-coul=dalt] :is(.tripf,.tpick .chs button[aria-pressed=true],.vpf .chs button[aria-pressed=true],.vet li::before,.vday:not(.r):not(.v) .vj){background:light-dark(#26262b,#e4e4ea)!important;color:light-dark(#fff,#101010)!important;border-color:light-dark(#26262b,#e4e4ea)!important}
+[data-coul=dalt] #myv .pf .vck input{accent-color:var(--pri)}[data-coul=dalt] .vnum b{color:#101010;border-color:#26262b}[data-coul=dalt] .pickpin span{background:#26262b}
+[data-coul=dalt] .leaflet-overlay-pane path[stroke="#8e24aa"]{stroke:light-dark(#101010,#fff)}[data-coul=dalt] .leaflet-overlay-pane path[stroke="#0b5f86"]{stroke:light-dark(#0a4fb0,#9ccaff)}
+[data-coul=dalt] .me span{background:#ffb000;border-color:#101010;box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(255,176,0,.4)}
+/* Alertes et niveaux : fond orangé et barre épaisse ; tout va bien : bleu */
+[data-coul=dalt] .warn,[data-coul=dalt] .warn.ubs{background:var(--at);border-left:6px solid #e07000}[data-coul=dalt] .warn::before,[data-coul=dalt] .warn.ubs::before{background:#a84800;border-radius:5px}
+[data-coul=dalt] :is(.lvl .cave,.lvl .tech,.lvl .part){background:var(--at);box-shadow:inset 6px 0 #e07000}[data-coul=dalt] .lvl .min{box-shadow:inset 6px 0 #0a5fc0}
+[data-contr=fort][data-coul=dalt] .lvl .min i{background:#063a86;color:#fff}
+[data-coul=dalt] :is(.lvl .cave i,.lvl .tech i,.lvl .part i){border-radius:7px}[data-coul=dalt] .lvl .min i{background:#0a5fc0;color:#fff}
+[data-coul=dalt] .nums a{background:var(--at);border-left:6px solid #e07000}
+[data-coul=dalt] :is(.tag.deep,.tag.hors,.bd.hors,.bd.deep,.bd.ubs,.st.no){background:var(--at);color:var(--non);box-shadow:inset 0 0 0 1.5px #e07000}
+[data-coul=dalt] :is(.tag.done,.tag.gas,.st.ok){box-shadow:inset 0 0 0 1.5px light-dark(#0a5fc0,#7fb4f5)}
+[data-coul=dalt] :is(.mine,.bd.fait){background:color-mix(in srgb,#0a5fc0 15%,var(--card));color:var(--ink)}
+/* Carnet : courbe bleue, palier demandé orange avec un bord net */
+[data-coul=dalt] :is(.jrc,.jrh){--v:light-dark(#0a4fb0,#8cc2ff)}[data-coul=dalt] .jrc .l{stroke-width:2.8}
+[data-coul=dalt] .jrc .g1{stop-color:light-dark(#d6e8fc,#2b5590)}[data-coul=dalt] .jrc .g2{stop-color:light-dark(#5a9be0,#0d2348)}
+[data-coul=dalt] .jrc .c{fill:#ffb000;opacity:.88;stroke:light-dark(#7a4a00,#fff);stroke-width:1.2}[data-coul=dalt] .rq i{background:#ffb000;opacity:1;outline:1.2px solid light-dark(#7a4a00,#fff)}
+/* Idées pour les non-plongeurs : encadré bleu, l'orange reste réservé aux alertes */
+[data-coul=dalt]:not([data-contr=fort]) .npb:not(:empty){background:var(--soft)}[data-coul=dalt]:not([data-contr=fort]) :is(.npb h4,.npm summary,.npl small .aw){color:var(--lien)}
+[data-coul=dalt]:not([data-contr=fort]) .npi{background:var(--pri);color:#fff}[data-coul=dalt]:not([data-contr=fort]) :is(.npl li,.npm summary){border-color:var(--line)}
 /* Contraste fort : lecture en plein soleil, sur le bateau */
 :root[data-contr=fort]{--ink:light-dark(#000,#fff);--mute:light-dark(#1f2d35,#dfe9ec);--card:light-dark(#fff,#000);--soft:light-dark(#e9eff2,#1a272e);--line:light-dark(#5a6a73,#8ea4ae);--land:light-dark(#fff,#1d2c33)}
 [data-contr=fort] #views button,[data-contr=fort] #brand,[data-contr=fort] .leaflet-bar a{border:2px solid var(--ink)}
@@ -6541,11 +6577,19 @@ addEventListener('offline',()=>setOff(true));addEventListener('online',checkNet)
 const tilesCls=()=>document.body.classList.toggle('tiles',FOND!=='sat'&&map.getZoom()>=6&&!noTiles);map.on('zoomend',()=>tilesCls());
 const ls=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let FOND=ls('fond','plan'),LANG=ls('lang','fr');if(!PLAN[LANG])LANG='fr';let planK=LANG,fondL=null;
+// Fond de carte du mode daltonien : chaque image est recolorée une fois à l'arrivée (mêmes adresses, même cache hors ligne).
+// Verts plus sombres et plus froids, rouges vers l'orange, eau en bleu franc ; les gris ne changent pas. Valeurs calculées par maquette-modes-visuels/daltonien/mat2.py.
+function daltTile(c,i){const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0,c.width,c.height);const m=g.getImageData(0,0,c.width,c.height),d=m.data;
+for(let k=0;k<d.length;k+=4){const r=d[k],v=d[k+1],b=d[k+2];if(v>r&&v>b){const V=v-Math.max(r,b);d[k]=r-.61*V;d[k+1]=v-V;d[k+2]=b-.24*V}
+else if(r>v&&r>b){const O=r-Math.max(v,b);d[k+1]=v+.1*O;d[k+2]=b-.43*O}
+const E=Math.min(v,b)-r;if(E>0){d[k]-=.81*E;d[k+1]-=.5*E;d[k+2]+=.38*E}}g.putImageData(m,0,0)}
+function daltFond(l){l.createTile=function(co,done){const c=document.createElement('canvas'),s=this.getTileSize(),i=new Image();c.width=s.x;c.height=s.y;c.setAttribute('role','presentation');i.crossOrigin='anonymous';
+i.onload=()=>{try{daltTile(c,i)}catch(e){}c.complete=true;done(null,c)};i.onerror=e=>{c.complete=true;done(e,c)};i.src=this.getTileUrl(co);return c}}
 function setFond(f){FOND=f;ss('fond',f);if(fondL)map.removeLayer(fondL);
 const P=PLAN[planK];
 fondL=f==='sat'?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'tileP',maxZoom:19,maxNativeZoom:18,attribution:'Imagerie © Esri, Maxar, Earthstar Geographics'})
 :L.tileLayer(P.u,{pane:'tileP',minZoom:6,maxZoom:19,maxNativeZoom:P.z,attribution:P.a,...(P.u.includes('openstreetmap')?{crossOrigin:'anonymous'}:{})});
-const FL=fondL;FL.on('load',calcNT);
+if(f!=='sat'&&MOD.coul==='dalt')daltFond(fondL);const FL=fondL;FL.on('load',calcNT);
 if(f==='sat'){let er=0;FL.on('tileerror',()=>{if(++er===4&&!OFF)checkNet()})}
 if(f!=='sat'){let er=0,busy=false;FL.on('tileerror',async()=>{if(OFF||busy)return;if(++er>=4){busy=true;const ok=await checkNet();busy=false;er=0;if(!ok||FL!==fondL)return;const ord=[LANG,'loc','en','fr'].filter((k,i,a)=>a.indexOf(k)===i);const nx=ord[ord.indexOf(planK)+1];if(nx){planK=nx;setFond('plan')}}})}
 fondL.addTo(map);tilesCls();document.body.classList.toggle('sat',f==='sat');offUI();syncFondM()}
@@ -6870,11 +6914,12 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const lgDt=t=>t.split('-').reverse().join('/'),fr=v=>String(Math.round(v*10)/10).replace('.',','),pl=(n,a,b)=>n+' '+(n>1?b||a+'s':a);
 const lgInfo=x=>[x.tm,x.du!=null?fmt(Math.round(x.du)):'',x.d!=null?fr(x.d)+' m'+(x.da!=null?` (moy. ${fr(x.da)} m)`:''):'',x.tw!=null?`eau ${fr(x.tw)} °C`:'',x.ta!=null?`air ${fr(x.ta)} °C`:'',x.gz,x.p1!=null&&x.p2!=null?`${Math.round(x.p1)} → ${Math.round(x.p2)} bar`:'',x.cy!=null?`bloc ${fr(x.cy)} L`:'',x.vi?`visibilité ${x.vi}`:'',x.bu?`avec ${x.bu}`:''].filter(Boolean);
 function lgLi(x,site){const t=lgSite(x),i=lgInfo(x);
-return `<li>${site?(t?`<button type="button" class="lgs" data-lg="go" data-id="${esc(x.id)}">${esc(t.n)}</button>`:`<span class="lgs">${esc(x.n)}</span>`):''}<b>${esc(lgDt(x.dt))}</b>${i.length?' · '+esc(i.join(' · ')):''}${site&&!t?`<small>${x.l?esc(x.l)+' · ':''}pas relié à un site de la carte</small>`:''}${x.no?`<p class="lgn">${esc(x.no)}</p>`:''}${jrBadges(x)}<div class="act"><button type="button" class="pri" data-jr="see" data-id="${esc(x.id)}">Voir</button><button type="button" data-lg="edit" data-id="${esc(x.id)}">${site&&!t?'Modifier ou relier':'Modifier'}</button><button type="button" class="danger" data-lg="del" data-id="${esc(x.id)}">Supprimer</button></div></li>`}
+return `<li>${nbTag(x)}${site?(t?`<button type="button" class="lgs" data-lg="go" data-id="${esc(x.id)}">${esc(t.n)}</button>`:`<span class="lgs">${esc(x.n)}</span>`):''}<b>${esc(lgDt(x.dt))}</b>${i.length?' · '+esc(i.join(' · ')):''}${site&&!t?`<small>${x.l?esc(x.l)+' · ':''}pas relié à un site de la carte</small>`:''}${x.no?`<p class="lgn">${esc(x.no)}</p>`:''}${jrBadges(x)}<div class="act"><button type="button" class="pri" data-jr="see" data-id="${esc(x.id)}">Voir</button><button type="button" data-lg="edit" data-id="${esc(x.id)}">${site&&!t?'Modifier ou relier':'Modifier'}</button><button type="button" class="danger" data-lg="del" data-id="${esc(x.id)}">Supprimer</button></div></li>`}
 let lgAll=null;
 function lgBox(s){const a=divesOf(s),add='<button type="button" class="lgadd" data-lg="add"'+(a.length?' style="margin:8px 0 0"':'')+'>＋ Noter une plongée ici</button>';
 $('#lgd').innerHTML=a.length?`<section class="card"><h3>📖 Mes plongées ici <span class="st ok">${a.length}</span></h3><ul class="lgl">${a.slice(0,lgAll===s.i?1e9:3).map(x=>lgLi(x)).join('')}</ul>${a.length>3&&lgAll!==s.i?`<div class="act"><button type="button" data-lg="all">Voir les ${a.length} plongées</button></div>`:''}${add}</section>`:add}
 const csvBtn='<button type="button" class="pri" data-lg="csv">Importer mon carnet (UDDF ou CSV)</button>';
+const nbTag=x=>x.nb!=null&&x.nb!==''?`<span class="nbp">Plongée ${Math.round(x.nb)}</span>`:'';
 function drawLog(){const ms=missCard();showPane();$('#myv').onclick=null;$('#myv').scrollTop=0;const a=[...LOG].sort(lgSort),ds=a.filter(x=>x.d!=null).map(x=>x.d),du=a.reduce((t,x)=>t+(x.du||0),0),ns=new Set(a.map(x=>(x.u?'u:':'')+(x.p||x.n))).size;let y='';
 $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="lists">${IC.back}Mes listes</button><p class="grp" style="--c:#0b5f86"><i></i>Carnet</p></div>
 <h2>Mon carnet</h2><p class="lieu">${a.length?[pl(a.length,'plongée'),pl(ns,'site'),ds.length?'max '+fr(Math.max(...ds))+' m':'',du?fmt(Math.round(du))+' sous l\'eau':''].filter(Boolean).join(' · '):'Aucune plongée pour l\'instant. Importe ton dive log, ou ouvre la fiche d\'un site puis « Noter une plongée ici ».'}</p>
@@ -7361,8 +7406,8 @@ const jrId=()=>$('#myv').dataset.dive;
 function diveView(id){const x=LOG.find(y=>y.id===id);if(!x){drawLog();return}jrFree();showPane();$('#myv').onclick=null;$('#myv').scrollTop=0;const s=lgSite(x),c=sacOf(x),bs=tanksOf(x).filter(btHas),
 tl=[x.d!=null?[fr(x.d)+' m','Profondeur max']:0,x.du!=null?[fmt(Math.round(x.du)),'Durée']:0,x.da!=null?[fr(x.da)+' m','Prof. moyenne']:0,x.tw!=null?[fr(x.tw)+' °C','Eau']:0,x.ta!=null?[fr(x.ta)+' °C','Air']:0,c?[fr(c)+' L/min','Conso surface']:0].filter(Boolean),
 rw=[['Avec',x.bu],['Encadrant',x.gu],['Configuration',x.cf],['Combinaison',x.co],['Lestage',x.le!=null?fr(x.le)+' kg':''],['Matériel',x.eq],['Visibilité',x.vi]].filter(r=>r[1]);
-$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-jr="back">${IC.back}${JV!=null?'Retour à la fiche':'Mon carnet'}</button><p class="grp" style="--c:#0b5f86"><i></i>${x.nb!=null?'Plongée n° '+Math.round(x.nb):'Plongée'}</p></div>
-<h2>${esc(s?s.n:x.n)}</h2><p class="lieu">${esc([lgDt(x.dt)+(x.tm?' à '+x.tm:''),s?s.l:x.l].filter(Boolean).join(' · '))}</p>
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-jr="back">${IC.back}${JV!=null?'Retour à la fiche':'Mon carnet'}</button><p class="grp" style="--c:#0b5f86"><i></i>Plongée</p></div>
+<h2>${nbTag(x)}${esc(s?s.n:x.n)}</h2><p class="lieu">${esc([lgDt(x.dt)+(x.tm?' à '+x.tm:''),s?s.l:x.l].filter(Boolean).join(' · '))}</p>
 ${tl.length?`<div class="jrt">${tl.map(([a,b])=>`<div><b>${esc(a)}</b><span>${b}</span></div>`).join('')}</div>`:''}
 <section class="card"><h3>Profil</h3>${x.pr?'':'<div class="act"><button type="button" class="pri" data-jr="prof">Ajouter la vraie courbe</button></div><p class="hint" style="margin-top:10px">Choisis le fichier de cette plongée : UDDF, Subsurface, Garmin (FIT) ou CSV. Pour toutes tes courbes d\'un coup, importe ton carnet complet en UDDF depuis « Mon carnet ».</p><div id="jrPick"></div>'}<div id="jrPf">${x.pr?'<div class="jrc" style="min-height:250px"></div>':'<div id="jrSk"></div>'}</div><div id="jrPa"></div>${x.pr?'<div id="jrPick"></div><div class="act"><button type="button" data-jr="prof">Remplacer</button><button type="button" class="danger" data-jr="profx">Retirer</button></div>':''}</section>
 ${bs.length?`<section class="card"><h3>${bs.length>1?'Bouteilles':'Bouteille'} et gaz</h3><ul class="btl">${bs.map((b,i)=>`<li><b>${esc([bs.length>1?btName(b,i,bs.length):'',btTxt(b)].filter(Boolean).join(' · ')||'Bouteille')}</b><span>${esc([b.g,b.p1!=null&&b.p2!=null?`${Math.round(b.p1)} → ${Math.round(b.p2)} bar`:''].filter(Boolean).join(' · '))}</span>${(m=>m?`<small>${esc(m)}</small>`:'')(btMod(gzIn(b.g),b.r))}</li>`).join('')}</ul></section>`:''}
@@ -7808,8 +7853,8 @@ grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDe
 
 // Modes visuels : boutons du menu des couches (réglages gardés sur l'appareil)
 {const m=document.getElementById('fondM'),syn=()=>m.querySelectorAll('[data-mo]').forEach(b=>{const[k,v]=b.dataset.mo.split(':');b.setAttribute('aria-pressed',MOD[k]===v)});
-m.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const[k,v]=b.dataset.mo.split(':');MOD[k]=v;ss('mode-'+k,v);modes();syn()});syn()}
-const VER='23/12/2026 (voyager avec des non-plongeurs)';
+m.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const[k,v]=b.dataset.mo.split(':');MOD[k]=v;ss('mode-'+k,v);modes();syn();if(k==='coul')setFond(FOND)});syn()}
+const VER='23/12/2026 (mode daltonien complet)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
