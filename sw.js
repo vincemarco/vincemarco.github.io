@@ -1,4 +1,4 @@
-const V='plongee-v122';
+const V='plongee-v123';
 // Tuiles de carte déjà affichées : cache séparé, gardé d'une version à l'autre.
 const TUILES='plongee-tuiles-1',TMAX=1200,TAGE=7*864e5;
 const FILES=['./','index.html','eu.json','manifest.webmanifest','vendor/leaflet.js','vendor/leaflet.css','vendor/leaflet.markercluster.js','vendor/MarkerCluster.css','icons/da-192.png','icons/da-512.png','icons/da-32.png','icons/da-16.png','icons/apple-touch-icon.png','fonts/overpass-latin-400-normal.woff2','fonts/overpass-latin-600-normal.woff2','fonts/overpass-latin-800-normal.woff2','fonts/overpass-latin-ext-400-normal.woff2','fonts/overpass-latin-ext-600-normal.woff2','fonts/overpass-latin-ext-800-normal.woff2'];
@@ -41,5 +41,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);if(e.request.method!=='GET')return;
   if(isTile(u)){if(e.request.mode==='cors')e.respondWith(tuile(e));return}
   if(u.origin!==location.origin)return;
+  // Son lu par morceaux (Safari) : directement par le réseau, une réponse entière du cache serait refusée
+  if(e.request.headers.has('range'))return;
   e.respondWith(e.request.mode==='navigate'||FRESH.test(u.pathname)?fresh(e,u):fixe(e));
 });
