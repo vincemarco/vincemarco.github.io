@@ -1,6 +1,6 @@
 {
-  "name": "DiveAtlas Europe",
-  "short_name": "DiveAtlas",
+  "name": "ScubaTrotter",
+  "short_name": "ScubaTrotter",
   "description": "Carte des sites de plongée : fiches, gonflage, sécurité et itinéraire Google Maps ou Waze.",
   "lang": "fr",
   "start_url": "./",

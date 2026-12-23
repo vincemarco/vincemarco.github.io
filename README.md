@@ -1,4 +1,4 @@
-# DiveAtlas Europe
+# ScubaTrotter
 
 Carte des sites de plongée (Belgique, Pays-Bas, Allemagne, France, Alpes, sites cave) avec, pour chaque site : profondeur, trajet, gonflage, sécurité sur place, caisson le plus proche et itinéraire Google Maps ou Waze.
 
