@@ -351,6 +351,40 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 #idD{display:flex;flex-direction:column;margin:0 0 12px}#idD:empty{display:none}.idm{margin:0 0 8px;padding:10px 15px;border-radius:18px 18px 18px 5px;background:var(--soft);font-size:16.5px;line-height:1.4;max-width:88%;width:fit-content}.idm.toi{align-self:flex-end;border-radius:18px 18px 5px 18px;background:var(--pri,#0b5f86);color:#fff}.idq{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}.idq:empty{display:none}.idq button{min-height:44px;padding:0 16px;border:1.5px solid var(--pri,#0b5f86);border-radius:22px;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}#idD .ofl{margin:0}.ide+#idV{padding:0 4px}#myv .dtop+h2{margin-bottom:12px}#idD+.pf .idc{margin:0 0 14px!important}
 .idf{border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:14px 0 0}.idf>summary{min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 0;cursor:pointer;list-style:none}.idf>summary::-webkit-details-marker{display:none}.idf>summary span{flex:1;min-width:0}.idf>summary b{display:block;font-size:15px}.idf>summary small{display:block;font-size:14px;line-height:1.35;color:var(--mute)}.idf>summary i{font-style:normal;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}.idf[open]>summary i{display:none}.idf .card.idc{margin:0!important;padding:0 0 14px;border:0;box-shadow:none;background:none}
 .dtop .askT{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}.dtop .askT svg{width:17px;height:17px}.dtop:has(.askT) .grp{display:none}
+/* Ma carte d'explorateur */
+#exS{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 8px;padding:11px 14px;border:0;border-radius:14px;background:#0d2f45;color:#fff;text-align:left;cursor:pointer;line-height:1.25}
+#exS i{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 22%,#ffc53d 48%,rgba(255,197,61,.25) 72%,transparent)}
+#exS span{flex:1;min-width:0}#exS b{display:block;font-size:15px;font-weight:800}#exS small{display:block;font-size:13px;color:#d5e4ec;margin-top:2px}#exS::after{content:'›';font-size:24px;line-height:1}
+.exn{display:flex;align-items:center;gap:10px;margin:2px 0 4px}.exn b{padding-top:7px;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.02em}.exn span{font-size:16px;line-height:1.3}
+.exg{margin:0 0 14px;font-size:14px;color:var(--mute)}
+.exo{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;margin:0 0 16px}.exo label>span{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 4px}
+.exo select{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;font:600 15px Overpass,system-ui,sans-serif}
+.exh{font-size:18px;font-weight:800;margin:20px 0 4px;line-height:1.25}.exh+p{margin:0 0 8px;font-size:14px;color:var(--mute);line-height:1.4}
+.exl{list-style:none;margin:0;padding:0}.exl li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.exl li:last-child{border-bottom:0}
+.exl .go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;text-align:left;padding:10px 0;cursor:pointer;font:inherit;line-height:1.3}
+.exl .nu,.exi span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#0d2f45;border:3px solid #d6127e;font-weight:800;font-size:15px;line-height:1}
+.exl b{display:block;font-size:16px;font-weight:700}.exl small{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.exl .av{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;line-height:1}.exl .av[aria-pressed=true]{background:#1565e0;border-color:#1565e0;color:#fff}
+.exd{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.exd h4{display:flex;align-items:baseline;gap:8px;margin:0;font-size:16px;font-weight:800;line-height:1.3}.exd h4 span{margin-left:auto;font-size:15px;white-space:nowrap}
+.exd p{margin:2px 0 0;font-size:14px;color:var(--mute);line-height:1.4}
+.exd .bar{height:10px;border-radius:5px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin:9px 0 6px}.exd .bar i{display:block;height:100%;background:#ffc53d;box-shadow:inset 0 0 0 1px #8a5a00;border-radius:5px}
+.exc+p{margin-top:8px}.exc{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px;padding:0}
+.exc li{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--line);border-radius:10px;padding:5px 10px;font-size:14px;font-weight:600;color:var(--mute);line-height:1.3}
+.exc li.on{border:1.5px solid #8a5a00;background:#ffd56b;color:#2b1d00}.exc li svg{width:15px;height:15px;flex:none}
+.exw{background:#0d2f45;color:#fff;border-radius:16px;padding:14px 16px;margin:0 0 14px}.exw b{font-size:17px;display:block;line-height:1.3}.exw p{margin:4px 0 0;font-size:15px;line-height:1.45}.exw .act button{background:#fff;color:#0d2f45;height:44px;font-size:15px}
+.exi span{width:32px;height:32px;margin:4px;box-shadow:0 0 0 3px rgba(13,47,69,.55),0 2px 8px rgba(0,0,0,.6)}
+.exp span{display:block;width:16px;height:16px;margin:12px;border-radius:50%;background:#ffc53d;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #2b1d00,0 0 14px 5px rgba(255,205,90,.8)}
+body.expl .city{color:#eef6fa;text-shadow:0 0 3px #0a2233,0 0 3px #0a2233}body.expl .seal{color:#b9dcea}
+body.expl .leaflet-explP-pane{pointer-events:none}
+#exb{position:fixed;z-index:810;left:12px;right:12px;top:64px;max-width:420px;margin:0 auto;background:#0d2f45;color:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:12px 12px 12px 16px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.35}#exb[hidden]{display:none}
+#exb p{flex:1;margin:0}#exb button{flex:none;min-height:44px;border:0;border-radius:12px;font-weight:700;cursor:pointer;padding:0 14px;background:#fff;color:#0d2f45}#exb .no{background:none;color:#fff;width:40px;padding:0;font-size:20px}
+[data-coul=dalt] .exl .nu,[data-coul=dalt] .exi span{border-color:#101010}[data-coul=dalt] .exl .av[aria-pressed=true]{background:#ffb000;border-color:#101010;color:#101010}
+[data-contr=fort] :is(#exS,.exw,#exb){background:#000;outline:2px solid #fff;outline-offset:-4px}[data-contr=fort] #exS small{color:#fff}
+[data-contr=fort] :is(.exg,.exd p,.exh+p,.exl small){font-size:15px}[data-contr=fort] .exc li{border-color:var(--ink);color:var(--ink)}[data-contr=fort] .exc li.on{color:#000;background:#ffd56b;border:3px solid var(--ink)}
+[data-contr=fort] .exl .av[aria-pressed=true]{background:#0b3f96;color:#fff}[data-contr=fort][data-coul=dalt] .exl .av[aria-pressed=true]{background:#ffb000;color:#101010}
+[data-txt=grand] #exb{zoom:1.15}[data-txt=max] #exb{zoom:1.3}
+[data-txt=max] .exo{grid-template-columns:1fr}
 .vday h3{flex-wrap:nowrap;align-items:flex-start}.vday h3 small{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--mute)}.vj{flex:none;background:#8e24aa;color:#fff;border-radius:9px;padding:2px 8px;font-size:13px}.vday.r .vj{background:#0f7a43}.vday.v .vj{background:var(--mute);color:var(--card)}
 .vrt{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px!important}.vrt svg{flex:none}.vsi{padding:8px 0;border-top:1px solid var(--line)}.vsi .lgs{display:block;border:0;background:none;padding:0;font-weight:700;font-size:16px;text-align:left;cursor:pointer;color:var(--ink)}.vsi small{display:block;color:var(--mute);font-size:13px}
 .card .vw{font-size:13.5px;margin:6px 0 0;line-height:1.4}.vad{border:0;background:none;padding:4px 0;font-weight:700;color:light-dark(#0b5f86,#7fd0ec);cursor:pointer;text-align:left}.vln{display:inline-flex;align-items:center;height:38px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;font-size:13px;padding:0 14px;text-decoration:none}.vfr{font-size:14px;color:var(--mute);margin:0 0 12px}
@@ -6638,8 +6672,10 @@ const saveMy=()=>{try{localStorage.setItem(MYK,JSON.stringify(MY))}catch(e){toas
 const LGK='plongee-log-v1';
 const readLog=()=>{try{const a=JSON.parse(localStorage.getItem(LGK));return Array.isArray(a)?a.filter(x=>x&&x.id&&x.n&&x.dt):[]}catch(e){return[]}};
 let LOG=readLog(),LGN=new Set();const idxLog=()=>{LGN=new Set(LOG.filter(x=>!x.u).map(x=>x.p?'p:'+x.p:x.n))};idxLog();
+const EXK='explorateur-v1',EXR=[50,100,200,300];
+const EX=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(EXK))||{}}catch(e){}return{r:EXR.includes(o.r)?o.r:0,nv:[1,2,3].includes(o.nv)?o.nv:1,vu:Array.isArray(o.vu)?o.vu:[],on:false,pas:0,ret:false}})();
 // Relit avant d'écrire : deux onglets ouverts ne s'effacent pas l'un l'autre.
-function saveLog(fn){const a=readLog();fn(a);try{localStorage.setItem(LGK,JSON.stringify(a))}catch(e){toast("Impossible d'enregistrer sur cet appareil");return false}LOG=a;idxLog();try{navigator.storage?.persist?.()?.catch(()=>{})}catch(e){}return true}
+function saveLog(fn){const a=readLog();fn(a);try{localStorage.setItem(LGK,JSON.stringify(a))}catch(e){toast("Impossible d'enregistrer sur cet appareil");return false}const exA=LGN;LOG=a;idxLog();exNeuf(exA);try{navigator.storage?.persist?.()?.catch(()=>{})}catch(e){}return true}
 const hasDive=s=>s.perso?LGN.has('p:'+s.perso):LGN.has(s.n);
 const lgSort=(a,b)=>b.dt.localeCompare(a.dt)||(b.tm||'').localeCompare(a.tm||'')||(b.m||0)-(a.m||0);
 const divesOf=s=>LOG.filter(x=>!x.u&&(x.p?x.p===s.perso:x.n===s.n&&!s.perso)).sort(lgSort);
@@ -6735,7 +6771,7 @@ $('#fNote').addEventListener('click',e=>{if(!e.target.closest('button'))return;f
 const vis=()=>vis0().filter(s=>{const r=f2ok(s);return r===true||(r===null&&f2inc)});
 const vis0=()=>S.filter(s=>(!SQ||sqOk(s))&&(!tripF||s.n in tripF.items)&&inZone(s)&&(grp==='all'||s.g===grp)&&(typ==='all'||s.ty===typ)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n+' '+TYPES[s.ty]).includes(norm(query))));
 function tagsOf(s){const t=[];if(s.perso)t.push(['trip','Mon site']);if(s.d)t.push(['',s.d]);if(isDone(s))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);else if(isTodo(s))t.push(['todo','À faire']);tripsOf(s).forEach(x=>t.push(['trip',x.name]));if(s.f.on===1)t.push(['gas','Gonflage']);if(cave(s))t.push(['hors',s.ubs?'Souterrain · UBS':'Souterrain']);else if(tech(s))t.push(['deep','Tech']);if(part(s))t.push(['deep','Sous plafond']);if(s.al)t.push(['hors',/interdite/i.test(s.al)?'Interdit':/déconseill/i.test(s.al)?'Déconseillé':/fermé|suspendu/i.test(s.al)?'Fermé ?':'Autorisation']);return t}
-function render(){
+function render(){if(EX.pret)exStrip();
 if(vpL&&tripF!==vpT){map.removeLayer(vpL);vpL=null}
 $('#filters').querySelectorAll('button[data-f]').forEach(b=>{const q=QF.find(x=>x[0]===b.dataset.f);b.querySelector('span').textContent=S.filter(q[2]).length});
 const tb=$('#tripChip');if(tripF){if(!tb)$('#filters').insertAdjacentHTML('afterbegin',`<button type="button" id="tripChip" class="tripf" aria-pressed="true"></button>`);$('#tripChip').textContent='✕ Voyage : '+tripF.name}else if(tb)tb.remove();
@@ -6754,7 +6790,7 @@ const ico='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path
 const card=(ic,title,body,st)=>`<section class="card"><h3><span class="ic">${IC[ic]}</span>${title}${st?`<span class="st ${st[0]}">${esc(st[1])}</span>`:''}</h3>${body}</section>`;
 const gmap=q=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}&travelmode=driving`;
 const gsearch=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-function open(i,fromMap){
+function open(i,fromMap){exOff();
 const s=S[i];cur=i;S.der=i;
 markers.forEach((m,j)=>{const el=m.getElement();if(el)el.classList.remove('on');m.setZIndexOffset(0)});map.once('moveend',()=>{const k=s.nopin?S.findIndex(x=>x.base):i;const el=markers[k].getElement();if(el&&cur===i)el.classList.add('on')});
 markers[i].setZIndexOffset(900);
@@ -6867,8 +6903,8 @@ const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/
 const b64d=c=>JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,'+').replace(/_/g,'/')))));
 const appUrl=()=>location.origin+location.pathname;
 function shareCode(code,title){const url=appUrl()+'#imp='+code;if(navigator.share){navigator.share({title,url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Lien copié'),()=>toast(url))}else toast(url)}
-function openMy(){cur=null;if(route){map.removeLayer(route);route=null}$('#listv').hidden=true;$('#detv').hidden=true;$('#myv').hidden=false;$('#panel').classList.add('my');if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max');drawMy()}
-function closeMy(){$('#myv').hidden=true;$('#listv').hidden=false;$('#panel').classList.remove('my')}
+function openMy(){exOff();cur=null;if(route){map.removeLayer(route);route=null}$('#listv').hidden=true;$('#detv').hidden=true;$('#myv').hidden=false;$('#panel').classList.add('my');if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max');drawMy()}
+function closeMy(){exOff();$('#myv').hidden=true;$('#listv').hidden=false;$('#panel').classList.remove('my')}
 function drawMy(){LA=null;const nd=Object.keys(MY.done).length+S.filter(s=>isDone(s)&&!MY.done[s.n]).length,lst=[...LOG].sort(lgSort)[0],nt=Object.keys(MY.todo).length;
 const byN=n=>S.find(s=>s.n===n);
 $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-a="close">${IC.back}Liste</button><p class="grp" style="--c:#0b5f86"><i></i>Mes listes</p></div>
@@ -7922,7 +7958,7 @@ const idPlus=(q,mk)=>{if(/^(?:ce site|cette fiche|cet endroit)$/.test(norm(q).tr
 const idVoy=q=>{const t=idNet(q);return MY.trips.map((v,j)=>({v,j,n:idNet(v.name)})).filter(o=>o.n&&(o.n===t||t.includes(o.n)||o.n.includes(t))).sort((a,b)=>(b.n===t)-(a.n===t)||b.n.length-a.n.length)[0]};
 const idMo=v=>()=>{const b=$(`[data-mo="${v}"]`);if(b)b.click()};
 function idAct(q){const raw=q.normalize('NFC').replace(/[’`]/g,"'").replace(/[\s\u00a0]+/g,' ').replace(/[.!?]+$/,'').trim(),t=norm(raw);if(t.length!==raw.length)return null;let m;const seg=(m,i)=>{const k=t.indexOf(m[i],m.index);return raw.slice(k,k+m[i].length)};
-if(/^(?:aide|aide[- ]moi|help)$|\bque (?:peux|sais)[- ]tu\b|\bque puis[- ]je (?:demander|dire|faire)|\bqu'est[- ]ce que (?:tu|je) peux\b/.test(t))return{ecran:'aide'};const tt=idTout(raw,t);if(tt)return tt;
+if(/^(?:aide|aide[- ]moi|help)$|\bque (?:peux|sais)[- ]tu\b|\bque puis[- ]je (?:demander|dire|faire)|\bqu'est[- ]ce que (?:tu|je) peux\b/.test(t))return{ecran:'aide'};const tt=exDire(t)||idTout(raw,t);if(tt)return tt;
 const off=/\b(?:desactive|enleve|retire|arrete|quitte|sans|normale?s?|classiques?)\b/.test(t);
 if(/\bdaltonien/.test(t))return off?{t:'Couleurs classiques',f:idMo('coul:std')}:{t:'Couleurs pour daltoniens',f:idMo('coul:dalt')};
 if(/\bcontraste\b/.test(t))return off?{t:'Contraste normal',f:idMo('contr:std')}:{t:'Contraste fort',f:idMo('contr:fort')};
@@ -7959,10 +7995,10 @@ function idSiteDe(q,x){const t=norm(q);if(x.r||x.h||/\b(?:tous|toutes|sites|epav
 function idFait(a){ID.x=null;ID.l=[];if(a.ecran){ID.k=a.ecran;idDraw(true);idVue();return}if(a.non||a.choix||a.conf){ID.k=a.non?'non':a.choix?'choix':'conf';ID.act=a;idDraw(true);idVue();return}
 ID.k='';ID.act=null;ID.q='';if(a.carte||a.t)closeMy();a.f();if(a.t){toast(a.t);vxDire(a.t,0,['C\'est fait.'])}}
 // Écrans sans formulaire : confirmation, choix d'un site, incompris, aide
-const IDH=[['Chercher des sites',['Montre-moi tous les sites cave dans un rayon de 800 km','Épaves en Croatie, niveau 2, max 30 m','Carrières à moins de 2 h de route, du bord','Mes sites à faire en France']],['Préparer un voyage',['Je veux partir plonger 5 jours avec max 6 h de route, on sera 4','Un week-end à deux dans un lac, à moins de 3 h','Je cherche un endroit où faire à la fois des épaves, des grottes et des tombants, à moins d\'une journée de route']],['Se former',['Où puis-je me former en plongée souterraine à moins de 10 h de route']],['Carnet et listes',['J\'ai plongé hier à Vodelée, 25 m, 45 min','Ajoute Vodelée à ma liste à faire','Montre ma dernière plongée','Montre mes statistiques de cette année','Partage toutes mes listes']],['Un site',['Montre-moi Nemo33','Itinéraire vers Nemo33 avec Waze','Propose une correction pour Nemo33']],['Affichage',['Passe en mode sombre','Mets le texte plus grand','Vue satellite','Active le mode daltonien']]];
+const IDH=[['Chercher des sites',['Montre-moi tous les sites cave dans un rayon de 800 km','Épaves en Croatie, niveau 2, max 30 m','Carrières à moins de 2 h de route, du bord','Mes sites à faire en France']],['Préparer un voyage',['Je veux partir plonger 5 jours avec max 6 h de route, on sera 4','Un week-end à deux dans un lac, à moins de 3 h','Je cherche un endroit où faire à la fois des épaves, des grottes et des tombants, à moins d\'une journée de route']],['Se former',['Où puis-je me former en plongée souterraine à moins de 10 h de route']],['Carnet et listes',['J\'ai plongé hier à Vodelée, 25 m, 45 min','Ajoute Vodelée à ma liste à faire','Montre ma dernière plongée','Montre mes statistiques de cette année','Partage toutes mes listes']],['Explorer près de chez moi',['Montre ma carte d\'explorateur','Une idée de site près de chez moi','Combien de sites j\'ai découverts ?']],['Un site',['Montre-moi Nemo33','Itinéraire vers Nemo33 avec Waze','Propose une correction pour Nemo33']],['Affichage',['Passe en mode sombre','Mets le texte plus grand','Vue satellite','Active le mode daltonien']]];
 function idAutre(){const k=ID.k,a=ID.act||{};if(k==='conf')return`<section class="card idc" id="idR" tabindex="-1">${a.tap?'':'<h3>Tu confirmes ?</h3>'}<p>${esc(a.conf)}</p><div class="act"><button type="button" class="pri" data-idb="oui">${a.tap||'Oui'}</button><button type="button" data-idb="non">Annuler</button></div></section>`;
 if(k==='choix')return`<section class="card idc" id="idR" tabindex="-1"><h3>${a.lq||'Quel site ?'}</h3><ul class="idx">${a.choix.map((s,i)=>`<li><button type="button" data-idb="choix" data-i="${i}"><b>${esc(s.lb)}</b><br>${esc(s.s2)}</button></li>`).join('')}</ul></section>`;
-return`<div id="idR" tabindex="-1">${k==='aide'?'<h3>Tout ce que tu peux demander</h3>':k==='non'?`<p class="warn"><span>${esc(a.non)}</span></p>`:''}${(k==='non'?[]:IDH.slice(0,k==='aide'?9:2)).map(([t,l])=>`<h4 class="grq">${t}</h4><ul class="idx">${l.map(e=>`<li><button type="button" data-idb="ex" data-q="${esc(e)}">${esc(e)}</button></li>`).join('')}</ul>`).join('')}${k==='aide'?'<p class="hint">Rien n\'est ajouté, modifié ou effacé sans ton accord.</p>':'<div class="act"><button type="button" data-idb="aide">Tout ce que tu peux demander</button></div>'}</div>`}
+return`<div id="idR" tabindex="-1">${k==='aide'?'<h3>Tout ce que tu peux demander</h3>':k==='non'?`<p class="warn"><span>${esc(a.non)}</span></p>`:''}${(k==='non'?[]:IDH.slice(0,k==='aide'?99:2)).map(([t,l])=>`<h4 class="grq">${t}</h4><ul class="idx">${l.map(e=>`<li><button type="button" data-idb="ex" data-q="${esc(e)}">${esc(e)}</button></li>`).join('')}</ul>`).join('')}${k==='aide'?'<p class="hint">Rien n\'est ajouté, modifié ou effacé sans ton accord.</p>':'<div class="act"><button type="button" data-idb="aide">Tout ce que tu peux demander</button></div>'}</div>`}
 // Bouton « Demander » à côté de la recherche
 $('#listv .srch').insertAdjacentHTML('beforeend',`<button type="button" id="askB">${IDMIC}<span>Demander</span></button>`);$('#askB').addEventListener('click',()=>idOuvre());
 // ---------- Demander à voix haute : l'app lit sa réponse, pose la question qui manque et comprend une réponse courte. Phrases enregistrées à l'avance avec une voix de synthèse libre (dossier voix/), la même sur tous les appareils ; la voix de l'appareil sert de secours. Aucun service payant, rien n'est envoyé.
@@ -8185,7 +8221,7 @@ function sendForm(nouveau,site,infos,pos){if(!navigator.onLine){toast('Pas de co
 const propForm=c=>sendForm(true,c.n+(c.l?' ('+c.l+')':''),`Type : ${TYPES[c.ty]||'?'}\nProfondeur : ${c.d||'?'}\nInfos : ${c.no||'-'}`,`${(+c.la).toFixed(5)}, ${(+c.lo).toFixed(5)}`);
 const gmLink=(la,lo)=>`https://maps.google.com/?q=${(+la).toFixed(5)},${(+lo).toFixed(5)}`;
 let pickM=null;
-function showPane(){cur=null;if(route){map.removeLayer(route);route=null}$('#listv').hidden=true;$('#detv').hidden=true;$('#myv').hidden=false;$('#panel').classList.add('my');$('#panel').classList.remove('det');if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')}
+function showPane(){exOff();cur=null;if(route){map.removeLayer(route);route=null}$('#listv').hidden=true;$('#detv').hidden=true;$('#myv').hidden=false;$('#panel').classList.add('my');$('#panel').classList.remove('det');if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')}
 function persoForm(dr){showPane();const tyo=Object.entries(TYPES).filter(([k])=>k!=='base').map(([k,v])=>`<option value="${k}" ${dr.ty===k?'selected':''}>${esc(v)}</option>`).join('');
 $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pf="cancel">${IC.back}${LA&&!dr.id?'Mon carnet':'Mes listes'}</button><p class="grp" style="--c:#8e24aa"><i></i>Site perso</p></div>
 <h2>${dr.id?'Modifier mon site':'Ajouter un site'}</h2><p class="lieu">Enregistré sur cet appareil. Tu pourras le partager ou le proposer pour la carte commune.</p>
@@ -8255,7 +8291,7 @@ ${HM&&!hm?`<label>Domicile</label><ul class="ofl"><li><button type="button" data
 <div class="act">${hm?(HM?'<button type="button" data-of="delhm" class="danger">Effacer mon domicile</button>':''):'<button type="button" data-of="me">Ma position</button><button type="button" data-of="sethm">'+(HM?'Changer mon domicile':'Enregistrer mon domicile')+'</button>'}</div>
 <p class="hint">La recherche passe par OpenStreetMap (Nominatim) : le texte tapé est envoyé à ce service. L'adresse choisie reste enregistrée sur cet appareil.</p></div>`;
 const q=$('#ofQ'),L=$('#ofL');
-const done=o=>{$('#myv').onclick=null;closeMy();if(o)setOri(o);if(prev!=null)open(prev,false)};
+const done=o=>{const ex=EX.ret;$('#myv').onclick=null;closeMy();if(o)setOri(o);if(ex){exOpen();return}if(prev!=null)open(prev,false)};
 const search=()=>{const t=q.value.trim();if(t.length<2){q.focus();return}q.blur();L.innerHTML='<li class="hint">Recherche…</li>';
 const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),10000);
 fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=fr&q='+encodeURIComponent(t),ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(j=>{clearTimeout(tm);
@@ -8327,7 +8363,7 @@ grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDe
 // Modes visuels : boutons du menu des couches (réglages gardés sur l'appareil)
 {const m=document.getElementById('fondM'),syn=()=>m.querySelectorAll('[data-mo]').forEach(b=>{const[k,v]=b.dataset.mo.split(':');b.setAttribute('aria-pressed',MOD[k]===v)});
 m.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const[k,v]=b.dataset.mo.split(':');MOD[k]=v;ss('mode-'+k,v);modes();syn();if(k==='coul')setFond(FOND)});syn()}
-const VER='23/12/2026 (caisson fermé de Charleroi retiré)';
+const VER='24/12/2026 (ma carte d\'explorateur)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
@@ -8340,10 +8376,110 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;show("Install
 addEventListener('appinstalled',()=>{box.hidden=true});
 if('standalone' in navigator&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1))show("Pour l'avoir sans réseau au bord de l'eau : touche Partager, puis « Sur l'écran d'accueil ».",false)}
 box.addEventListener('click',async e=>{if(e.target.closest('.no')){ss('instNo','1');box.hidden=true}else if(e.target.closest('.go')&&ev){const x=ev;ev=null;box.hidden=true;x.prompt()}})}
+// ---------- Ma carte d'explorateur : les sites du carnet (et ceux cochés « Plongé ») éclairent la carte. Rien n'est envoyé, rien n'est compté deux fois.
+// Les défis portent sur la découverte : ni profondeur, ni durée, ni nombre de plongées, ni date limite.
+const exSave=()=>ss(EXK,JSON.stringify({r:EX.r,nv:EX.nv,vu:EX.vu}));
+const exC=()=>HM?{la:HM.la,lo:HM.lo,t:'de chez toi'}:(o=>o?{la:o[0],lo:o[1],t:useAd()?'de '+AD.n:'de ta position'}:null)(oriPt());
+const exKm=(c,s)=>hav(c.la,c.lo,s.la,s.lo);
+const exFait=s=>isDone(s)&&!s.nopin&&s.ty!=='base';
+// Idées : jamais de souterrain, de tech, de passage sous plafond, ni de site fermé, interdit ou à autorisation spéciale
+const EXN=/(?:plong[ée]e|acc[èe]s|site|carri[èe]re|lac)[^.]{0,40}(?:interdit|ferm[ée]|suspendu)|autorisation (?:sp[ée]ciale|obligatoire)|d[ée]rogation|mortel|dangereu/i;
+const exOk=s=>!s.perso&&!s.nopin&&!s.ubs&&s.ty!=='base'&&!cave(s)&&!part(s)&&!tech(s)&&!s.al&&!s.s.length&&!EXN.test((s.no||'').replace(/plong[ée]es? de nuit[^.]*/gi,''));
+const exNiv=s=>s.lv<=EX.nv;
+const EXM=/^(?:carriere|lac|point|plongee|site|epave|grotte|barrage|etang|domaine|pointe|punta|cala|secca|playa|spiaggia|baie|port|cote|ile|isola|reserve|nord|sud|est|ouest|grand|petit|saint|sainte)$/,exMots=s=>norm(s.n).split(/[^a-z0-9]+/).filter(w=>w.length>4&&!EXM.test(w));
+const exJum=(a,b)=>a!==b&&hav(a.la,a.lo,b.la,b.lo)<3&&exMots(a).some(w=>exMots(b).includes(w));
+const exSem=()=>Math.floor((Date.parse(today())/864e5+3)/7);
+const exRnd=(s,k)=>{let h=2166136261;for(const c of s.n+'|'+k)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return((h^h>>>15)>>>0)/4294967296};
+function exDon(){const c=exC(),F=S.filter(exFait);if(!c)return{c,F,f:F,a:[],r:0};
+const A=S.filter(s=>!isDone(s)&&exOk(s)&&exNiv(s)&&exKm(c,s)<=300).filter(s=>!F.some(d=>exJum(s,d)));
+const r=EX.r||EXR.find(k=>A.concat(F).filter(s=>exKm(c,s)<=k).length>=10)||300;
+return{c,F,r,f:F.filter(s=>exKm(c,s)<=r),a:A.filter(s=>exKm(c,s)<=r)}}
+// Trois idées, renouvelées chaque lundi : plutôt proches, plutôt un type jamais plongé, niveau connu d'abord
+function exIdees(d){const ty=new Set(d.f.map(s=>s.ty)),l=d.a.map(s=>[exRnd(s,exSem()+'.'+EX.pas)+(1-exKm(d.c,s)/d.r)*.8+(ty.has(s.ty)?0:.25)+(s.lv?.5:0)-(/peu d'informations publi/i.test(s.no||'')?1:0)+(isTodo(s)?.4:0),s]).sort((x,y)=>y[0]-x[0]),o=[];
+for(const[,s]of l){if(o.length===3)break;if(!o.some(x=>exJum(x,s)||hav(x.la,x.lo,s.la,s.lo)<1))o.push(s)}return o.sort((x,y)=>exKm(d.c,x)-exKm(d.c,y))}
+const exBut=(n,max)=>Math.min([3,10,25,50,100,200,500].find(k=>k>n)||n,Math.max(max,n));
+const exSites=n=>pl(n,'site découvert','sites découverts');
+const EXS=[['Printemps',[3,4,5]],['Été',[6,7,8]],['Automne',[9,10,11]],['Hiver',[12,1,2]]];
+function exDefis(d){const near=LOG.filter(x=>{const s=lgSite(x);return s&&s.ty!=='base'&&(!d.c||exKm(d.c,s)<=d.r)}),n=d.f.length,max=n+d.a.length,b=exBut(n,max);
+const ty=new Set(d.f.map(s=>s.ty)),tt=Object.keys(TYPES).filter(k=>ty.has(k)||d.a.some(s=>s.ty===k));
+const sa=EXS.map(([t,m])=>[t,near.some(x=>m.includes(+x.dt.slice(5,7)))]),sp=[...new Map(near.flatMap(x=>Array.isArray(x.sp)?x.sp:[]).map(e=>[norm(e).trim(),e.trim().replace(/^./,c=>c.toUpperCase())])).values()],bs=[5,15,30,60,100].find(k=>k>sp.length)||sp.length;
+const bar=(v,m)=>`<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${m}" aria-valuenow="${v}" aria-label="${v} sur ${m}"><i style="width:${m?v/m*100:0}%"></i></div>`,li=(o,h)=>`<li class="${o?'on':''}">${o?'✓ ':''}${h}<span class="sr">${o?' : fait':' : à découvrir'}</span></li>`;
+const D=[],ok='Réussi ✓';
+if(d.c&&max)D.push(['Explorer près de chez toi',n>=b?ok:`${n} / ${b}`,bar(n,b)+`<p>${n>=b?'Tous les sites proposés autour de toi sont éclairés.':`Encore ${pl(b-n,'site')} à moins de ${d.r} km.`}</p>`]);
+if(tt.length>1)D.push(['Varier les décors',ty.size>=tt.length?ok:`${ty.size} / ${tt.length}`,`<ul class="exc">${tt.map(k=>li(ty.has(k),tyIc(k,15)+esc(TYPES[k]))).join('')}</ul>`]);
+D.push(['Voir passer les saisons',sa.every(x=>x[1])?ok:`${sa.filter(x=>x[1]).length} / 4`,`<ul class="exc">${sa.map(([t,o])=>li(o,t)).join('')}</ul><p>Le même site change toute l'année. Prends ton temps : chaque saison compte, quelle que soit l'année. En hiver, équipe-toi pour l'eau froide.</p>`]);
+D.push(['Reconnaître la vie sous l\'eau',`${sp.length} / ${bs}`,bar(sp.length,bs)+`<p>${sp.length?esc(sp.slice(-4).join(', '))+(sp.length>4?'…':'.'):'Note les espèces vues dans ton carnet. Revenir au même endroit compte aussi.'}</p>`]);
+return D.map(([t,v,h])=>`<section class="exd"><h4>${t}<span>${v}</span></h4>${h}</section>`).join('')}
+// Voile de nuit percé autour des sites plongés. Dessiné à demi-taille : tout est flou, l'œil ne voit pas la différence.
+const EXV=L.Layer.extend({
+onAdd(m){this.k=.5;this.c=L.DomUtil.create('canvas','leaflet-zoom-animated',m.getPane('explP'));this.c.setAttribute('aria-hidden','true');this.t=1;this.d();return this},
+onRemove(){cancelAnimationFrame(this.q);this.c.remove()},
+getEvents(){return{moveend:this.d,viewreset:this.d,resize:this.d,zoomanim:this.z}},
+z(e){const m=this._map,s=m.getZoomScale(e.zoom,this.zo);L.DomUtil.setTransform(this.c,m._latLngBoundsToNewLayerBounds(this.b,e.zoom,e.center).min,s)},
+d(){const m=this._map;if(!m||!this.o)return;const k=this.k,v=m.getSize(),P=v.multiplyBy(.6).round(),w=v.add(P.multiplyBy(2)),c=this.c,tl=m.containerPointToLayerPoint(P.multiplyBy(-1)).round();
+this.zo=m.getZoom();this.b=L.latLngBounds(m.layerPointToLatLng(tl),m.layerPointToLatLng(tl.add(w)));L.DomUtil.setPosition(c,tl);
+c.width=w.x*k;c.height=w.y*k;c.style.width=w.x+'px';c.style.height=w.y+'px';const g=c.getContext('2d'),nu=document.documentElement.hasAttribute('data-nuit'),o=this.o;g.scale(k,k);
+const xy=s=>m.latLngToLayerPoint([s.la,s.lo]).subtract(tl),px=(s,km)=>{const p=xy(s);return Math.abs(m.latLngToLayerPoint([s.la+km/111.2,s.lo]).subtract(tl).y-p.y)};
+g.fillStyle=nu?'rgba(1,7,13,.74)':'rgba(8,36,58,.74)';g.fillRect(0,0,w.x,w.y);
+if(o.c){const p=xy(o.c),R=px(o.c,o.r),h=g.createRadialGradient(p.x,p.y,R*.85,p.x,p.y,R*1.02);h.addColorStop(0,'rgba(0,0,0,.2)');h.addColorStop(1,'rgba(0,0,0,0)');g.globalCompositeOperation='destination-out';g.fillStyle=h;g.beginPath();g.arc(p.x,p.y,R*1.03,0,7);g.fill()}
+const L0=o.f.map(s=>[xy(s),Math.max(46,px(s,7))*(o.n.has(s)?this.t:1)]).filter(([p,R])=>R>1&&p.x>-R&&p.y>-R&&p.x<w.x+R&&p.y<w.y+R);
+g.globalCompositeOperation='destination-out';L0.forEach(([p,R])=>{const h=g.createRadialGradient(p.x,p.y,0,p.x,p.y,R);h.addColorStop(0,'rgba(0,0,0,1)');h.addColorStop(.55,'rgba(0,0,0,.92)');h.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=h;g.beginPath();g.arc(p.x,p.y,R,0,7);g.fill()});
+g.globalCompositeOperation='source-over';L0.forEach(([p,R])=>{const h=g.createRadialGradient(p.x,p.y,0,p.x,p.y,R*1.15);h.addColorStop(0,'rgba(255,196,60,.20)');h.addColorStop(.6,'rgba(255,196,60,.16)');h.addColorStop(1,'rgba(255,196,60,0)');g.fillStyle=h;g.beginPath();g.arc(p.x,p.y,R*1.15,0,7);g.fill()})},
+set(o,anim){this.o=o;cancelAnimationFrame(this.q);if(!anim||!o.n.size||matchMedia('(prefers-reduced-motion:reduce)').matches){this.t=1;this.d();return}const t0=performance.now()+500,f=n=>{this.t=Math.max(0,Math.min(1,(n-t0)/1100));this.t=1-(1-this.t)**3;this.d();if(this.t<1)this.q=requestAnimationFrame(f)};this.t=0;this.d();this.q=requestAnimationFrame(f)}});
+map.createPane('explP').style.zIndex=380;
+let exV=null,exG=null;
+function exGo(s){open(s.i,false);const b=$('#back');if(!b)return;const n=b.cloneNode(true);n.innerHTML=IC.back+'Ma carte';n.addEventListener('click',()=>{close();exOpen()});b.replaceWith(n)}
+function exCarte(d,idl,anim){const nw=new Set(d.F.filter(s=>!EX.vu.includes(s.n)));
+if(!EX.on){EX.on=true;document.body.classList.add('expl');map.removeLayer(pinL);if(zCirc){map.removeLayer(zCirc);map.removeLayer(zDot)}exV=new EXV;exG=L.layerGroup().addTo(map);map.addLayer(exV)}
+exG.clearLayers();
+if(d.c){L.circle([d.c.la,d.c.lo],{radius:d.r*1000,color:'#ffe6a3',weight:2,opacity:.85,dashArray:'3 7',fill:false,interactive:false}).addTo(exG);const cv=EX.cv||(EX.cv=L.canvas({padding:.4,tolerance:8}));
+d.a.filter(s=>!idl.includes(s)).forEach(s=>L.circleMarker([s.la,s.lo],{renderer:cv,radius:3.5,weight:1,color:'#0a2233',fillColor:'#cfe6f0',fillOpacity:.85}).on('click',()=>exGo(s)).addTo(exG))}
+const mk=(s,cl,h,t,z)=>L.marker([s.la,s.lo],{title:t,alt:t,riseOnHover:true,zIndexOffset:z,icon:L.divIcon({className:cl,html:`<span>${h}</span>`,iconSize:[40,40]})}).bindTooltip(esc(s.n),{direction:'top',offset:[0,-10]}).on('click',()=>exGo(s)).addTo(exG);
+d.F.forEach(s=>mk(s,'exp','',s.n+', découvert',0));idl.forEach((s,i)=>mk(s,'exi',i+1,`Idée ${i+1} : ${s.n}`,900));
+exV.set({c:d.c,r:d.r,f:d.F,n:nw},anim);EX.vu=d.F.map(s=>s.n);exSave();return nw}
+function exVue(d){const p={paddingTopLeft:[isDesk()?424:14,62],paddingBottomRight:[14,isDesk()?20:sheetH()+8],animate:false};if(d.c)map.fitBounds(L.latLng(d.c.la,d.c.lo).toBounds(d.r*2000),p);else if(d.F.length)map.fitBounds(L.latLngBounds(d.F.map(s=>[s.la,s.lo])).pad(.15),{...p,maxZoom:9})}
+// Quitte la carte d'explorateur et rend la carte normale. Appelé par tous les autres écrans.
+function exOff(){EX.ret=false;if(!EX.on)return;EX.on=false;document.body.classList.remove('expl');map.removeLayer(exV);map.removeLayer(exG);exV=exG=null;map.addLayer(pinL);drawZone();exStrip()}
+function exOpen(o={}){exBarOff();const neuf=!EX.on;if(neuf){showPane();$('#myv').onclick=null;if(!isDesk())setSheet('mid')}const d=exDon(),idl=d.c?exIdees(d):[],top=neuf?0:$('#myv').scrollTop;
+if(neuf||o.vue)exVue(d);const nw=exCarte(d,idl,neuf),n=d.f.length,loin=d.F.length-n,nr=LOG.filter(x=>x.u).length;
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-ex="close">${IC.back}Liste</button></div><h2>Ma carte d'explorateur</h2>
+${d.c&&n?`<p class="exn"><b>${n}</b><span>${n>1?'sites découverts':'site découvert'}<br>à moins de ${d.r} km ${esc(d.c.t)}</span></p>`:d.F.length?`<p class="exn"><b>${d.F.length}</b><span>${d.F.length>1?'sites découverts':'site découvert'}</span></p>`:''}
+${nw.size&&nw.size<4&&!o.vue?`<p class="exg" role="status"><b>Nouveau :</b> ${[...nw].map(s=>esc(s.n)).join(', ')} ${nw.size>1?'s\'éclairent':'s\'éclaire'} sur ta carte.</p>`:`<p class="exg">${d.F.length?(loin&&d.c?`Et ${pl(loin,'autre')} plus loin. `:'')+'Chaque site plongé éclaire sa région.':'Chaque site plongé éclairera sa région. Le premier t\'attend.'}</p>`}
+${d.c?`<div class="exo"><label><span>Autour de toi</span><select data-exs="r">${EXR.map(k=>`<option value="${k}" ${k===d.r?'selected':''}>${k} km</option>`).join('')}</select></label><label><span>Ton niveau</span><select data-exs="nv">${LV.map(([m,t],i)=>`<option value="${i+1}" ${EX.nv===i+1?'selected':''}>${esc(t.replace(' / ',' · ').replace('Advanced Open Water','Advanced').replace(' (40 m)',''))}</option>`).join('')}</select></label></div>
+<h3 class="exh" id="exId">À découvrir cette semaine</h3><p>${idl.length?'Des sites jamais plongés, près de chez toi et selon ton niveau. Nouvelles idées chaque lundi.':`Pas de site connu à proposer à moins de ${d.r} km pour ce niveau. ${d.r<300?'Essaie un rayon plus grand.':''}`}</p>
+${idl.length?`<ul class="exl">${idl.map((s,i)=>`<li><button type="button" class="go" data-ex="go" data-i="${s.i}"><span class="nu">${i+1}</span><span><b>${esc(s.n)}</b><small>${esc(TYPES[s.ty])} · ${Math.round(exKm(d.c,s))} km${s.lv?'':' · niveau à vérifier'}</small></span></button><button type="button" class="av" data-ex="todo" data-i="${s.i}" aria-pressed="${isTodo(s)}" aria-label="À faire : ${esc(s.n)}">${isTodo(s)?'★':'☆'}</button></li>`).join('')}</ul>${d.a.length>3?'<div class="act"><button type="button" data-ex="autre">Autres idées</button></div>':''}`:''}`
+:`<div class="exw"><b>Où habites-tu ?</b><p>Ta carte te proposera des sites et des défis tout près. L'adresse reste sur cet appareil.</p><div class="act"><button type="button" data-ex="home">Choisir ma ville</button><button type="button" data-ex="me">Ma position</button></div></div>`}
+<h3 class="exh">Mes défis</h3><p>À ton rythme, sans date limite. Ni la profondeur ni le nombre de plongées ne comptent.</p>${exDefis(d)}
+${nr?`<p class="fine">${pl(nr,'plongée')} de ton carnet ${nr>1?'ne sont pas reliées':'n\'est pas reliée'} à un site : ${nr>1?'elles n\'éclairent':'elle n\'éclaire'} pas encore la carte.</p><div class="act"><button type="button" data-lg="book">Relier dans mon carnet</button></div>`:''}
+<div class="act"><button type="button" data-jr="new">＋ Noter une plongée</button></div><p class="fine">Les idées sont calculées sur cet appareil à partir des fiches. Distances à vol d'oiseau. Vérifie l'accès et les conditions avant de partir, et plonge dans les limites de ton brevet.</p>`;
+$('#myv').scrollTop=o.id?$('#exId')?.offsetTop-20||0:top}
+$('#myv').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;const a=b.dataset.ex,s=S[+b.dataset.i];
+if(a==='close')closeMy();else if(a==='go')exGo(s);
+else if(a==='todo'){if(MY.todo[s.n])delete MY.todo[s.n];else MY.todo[s.n]=1;saveMy();refreshPin(s);render();const o=isTodo(s);b.setAttribute('aria-pressed',o);b.textContent=o?'★':'☆';toast(o?'Ajouté à « À faire »':'Retiré de « À faire »')}
+else if(a==='autre'){EX.pas++;exOpen();$('#myv [data-ex=autre]')?.focus({preventScroll:true})}
+else if(a==='home'){oriForm(null,'home');EX.ret=true}
+else if(a==='me')locate(ok=>{if(ok){setOri('me');if(EX.on)exOpen({vue:1})}})});
+$('#myv').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.exs;if(!k)return;EX[k]=+e.target.value;EX.pas=0;exSave();exOpen({vue:k==='r'});$(`#myv [data-exs=${k}]`)?.focus({preventScroll:true})});
+new MutationObserver(()=>exV&&exV.d()).observe(document.documentElement,{attributes:true,attributeFilter:['data-nuit']});
+// Entrée depuis l'accueil
+function exStrip(){const b=$('#exS');if(!b)return;const d=exDon();b.innerHTML=`<i aria-hidden="true"></i><span><b>Ma carte d'explorateur</b><small>${d.c?`${exSites(d.f.length)} à moins de ${d.r} km`:d.F.length?exSites(d.F.length):'Éclaire ta région, plongée après plongée'}</small></span>`}
+$('#ori').insertAdjacentHTML('beforebegin','<button type="button" id="exS"></button>');$('#exS').addEventListener('click',()=>exOpen());
+// Un site plongé pour la première fois : une petite annonce, puis il s'éclaire sur la carte
+let exT=0;function exBarOff(){clearTimeout(exT);const b=$('#exb');if(b)b.hidden=true}
+function exNeuf(av){const l=[...LGN].filter(k=>!av.has(k)).map(k=>S.find(s=>k.startsWith('p:')?s.perso===k.slice(2):s.n===k&&!s.perso)).filter(s=>s&&!MY.done[s.n]&&exFait(s));if(!l.length)return;let b=$('#exb');
+if(!b){document.body.insertAdjacentHTML('beforeend','<div id="exb" role="status" hidden></div>');b=$('#exb');b.addEventListener('click',e=>{if(e.target.closest('.no'))exBarOff();else if(e.target.closest('.ok')){exBarOff();exOff();exOpen()}})}
+b.innerHTML=`<p>${l.length>1?`<b>${l.length} nouveaux sites</b> s'éclairent sur ta carte.`:`<b>${esc(l[0].n)}</b> s'éclaire sur ta carte.`}</p><button type="button" class="ok">Voir</button><button type="button" class="no" aria-label="Fermer">×</button>`;b.hidden=false;clearTimeout(exT);exT=setTimeout(exBarOff,12000);setTimeout(exStrip,50)}
+// À l'écrit ou à la voix
+function exDire(t){let m;const ma=/\bcarte d'explorat|\b(?:ma|la) carte (?:des? )?(?:decouvertes?|explorat)|\bmode explorat/.test(t);
+if((m=/\b(\d{2,3}) ?(?:km|kilometres?)\b/.exec(t))&&ma){const r=EXR.reduce((a,b)=>Math.abs(b-m[1])<Math.abs(a-m[1])?b:a);return{t:`Carte d'explorateur : ${r} km`,f:()=>{EX.r=r;exSave();exOpen({vue:1})}}}
+if(/\bcombien\b.*\bsites?\b.*\b(?:decouvert|explore|plonge|eclaire|visite)|\bcombien\b.*\b(?:decouvert|explore|eclaire|visite)\w*\b.*\bsites?\b/.test(t)){const d=exDon();return{t:exSites(d.c?d.f.length:d.F.length)+(d.c?` à moins de ${d.r} km`:''),f:()=>exOpen()}}
+if(ma||/\b(?:mes|les|quels?) defis?\b|\bmes (?:decouvertes|explorations)\b/.test(t))return{t:'Ta carte d\'explorateur',f:()=>exOpen()};
+if(/\b(?:idees?|nouveaux? sites?|nouvel endroit|decouvrir|jamais plonges?)\b/.test(t)&&/\b(?:pres|proches?|autour|a cote) (?:de |d')?(?:chez moi|la maison|mon domicile|moi)\b|\bcette semaine\b|\bdans (?:mon coin|ma region)\b/.test(t)&&!/\bvoyage|\bjours?\b|\bpartir\b/.test(t))return{t:'À découvrir cette semaine',f:()=>exOpen({id:1})};
+return null}
 $('#legend').innerHTML=`<h4>Types de site</h4><ul>${Object.entries(TYPES).map(([k,v])=>`<li><span class="lc" style="--c:${TYC[k]}">${tyIc(k,13)}</span>${esc(v)}</li>`).join('')}</ul><h4>Mes repères</h4><ul>${[['done','Déjà plongé'],['todo','À faire'],['trip','Dans un voyage']].map(([k,t])=>`<li><span class="lbp">${bdg(k)}</span>${t}</li>`).join('')}</ul>`;
 $('#vLeg').addEventListener('click',e=>{e.stopPropagation();const l=$('#legend');l.hidden=!l.hidden;$('#vLeg').setAttribute('aria-expanded',!l.hidden)});
 document.addEventListener('click',e=>{if(!$('#legend').hidden&&!e.target.closest('#legend,#vLeg')){$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false')}});
-render();
+EX.pret=1;render();
 map.whenReady(()=>setTimeout(()=>fit(S.filter(s=>s.g==='BE'&&!s.sea)),50));
 }
 </script>
