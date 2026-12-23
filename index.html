@@ -352,6 +352,28 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 #impb p{margin:0 0 10px;font-size:15px}#impb div{display:flex;gap:8px}
 #impb button{flex:1;height:44px;border-radius:12px;border:0;font-weight:700;cursor:pointer;background:var(--soft);color:var(--ink)}#impb button.ok{background:#0b5f86;color:#fff}
 .osm{font-size:11px;color:var(--mute)}
+.jrtop{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.jrtop .full{flex:1 1 100%}
+.jrb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}.jrb span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--soft);color:var(--ink)}
+.jrt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.jrt div{background:var(--soft);border-radius:12px;padding:9px 10px;min-width:0}.jrt b{display:block;font-size:18px;line-height:1.2;font-weight:800;white-space:nowrap}.jrt span{font-size:12.5px;color:var(--mute);line-height:1.3;display:block}
+.jrc{position:relative;touch-action:pan-y;--v:light-dark(#1a78a6,#3f9fcb)}.jrc svg{display:block;width:100%;overflow:visible}.jrc text{font:600 12px Overpass,sans-serif;fill:var(--mute)}.jrc .g{stroke:var(--line);stroke-width:1}.jrc .l{fill:none;stroke:var(--v);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.jrc .a{fill:var(--v);opacity:.14}.jrc .x{stroke:var(--mute);stroke-width:1}.jrc .p{fill:var(--v);stroke:var(--card);stroke-width:2}
+.jrc .g1{stop-color:light-dark(#bfe6ee,#1f5f74)}.jrc .g2{stop-color:light-dark(#4b9cc0,#0c2c3d)}.jrc .wv{fill:none;stroke:var(--v);stroke-width:1.5}.jrc .c{fill:light-dark(#f2a51a,#f0b13c);opacity:.62}.rq{display:flex;gap:9px;align-items:baseline;margin:0 0 8px}.rq i{flex:none;width:14px;height:12px;border-radius:3px;background:light-dark(#f2a51a,#f0b13c);opacity:.8}
+.jrc .z{fill:transparent;touch-action:none;cursor:grab}.jrc .z:active{cursor:grabbing}.jrr{display:grid;grid-template-columns:repeat(var(--n),auto);justify-content:space-between;gap:4px 10px;background:var(--soft);border-radius:12px;padding:8px 12px;margin:0 0 6px}.jrr span{display:block;font-size:12.5px;color:var(--mute);line-height:1.25}.jrr b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}#myv .jrg{margin:4px 0 0}
+.jrc .l.sk{stroke-dasharray:7 5}.jrc .m{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4}.jrc .s{stroke:var(--ink);stroke-width:4;stroke-linecap:round}.jrc text.h{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}#myv #jrPa h4,#myv #jrPf h4{margin:14px 0 6px;font-size:14.5px}
+.pal{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.pal li{background:var(--soft);border-radius:10px;padding:5px 11px;font-size:15px}.skn{background:var(--soft);border-radius:10px;padding:8px 11px;margin:0 0 10px;font-size:14px}
+.par{display:grid;grid-template-columns:1fr 1fr 46px;gap:10px;align-items:end}.pax{height:46px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.jrc output{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--card);border-radius:9px;padding:4px 9px;font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap}.jrc output[hidden]{display:none}
+#myv .jrf{border:1px solid var(--line);border-radius:14px;margin:12px 0 0;padding:0 14px}#myv .jrf summary{font-weight:700;font-size:15.5px;min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;white-space:nowrap}#myv .jrf summary::-webkit-details-marker{display:none}#myv .jrf summary::after{content:'';margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px)}#myv .jrf[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}#myv .jrf summary small{font-weight:400;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}#myv .jrf[open]{padding-bottom:14px}#myv .jrf summary+label{margin-top:0}
+#myv .lgf select{background:var(--card);color:var(--ink)}
+.jrx{width:100%;min-height:46px;border:1px dashed var(--mute);border-radius:12px;background:none;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;margin:12px 0 0;padding:6px 12px}
+.chp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.chp:empty{display:none}.chp button,.chp span{border:1px solid var(--line);border-radius:17px;min-height:34px;padding:0 12px;font-size:14px;font-weight:600;background:var(--card);color:var(--ink);display:inline-flex;align-items:center;gap:6px}.chp button{cursor:pointer}.chp .on{background:var(--soft);border-color:transparent}.chp.sug{margin:8px 0 0}.chp.sug button{font-weight:400;border-style:dashed}
+.jrp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}.jrp:empty{display:none}.jrp button{border:0;padding:0;background:var(--soft);border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:pointer}.jrp img{width:100%;height:100%;object-fit:cover;display:block}
+#jrV{position:fixed;inset:0;z-index:1200;background:rgba(4,14,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}#jrV img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:8px}#jrV div{display:flex;gap:10px}#jrV button{min-height:44px;border-radius:12px;border:1px solid #6f8a94;background:none;color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+.jrs canvas{display:block;width:100%;height:170px;background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair}.jrs img{display:block;max-width:240px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
+.jrdl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}.jrdl dt{color:var(--mute)}.jrdl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.jrh{list-style:none;margin:0;padding:0;--v:light-dark(#1a78a6,#3f9fcb)}.jrh li{display:grid;grid-template-columns:minmax(64px,34%) 1fr 34px;gap:10px;align-items:center;min-height:30px;font-size:14px}.jrh i{display:block;height:14px;min-width:3px;border-radius:0 4px 4px 0;background:var(--v)}.jrh b{text-align:right}.jrh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jry{margin:0 0 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.jry button{flex:none;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:14px;font-weight:600;cursor:pointer}.jry button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.btc{border:1px solid var(--line);border-radius:12px;padding:0 12px 12px;margin:0 0 12px;min-width:0;background:var(--soft)}.btc legend{font-weight:800;font-size:14.5px;padding:0 6px}#myv .btc label{margin-top:8px}#myv .btc .hint:empty{display:none}#jrBt .jrx{margin:0 0 4px}
+.btl{list-style:none;margin:0;padding:0}.btl li{padding:9px 0;border-bottom:1px solid var(--line)}.btl li:first-child{padding-top:0}.btl li:last-child{border:0;padding-bottom:0}.btl b,.btl span,.btl small{display:block}.btl span{font-size:15px}.btl small{font-size:13px;color:var(--mute)}
 </style>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
@@ -6709,7 +6731,7 @@ function drawMy(){LA=null;const nd=Object.keys(MY.done).length+S.filter(s=>isDon
 const byN=n=>S.find(s=>s.n===n);
 $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-a="close">${IC.back}Liste</button><p class="grp" style="--c:#0b5f86"><i></i>Mes listes</p></div>
 <h2>Mes listes</h2><p class="lieu">Enregistrées sur cet appareil uniquement. Pense à les sauvegarder.</p>
-${mgList()}<section class="card"><h3>📖 Mon carnet <span class="st ok">${LOG.length}</span></h3><p>${lst?'Dernière plongée : '+esc(lgDt(lst.dt))+', '+esc(lst.n)+'.':'Importe le fichier CSV de ton ordinateur ou logiciel de plongée : les sites déjà plongés seront cochés sur la carte.'}</p><div class="act">${csvBtn}<button type="button" data-lg="book">Ouvrir mon carnet</button></div></section>
+${mgList()}<section class="card"><h3>📖 Mon carnet <span class="st ok">${LOG.length}</span></h3><p>${lst?'Dernière plongée : '+esc(lgDt(lst.dt))+', '+esc(lst.n)+'.':'Importe le fichier CSV de ton ordinateur ou logiciel de plongée : les sites déjà plongés seront cochés sur la carte.'}</p><div class="act"><button type="button" class="pri" data-jr="new">＋ Noter une plongée</button><button type="button" data-lg="book">Ouvrir mon carnet</button>${csvBtn.replace(' class="pri"','')}</div></section>
 <section class="card"><h3>✓ Déjà plongés <span class="st ok">${nd}</span></h3><p>Les sites de ton carnet, et ceux cochés « Plongé » dans leur fiche.</p><div class="act"><button type="button" data-a="show" data-f="fait">Voir sur la carte</button></div></section>
 <section class="card"><h3>☆ À faire <span class="st unk">${nt}</span></h3><p>Tes envies de sites, toutes régions confondues.</p><div class="act"><button type="button" data-a="show" data-f="todo">Voir sur la carte</button></div></section>
 <section class="card"><h3>📍 Mes sites perso <span class="st unk">${PERSO.length}</span></h3><p>Tes propres sites, visibles seulement sur cet appareil. Tu peux les partager ou les proposer pour la carte commune.</p>${PERSO.length?`<ul class="tl">${PERSO.map(c=>`<li><button type="button" data-a="pgo" data-id="${esc(c.id)}">${esc(c.n)}</button><small>${esc(c.l||'')}</small></li>`).join('')}</ul>`:''}<div class="act"><button type="button" class="pri" data-a="padd">＋ Ajouter un site</button></div></section>
@@ -6766,7 +6788,7 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const lgDt=t=>t.split('-').reverse().join('/'),fr=v=>String(Math.round(v*10)/10).replace('.',','),pl=(n,a,b)=>n+' '+(n>1?b||a+'s':a);
 const lgInfo=x=>[x.tm,x.du!=null?fmt(Math.round(x.du)):'',x.d!=null?fr(x.d)+' m'+(x.da!=null?` (moy. ${fr(x.da)} m)`:''):'',x.tw!=null?`eau ${fr(x.tw)} °C`:'',x.ta!=null?`air ${fr(x.ta)} °C`:'',x.gz,x.p1!=null&&x.p2!=null?`${Math.round(x.p1)} → ${Math.round(x.p2)} bar`:'',x.cy!=null?`bloc ${fr(x.cy)} L`:'',x.vi?`visibilité ${x.vi}`:'',x.bu?`avec ${x.bu}`:''].filter(Boolean);
 function lgLi(x,site){const t=lgSite(x),i=lgInfo(x);
-return `<li>${site?(t?`<button type="button" class="lgs" data-lg="go" data-id="${esc(x.id)}">${esc(t.n)}</button>`:`<span class="lgs">${esc(x.n)}</span>`):''}<b>${esc(lgDt(x.dt))}</b>${i.length?' · '+esc(i.join(' · ')):''}${site&&!t?`<small>${x.l?esc(x.l)+' · ':''}pas relié à un site de la carte</small>`:''}${x.no?`<p class="lgn">${esc(x.no)}</p>`:''}<div class="act"><button type="button" data-lg="edit" data-id="${esc(x.id)}">${site&&!t?'Modifier ou relier':'Modifier'}</button><button type="button" class="danger" data-lg="del" data-id="${esc(x.id)}">Supprimer</button></div></li>`}
+return `<li>${site?(t?`<button type="button" class="lgs" data-lg="go" data-id="${esc(x.id)}">${esc(t.n)}</button>`:`<span class="lgs">${esc(x.n)}</span>`):''}<b>${esc(lgDt(x.dt))}</b>${i.length?' · '+esc(i.join(' · ')):''}${site&&!t?`<small>${x.l?esc(x.l)+' · ':''}pas relié à un site de la carte</small>`:''}${x.no?`<p class="lgn">${esc(x.no)}</p>`:''}${jrBadges(x)}<div class="act"><button type="button" class="pri" data-jr="see" data-id="${esc(x.id)}">Voir</button><button type="button" data-lg="edit" data-id="${esc(x.id)}">${site&&!t?'Modifier ou relier':'Modifier'}</button><button type="button" class="danger" data-lg="del" data-id="${esc(x.id)}">Supprimer</button></div></li>`}
 let lgAll=null;
 function lgBox(s){const a=divesOf(s),add='<button type="button" class="lgadd" data-lg="add"'+(a.length?' style="margin:8px 0 0"':'')+'>＋ Noter une plongée ici</button>';
 $('#lgd').innerHTML=a.length?`<section class="card"><h3>📖 Mes plongées ici <span class="st ok">${a.length}</span></h3><ul class="lgl">${a.slice(0,lgAll===s.i?1e9:3).map(x=>lgLi(x)).join('')}</ul>${a.length>3&&lgAll!==s.i?`<div class="act"><button type="button" data-lg="all">Voir les ${a.length} plongées</button></div>`:''}${add}</section>`:add}
@@ -6774,32 +6796,14 @@ const csvBtn='<button type="button" class="pri" data-lg="csv">Importer mon dive 
 function drawLog(){const ms=missCard();showPane();$('#myv').onclick=null;$('#myv').scrollTop=0;const a=[...LOG].sort(lgSort),ds=a.filter(x=>x.d!=null).map(x=>x.d),du=a.reduce((t,x)=>t+(x.du||0),0),ns=new Set(a.map(x=>(x.u?'u:':'')+(x.p||x.n))).size;let y='';
 $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="lists">${IC.back}Mes listes</button><p class="grp" style="--c:#0b5f86"><i></i>Carnet</p></div>
 <h2>Mon carnet</h2><p class="lieu">${a.length?[pl(a.length,'plongée'),pl(ns,'site'),ds.length?'max '+fr(Math.max(...ds))+' m':'',du?fmt(Math.round(du))+' sous l\'eau':''].filter(Boolean).join(' · '):'Aucune plongée pour l\'instant. Importe ton dive log, ou ouvre la fiche d\'un site puis « Noter une plongée ici ».'}</p>
-<div class="act" style="margin:0 0 12px">${csvBtn}</div>
+<div class="act jrtop"><button type="button" class="pri full" data-jr="new">＋ Noter une plongée</button>${a.length?'<button type="button" data-jr="stat">Statistiques</button>':''}${csvBtn.replace(' class="pri"','')}</div>
 ${ms}
 ${a.map(x=>{const k=x.dt.slice(0,4),t=k!==y?(y?'</ul>':'')+`<h3 class="lgy">${esc(k)}</h3><ul class="lgl">`:'';y=k;return t+lgLi(x,true)}).join('')}${a.length?'</ul>':''}
 <div style="height:16px"></div>${bakCard()}`}
 let lgF=null;
-function diveForm(s,x,from){lgF={s,x,from,pick:s};showPane();$('#myv').onclick=null;$('#myv').scrollTop=0;
-$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="cancel">${IC.back}${from==='book'?'Mon carnet':'Retour à la fiche'}</button><p class="grp" style="--c:#0b5f86"><i></i>Carnet</p></div>
-<h2>${x?'Modifier la plongée':'Noter une plongée'}</h2><p class="lieu" id="lgSn">${esc(s?s.n:x.n)}</p>
-<div class="pf lgf">${s?'':`<label for="lgQ">Relier à un site de la carte</label><input id="lgQ" type="search" autocomplete="off" placeholder="Nom du site ou ville" data-lq="form"><ul class="ofl" data-lr="form"></ul>`}
-<div class="row2"><div><label for="lgDt">Date *</label><input id="lgDt" type="date" max="${today()}" value="${esc(x?x.dt:today())}"></div><div><label for="lgTm">Heure</label><input id="lgTm" type="time" value="${esc(x&&x.tm||'')}"></div></div>
-<div class="row2"><div><label for="lgP">Profondeur max (m)</label><input id="lgP" inputmode="decimal" maxlength="6" autocomplete="off" value="${x&&x.d!=null?esc(fr(x.d)):''}" placeholder="ex. 18,5"></div><div><label for="lgDu">Durée (min)</label><input id="lgDu" inputmode="numeric" maxlength="4" autocomplete="off" value="${x&&x.du!=null?Math.round(x.du):''}" placeholder="ex. 45"></div></div>
-<label for="lgNo">Remarques</label><textarea id="lgNo" maxlength="2000" placeholder="Visibilité, température, binôme, faune…">${esc(x?x.no||'':'')}</textarea>
-<div class="act" style="margin-top:14px"><button type="button" class="pri" data-lg="save">Enregistrer</button></div>
-<p class="hint">Enregistré sur cet appareil uniquement.</p></div>`}
-function lgBack(){const f=lgF;lgF=null;if(f&&f.from!=='book'&&f.s)open(f.s.i,false);else drawLog()}
 const linkTo=(x,s)=>{delete x.u;delete x.p;delete x.la;delete x.lo;if(x.n!==s.n)x.o=x.o||x.n;x.n=s.n;x.l=s.l;if(s.perso)x.p=s.perso;return x};
 // Un site plongé quitte « À faire » et est coché dans les voyages.
 function markDone(ns){let ch=false;ns.forEach(n=>{if(MY.todo[n]){delete MY.todo[n];ch=true}MY.trips.forEach(t=>{if(n in t.items&&!t.items[n]){t.items[n]=true;ch=true}})});if(ch)saveMy()}
-function lgSave(){const f=lgF,dt=$('#lgDt').value,num=v=>{v=v.trim().replace(',','.').replace(/\s*(m|min)$/i,'');return v===''?null:+v},d=num($('#lgP').value),du=num($('#lgDu').value);
-if(!/^\d{4}-\d\d-\d\d$/.test(dt)||dt>today()||dt<'1940'){toast('Vérifie la date');$('#lgDt').focus();return}
-if(d!==null&&!(d>0&&d<=350)){toast('Vérifie la profondeur');$('#lgP').focus();return}
-if(du!==null&&!(du>0&&du<=1440)){toast('Vérifie la durée');$('#lgDu').focus();return}
-const x=f.x?{...f.x}:linkTo({id:newId(),n:f.s.n},f.s);if(f.x&&f.pick&&f.pick!==f.s)linkTo(x,f.pick);
-x.dt=dt;x.tm=$('#lgTm').value||undefined;if(d===null||!f.x||f.x.d==null||fr(f.x.d)!==fr(d))x.d=d;if(du===null||!f.x||f.x.du==null||Math.round(f.x.du)!==du)x.du=du;x.no=$('#lgNo').value.trim();x.m=Date.now();
-if(!saveLog(a=>{const j=a.findIndex(y=>y.id===x.id);j>=0?a[j]=x:a.push(x)}))return;
-const s=lgSite(x);if(s&&(!f.x||!f.s))markDone([s.n]);if(s)refreshPin(s);render();toast(f.x?'Plongée modifiée':'Plongée notée');lgBack()}
 // Recherche d'un site (relier une plongée)
 const findS=t=>{const w=norm(t).split(/\s+/).filter(Boolean);if(!w.length)return[];return S.filter(s=>{const h=norm(s.n+' '+s.l);return w.every(k=>h.includes(k))}).sort((a,b)=>norm(b.n).includes(w[0])-norm(a.n).includes(w[0])||a.n.localeCompare(b.n,'fr')).slice(0,8)};
 $('#myv').addEventListener('input',e=>{const q=e.target.closest('[data-lq]');if(!q)return;const r=$('#myv').querySelector(`[data-lr="${q.dataset.lq}"]`),a=findS(q.value);r.innerHTML=q.value.trim().length<2?'':a.length?a.map(s=>`<li><button type="button" data-lg="pick" data-k="${q.dataset.lq}" data-i="${s.i}">${esc(s.n)}<small>${esc(s.l)}</small></button></li>`).join(''):'<li class="hint">Aucun site trouvé</li>'});
@@ -6814,8 +6818,9 @@ else if(a==='edit'&&x)diveForm(s||lgSite(x),x,s?'fiche':'book');
 else if(a==='go'&&x){const t=lgSite(x);if(t){closeMy();open(t.i,false)}}
 else if(a==='pick'){const t=S[+b.dataset.i];if(b.dataset.k[0]==='m'){const g=LM[+b.dataset.k.slice(1)];if(g)lmPick(g,t)}else if(b.dataset.k==='form'){lgF.pick=t;$('#lgSn').textContent='Relié à : '+t.n;$('#lgQ').value='';b.closest('ul').innerHTML=''}else{const g=IM.gr[+b.dataset.k];if(!g.c.some(c=>c.s===t))g.c.push({s:t,sc:0});g.to=t.i;g.find=false;drawImp(true)}}
 else if(a==='del'&&x){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer la suppression';return}
-const t=lgSite(x);if(!saveLog(l=>{const j=l.findIndex(y=>y.id===x.id);if(j>=0)l.splice(j,1)}))return;if(t)refreshPin(t);render();if(s)myRow(s);else drawLog();toast('Plongée supprimée')}
+const t=lgSite(x);if(!saveLog(l=>{const j=l.findIndex(y=>y.id===x.id);if(j>=0)l.splice(j,1)}))return;mDel(x.id);if(t)refreshPin(t);render();if(s)myRow(s);else drawLog();toast('Plongée supprimée')}
 else if(a==='exp')bakExport();
+else if(a==='expl')bakExport(false);
 else if(a==='imp')bakPick();
 else if(a==='csv')csvPick();
 else if(a==='csvno'){IM=null;drawLog()}
@@ -6828,9 +6833,9 @@ function pickFile(accept,cb){document.getElementById('fileP')?.remove();const i=
 const CF={
 date:['Date',/^(dive |start |entry )?date( (and |et |und |en )?(time|heure|uhrzeit|tijd))?$/,/^datetime$/,/^(datum|fecha|data)\b/,/^date\b/,/^start(ed)? (time|at)$/],
 tm:['Heure',/^(start|entry|dive start) time$/,/^time( in| of day)?$/,/^heure( (de |d )?(debut|entree|depart|immersion|mise a l eau))?$/,/^(uhrzeit|startzeit|beginn|einstieg|tijd|starttijd|hora|ora)\b/],
-site:['Site',/^(dive ?)?site( name)?$/,/^(nom (du |de )?site|site (de )?plongee|lieu de plongee|spot|dive ?spot)/,/^(tauchplatz|duikplaats|duikstek|duiklocatie|sito|punto di immersione|punto de (buceo|inmersion)|lugar)/,/^(location|dive location|lieu|endroit|place)$/,/^(title|titre|titel|titolo|titulo)$/],
-loc:['Ville ou région',/^(location|dive location|lieu|endroit|place|city|ville|commune|ort|stadt|plaats|stad|localita|ciudad)$/,/^(region|area|state|province|body of water|water ?body|gewasser)$/],
-cty:['Pays',/^(country|pays|land|paese|pais)$/],
+site:['Site',/^(dive ?)?site( name)?$/,/^info(s|rmations?)? (du |de |sur le )?site$/,/^(nom (du |de )?site|site (de )?plongee|lieu de plongee|spot|dive ?spot)/,/^(tauchplatz|duikplaats|duikstek|duiklocatie|sito|punto di immersione|punto de (buceo|inmersion)|lugar)/,/^(location|dive location|lieu|endroit|place)$/,/^(title|titre|titel|titolo|titulo)$/],
+loc:['Ville ou région',/^(ville|city|commune) (ile|island|region)$/,/^(location|dive location|lieu|endroit|place|city|ville|commune|ort|stadt|plaats|stad|localita|ciudad)$/,/^(region|area|state|province|body of water|water ?body|gewasser)$/],
+cty:['Pays',/^(pays|country) (region|state)$/,/^(country|pays|land|paese|pais)$/],
 gps:['Position GPS',/^(gps|coord\w*|gps (coord\w*|position|location)|position|geo ?location)$/],
 la:['Latitude',/^(gps |site |start |dive site |entry )?lat(itude)?$/,/^breitengrad$/],
 lo:['Longitude',/^(gps |site |start |dive site |entry )?(lon|lng|long|longitude)$/,/^langengrad$/],
@@ -6847,7 +6852,12 @@ cy:['Volume du bloc',/^((cylinder|tank) ?(size|volume|vol)|volume (du )?bloc|blo
 bu:['Binôme',/^(budd(y|ies)|dive budd(y|ies)|binomes?|partenaires?|palanquee|tauchpartner|partner|compagn\w*|companeros?)/],
 vi:['Visibilité',/^(vis|visibility|visibilite|sichtweite|sicht|zicht|visibilita|visibilidad)$/],
 no:['Remarques',/^(dive )?(notes?|remarks?|remarques?|comments?|commentaires?|bemerkung\w*|opmerking\w*|notizen|observations?|description|notas)$/],
-ty:['Type d\'activité',/^(activity type|type d activite|aktivitatstyp|activiteittype|activiteitstype|tipo (di |de )?(attivita|actividad))$/]};
+ty:['Type d\'activité',/^(activity type|type d activite|aktivitatstyp|activiteittype|activiteitstype|tipo (di |de )?(attivita|actividad))$/],
+nb:['Numéro de plongée',/^((dive|plongee|n de plongee|numero de plongee) )?(number|numero|no|nr)$/,/^(numero de plongee|tauchgang ?nr|duiknummer)$/],
+le:['Lestage',/^(lestage|plombs?|weights?|weight used|blei|lood|zavorra|lastre)$/],
+co:['Combinaison',/^(combinaison|(exposure |dive )?suit|wetsuit|tauchanzug|duikpak|muta|traje)$/],
+eq:['Équipement',/^(equipement|equipment|gear|materiel|ausrustung|uitrusting|attrezzatura|equipo)$/],
+dc:['Palier obligatoire',/^(obligatoire palier|palier obligatoire|deco(mpression)? (dive|required|stop|obligatoire))$/]};
 const unitOf=t=>{const m=String(t).match(/[\[(]\s*([^\])]+?)\s*[\])]\s*$/);const u=(m?m[1]:'').toLowerCase().replace('°','');return/^(ft|feet|pieds?|fuss)$/.test(u)?'ft':/^(f|fahrenheit)$/.test(u)?'F':/^psi$/.test(u)?'psi':/^(s|sec|seconds?|secondes?)$/.test(u)?'s':/^min/.test(u)?'min':/^(cuft|cu ft|ft3)$/.test(u)?'cuft':u?'m':''};
 const hk=t=>norm(String(t)).replace(/[\[(][^\])]*[\])]/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/ \d$/,'');
 function csvText(buf){const u=new Uint8Array(buf);if(u[0]===0xff&&u[1]===0xfe)return new TextDecoder('utf-16le').decode(u);if(u[0]===0xfe&&u[1]===0xff)return new TextDecoder('utf-16be').decode(u);
@@ -6894,7 +6904,7 @@ const dc={hm:two.length>0&&un(kD)!=='min'&&!two.some(x=>+x[1]>6),sec:un(kD)==='s
 const len=v=>{const n=numP(v);return n==null||n<=0?null:Math.round((ft?n/3.28084:n)*10)/10};
 const temp=(v,k)=>{const n=numP(v);if(n==null)return null;const f=un(k)==='F'||cellU(v,/°?\s*F\b/)||(!un(k)&&!cellU(v,/C\b/)&&(ft||n>45));const c=f?(n-32)/1.8:n>200?n-273.15:n;return c<-40||(c<-5&&k==='tw')||c>50?null:Math.round(c*10)/10};
 const bar=(v,k)=>{const n=numP(v);return n==null||n<=0?null:Math.round(un(k)==='psi'||cellU(v,/psi/i)||n>400?n/14.5038:n)};
-const k5=h.some(t=>hk(t)==='rating');IM.skip={date:0,act:0};const act=m.ty!=null&&col('ty').some(v=>DIV.test(norm(v)));const out=[],max=today();
+const k5=h.some(t=>hk(t)==='rating'),bc=btCols(h);IM.skip={date:0,act:0};const act=m.ty!=null&&col('ty').some(v=>DIV.test(norm(v)));const out=[],max=today();
 rows.forEach((r,i)=>{if(act&&!DIV.test(norm(g(r,'ty')))){IM.skip.act++;return}
 const p=dp[i],dt=p&&mkDt(p,IM.dmy);if(!dt||dt>max){IM.skip.date++;return}
 const x={dt},put=(k,v)=>{if(v!=null&&v!=='')x[k]=v},tx=(k,n)=>g(r,k).replace(/\s+/g,' ').slice(0,n);
@@ -6904,6 +6914,8 @@ put('tw',temp(g(r,'tw'),'tw'));put('ta',temp(g(r,'ta'),'ta'));put('p1',bar(g(r,'
 const cy=numP(g(r,'cy'));if(cy>0&&cy<=40&&un('cy')!=='cuft')put('cy',cy);
 let o=numP(g(r,'o2')),e=numP(g(r,'he'));if(o>0&&o<=1)o*=100;if(e>0&&e<1)e*=100;o=o&&Math.round(o);e=e&&Math.round(e);put('gz',e>0&&e<=100&&o?`Trimix ${o}/${e}`:o>=99&&o<=100?'O2':o>22&&o<99?'Nitrox '+o:o>=20&&o<=22?'Air':tx('gz',40));
 put('bu',tx('bu',120));const vi=tx('vi',40);put('vi',/^\d+$/.test(vi)&&k5?(+vi?vi+'/5':''):vi);put('no',g(r,'no').slice(0,2000));
+const nb=numP(g(r,'nb'));if(nb>=1&&nb<=99999&&nb%1===0)put('nb',nb);let le=numP(g(r,'le'));if(le!=null&&/lb|pound/i.test(h[m.le]))le=Math.round(le/2.2046*10)/10;if(le>=0&&le<=40)put('le',le);if(/^(1|oui|yes|true|ja|si)$/i.test(g(r,'dc')))put('dc',1);put('co',tx('co',40));put('eq',tx('eq',300));
+if(x.cy==null&&x.p1==null){const bt=btCsv(bc,h,r,x.eq);if(bt.length){if(!bt[0].g&&x.gz)bt[0].g=x.gz;btSave(x,bt)}}
 const loc=tx('loc',100),cty=tx('cty',50),site=tx('site',120)||loc;const pt=okPt(gpsP(g(r,'gps')))||okPt(m.la!=null&&m.lo!=null&&g(r,'la')&&g(r,'lo')?[coordP(g(r,'la')),coordP(g(r,'lo'))]:null);
 out.push({x,site,loc:loc===site?'':loc,cty,pt})});
 return out}
@@ -6911,7 +6923,7 @@ return out}
 const CTY={BE:'belgique belgium belgie belgien belgio belgica',NL:'netherlands nederland niederlande holland hollande',FR:'france frankreich frankrijk francia corse corsica',DE:'allemagne germany deutschland duitsland germania alemania',LU:'luxembourg luxemburg',AT:'autriche austria osterreich oostenrijk',CH:'suisse switzerland schweiz zwitserland svizzera suiza',IT:'italie italy italien italia sardaigne sardinia sicile sicily',ES:'espagne spain spanien spanje espana spagna canaries baleares',PT:'portugal acores madere azores madeira',MT:'malte malta gozo',HR:'croatie croatia kroatien kroatie croazia hrvatska',SI:'slovenie slovenia slowenien',GR:'grece greece griechenland griekenland grecia crete',CY:'chypre cyprus zypern cipro',TR:'turquie turkey turkiye turkei',GB:'uk england scotland wales angleterre ecosse grossbritannien',IE:'irlande ireland irland ierland',PL:'pologne poland polen polska',AL:'albanie albania',ME:'montenegro',BG:'bulgarie bulgaria',RO:'roumanie romania',HU:'hongrie hungary ungarn',CZ:'tchequie czechia czech tschechien',IS:'islande iceland island ijsland',MC:'monaco',SE:'suede sweden schweden zweden sverige',NO:'norvege norway norwegen noorwegen norge',DK:'danemark denmark denemarken danmark',FI:'finlande finland',EE:'estonie estonia',SK:'slovaquie slovakia',LV:'lettonie latvia'};
 const CTW={};Object.entries(CTY).forEach(([k,v])=>v.split(' ').forEach(w=>CTW[w]=k));
 // Destinations hors de la carte : jamais reliées toutes seules à un site d'Europe
-const FAR=/egypt|agypten|egitto|mer rouge|red sea|rotes meer|dahab|hurghada|marsa alam|sharm|mexi|maldiv|thail|indones|\bbali\b|philipp|malais|malays|curacao|bonaire|\bcuba\b|martinique|guadeloupe|caraib|caribb|polynes|australi|jordan|soudan|sudan|\boman\b|belize|hondur|floride|florida|\busa\b|canada|japon|japan|seychell|mauric|mauriti|madagascar|tanzan|zanzib|afrique|africa|maroc|tunis/;
+const FAR=/colombi|egypt|agypten|egitto|mer rouge|red sea|rotes meer|dahab|hurghada|marsa alam|sharm|mexi|maldiv|thail|indones|\bbali\b|philipp|malais|malays|curacao|bonaire|\bcuba\b|martinique|guadeloupe|caraib|caribb|polynes|australi|jordan|soudan|sudan|\boman\b|belize|hondur|floride|florida|\busa\b|canada|japon|japan|seychell|mauric|mauriti|madagascar|tanzan|zanzib|afrique|africa|maroc|tunis/;
 const ISO2={S:'SE',N:'NO',DK:'DK',FIN:'FI',EST:'EE',SK:'SK',LV:'LV'};
 const siteC=s=>ctry(s)||ISO2[(s.l.match(/\(([A-Z]+)/)||[])[1]]||'';
 const GEN=new Set('plongee plongees dive dives diving scuba tauchen tauchplatz duiken open water exercice exercices formation training nuit night sortie club bord bateau boat shore from with avec at im am der die das den het een van von di da il lo el los las un une steinbruch gravier graviere groeve steengroeve see put plan eau gas gaz single multi gauge'.split(' '));
@@ -6979,7 +6991,7 @@ $('#myv').addEventListener('click',e=>{const b=e.target.closest('[data-is]');if(
 function impApply(){impDup();let add=0,upd=0;const al=readAl(),names=new Set();
 const ok=saveLog(a=>IM.dv.forEach(({x,g,old,site,loc,cty,pt})=>{const s=g.to!=null?S[g.to]:null,l=[loc,cty].filter(Boolean).join(', ');if(s)names.add(s.n);
 const o=old&&a.find(y=>y.id===old.id);
-if(o){let ch=false;Object.keys(x).forEach(k=>{if((o[k]==null||o[k]==='')&&x[k]!=null){o[k]=x[k];ch=true}});if(o.u&&s){linkTo(o,s);ch=true}else if(o.u&&pt&&o.la==null){[o.la,o.lo]=pt;ch=true}if(ch){o.m=Date.now();upd++}return}
+if(o){let ch=false;const had=btHas(tanksOf(o)[0]);Object.keys(x).forEach(k=>{if(k==='bt'&&had)return;if((o[k]==null||o[k]==='')&&x[k]!=null){o[k]=x[k];ch=true}});if(o.u&&s){linkTo(o,s);ch=true}else if(o.u&&pt&&o.la==null){[o.la,o.lo]=pt;ch=true}if(ch){o.m=Date.now();upd++}return}
 const n={id:newId(),n:site||'Site non indiqué',l,...x,m:Date.now()};if(s)linkTo(n,s);else{n.u=1;if(pt)[n.la,n.lo]=pt}a.push(n);add++}));if(!ok)return;
 // Choix retenus pour le prochain import du même dive log
 IM.gr.forEach(g=>{if(!g.site&&!g.pt)return;if(g.to!=null)al[g.k]=S[g.to].n;else if(g.to===null&&g.touch)al[g.k]=0});ss(ALK,JSON.stringify(al));
@@ -7029,25 +7041,333 @@ const al=readAl();let ch=false;Object.keys(al).forEach(k=>{if(al[k]===n){al[k]=s
 if(MY.done[s.n]||hasDive(s))delete MY.todo[s.n];saveMy();if(dv)markDone([s.n]);
 PERSO.splice(PERSO.indexOf(c),1);savePerso();try{sessionStorage.setItem('openPerso',s.n)}catch(e){}toast('Fusionné avec : '+s.n);setTimeout(()=>location.reload(),600)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mg]');if(!b||b.disabled)return;const c=PERSO.find(x=>x.id===b.dataset.id);if(!c)return;if(b.dataset.mg==='ok'){document.querySelectorAll('[data-mg]').forEach(x=>x.disabled=true);mgDo(c)}else{c.sep=1;savePerso();document.querySelectorAll('.mg').forEach(x=>{if(x.querySelector('[data-mg]').dataset.id===c.id)x.remove()});toast('Les deux sites sont gardés')}});
+// ---------- Carnet complet : saisie, profil, matériel, palanquée, espèces, photos, signature, statistiques.
+// Champs ajoutés aux plongées (tous facultatifs) : bt [bouteilles {r rôle,nm modèle,v litres,mt matière,g gaz,p1,p2}] (la 1re = gz, cy, p1, p2 de la plongée),
+// nb numéro, cf configuration, co combinaison, le lest kg, eq autre matériel, gu guide,
+// sp [espèces], pr 1 si profil, ph nombre de photos, sg {n nom,q qualité,k brevet,le date,h plongée signée}.
+// Profils, photos et dessin de la signature : IndexedDB « plongee-media » (trop lourds pour localStorage), clé = id de la plongée.
+let jrDb=null;
+const jrOpen=()=>jrDb||(jrDb=new Promise((ok,no)=>{const r=indexedDB.open('plongee-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('x',{keyPath:'id'});r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();jrDb=null};ok(r.result)};r.onerror=()=>no(r.error)}).catch(e=>{jrDb=null;throw e}));
+const jrTx=(mode,fn)=>jrOpen().then(db=>new Promise((ok,no)=>{const t=db.transaction('x',mode),st=t.objectStore('x');let v;fn(st,r=>v=r);t.oncomplete=()=>ok(v);t.onerror=t.onabort=()=>no(t.error)}));
+const mGet=id=>jrTx('readonly',(s,out)=>{const r=s.get(id);r.onsuccess=()=>out(r.result||{id})});
+const mUpd=(id,fn)=>jrTx('readwrite',(s,out)=>{const r=s.get(id);r.onsuccess=()=>{const o=r.result||{id};fn(o);if(o.pr||o.sg||(o.ph&&o.ph.length))s.put(o);else s.delete(id);out(o)}});
+const mDel=id=>jrTx('readwrite',s=>{s.delete(id)}).catch(()=>{});
+const jrNo=()=>toast('Impossible d\'enregistrer sur cet appareil');
+const jrLog=(id,fn)=>saveLog(a=>{const y=a.find(z=>z.id===id);if(y){fn(y);y.m=Date.now()}});
+const sgKey=x=>[x.dt,x.tm||'',x.d??'',x.du??''].join('|');
+const jrList=t=>[...new Set(String(t||'').split(/\s*[,;]\s*/).map(v=>v.trim()).filter(Boolean))];
+// Consommation ramenée à la surface, en L/min : seulement avec pressions, volume, durée et profondeur moyenne.
+// Toutes les bouteilles respirées comptent ; une bouteille sans pressions rend le calcul impossible, sauf celle de secours.
+const sacOf=x=>{if(!x.du||x.da==null||x.cf==='Recycleur')return null;let l=0;for(const[i,b]of tanksOf(x).entries()){if(b.p1==null||b.p2==null||!b.v||b.p1<b.p2){if(i&&b.r==='Secours')continue;return null}l+=(b.p1-b.p2)*b.v}const v=l/x.du/(x.da/10+1);return v>=3&&v<=80?v:null};
+// ---------- Bouteilles
+const BTM=[['Mono 10 L',10],['Mono 12 L',12],['Mono 15 L',15],['Mono 18 L',18],['Mono 20 L',20],['Bi 2 × 7 L',14],['Bi 2 × 8,5 L',17],['Bi 2 × 10 L',20],['Bi 2 × 12 L',24],['Bi 2 × 15 L',30],['S80 alu',11.1,'Alu'],['S40 alu',5.7,'Alu'],['Bloc 7 L',7],['Bloc 5 L',5]],BTR=['Relais','Déco','Secours','Autre bloc de fond'],BTG=['Air','Nitrox','Trimix','Oxygène','Autre'];
+const btHas=b=>['nm','v','mt','g','p1','p2'].some(k=>b[k]!=null&&b[k]!=='');
+const tanksOf=x=>{const m={};if(x.gz)m.g=x.gz;if(x.cy!=null)m.v=x.cy;if(x.p1!=null)m.p1=x.p1;if(x.p2!=null)m.p2=x.p2;if(!Array.isArray(x.bt)||!x.bt.length)return[m];const{g,v,p1,p2,...o}=x.bt[0];return[{...o,...m},...x.bt.slice(1)]};
+// « Nitrox 32 » -> type et pourcentages ; un texte non reconnu est gardé tel quel
+const gzIn=t=>{t=String(t||'').trim();let m;return!t?{t:''}:/^air$/i.test(t)?{t:'Air'}:/^(o2|oxyg[eè]ne)$/i.test(t)?{t:'Oxygène'}:(m=t.match(/^(?:nitrox|ean|nx) ?(\d\d) ?%?$/i))?{t:'Nitrox',o:+m[1]}:(m=t.match(/^(?:trimix|tx) ?(\d+) ?\/ ?(\d+)$/i))?{t:'Trimix',o:+m[1],h:+m[2]}:{t:'Autre',x:t}};
+const gzOut=q=>q.t==='Oxygène'?'O2':q.t==='Nitrox'?'Nitrox '+q.o:q.t==='Trimix'?`Trimix ${q.o}/${q.h}`:q.t==='Autre'?(q.x||'').trim():q.t;
+// Profondeur maximale d'utilisation : 1,4 bar d'O2, ou 1,6 bar en déco. Repère affiché, aucun calcul de paliers.
+const btMod=(q,r)=>{const o=q.t==='Air'?21:q.t==='Oxygène'?100:q.t==='Nitrox'||q.t==='Trimix'?q.o:null,pp=r==='Déco'?1.6:1.4;return typeof o==='number'&&o>4&&o<=100?`PMU à ${fr(pp)} bar d'O2 : ${Math.floor((pp/(o/100)-1)*10+1e-6)} m`:''};
+const btName=(b,i,n)=>i?b.r||'Bloc '+(i+1):n>1?'Principal':'Bouteille';
+const btTxt=b=>[b.nm,b.v!=null&&!(b.nm&&/\d ?L$/.test(b.nm)&&!/×/.test(b.nm))?fr(b.v)+' L'+(/×/.test(b.nm||'')?' au total':''):'',(b.mt&&!/alu/i.test(b.nm||''))?b.mt.toLowerCase():''].filter(Boolean).join(', ');
+const btNew=b=>({...b,q:gzIn(b.g)});
+// Dive log CSV : colonnes « #1 Taille du bloc », « #1 Doubles », « #2 Pression de départ »… -> {numéro:{champ:colonne}}
+const btCols=h=>{const o={};h.forEach((t,i)=>{const m=hk(String(t).replace(/₂/g,'2')).match(/^(?:bloc |bouteille |tank |cylinder )?([1-8]) (.+)$/);if(!m)return;const n=m[2],k=/doubles?$/.test(n)?'x2':/max/.test(n)?'':/(taille|size|volume)/.test(n)?'v':/press/.test(n)&&/depart|debut|start|begin/.test(n)?'p1':/press/.test(n)&&/residu|fin\b|final|end\b/.test(n)?'p2':/\bo2\b|oxyg/.test(n)?'o':/\bhe\b|helium/.test(n)?'h':'';if(k)(o[m[1]]=o[m[1]]||{})[k]??=i});return o};
+const btCsv=(c,h,r,eq)=>Object.keys(c).map((n,j)=>{const C=c[n],q=k=>C[k]!=null?numP(r[C[k]]):null,u=k=>unitOf(h[C[k]]),b={},v=u('v')==='cuft'?null:q('v'),two=v>0&&q('x2')===1,o=q('o'),bar=k=>{const p=q(k);return p>0?Math.round(u(k)==='psi'||p>400?p/14.5038:p):null};
+if(v>0&&v<=40){b.v=two?v*2:v;const w=two?`Bi 2 × ${fr(v)} L`:`Mono ${fr(v)} L`;if(BTM.some(m=>m[0]===w))b.nm=w}
+const mt=!j&&b.v&&(String(eq||'').match(/(?:bouteille|bloc|tank|cylinder)[^,]*?\b(acier|steel|alu)/i)||[])[1];if(mt)b.mt=/alu/i.test(mt)?'Alu':'Acier';
+if(o>0){const g=gzO(o<=1?o*100:o,q('h')||0);if(g)b.g=g}['p1','p2'].forEach(k=>{if(bar(k)!=null)b[k]=bar(k)});return j&&b.v==null&&b.p1==null&&(!b.g||b.g==='Air')?null:b}).filter(b=>b&&btHas(b));
+const btKey=l=>JSON.stringify(l.map(({r,nm,v,mt,p1,p2,q})=>[r,nm,v,mt,p1,p2,q]));
+function btDraw(){const e=$('#jrBt');if(!e)return;const L=lgF.bt,inp=(i,k,l,v,ph,m)=>`<div><label for="bt${i}_${k}">${l}</label><input id="bt${i}_${k}" data-b="${i}" data-f="${k}" inputmode="${m||'decimal'}" maxlength="${m==='text'?40:6}" autocomplete="off" value="${esc(v==null?'':typeof v==='number'?fr(v):v)}" placeholder="${ph}"></div>`,
+sel=(i,k,l,v,o,z)=>`<div><label for="bt${i}_${k}">${l}</label><select id="bt${i}_${k}" data-b="${i}" data-f="${k}"><option value="">${z||''}</option>${(v&&!o.includes(v)?[v,...o]:o).map(t=>`<option ${v===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+e.innerHTML=L.map((b,i)=>`<fieldset class="btc"><legend>${esc(i?'Bloc '+(i+1):L.length>1?'Bloc principal':'Bouteille')}</legend>${i?sel(i,'r','Rôle',b.r,BTR):''}
+<div class="row2">${sel(i,'nm','Modèle',b.nm,BTM.map(m=>m[0]),'Choisir…')}${inp(i,'v','Volume total (L)',b.v,'ex. 12')}</div>
+<div class="row2">${sel(i,'mt','Matière',b.mt,['Acier','Alu','Carbone'])}${sel(i,'t','Gaz',b.q.t,BTG)}</div>
+${b.q.t==='Nitrox'?`<div class="row2">${inp(i,'o','Oxygène (%)',b.q.o,'ex. 32','numeric')}<div></div></div>`:b.q.t==='Trimix'?`<div class="row2">${inp(i,'o','Oxygène (%)',b.q.o,'ex. 21','numeric')}${inp(i,'h','Hélium (%)',b.q.h,'ex. 35','numeric')}</div>`:b.q.t==='Autre'?inp(i,'x','Mélange',b.q.x,'ex. Héliair 15/28','text'):''}<p class="hint" id="bt${i}_m">${esc(btMod(b.q,b.r))}</p>
+<div class="row2">${inp(i,'p1','Pression début (bar)',b.p1,'ex. 200','numeric')}${inp(i,'p2','Pression fin (bar)',b.p2,'ex. 60','numeric')}</div>
+${i?`<div class="act" style="margin-top:10px"><button type="button" class="danger" data-jr="btx" data-j="${i}">Retirer ce bloc</button></div>`:''}</fieldset>`).join('')+(L.length<8?'<button type="button" class="jrx" data-jr="btn">＋ Ajouter une bouteille (relais, déco…)</button>':'')}
+function btInput(e){const t=e.target,i=t.dataset&&t.dataset.b;if(i==null||!lgF||!lgF.bt)return;const b=lgF.bt[+i],k=t.dataset.f,v=t.value.trim(),n=v===''?null:isFinite(+v.replace(',','.'))?+v.replace(',','.'):v;if(!b)return;
+if(k==='o'||k==='h')b.q[k]=n;else if(k==='x')b.q.x=v;else if(k==='t'){b.q={t:v,...(v==='Nitrox'?{o:32}:{})}}else if(['v','p1','p2'].includes(k))b[k]=n;else{b[k]=v;if(k==='nm'){const m=BTM.find(z=>z[0]===v);if(m){b.v=m[1];if(m[2])b.mt=m[2]}}}
+if(t.tagName==='SELECT'&&e.type==='change'){btDraw();const z=$('#'+t.id);if(z)z.focus({preventScroll:true})}else if(t.tagName!=='SELECT')$(`#bt${i}_m`).textContent=btMod(b.q,b.r)}
+$('#myv').addEventListener('input',e=>{if(e.target.tagName!=='SELECT')btInput(e)});$('#myv').addEventListener('change',e=>{if(e.target.tagName==='SELECT')btInput(e)});
+// Vérifie puis rend les bouteilles à enregistrer, ou [identifiant du champ, message]
+function btRead(){const out=[];for(const[i,b]of lgF.bt.entries()){const bad=(k,t)=>({er:['bt'+i+'_'+k,t]}),ok=(v,a,z)=>v==null||(typeof v==='number'&&v>=a&&v<=z);
+if(!ok(b.v,.5,60))return bad('v','le volume de la bouteille');if(!ok(b.p1,1,400))return bad('p1','la pression de début');if(!ok(b.p2,0,400))return bad('p2','la pression de fin');if(b.p1!=null&&b.p2!=null&&b.p2>b.p1)return bad('p2','la pression de fin');
+const q=b.q;if(q.t==='Nitrox'&&!(typeof q.o==='number'&&q.o>=22&&q.o<=99))return bad('o','le pourcentage d\'oxygène (22 à 99)');if(q.t==='Trimix'){if(!(typeof q.o==='number'&&q.o>=5&&q.o<=60))return bad('o','le pourcentage d\'oxygène');if(!(typeof q.h==='number'&&q.h>=1&&q.o+q.h<=100))return bad('h','le pourcentage d\'hélium')}
+const c={};if(i&&b.r)c.r=b.r;if(b.nm)c.nm=b.nm;if(b.v!=null)c.v=b.v;if(b.mt)c.mt=b.mt;const g=JSON.stringify(gzIn(b.g))===JSON.stringify(q)?b.g:gzOut(q);if(g)c.g=g;['p1','p2'].forEach(k=>{if(b[k]!=null)c[k]=b[k]});if(!i||btHas(c))out.push(c)}return{l:out}}
+function btSave(x,l){const m=l[0];[['gz','g'],['cy','v'],['p1','p1'],['p2','p2']].forEach(([a,k])=>{if(m[k]!=null)x[a]=m[k];else delete x[a]});if(l.length>1||m.nm||m.mt)x.bt=l;else delete x.bt}
+const jrBadges=x=>{const b=[x.pr?'Profil':'',x.ph?pl(x.ph,'photo'):'',x.bt&&x.bt.length>1?x.bt.length+' bouteilles':'',x.sp&&x.sp.length?pl(x.sp.length,'espèce'):'',x.sg?(x.sg.h===sgKey(x)?'✓ Signée':'Signature à refaire'):''].filter(Boolean);return b.length?`<div class="jrb">${b.map(t=>`<span>${t}</span>`).join('')}</div>`:''};
+// ---------- Lecture des profils : UDDF, Subsurface, Garmin FIT (seul ou en zip), CSV. Le fichier reste sur l'appareil.
+// p = [[secondes, mètres, °C ou null]…], o = {dt,tm,site,gz,p1,p2,cy}
+function jrMk(p,o){p=p.filter(q=>isFinite(q[0])&&isFinite(q[1])&&q[0]>=0&&q[1]>-3&&q[1]<=350).sort((a,b)=>a[0]-b[0]);if(p.length<3)return null;p.forEach(q=>{if(q[1]<0)q[1]=0});
+const wet=p.filter(q=>q[1]>=.8);if(!wet.length)return null;const t0=p[0][0],end=wet[wet.length-1][0],span=end-t0;if(span<60||span>86400)return null;
+let ar=0;for(let i=1;i<p.length&&p[i][0]<=end;i++)ar+=(p[i][0]-p[i-1][0])*(p[i][1]+p[i-1][1])/2;
+const okW=v=>v!=null&&v>-5&&v<45,ws=p.map(q=>q[2]).filter(okW);let q=p.map(([t,z,w,c])=>[Math.round(t-t0),z,okW(w)?w:null,c>0&&c<150?c:0]);const cz=Math.max(...q.map(v=>v[3])),cm=Math.max(0,...p.map(v=>v[4]||0));
+// 400 points au plus : dans chaque tranche, on garde le point le plus haut et le plus profond
+if(q.length>400){const n=q.length/200,r=[q[0]],put=x=>{if(x[0]>r[r.length-1][0])r.push(x)};for(let k=0;k<200;k++){const s=q.slice(Math.floor(k*n),Math.floor((k+1)*n));const a=s.reduce((m,x)=>x[1]<m[1]?x:m),b=s.reduce((m,x)=>x[1]>m[1]?x:m);[a,b].sort((x,y)=>x[0]-y[0]).forEach(put)}put(q[q.length-1]);q=r}
+const x={...o,d:Math.round(Math.max(...p.map(v=>v[1]))*10)/10,da:Math.round(ar/span*10)/10,du:Math.max(1,Math.round(span/60)),pr:{t:q.map(v=>v[0]),z:q.map(v=>Math.round(v[1]*10)/10),...(ws.length?{w:q.map(v=>v[2])}:{}),...(cz?{c:q.map(v=>v[3]),k:{z:cz,m:Math.round(cm/60)}}:{})}};if(ws.length)x.tw=Math.round(Math.min(...ws)*10)/10;return x}
+const xDt=v=>{const m=String(v||'').match(/(\d{4})-(\d\d)-(\d\d)(?:[T ](\d\d):(\d\d))?/);return m?{dt:`${m[1]}-${m[2]}-${m[3]}`,tm:m[4]?m[4]+':'+m[5]:''}:{dt:'',tm:''}};
+const gzO=(o,h)=>{o=Math.round(o);h=Math.round(h||0);return h>0?`Trimix ${o}/${h}`:o>=99?'O2':o>22?'Nitrox '+o:o>=20?'Air':''};
+const btFile=(o,l)=>{l=l.filter(btHas).slice(0,8);if(l.length)btSave(o,l.map((c,i)=>i&&!c.g&&!c.v?null:c).filter(Boolean))};
+// « Prénom Nom » devient « Nom Prénom » si le carnet l'écrit déjà ainsi
+const buOld=n=>{const k=v=>norm(v).split(/\s+/).sort().join(' '),q=k(n);for(const x of LOG)for(const b of jrList(x.bu))if(k(b)===q)return b;return n.replace(/[,;]/g,' ')};
+function profXml(t){const d=new DOMParser().parseFromString(t,'text/xml');if(d.getElementsByTagName('parsererror').length)throw 0;const T=(e,n)=>[...e.getElementsByTagName(n)],tx=(e,n)=>{const q=T(e,n)[0];return q?q.textContent.trim():''},num=v=>{const m=String(v||'').match(/-?\d+(\.\d+)?/);return m?+m[0]:null};
+if(T(d,'waypoint').length){const by={};[...T(d,'site'),...T(d,'mix'),...T(d,'buddy'),...T(d,'variouspieces')].forEach(e=>by[e.getAttribute('id')]=e);
+const mixO=r=>{const q=num(tx(r,'o2')),h=num(tx(r,'he'))||0;return q==null?'':gzO(q<=1?q*100:q,h<=1?h*100:h)};
+return T(d,'dive').map(e=>{const o=xDt(tx(e,'datetime'));T(e,'link').forEach(l=>{const r=by[l.getAttribute('ref')];if(!r)return;if(r.localName==='site'){o.site=tx(r,'name');const la=+tx(r,'latitude'),lo=+tx(r,'longitude');if(la||lo)o.pt=okPt([la,lo]);o.loc=tx(r,'city')||tx(r,'location');o.cty=tx(r,'country')}else if(r.localName==='buddy')(o.bl=o.bl||[]).push([tx(r,'firstname'),tx(r,'lastname')].filter(Boolean).join(' '));else if(r.localName==='variouspieces')(o.el=o.el||[]).push(tx(r,'name'));else if(!o.gz)o.gz=mixO(r)});
+const nb=num(tx(e,'divenumber')),le=num(tx(e,'leadquantity'));if(nb>=1&&nb<1e5)o.nb=nb;if(le>=0&&le<=40&&T(e,'leadquantity').length)o.le=le;if(o.el){o.eq=o.el.filter(Boolean).join(', ').slice(0,300);delete o.el}if(o.bl){o.bu=o.bl.filter(Boolean).map(buOld).join(', ').slice(0,300);delete o.bl}
+const bi=(o.eq||'').match(/2 ?[x×] ?(\d+(?:[.,]\d+)?) ?l/i);
+// UDDF est en unités SI : pascals, m³, kelvins, secondes
+btFile(o,T(e,'tankdata').map(k=>{const c={},l=T(k,'link').map(z=>by[z.getAttribute('ref')]).find(z=>z&&z.localName==='mix'),a=num(tx(k,'tankpressurebegin')),b=num(tx(k,'tankpressureend')),v=num(tx(k,'tankvolume'));if(l&&mixO(l))c.g=mixO(l);if(v>0){c.v=Math.round((v<1?v*1000:v)*10)/10;if(bi&&+bi[1].replace(',','.')===c.v){c.v*=2;const n=`Bi 2 × ${fr(c.v/2)} L`;if(BTM.some(m=>m[0]===n))c.nm=n}}if(a>1e5&&b!=null&&b>=0&&b<=a){c.p1=Math.round(a/1e5);c.p2=Math.round(b/1e5)}return c}));
+const j=jrMk(T(e,'waypoint').map(w=>{const k=num(tx(w,'temperature'));return[num(tx(w,'divetime'))??NaN,num(tx(w,'depth'))??NaN,k==null?null:k>200?k-273.15:k,...(e=>e&&e.getAttribute('kind')!=='safety'?[num(e.getAttribute('decodepth'))||0,num(e.getAttribute('duration'))||0]:[0,0])(T(w,'decostop')[0])]}),o);const av=num(tx(e,'averagedepth'));if(j&&av>0&&av<=j.d)j.da=Math.round(av*10)/10;return j}).filter(Boolean)}
+const st={},sec=v=>{const m=String(v||'').match(/^\s*(\d+):(\d\d)(?::(\d\d))?/);return m?m[3]?+m[1]*3600+ +m[2]*60+ +m[3]:+m[1]*60+ +m[2]:NaN};T(d,'site').forEach(e=>st[(e.getAttribute('uuid')||'').trim()]=e.getAttribute('name'));
+return T(d,'dive').map(e=>{const o=xDt((e.getAttribute('date')||'')+' '+(e.getAttribute('time')||'')),n=(e.getAttribute('divesiteid')||'').trim();if(st[n])o.site=st[n];btFile(o,T(e,'cylinder').map(z=>{const A=k=>z.getAttribute(k),c={},a=num(A('start')),b=num(A('end')),v=num(A('size')),q=A('o2'),g=q?gzO(num(q),num(A('he'))):'';if(A('description'))c.nm=A('description').slice(0,40);if(v)c.v=v;if(g)c.g=g;if(a&&b!=null&&b<=a){c.p1=Math.round(a);c.p2=Math.round(b)}return c}));
+const dc=T(e,'divecomputer')[0]||e;let w=null,dz=0,dm=0,di=false;return jrMk(T(dc,'sample').map(s=>{const k=num(s.getAttribute('temp'));if(k!=null)w=k;const A=n=>s.getAttribute(n);if(A('in_deco')!=null)di=A('in_deco')==='1';if(A('stopdepth')!=null)dz=num(A('stopdepth'))||0;if(A('stoptime')!=null)dm=sec(A('stoptime'))||0;return[sec(A('time')),num(A('depth'))??NaN,w,di?dz:0,di?dm:0]}),o)}).filter(Boolean)}
+// Garmin FIT : messages « record » (n° 20), heure 253, profondeur 92 (mm), température 13. Heure locale : message « activity » (n° 34).
+function profFit(buf){const v=new DataView(buf),hs=v.getUint8(0),end=Math.min(buf.byteLength,hs+v.getUint32(4,true)),def={},pt=[];let i=hs,off=null,last=0;
+const val=(p,n,le)=>{if(n===1){const x=v.getUint8(p);return x===255?null:x}if(n===2){const x=v.getUint16(p,le);return x===65535?null:x}if(n===4){const x=v.getUint32(p,le);return x===4294967295?null:x}return null};
+while(i<end){const h=v.getUint8(i++);let l,ts=null;if(h&128){l=(h>>5)&3;last+=((h&31)-(last&31))&31;ts=last}else{l=h&15;if(h&64){i++;const le=v.getUint8(i++)===0,g=v.getUint16(i,le);i+=2;let n=v.getUint8(i++);const f=[];while(n--){f.push([v.getUint8(i),v.getUint8(i+1)]);i+=3}let dev=0;if(h&32){let m=v.getUint8(i++);while(m--){dev+=v.getUint8(i+1);i+=3}}def[l]={le,g,f,dev};continue}}
+const D=def[l];if(!D)throw 0;const r={};D.f.forEach(([n,s])=>{r[n]=val(i,s,D.le);if(D.g===20&&n===13&&s===1){const t=v.getInt8(i);r[n]=t===127?null:t}i+=s});i+=D.dev;if(r[253]!=null)ts=last=r[253];
+if(D.g===20&&r[92]!=null&&ts)pt.push([ts,r[92]/1000,r[13]??null]);if(D.g===34&&r[5]&&ts)off=r[5]-ts}
+if(!pt.length)return[];const u=new Date((pt[0][0]+631065600+(off||0))*1000),lo=off==null?new Date(u-u.getTimezoneOffset()*6e4):u,x=jrMk(pt.map(p=>[p[0]-pt[0][0],p[1],p[2]]),xDt(lo.toISOString()));return x?[x]:[]}
+function profCsv(t){let best=null;[',',';','\t'].forEach(sep=>{const rows=csvRows(t.replace(/^\uFEFF/,''),sep);rows.slice(0,15).forEach((h,i)=>{const k=h.map(hk),f=(...r)=>{for(const x of r){const j=k.findIndex(y=>x.test(y));if(j>=0)return j}return-1};
+const T=f(/^sample time/,/^((elapsed|dive|run) ?)?(time|temps)( ecoule)?$/,/^(sec\w*|duree|zeit|tijd|elapsed.*)$/),Z=f(/^sample depth/,/^(current )?(depth|prof\w*|tiefe|diepte)$/);if(T<0||Z<0)return;const n=rows.length-i,H=f(/^time$/);if(!best||n>best.n)best={h,n,T,Z,W:f(/^sample temp/,/^(water |eau )?temp/),D:f(/^date$/),H:H===T?-1:H,N:f(/^dive (number|no)$/),rows:rows.slice(i+1)}})});if(!best)return[];
+const{h,T,Z,W,D,H,N,rows}=best,ft=unitOf(h[Z])==='ft',F=W>=0&&unitOf(h[W])==='F',u=(h[T].match(/[\[(]\s*(\w+)/)||[])[1]||'';let mx=0;rows.slice(0,5000).forEach(r=>mx=Math.max(mx,numP(r[T])||0));const k=/^ms/i.test(u)?.001:/^s/i.test(u)||/sec/i.test(h[T])?1:/^m/i.test(u)?60:mx>400?1:60;
+const g=new Map();rows.forEach(r=>{const q=[N,D,H].map(j=>j>=0?r[j]:'').join('|');if(!g.has(q))g.set(q,[]);g.get(q).push(r)});
+return[...g.values()].map(a=>{const r0=a[0],o={dt:'',tm:''};if(D>=0){const p=dateP(r0[D]+(H>=0?' '+r0[H]:''));if(p){o.dt=mkDt(p,true)||'';o.tm=p.tm}}return jrMk(a.map(r=>{const s=String(r[T]||''),z=numP(r[Z]),w=W>=0?numP(r[W]):null;return[/:/.test(s)?s.split(':').reduce((m,v)=>m*60+ +v,0):(numP(s)??NaN)*k,z==null?NaN:ft?z/3.28084:z,w==null?null:F?(w-32)/1.8:w]}),o)}).filter(Boolean)}
+async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf);let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;let n=v.getUint16(e+10,true),p=v.getUint32(e+16,true);const out=[];while(n--&&out.length<200){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),us=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),lo=v.getUint32(p+42,true),nm=new TextDecoder().decode(u.slice(p+46,p+46+nl));p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+if(!/\.(fit|uddf|ssrf|xml|csv)$/i.test(nm)||us>5e7)continue;const s=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),b=new Blob([u.slice(s,s+cs)]);out.push(m===0?await b.arrayBuffer():await new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}return out}
+async function profRead(buf,z){const u=new Uint8Array(buf);if(u[0]===0x50&&u[1]===0x4b){if(z)return[];const r=[];for(const b of await unzip(buf))r.push(...await profRead(b,true));return r}
+if(u.length>14&&String.fromCharCode(...u.slice(8,12))==='.FIT')return profFit(buf);const t=csvText(buf);return/^\s*\uFEFF?\s*</.test(t)?profXml(t):profCsv(t)}
+function profPick(cb){pickFile('',async f=>{let a;try{if(f.size>5e7)throw 0;a=await profRead(await f.arrayBuffer())}catch(e){a=[]}if(!a.length){toast('Aucun profil trouvé dans ce fichier');return}cb(a)})}
+// Même jour et heure la plus proche ; sinon la personne choisit.
+function profFor(a,x,cb){const c=x?a.filter(p=>p.dt===x.dt):a;if(c.length===1||(a.length===1&&!a[0].dt)){cb(c[0]||a[0]);return}if(x&&x.tm&&c.length){const s=c.filter(p=>p.tm).map(p=>[Math.abs(mins(p.tm)-mins(x.tm)),p]).sort((m,n)=>m[0]-n[0]);if(s[0]&&s[0][0]<=20){cb(s[0][1]);return}}
+const l=(c.length?c:a).slice().sort((p,q)=>(q.dt+q.tm).localeCompare(p.dt+p.tm)).slice(0,100),e=$('#jrPick');if(!e)return;e.innerHTML=`<p class="hint">${x&&!c.length?'Aucune plongée du '+esc(lgDt(x.dt))+' dans ce fichier. Choisis quand même :':'Plusieurs plongées dans ce fichier. Choisis la bonne :'}</p><ul class="ofl">${l.map((p,j)=>`<li><button type="button" data-j="${j}">${esc(p.dt?lgDt(p.dt)+(p.tm?' à '+p.tm:''):'Date inconnue')}<small>${esc([p.site,fr(p.d)+' m',fmt(p.du)].filter(Boolean).join(' · '))}</small></button></li>`).join('')}</ul>`;
+e.onclick=v=>{const b=v.target.closest('[data-j]');if(b){e.innerHTML='';cb(l[+b.dataset.j])}};e.scrollIntoView({block:'nearest'})}
+// ---------- Courbe (profil, consommation). o = {x,y,inv : profondeur vers le bas,fx,tip,lb}
+let jrN=0;const nice=m=>[1,2,5,10,15,20,25,50,100].find(s=>m/s<=4)||200;
+function jrLine(el,o){if(!el||o.x.length<2)return;const W=Math.max(240,el.clientWidth),H=o.h||190,l=o.u?42:34,r=8,t=14,b=24,x0=o.x[0],xm=o.x[o.x.length-1]-x0||1,mx=Math.max(...o.y),st=nice(mx),ym=o.mk?mx*1.12:Math.max(st,Math.ceil(mx/st)*st),X=v=>l+(v-x0)/xm*(W-l-r),Y=v=>o.inv?t+v/ym*(H-t-b):H-b-v/ym*(H-t-b),P=o.x.map((v,i)=>[X(v),Y(o.y[i])]);let g='';
+for(let v=0;v<=ym;v+=st)g+=`<line class="g" x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v}${o.u||''}</text>`;
+g+=o.fx(xm).map(([v,s,k])=>`<text x="${X(x0+v)}" y="${H-5}" text-anchor="${k||'middle'}">${esc(s)}</text>`).join('');
+const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+const wv=o.mk?(()=>{let q=`M${l} ${Y(0)}`;for(let v=l;v+12<=W-r;v+=12)q+=`q3 -4 6 0t6 0`;return`<path class="wv" d="${q}"/>`})():'',gi=o.mk?'jrg'+(jrN++):'',gd=gi?`<defs><linearGradient id="${gi}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient></defs>`:'';
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" ${o.rd?`role="slider" aria-valuemin="0" aria-valuemax="${P.length-1}" `:'role="img" '}${o.sk?'':'tabindex="0" '}aria-label="${esc(o.lb)}">${gd}${o.inv?`<path class="a" ${gi?`style="fill:url(#${gi});opacity:1"`:''} d="${d}L${P[P.length-1][0].toFixed(1)} ${Y(0)}L${P[0][0]} ${Y(0)}Z"/>`:''}${g}${wv}<path class="l${o.sk?' sk':''}" d="${d}"/>${o.mk?o.mk(X,Y,W-r,t):''}${o.dots?P.map(p=>`<circle class="p" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join(''):''}<g style="display:none"><line class="x" y1="${t}" y2="${H-b}"/><circle class="p" r="${o.rd?9:5}"/>${o.rd?'<circle class="z" r="24"/>':''}</g></svg><output hidden></output>`;
+if(o.sk)return;
+const s=el.firstChild,c=s.lastChild,out=el.lastChild;let at=-1;
+// o.rd : curseur permanent qu'on fait glisser, valeurs affichées dans un bandeau (o.rd(i)) ; o.on prévient l'autre courbe
+const go=(i,q)=>{at=Math.max(0,Math.min(P.length-1,i));const p=P[at];c.style.display='';if(o.on&&!q)o.on(o.x[at]);if(o.rd){c.children[0].setAttribute('y1',Y(0));c.children[0].setAttribute('y2',p[1]);c.children[2].setAttribute('cx',p[0]);c.children[2].setAttribute('cy',p[1]);s.setAttribute('aria-valuenow',at);s.setAttribute('aria-valuetext',o.tip(at))}c.children[0].setAttribute('x1',p[0]);c.children[0].setAttribute('x2',p[0]);c.children[1].setAttribute('cx',p[0]);c.children[1].setAttribute('cy',p[1]);if(o.rd){o.rd(at);return}if(q)return;out.hidden=false;out.textContent=o.tip(at);out.style.left=Math.max(0,Math.min(W-out.offsetWidth,p[0]-out.offsetWidth/2))+'px';out.style.top=(p[1]>H/2?0:H-b-30)+'px'};
+const mv=e=>{const q=s.getBoundingClientRect(),x=(e.clientX-q.left)/q.width*W;let k=0;P.forEach((p,i)=>{if(Math.abs(p[0]-x)<Math.abs(P[k][0]-x))k=i});go(k)};
+s.addEventListener('pointermove',mv);s.addEventListener('pointerdown',mv);s.addEventListener('pointerleave',e=>{if(o.rd)return;if(o.on){out.hidden=true;return}if(e.pointerType==='mouse'){c.style.display='none';out.hidden=true}});
+s.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();go(at+k*Math.max(1,Math.round(P.length/60)))}});
+el.jrAt=v=>{let k=0;o.x.forEach((q,i)=>{if(Math.abs(q-v)<Math.abs(o.x[k]-v))k=i});go(k,true)};if(o.rd)go(o.y.indexOf(mx),true)}
+const mnTk=m=>{const s=[1,2,5,10,15,20,30,60,120].find(v=>m/60/v<=6)||240,r=[];for(let v=0;v*60<=m;v+=s)r.push([v*60,v+(v?'':' min'),v?'middle':'start']);return r};
+// Paliers repérés sur une vraie courbe : profondeur stable pendant la remontée. Constat après la plongée, aucun calcul de décompression.
+function jrStops(p){const T=p.t,Z=p.z,n=T.length,mx=Math.max(...Z),av=(a,b)=>{let q=0;for(let i=a;i<=b;i++)q+=Z[i];return q/(b-a+1)};let i=0;for(let k=0;k<n;k++)if(Z[k]>mx*.6)i=k+1;const r=[],mxA=Z.slice();for(let k=n-2;k>=0;k--)mxA[k]=Math.max(mxA[k],mxA[k+1]);
+while(i<n-1){let lo=Z[i],hi=Z[i],j=i;while(j+1<n&&Math.max(hi,Z[j+1])-Math.min(lo,Z[j+1])<=1.5){j++;lo=Math.min(lo,Z[j]);hi=Math.max(hi,Z[j])}
+// Bouts d'arrivée et de départ retirés : on garde ce qui reste près de la profondeur médiane
+const md=Z.slice(i,j+1).sort((x,y)=>x-y)[(j-i)>>1];let c=i,e=j;while(c<e&&Math.abs(Z[c]-md)>.65)c++;while(e>c&&Math.abs(Z[e]-md)>.65)e--;
+const s=T[e]-T[c],z=av(c,e),m=(c+e)>>1,dr=s?Math.abs(av(c,m)-av(m,e))/(s/2)*60:9;let up=false;for(let k=c-1;k>=0&&T[c]-T[k]<=60;k--)if(Z[k]>=z+2)up=true;
+if(s>=50&&z>=2&&dr<=(s>=150?.15:.35)&&(e+1>=n||mxA[e+1]<=z+1.2)&&(up||(s>=150&&z<=7))){const l=r[r.length-1];if(l&&Math.abs(l.z-z)<1&&T[c]-l.b<60)l.b=T[e];else r.push({z,a:T[c],b:T[e]});i=e+1}else i++}
+// Seulement la suite de paliers qui mène à la surface : moins de 4 min entre deux paliers, puis jusqu'à la sortie
+let nx=T[n-1],k=r.length;while(k&&nx-r[k-1].b<=240)nx=r[--k].a;
+return r.slice(k).map(q=>({z:Math.round(q.z),m:Math.max(1,Math.round((q.b-q.a)/60)),a:q.a,b:q.b}))}
+const paTxt=l=>l.map(q=>`${q.m} min à ${fr(q.z)} m`).join(', ');
+// Schéma d'une plongée sans courbe : profondeur max, durée et paliers notés. Descente à 18 m/min et remontée à 10 m/min par convention de dessin.
+function jrSk(x){if(!(x.d>0)||!(x.du>0))return null;const s=x.du*60,l=(x.pa||[]).filter(q=>q.z<x.d).sort((a,b)=>b.z-a.z),dn=Math.min(x.d/18*60,s/4),up=x.d/10*60,st=l.reduce((t,q)=>t+q.m*60,0);let e=s-up-st;if(e<dn){if(l.length)return null;e=s*.6}
+const k=l.length?up:s-e,t=[0,dn,e],z=[0,x.d,x.d],S=[];let c=e,y=x.d;l.forEach(q=>{c+=(y-q.z)/x.d*k;t.push(c);z.push(q.z);S.push({...q,a:c,b:c+q.m*60});c+=q.m*60;t.push(c);z.push(q.z);y=q.z});t.push(s);z.push(0);return{t,z,st:S}}
+const jrMark=(p,x,S,sk)=>(X,Y,R,top)=>{let g='';const i=p.z.indexOf(Math.max(...p.z)),used=[];
+if(p.c)for(let a=0;a<p.c.length;a++){const v=p.c[a];if(!v)continue;let b=a;while(b+1<p.c.length&&p.c[b+1]===v)b++;const e=Math.min(b+1,p.t.length-1);g+=`<rect class="c" x="${X(p.t[a]).toFixed(1)}" y="${Y(0)}" width="${(X(p.t[e])-X(p.t[a])).toFixed(1)}" height="${(Y(v)-Y(0)).toFixed(1)}"/>`;a=b}
+if(!sk&&x.da>0&&x.da<p.z[i])g+=`<line class="m" x1="${X(p.t[0])}" x2="${R}" y1="${Y(x.da)}" y2="${Y(x.da)}"/><text class="h" x="${R}" y="${Y(x.da)+14}" text-anchor="end">moy. ${esc(fr(x.da))} m</text>`;
+[...S].sort((a,b)=>b.m-a.m).forEach(q=>{const y=Y(q.z);g+=`<line class="s" x1="${X(q.a).toFixed(1)}" x2="${X(q.b).toFixed(1)}" y1="${y}" y2="${y}"/>`;if(used.some(v=>Math.abs(v-y)<12)||y<top+4)return;used.push(y);g+=`<text class="h" x="${(X(q.a)-8).toFixed(1)}" y="${y+4}" text-anchor="end">${esc(fr(q.z))} m · ${q.m} min</text>`});
+const mx=sk?(p.t[1]+p.t[2])/2:p.t[i],q=X(mx),w=q<90?'start':q>R-60?'end':'middle';return g+(sk?'':`<circle class="p" cx="${q}" cy="${Y(p.z[i])}" r="4"/>`)+`<text class="h" x="${q}" y="${Y(p.z[i])+17}" text-anchor="${w}">max ${esc(fr(x.d!=null?x.d:p.z[i]))} m</text>`};
+// x.pa : paliers notés par la personne ; ils passent avant ceux repérés sur la courbe
+function jrProf(el,p,x){const au=jrStops(p),pa=Array.isArray(x.pa)?x.pa:null,S=pa?au.filter(q=>pa.some(v=>Math.abs(v.z-q.z)<=1.5)).map(q=>({...q,...pa.find(v=>Math.abs(v.z-q.z)<=1.5)})):au;
+const mn=i=>Math.floor(p.t[i]/60)+':'+String(p.t[i]%60).padStart(2,'0'),hw=p.w&&p.w.some(v=>v!=null),rd=document.createElement('div'),cl=(l,id)=>`<div><span>${l}</span><b data-r="${id}"></b></div>`;rd.className='jrr';rd.innerHTML=cl('Temps','t')+cl('Profondeur','z')+(hw?cl('Eau','w'):'')+(p.c?cl('Palier demandé','c'):'');rd.style.setProperty('--n',2+!!hw+!!p.c);el.before(rd);
+const R=(k,v)=>{const b=rd.querySelector(`[data-r="${k}"]`);if(b)b.textContent=v};
+el.insertAdjacentHTML('afterend','<p class="hint jrg">Fais glisser le point le long de la courbe.</p>');
+jrLine(el,{rd:i=>{R('t',mn(i));R('z',fr(p.z[i])+' m');R('w',p.w&&p.w[i]!=null?fr(p.w[i])+' °C':'—');R('c',p.c&&p.c[i]?fr(p.c[i])+' m':'aucun')},on:t=>{const e=$('#jrTe');if(e&&e.jrAt)e.jrAt(t)},x:p.t,y:p.z,inv:true,h:250,u:' m',fx:mnTk,mk:jrMark(p,x,S),lb:`Profil : profondeur en mètres selon le temps${x.d!=null?', maximum '+fr(x.d)+' m':''}${S.length?', paliers : '+paTxt(S):''}`,tip:i=>`${Math.floor(p.t[i]/60)} min ${String(p.t[i]%60).padStart(2,'0')} · ${fr(p.z[i])} m${p.w&&p.w[i]!=null?' · '+fr(p.w[i])+' °C':''}${p.c&&p.c[i]?' · palier demandé '+fr(p.c[i])+' m':''}`});return au}
+function jrSkDraw(el,x){const p=jrSk(x);if(!p)return false;el.className='jrc';jrLine(el,{x:p.t,y:p.z,inv:true,sk:true,h:230,u:' m',fx:mnTk,mk:jrMark(p,x,p.st,true),lb:`Schéma, pas une mesure : maximum ${fr(x.d)} m, durée ${fmt(Math.round(x.du))}${p.st.length?', paliers : '+paTxt(p.st):''}`});return true}
+// Sous le graphique : liste des paliers et d'où ils viennent
+function paDraw(x,au,p){const e=$('#jrPa');if(!e)return;const l=x.pa||au||[],n=x.pa?'Notés par toi.':'Repérés tout seuls sur la courbe, à vérifier.';
+const c=p&&p.c?p.c.map((v,i)=>v?p.t[i]:-1).filter(t=>t>=0):[],rq=c.length?`<p class="rq"><i></i>Ton ordinateur a demandé un palier à ${esc(fr(p.k.z))} m${p.k.m?`, jusqu'à ${p.k.m} min`:''}, entre ${Math.round(c[0]/60)} et ${Math.round(c[c.length-1]/60)} min de plongée.</p>`:'';
+e.innerHTML=`<h4>Paliers</h4>${rq}${l.length?`<ul class="pal">${l.map(q=>`<li><b>${esc(fr(q.z))} m</b> ${q.m} min</li>`).join('')}</ul><p class="fine">${n}</p>`:`<p>${x.pa?'Aucun palier.':au?'Aucun palier repéré sur la courbe pendant la remontée.':x.dc?'Ton carnet indique un palier obligatoire, sans profondeur ni durée.':'Aucun palier noté.'}</p>`}<div class="act"><button type="button" data-jr="pae">${l.length?'Corriger les paliers':'Noter les paliers'}</button></div>`;e.dataset.au=JSON.stringify((au||[]).map(({z,m})=>({z,m})))}
+// ---------- Formulaire
+const ESP={d:['Brochet','Perche','Sandre','Carpe','Silure','Tanche','Gardon','Anguille','Écrevisse','Esturgeon'],m:['Mérou brun','Murène','Poulpe','Barracuda','Girelle','Castagnole','Rascasse','Congre','Langouste','Nudibranche','Gorgone','Corail rouge'],a:['Homard','Tourteau','Seiche','Araignée de mer','Lieu jaune','Vieille','Tacaud','Congre','Roussette','Phoque gris','Nudibranche']};
+// Méditerranée d'après la position (sans l'Atlantique ni la mer Noire)
+const medit=s=>s.la>30&&s.la<46&&s.lo>-5.4&&s.lo<36.5&&!(s.lo<0&&s.la>42)&&!(s.lo>27&&s.la>41);
+const espOf=s=>!s?[...ESP.m.slice(0,3),...ESP.d.slice(0,3),...ESP.a.slice(0,2)]:!s.sea?ESP.d:medit(s)?ESP.m:ESP.a;
+const CO=['Shorty','Humide 3 mm','Humide 5 mm','Humide 7 mm','Semi-étanche','Étanche'],CFG=['Dorsale','Sidemount','Recycleur'];
+const NF={d:['lgP',.1,350,'la profondeur'],du:['lgDu',1,1440,'la durée'],da:['lgDa',.1,350,'la profondeur moyenne'],tw:['lgTw',-3,40,'la température de l\'eau'],ta:['lgTa',-40,55,'la température de l\'air'],le:['lgLe',0,40,'le lestage'],nb:['lgNb',1,99999,'le numéro']},TF={cf:['lgCf',40],co:['lgCo',40],eq:['lgEq',300],vi:['lgVi',40],gu:['lgGu',80]};
+const nShow=(k,v)=>v==null?'':['du','p1','p2','nb'].includes(k)?String(Math.round(v)):fr(v);
+// Champ à étiquettes : palanquée et espèces
+function chDraw(k){const a=lgF.ch[k],e=$(`#myv [data-ch="${k}"]`);if(!e)return;e.innerHTML=a.map((n,j)=>`<button type="button" class="on" data-jr="chx" data-k="${k}" data-j="${j}" aria-label="Retirer ${esc(n)}">${esc(n)} ×</button>`).join('');$(`#myv [data-cs="${k}"]`).innerHTML=lgF.sg[k].filter(n=>!a.includes(n)).slice(0,8).map(n=>`<button type="button" data-jr="chs" data-k="${k}" data-n="${esc(n)}">＋ ${esc(n)}</button>`).join('')}
+const chAdd=(k,t)=>{jrList(t).forEach(n=>{n=n.slice(0,60);if(!lgF.ch[k].some(m=>norm(m)===norm(n))&&lgF.ch[k].length<40)lgF.ch[k].push(n)});chDraw(k)};
+const freq=(f,n)=>{const c=new Map();LOG.forEach(x=>f(x).forEach(v=>c.set(v,(c.get(v)||0)+1)));return[...c].sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>e[0])};
+const chF=(k,l,ph)=>`<label for="ch_${k}">${l}</label><div class="chp" data-ch="${k}"></div><input id="ch_${k}" data-ci="${k}" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="${ph}"><div class="chp sug" data-cs="${k}"></div>`;
+const gasOf=x=>tanksOf(x).filter(btHas).map(b=>[btTxt(b),b.g].filter(Boolean).join(' · ')).filter(Boolean).join(' + '),geaOf=x=>[x.cf,x.co,x.le!=null?fr(x.le)+' kg':'',x.eq].filter(Boolean).join(' · '),gearOf=x=>gasOf(x)||geaOf(x);
+function diveForm(s,x,from){const v=x||{},L0=[...LOG].sort(lgSort),lastG=x?null:L0.find(y=>gearOf(y)),ln=x?null:L0.find(y=>y.nb!=null),
+N=(k,l,ph,m)=>`<div><label for="${NF[k][0]}">${l}</label><input id="${NF[k][0]}" inputmode="${m||'decimal'}" maxlength="6" autocomplete="off" value="${esc(nShow(k,v[k]))}" placeholder="${ph||''}"></div>`,
+T=(k,l,ph)=>`<div><label for="${TF[k][0]}">${l}</label><input id="${TF[k][0]}" maxlength="${TF[k][1]}" autocomplete="off" value="${esc(v[k]||'')}" placeholder="${ph||''}"></div>`,
+SL=(k,l,o)=>`<div><label for="${TF[k][0]}">${l}</label><select id="${TF[k][0]}"><option value=""></option>${(v[k]&&!o.includes(v[k])?[v[k],...o]:o).map(t=>`<option ${v[k]===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`,
+sec=(id,t,q,b)=>`<details class="jrf" id="${id}"><summary>${t}${q?`<small>${esc(q)}</small>`:''}</summary>${b}</details>`;
+lgF={s,x,from,pick:s,ch:{bu:jrList(v.bu),sp:[...(v.sp||[])]},sg:{bu:freq(y=>jrList(y.bu),8),sp:[...new Set([...freq(y=>y.sp||[],3),...espOf(s)])]},last:lastG,pr:null,bt:tanksOf(v).map(btNew)};lgF.b0=btKey(lgF.bt);lgF.pa=(v.pa||[]).map(q=>({...q}));lgF.p0=JSON.stringify(lgF.pa);showPane();$('#myv').onclick=null;$('#myv').scrollTop=0;
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="cancel">${IC.back}${from==='book'?'Mon carnet':from==='view'?'Retour à la plongée':'Retour à la fiche'}</button><p class="grp" style="--c:#0b5f86"><i></i>Carnet</p></div>
+<h2>${x?'Modifier la plongée':'Noter une plongée'}</h2><p class="lieu" id="lgSn">${esc(s?s.n:x?x.n:'Choisis un site de la carte, ou écris son nom.')}</p>
+<div class="pf lgf">${s?'':`<label for="lgQ">${x?'Relier à un site de la carte':'Site *'}</label><input id="lgQ" type="search" autocomplete="off" maxlength="120" placeholder="Nom du site ou ville" data-lq="form"><ul class="ofl" data-lr="form"></ul>`}
+<div class="row2"><div><label for="lgDt">Date *</label><input id="lgDt" type="date" max="${today()}" value="${esc(x?x.dt:today())}"></div><div><label for="lgTm">Heure</label><input id="lgTm" type="time" value="${esc(v.tm||'')}"></div></div>
+<div class="row2">${N('d','Profondeur max (m)','ex. 18,5')}${N('du','Durée (min)','ex. 45','numeric')}</div>
+${x?'':`<button type="button" class="jrx" data-jr="prof">Remplir avec le fichier de l'ordinateur</button><div id="jrPr" style="margin-top:8px"><p class="hint">UDDF, Subsurface, Garmin (FIT) ou CSV. Lu sur cet appareil, rien n'est envoyé.</p></div><div id="jrPick"></div>`}
+${sec('jfP','Paliers',paTxt(v.pa||[]),'<div id="jrPaF"></div><p class="hint">Ce que tu as fait, pas ce que tu dois faire : l\'app ne calcule aucun palier.</p>')}
+${sec('jfB','Palanquée',[v.bu,v.gu].filter(Boolean).join(' · '),chF('bu','Avec qui ?','Prénom, puis Entrée')+T('gu','Guide de palanquée ou moniteur'))}
+${sec('jfG','Bouteilles et gaz',gasOf(v),`${lastG?`<div class="act" style="margin:0 0 12px"><button type="button" data-jr="same">Reprendre bouteilles et matériel du ${esc(lgDt(lastG.dt))}</button></div>`:''}<div id="jrBt"></div>${N('da','Profondeur moyenne (m)','ex. 11')}<p class="hint">Avec les pressions, les volumes, la durée et la profondeur moyenne, l'app calcule ta consommation. La PMU est un repère : analyse toujours ton gaz.</p>`)}
+${sec('jfM','Matériel',geaOf(v),`<div class="row2">${SL('cf','Configuration',CFG)}${SL('co','Combinaison',CO)}</div>${N('le','Lestage (kg)','ex. 6')}${T('eq','Autre matériel','ex. lampe, dévidoir, parachute')}`)}
+${sec('jfC','Conditions',[v.tw!=null?'eau '+fr(v.tw)+' °C':'',v.vi].filter(Boolean).join(' · '),`<div class="row2">${N('tw','Eau (°C)','ex. 14')}${N('ta','Air (°C)','ex. 22')}</div>${T('vi','Visibilité','ex. 8 m')}`)}
+${sec('jfE','Espèces vues',(v.sp||[]).join(', '),chF('sp','Qu\'as-tu vu ?','Espèce, puis Entrée'))}
+<label for="lgNo">Remarques</label><textarea id="lgNo" maxlength="2000" placeholder="Ce que tu veux retenir de cette plongée">${esc(v.no||'')}</textarea>
+${N('nb','Numéro de plongée','facultatif','numeric')}
+<div class="act" style="margin-top:14px"><button type="button" class="pri" data-lg="save">Enregistrer</button>${x?'':'<button type="button" data-jr="savev">Enregistrer, puis photos et signature</button>'}</div>
+<p class="hint">Enregistré sur cet appareil uniquement. ${s||x?'Seule la date est obligatoire.':'Seuls le site et la date sont obligatoires.'}</p></div>`;
+if(ln)$('#lgNb').value=Math.round(ln.nb)+1;chDraw('bu');chDraw('sp');btDraw();paForm()}
+function paForm(){const e=$('#jrPaF');if(!e)return;const L=lgF.pa,one=(z,m)=>`<button type="button" data-jr="pan" data-z="${z}" data-m="${m}">＋ ${m} min à ${z} m</button>`;
+e.innerHTML=L.map((q,i)=>`<div class="par"><div><label for="pa${i}_z">Profondeur (m)</label><input id="pa${i}_z" data-pa="${i}" data-f="z" inputmode="decimal" maxlength="5" autocomplete="off" value="${esc(q.z==null?'':typeof q.z==='number'?fr(q.z):q.z)}" placeholder="ex. 6"></div><div><label for="pa${i}_m">Durée (min)</label><input id="pa${i}_m" data-pa="${i}" data-f="m" inputmode="numeric" maxlength="3" autocomplete="off" value="${esc(q.m??'')}" placeholder="ex. 3"></div><button type="button" class="pax" data-jr="pax" data-j="${i}" aria-label="Retirer ce palier">×</button></div>`).join('')+(L.length<12?`<div class="chp sug">${L.length?'':one(5,3)+one(3,3)}<button type="button" data-jr="pan">＋ Ajouter un palier</button></div>`:'')}
+$('#myv').addEventListener('input',e=>{const d=e.target.dataset;if(d.pa==null||!lgF||!lgF.pa[+d.pa])return;const v=e.target.value.trim(),n=+v.replace(',','.');lgF.pa[+d.pa][d.f]=v===''?null:isFinite(n)?n:v});
+// Lignes vides ignorées, tri du plus profond au moins profond
+function paRead(mx){const l=[];for(const[i,q]of lgF.pa.entries()){if(q.z==null&&q.m==null)continue;if(!(typeof q.z==='number'&&q.z>=1&&q.z<=150)||(mx!=null&&q.z>=mx))return{er:['pa'+i+'_z','la profondeur du palier']};if(!(typeof q.m==='number'&&q.m>=1&&q.m<=600))return{er:['pa'+i+'_m','la durée du palier']};l.push({z:q.z,m:Math.round(q.m)})}return{l:l.sort((a,b)=>b.z-a.z)}}
+function lgBack(){const f=lgF;lgF=null;if(f&&f.from==='view')diveView(f.x.id);else if(f&&f.from!=='book'&&f.s)open(f.s.i,false);else drawLog()}
+function lgSave(see){const f=lgF,bad=(id,t)=>{const e=$('#'+id),d=e.closest('details');if(d)d.open=true;toast('Vérifie '+t);e.focus()},dt=$('#lgDt').value;
+if(!/^\d{4}-\d\d-\d\d$/.test(dt)||dt>today()||dt<'1940')return bad('lgDt','la date');
+const nv={};for(const k in NF){const[id,a,b,t]=NF[k],r=$('#'+id).value.trim().replace(',','.').replace(/\s*(m|min|bar|l|kg|°?c)$/i,''),n=r===''?null:+r;if(n!==null&&!(n>=a&&n<=b))return bad(id,t);nv[k]=n}
+if(nv.d!=null&&nv.da!=null&&nv.da>nv.d)return bad('lgDa','la profondeur moyenne (plus grande que le maximum)');const bt=btKey(f.bt)===f.b0?null:btRead();if(bt&&bt.er)return bad(...bt.er);const pa=!f.paT&&JSON.stringify(f.pa)===f.p0?null:paRead(nv.d);if(pa&&pa.er)return bad(...pa.er);
+let x;if(f.x){x={...f.x};if(f.pick&&f.pick!==f.s)linkTo(x,f.pick)}else if(f.pick)x=linkTo({id:newId(),n:f.pick.n},f.pick);else{const n=$('#lgQ').value.trim();if(!n)return bad('lgQ','le site');x={id:newId(),n,l:'',u:1}}
+x.dt=dt;x.tm=$('#lgTm').value||undefined;
+// Valeur inchangée à l'écran : la précision d'origine (import) est gardée
+for(const k in NF)if(nv[k]===null)delete x[k];else if(!f.x||f.x[k]==null||nShow(k,f.x[k])!==nShow(k,nv[k]))x[k]=nv[k];
+for(const k in TF){const t=$('#'+TF[k][0]).value.trim();if(t)x[k]=t;else delete x[k]}
+if(bt)btSave(x,bt.l);if(pa){if(pa.l.length||x.pr||f.pr)x.pa=pa.l;else delete x.pa}
+['bu','sp'].forEach(k=>{const e=$('#ch_'+k);if(e.value.trim())chAdd(k,e.value)});if(f.ch.bu.join('|')!==jrList(f.x&&f.x.bu).join('|')){if(f.ch.bu.length)x.bu=f.ch.bu.join(', ').slice(0,300);else delete x.bu}if(f.ch.sp.length)x.sp=f.ch.sp;else delete x.sp;
+x.no=$('#lgNo').value.trim();x.m=Date.now();if(f.pr)x.pr=1;
+if(!saveLog(a=>{const j=a.findIndex(y=>y.id===x.id);j>=0?a[j]=x:a.push(x)}))return;
+const w=f.pr?mUpd(x.id,o=>{o.pr=f.pr}).catch(()=>{jrLog(x.id,y=>{delete y.pr});toast('Plongée notée, mais le profil n\'a pas pu être gardé')}):null;
+const s=lgSite(x);if(s&&(!f.x||!f.s))markDone([s.n]);if(s)refreshPin(s);render();toast(f.x?'Plongée modifiée':'Plongée notée');
+if(see===true){lgF=null;JV=f.from==='fiche'&&f.s?f.s.i:null;Promise.resolve(w).then(()=>diveView(x.id))}else lgBack()}
+// ---------- Fiche d'une plongée. JV = fiche du site d'où l'on vient (sinon retour au carnet)
+let JV=null,jrU=[];
+const jrFree=()=>{jrU.forEach(u=>URL.revokeObjectURL(u));jrU=[]},jrUrl=b=>{const u=URL.createObjectURL(b);jrU.push(u);return u};
+const jrId=()=>$('#myv').dataset.dive;
+function diveView(id){const x=LOG.find(y=>y.id===id);if(!x){drawLog();return}jrFree();showPane();$('#myv').onclick=null;$('#myv').scrollTop=0;const s=lgSite(x),c=sacOf(x),bs=tanksOf(x).filter(btHas),
+tl=[x.d!=null?[fr(x.d)+' m','Profondeur max']:0,x.du!=null?[fmt(Math.round(x.du)),'Durée']:0,x.da!=null?[fr(x.da)+' m','Prof. moyenne']:0,x.tw!=null?[fr(x.tw)+' °C','Eau']:0,x.ta!=null?[fr(x.ta)+' °C','Air']:0,c?[fr(c)+' L/min','Conso surface']:0].filter(Boolean),
+rw=[['Avec',x.bu],['Encadrant',x.gu],['Configuration',x.cf],['Combinaison',x.co],['Lestage',x.le!=null?fr(x.le)+' kg':''],['Matériel',x.eq],['Visibilité',x.vi]].filter(r=>r[1]);
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-jr="back">${IC.back}${JV!=null?'Retour à la fiche':'Mon carnet'}</button><p class="grp" style="--c:#0b5f86"><i></i>${x.nb!=null?'Plongée n° '+Math.round(x.nb):'Plongée'}</p></div>
+<h2>${esc(s?s.n:x.n)}</h2><p class="lieu">${esc([lgDt(x.dt)+(x.tm?' à '+x.tm:''),s?s.l:x.l].filter(Boolean).join(' · '))}</p>
+${tl.length?`<div class="jrt">${tl.map(([a,b])=>`<div><b>${esc(a)}</b><span>${b}</span></div>`).join('')}</div>`:''}
+<section class="card"><h3>Profil</h3><div id="jrPf">${x.pr?'<div class="jrc" style="min-height:250px"></div>':'<div id="jrSk"></div><p class="hint">Pour la vraie courbe, ajoute le fichier de ton ordinateur : UDDF, Subsurface, Garmin (FIT) ou CSV.</p>'}</div><div id="jrPa"></div><div id="jrPick"></div><div class="act"><button type="button" data-jr="prof">${x.pr?'Remplacer':'Ajouter le profil'}</button>${x.pr?'<button type="button" class="danger" data-jr="profx">Retirer</button>':''}</div></section>
+${bs.length?`<section class="card"><h3>${bs.length>1?'Bouteilles':'Bouteille'} et gaz</h3><ul class="btl">${bs.map((b,i)=>`<li><b>${esc([bs.length>1?btName(b,i,bs.length):'',btTxt(b)].filter(Boolean).join(' · ')||'Bouteille')}</b><span>${esc([b.g,b.p1!=null&&b.p2!=null?`${Math.round(b.p1)} → ${Math.round(b.p2)} bar`:''].filter(Boolean).join(' · '))}</span>${(m=>m?`<small>${esc(m)}</small>`:'')(btMod(gzIn(b.g),b.r))}</li>`).join('')}</ul></section>`:''}
+${rw.length?`<section class="card"><h3>Palanquée et matériel</h3><dl class="jrdl">${rw.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`:''}
+${x.sp&&x.sp.length?`<section class="card"><h3>Espèces vues</h3><div class="chp" style="margin:0">${x.sp.map(n=>`<span class="on">${esc(n)}</span>`).join('')}</div></section>`:''}
+<section class="card"><h3>Photos</h3><div class="jrp" id="jrPh"></div><div class="act"><button type="button" data-jr="ph">Ajouter des photos</button></div></section>
+${x.no?`<section class="card"><h3>Remarques</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.no)}</p></section>`:''}
+<section class="card jrs"><h3>Signature</h3><div id="jrSg"></div></section>
+<div class="act" style="margin:0 0 20px"><button type="button" class="pri" data-jr="edit">Modifier</button>${s?'<button type="button" data-jr="site">Voir le site</button>':''}<button type="button" class="danger" data-jr="del">Supprimer</button></div>`;
+$('#myv').dataset.dive=id;sgDraw(x,null);if(!x.pr){const k=$('#jrSk');if(jrSkDraw(k,x))k.insertAdjacentHTML('beforebegin','<p class="skn"><b>Schéma, pas une mesure.</b> Dessiné avec la profondeur max, la durée et tes paliers.</p>');else k.innerHTML=x.d>0&&x.du>0?'<p>Tes paliers sont trop longs pour la durée notée : pas de schéma.</p>':'<p>Note la profondeur max et la durée pour voir un schéma.</p>'}paDraw(x,null);
+mGet(id).then(m=>{if(jrId()!==id||!$('#jrPh'))return;const e=x.pr&&$('#jrPf .jrc');if(e){if(m.pr){paDraw(x,jrProf(e,m.pr,x),m.pr);const w=m.pr.w?m.pr.t.map((t,i)=>[t,m.pr.w[i]]).filter(q=>q[1]!=null):[];if(w.length>2&&Math.min(...w.map(q=>q[1]))>=0){e.nextElementSibling.insertAdjacentHTML('afterend','<h4>Température de l\'eau</h4><div class="jrc" id="jrTe"></div>');jrLine($('#jrTe'),{x:w.map(q=>q[0]),y:w.map(q=>q[1]),h:120,u:'°',on:t=>e.jrAt(t),fx:mnTk,lb:'Température de l\'eau en degrés selon le temps',tip:i=>`${Math.floor(w[i][0]/60)} min · ${fr(w[i][1])} °C`})}}else e.outerHTML='<p>Profil absent de cet appareil.</p>'}phDraw(m);if(!$('#sgC'))sgDraw(x,m.sg)}).catch(()=>{if($('#jrPf .jrc'))$('#jrPf').innerHTML='<p>Profil et photos illisibles sur cet appareil.</p>'})}
+const phDraw=m=>{const e=$('#jrPh');if(e)e.innerHTML=(m.ph||[]).map((b,j)=>`<button type="button" data-jr="phv" data-j="${j}" aria-label="Photo ${j+1}"><img src="${jrUrl(b)}" alt=""></button>`).join('')};
+// Photo réduite à 1600 px : la copie ne contient plus la position GPS ni les autres données de l'appareil
+async function phShrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+function phPick(id){document.getElementById('jrFile')?.remove();const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.hidden=true;i.id='jrFile';document.body.append(i);i.onchange=async()=>{const l=[...i.files];i.remove();if(!l.length)return;toast('Ajout des photos…');const b=[];let bad=0,full=0;for(const f of l.slice(0,20))try{b.push(await phShrink(f))}catch(e){bad++}
+if(!b.length){toast('Photo illisible');return}try{const m=await mUpd(id,o=>{o.ph=o.ph||[];b.forEach(p=>o.ph.length<20?o.ph.push(p):full++)});jrLog(id,y=>{y.ph=m.ph.length});if(jrId()===id)phDraw(m);toast(full||l.length>20?'20 photos au plus par plongée':bad?pl(bad,'photo illisible','photos illisibles'):pl(b.length,'photo ajoutée','photos ajoutées'))}catch(e){jrNo()}};i.click()}
+function phView(id,j){mGet(id).then(m=>{const b=m.ph&&m.ph[j];if(!b)return;const v=document.createElement('div'),u=URL.createObjectURL(b);v.id='jrV';v.setAttribute('role','dialog');v.setAttribute('aria-label','Photo');v.innerHTML=`<img src="${u}" alt="Photo ${j+1}"><div><button type="button" data-v="x">Fermer</button><button type="button" data-v="d">Supprimer</button></div>`;document.body.append(v);const k=e=>{if(e.key==='Escape'){e.stopPropagation();off()}},off=()=>{v.remove();URL.revokeObjectURL(u);removeEventListener('keydown',k,true)};addEventListener('keydown',k,true);v.querySelector('button').focus();
+v.onclick=async e=>{const q=e.target.closest('button');if(!q){if(e.target===v)off();return}if(q.dataset.v==='x'){off();return}if(!q.dataset.c){q.dataset.c=1;q.textContent='Confirmer la suppression';return}try{const n=await mUpd(id,o=>{o.ph.splice(j,1)});jrLog(id,y=>{if(n.ph.length)y.ph=n.ph.length;else delete y.ph});off();phDraw(n)}catch(x){jrNo()}}}).catch(jrNo)}
+// ---------- Signature au doigt ou à la souris
+let sgP=null;
+function sgDraw(x,img){const e=$('#jrSg');if(!e)return;const g=x.sg;if(!g){e.innerHTML='<p>Fais signer ton binôme, ton guide ou ton moniteur sur l\'écran.</p><div class="act"><button type="button" data-jr="sg">Faire signer</button></div>';return}
+e.innerHTML=`${img?`<img src="${esc(img)}" alt="Signature de ${esc(g.n)}">`:''}<p><b>${esc(g.n)}</b>, ${esc(String(g.q||'').toLowerCase())}${g.k?' · brevet '+esc(g.k):''}<br>Signée le ${esc(lgDt(g.le))}</p>${g.h!==sgKey(x)?'<p class="warn">La plongée a été modifiée après cette signature. Fais-la signer à nouveau.</p>':''}<div class="act"><button type="button" data-jr="sg">Refaire signer</button><button type="button" class="danger" data-jr="sgx">Retirer</button></div>`}
+function sgForm(x){const e=$('#jrSg'),s=lgSite(x);e.innerHTML=`<div class="pf lgf"><p>${esc([s?s.n:x.n,lgDt(x.dt),x.d!=null?fr(x.d)+' m':'',x.du!=null?fmt(Math.round(x.du)):''].filter(Boolean).join(' · '))}</p><label for="sgN">Nom de la personne qui signe *</label><input id="sgN" maxlength="80" autocomplete="off"><label for="sgQ">Qualité</label><select id="sgQ"><option>Binôme<option>Guide de palanquée<option>Moniteur</select><label for="sgK">N° de brevet</label><input id="sgK" maxlength="40" autocomplete="off" placeholder="facultatif"><label>Signature *</label><canvas id="sgC" aria-label="Zone de signature"></canvas><div class="act" style="margin-top:10px"><button type="button" class="pri" data-jr="sgok">Valider</button><button type="button" data-jr="sgc">Effacer</button><button type="button" data-jr="sgno">Annuler</button></div><p class="hint">Ce n'est pas une signature électronique certifiée. Ton école ou ta fédération peut demander un carnet papier.</p></div>`;
+const c=$('#sgC'),k=2;c.width=c.clientWidth*k;c.height=170*k;const g=c.getContext('2d');g.scale(k,k);g.lineWidth=2.4;g.lineCap=g.lineJoin='round';g.strokeStyle='#13242e';sgP={n:0,g,c};let on=null;const p=v=>{const r=c.getBoundingClientRect();return[v.clientX-r.left,v.clientY-r.top]};
+c.onpointerdown=v=>{v.preventDefault();try{c.setPointerCapture(v.pointerId)}catch(z){}on=p(v)};c.onpointermove=v=>{if(!on)return;const q=p(v);g.beginPath();g.moveTo(...on);g.lineTo(...q);g.stroke();sgP.n+=Math.hypot(q[0]-on[0],q[1]-on[1]);on=q};c.onpointerup=c.onpointercancel=()=>{on=null};e.scrollIntoView({block:'start'})}
+async function sgSave(x){const n=$('#sgN').value.trim();if(!n){toast('Écris le nom de la personne');$('#sgN').focus();return}if(sgP.n<40){toast('Signe dans le cadre');return}const im=sgP.c.toDataURL('image/png'),g={n,q:$('#sgQ').value,le:today(),h:sgKey(x)},k=$('#sgK').value.trim();if(k)g.k=k;try{await mUpd(x.id,o=>{o.sg=im});if(!jrLog(x.id,y=>{y.sg=g}))return;toast('Plongée signée');sgDraw(LOG.find(y=>y.id===x.id),im)}catch(e){jrNo()}}
+function profAdd(id){const x=LOG.find(y=>y.id===id);profPick(a=>profFor(a,x,async p=>{try{await mUpd(id,o=>{o.pr=p.pr})}catch(e){jrNo();return}
+// Le fichier complète la plongée, il ne remplace rien de ce qui est déjà noté
+jrLog(id,y=>{const h=y.sg&&y.sg.h===sgKey(y);y.pr=1;if(!y.bt&&!btHas(tanksOf(y)[0])&&p.bt)y.bt=p.bt;['tm','d','da','du','tw',...(y.bt&&y.bt!==p.bt?[]:['gz','p1','p2','cy']),'bu','eq','le','nb'].forEach(k=>{if((y[k]==null||y[k]==='')&&p[k]!=null&&p[k]!=='')y[k]=p[k]});if(h)y.sg.h=sgKey(y)});if(jrId()===id&&$('#jrPf'))diveView(id);toast('Profil ajouté')}))}
+function profFill(){profPick(a=>profFor(a,null,p=>{if(!lgF||!$('#lgDt'))return;lgF.pr=p.pr;if(p.dt&&p.dt<=today())$('#lgDt').value=p.dt;if(p.tm)$('#lgTm').value=p.tm;['d','du','da','tw','le','nb'].forEach(k=>{if(p[k]!=null)$('#'+NF[k][0]).value=nShow(k,p[k])});if(p.bu&&!lgF.ch.bu.length)chAdd('bu',p.bu);if(p.eq&&!$('#lgEq').value)$('#lgEq').value=p.eq;const pb=tanksOf(p);if(pb.length>1)lgF.bt=pb.map(btNew);else if(btHas(pb[0])){const m=lgF.bt[0],g=m.q.t?m.g:null;Object.assign(m,pb[0]);if(g==null)m.q=gzIn(m.g);else m.g=g}btDraw();const q=$('#lgQ');if(q&&!q.value&&!lgF.pick&&p.site){q.value=p.site;q.dispatchEvent(new Event('input',{bubbles:true}));const c=match({site:p.site,loc:p.loc||'',cty:p.cty||'',pt:p.pt||null}).c;if(c.length)$('#myv [data-lr="form"]').innerHTML=c.map(({s})=>`<li><button type="button" data-lg="pick" data-k="form" data-i="${s.i}">${esc(s.n)}<small>${esc(s.l)}</small></button></li>`).join('')}
+$('#jrPr').innerHTML='<div class="jrc"></div>';jrProf($('#jrPr .jrc'),p.pr,p);toast('Plongée lue : vérifie, puis enregistre')}))}
+// ---------- Statistiques
+let jrY='';
+const cName=c=>{try{return new Intl.DisplayNames(['fr'],{type:'region'}).of(c)||c}catch(e){return c}};
+const cOf=x=>{const s=lgSite(x);return s?siteC(s):norm(x.l||'').split(/[^a-z]+/).map(w=>CTW[w]).find(Boolean)||''};
+function drawStat(){showPane();$('#myv').onclick=null;const ys=[...new Set(LOG.map(x=>x.dt.slice(0,4)))].sort().reverse();if(jrY&&!ys.includes(jrY))jrY='';const a=LOG.filter(x=>!jrY||x.dt.startsWith(jrY)).sort((p,q)=>lgSort(q,p)),ds=a.filter(x=>x.d!=null),du=a.filter(x=>x.du!=null),T=du.reduce((t,x)=>t+x.du,0),sc=a.map(x=>[x,sacOf(x)]).filter(v=>v[1]!=null),
+cnt=(f,n)=>{const c=new Map();a.forEach(x=>[].concat(f(x)).filter(Boolean).forEach(k=>c.set(k,(c.get(k)||0)+1)));return[...c].sort((p,q)=>q[1]-p[1]).slice(0,n)},
+C=cnt(cOf),sites=new Set(a.map(x=>(x.u?'u:':'')+(x.p||x.n))).size,av=sc.length?sc.reduce((t,v)=>t+v[1],0)/sc.length:0,
+bars=l=>{const m=Math.max(...l.map(v=>v[1]));return`<ul class="jrh">${l.map(([n,v])=>`<li><span title="${esc(n)}">${esc(n)}</span><div>${v?`<i style="width:${v/m*100}%"></i>`:''}</div><b>${v}</b></li>`).join('')}</ul>`},
+card=(t,b,h)=>`<section class="card"><h3>${t}</h3>${b}${h?`<p class="fine" style="margin-top:8px">${h}</p>`:''}</section>`,opt=(t,l,h)=>l.length?card(t,bars(l),h):'',
+Z=[['0 à 10 m',0,10],['10 à 20 m',10,20],['20 à 30 m',20,30],['30 à 40 m',30,40],['Plus de 40 m',40,999]].map(([n,p,q])=>[n,ds.filter(x=>x.d>p&&x.d<=q).length]);while(Z.length>1&&!Z[Z.length-1][1])Z.pop();
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="book">${IC.back}Mon carnet</button><p class="grp" style="--c:#0b5f86"><i></i>Carnet</p></div><h2>Mes statistiques</h2>
+${LOG.length?`<div class="jry" role="group" aria-label="Période">${['',...ys].map(y=>`<button type="button" data-jr="yr" data-y="${y}" aria-pressed="${jrY===y}">${y||'Tout'}</button>`).join('')}</div>
+<div class="jrt">${[[a.length,a.length>1?'Plongées':'Plongée'],[T?fmt(Math.round(T)):'—','Sous l\'eau'],[ds.length?fr(Math.max(...ds.map(x=>x.d)))+' m':'—','Profondeur max'],[sites,sites>1?'Sites':'Site'],[C.length||'—','Pays'],[du.length?Math.round(T/du.length)+' min':'—','Durée moyenne']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+${jrY||ys.length<2?'':card('Plongées par année',bars(ys.map(y=>[y,a.filter(x=>x.dt.startsWith(y)).length])))}
+${card('Consommation d\'air',sc.length?`<p><b style="font-size:18px">${fr(av)} L/min</b> en moyenne, ramenée à la surface</p>${sc.length>1?'<div class="jrc" id="jrSac"></div>':''}`:'<p>Note les pressions, le volume du bloc, la durée et la profondeur moyenne pour la suivre.</p>',sc.length?`Calculée sur ${pl(sc.length,'plongée')}, à titre indicatif. Ne sert pas à planifier ta réserve de gaz.`:'')}
+${ds.length?card('Profondeur maximale',bars(Z),'Nombre de plongées par tranche.'):''}
+${opt('Gaz utilisés',cnt(x=>[...new Set(tanksOf(x).map(b=>b.g).filter(Boolean))],8),'Nombre de plongées avec chaque gaz.')}${opt('Pays',C.slice(0,8).map(([c,n])=>[cName(c),n]))}${opt('Espèces les plus vues',cnt(x=>x.sp||[],8))}${opt('Binômes',cnt(x=>jrList(x.bu),6))}`:'<p class="lieu">Note une première plongée pour voir tes statistiques.</p>'}`;
+if(sc.length>1){const l=sc.slice(-30);jrLine($('#jrSac'),{h:150,dots:l.length<=15,x:l.map((v,i)=>i),y:l.map(v=>v[1]),lb:'Consommation en litres par minute, plongée après plongée',fx:m=>[[0,lgDt(l[0][0].dt),'start'],[m,lgDt(l[l.length-1][0].dt),'end']],tip:i=>`${lgDt(l[i][0].dt)} · ${fr(l[i][1])} L/min`})}}
+// ---------- Boutons
+function jrClick(e){const b=e.target.closest('[data-jr]');if(!b)return;const a=b.dataset.jr,id=b.dataset.id||jrId(),x=LOG.find(y=>y.id===id),two=()=>{if(b.dataset.c)return true;b.dataset.c=1;b.textContent='Confirmer';return false};
+const out=()=>{if(JV!=null){const i=JV;JV=null;open(i,false)}else drawLog()};
+if(a==='see'){if(x){JV=cur;diveView(id)}}
+else if(a==='new')diveForm(null,null,'book');
+else if(a==='stat'){jrY='';drawStat();$('#myv').scrollTop=0}
+else if(a==='yr'){jrY=b.dataset.y;drawStat()}
+else if(a==='chx'){lgF.ch[b.dataset.k].splice(+b.dataset.j,1);chDraw(b.dataset.k)}
+else if(a==='chs')chAdd(b.dataset.k,b.dataset.n);
+else if(a==='same'){const l=lgF.last;lgF.bt=tanksOf(l).map(({p1,p2,...b})=>btNew(b));btDraw();['cf','co','eq'].forEach(k=>{if(l[k]){const s=$('#'+TF[k][0]);if(s.tagName==='SELECT'&&![...s.options].some(o=>o.value===l[k]))s.add(new Option(l[k]));s.value=l[k]}});if(l.le!=null)$('#lgLe').value=nShow('le',l.le);toast('Bouteilles et matériel repris, note les pressions')}
+else if(a==='btn'){lgF.bt.push({r:'Déco',q:{t:''}});btDraw();$(`#bt${lgF.bt.length-1}_r`).focus()}
+else if(a==='btx'){lgF.bt.splice(+b.dataset.j,1);btDraw()}
+else if(a==='pan'){lgF.pa.push({z:b.dataset.z?+b.dataset.z:null,m:b.dataset.m?+b.dataset.m:null});paForm();if(!b.dataset.z)$(`#pa${lgF.pa.length-1}_z`).focus()}
+else if(a==='pax'){lgF.pa.splice(+b.dataset.j,1);lgF.paT=true;paForm()}
+else if(a==='savev')lgSave(true);
+else if(a==='prof'){if($('#lgDt'))profFill();else if(x)profAdd(id)}
+else if(!x)return;
+else if(a==='back')out();
+else if(a==='pae'){const au=JSON.parse($('#jrPa').dataset.au||'[]');diveForm(lgSite(x),x,'view');if(!x.pa&&au.length){lgF.pa=au;lgF.paT=true;paForm()}$('#jfP').open=true;$('#jfP').scrollIntoView({block:'start'})}
+else if(a==='edit')diveForm(lgSite(x),x,'view');
+else if(a==='site'){const s=lgSite(x);if(s){closeMy();open(s.i,false)}}
+else if(a==='ph')phPick(id);
+else if(a==='phv')phView(id,+b.dataset.j);
+else if(a==='sg')sgForm(x);
+else if(a==='sgc'){sgP.g.clearRect(0,0,9999,999);sgP.n=0}
+else if(a==='sgok')sgSave(x);
+else if(a==='sgno')mGet(id).then(m=>sgDraw(x,m.sg)).catch(()=>sgDraw(x,null));
+else if(a==='del'){if(!two())return;const t=lgSite(x);if(!saveLog(l=>{const j=l.findIndex(y=>y.id===id);if(j>=0)l.splice(j,1)}))return;mDel(id);if(t)refreshPin(t);render();out();toast('Plongée supprimée')}
+else if(a==='profx'||a==='sgx'){if(!two())return;const k=a==='sgx'?'sg':'pr';mUpd(id,o=>{delete o[k]}).then(()=>{jrLog(id,y=>{delete y[k]});diveView(id)}).catch(jrNo)}}
+$('#myv').addEventListener('click',jrClick);$('#detv').addEventListener('click',jrClick);
+$('#myv').addEventListener('keydown',e=>{const k=e.target.dataset&&e.target.dataset.ci;if(k&&(e.key==='Enter'||e.key===',')){e.preventDefault();chAdd(k,e.target.value);e.target.value=''}});
+// ---------- Sauvegarde des profils, photos et signatures
+const b64B=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+async function mAll(ph){const l=await jrTx('readonly',(s,out)=>{const r=s.getAll();r.onsuccess=()=>out(r.result)}),ids=new Set(readLog().map(x=>x.id)),out=[];for(const m of l){if(!ids.has(m.id))continue;const o={};if(m.pr)o.pr=m.pr;if(m.sg)o.sg=m.sg;if(ph&&m.ph&&m.ph.length)o.ph=await Promise.all(m.ph.map(b64B));if(Object.keys(o).length)out.push(JSON.stringify(m.id)+':'+JSON.stringify(o))}return out}
+const IMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+function prClean(p){if(!p||!Array.isArray(p.t)||!Array.isArray(p.z)||p.t.length!==p.z.length||p.t.length<3||p.t.length>2000||![...p.t,...p.z].every(v=>typeof v==='number'&&isFinite(v)&&v>=0))return null;const o={t:p.t,z:p.z};if(Array.isArray(p.w)&&p.w.length===p.t.length)o.w=p.w.map(v=>typeof v==='number'&&isFinite(v)?v:null);if(Array.isArray(p.c)&&p.c.length===p.t.length){o.c=p.c.map(v=>typeof v==='number'&&v>0&&v<150?v:0);const k=p.k||{};if(o.c.some(Boolean))o.k={z:Math.max(...o.c),m:+k.m>0&&+k.m<600?Math.round(+k.m):0};else delete o.c}return o}
+// got = plongées prises dans le fichier (nouvelles ou plus récentes) ; pour les autres, on ajoute seulement ce qui manque ici.
+async function mRestore(media,ids,got){const st=new Map();for(const id of ids){const m=media&&typeof media==='object'&&Object.prototype.hasOwnProperty.call(media,id)?media[id]:null;let pr=null,sg=null;const ph=[];if(m&&typeof m==='object'){pr=prClean(m.pr);if(typeof m.sg==='string'&&m.sg.length<4e5&&IMG.test(m.sg))sg=m.sg;for(const u of(Array.isArray(m.ph)?m.ph:[]).slice(0,20))if(typeof u==='string'&&IMG.test(u))ph.push(await(await fetch(u)).blob())}
+const n=got.has(id),o=await mUpd(id,o=>{if(pr&&(n||!o.pr))o.pr=pr;if(sg&&(n||!o.sg))o.sg=sg;if(ph.length&&(n||!(o.ph&&o.ph.length)))o.ph=ph});st.set(id,[!!o.pr,o.ph?o.ph.length:0])}
+saveLog(a=>a.forEach(y=>{const v=st.get(y.id);if(!v)return;if(v[0])y.pr=1;else delete y.pr;if(v[1])y.ph=v[1];else delete y.ph}))}
 // ---------- Sauvegarde dans un fichier (carnet, listes, voyages, sites perso ; jamais le domicile ni les adresses)
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-const bakCard=()=>{const t=ls('sauv','');return`<section class="card"><h3>💾 Sauvegarde</h3><p>Carnet, listes, voyages et sites perso sont seulement sur cet appareil. Garde une copie dans un fichier, pour un nouveau téléphone ou si les données du navigateur sont effacées.</p>${IOS&&navigator.standalone!==true?'<p><b>Sur iPhone et iPad :</b> ajoute l\'app à l\'écran d\'accueil avant de remplir ton carnet. Sinon Safari peut effacer ces données après 7 jours sans visite.</p>':''}<p>${t?'Dernière sauvegarde : '+esc(lgDt(t))+'.':'Pas encore de sauvegarde.'}</p><div class="act"><button type="button" data-lg="exp">Enregistrer un fichier</button><button type="button" data-lg="imp">Restaurer un fichier</button></div></section>`};
+const bakCard=()=>{const t=ls('sauv','');return`<section class="card"><h3>💾 Sauvegarde</h3><p>Carnet, photos, listes, voyages et sites perso sont seulement sur cet appareil. Garde une copie dans un fichier, pour un nouveau téléphone ou si les données du navigateur sont effacées.</p>${IOS&&navigator.standalone!==true?'<p><b>Sur iPhone et iPad :</b> ajoute l\'app à l\'écran d\'accueil avant de remplir ton carnet. Sinon Safari peut effacer ces données après 7 jours sans visite.</p>':''}<p>${t?'Dernière sauvegarde : '+esc(lgDt(t))+'.':'Pas encore de sauvegarde.'}</p><div class="act"><button type="button" data-lg="exp">Enregistrer un fichier</button>${LOG.some(x=>x.ph)?'<button type="button" data-lg="expl">Sans les photos</button>':''}<button type="button" data-lg="imp">Restaurer un fichier</button></div></section>`};
 const bakRedraw=()=>{if($('#myv').hidden)return;if($('#myv [data-lg=lists]'))drawLog();else if($('#myv [data-a=backup]'))drawMy()};
-async function bakExport(){const o={app:'sites-plongee',v:1,le:today(),carnet:readLog(),plonges:MY.done,afaire:Object.keys(MY.todo),voyages:MY.trips,perso:PERSO,alias:readAl()};
-const nom='sites-plongee-'+today()+'.json',f=new File([JSON.stringify(o,null,1)],nom,{type:'application/json'}),ok=()=>{ss('sauv',today());bakRedraw()};
+async function bakExport(ph=true){const o={app:'sites-plongee',v:2,le:today(),carnet:readLog(),plonges:MY.done,afaire:Object.keys(MY.todo),voyages:MY.trips,perso:PERSO,alias:readAl()};
+const nom='sites-plongee-'+today()+'.json',md=await mAll(ph).catch(()=>null);if(!md)toast('Profils et photos illisibles : absents du fichier');const f=new File([JSON.stringify(o).slice(0,-1),',"media":{',(md||[]).join(','),'}}'],nom,{type:'application/json'}),ok=()=>{ss('sauv',today());bakRedraw()};
 if(IOS&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});ok();return}catch(e){if(e.name==='AbortError')return}}
 const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);ok();toast('Fichier enregistré : '+nom)}
-function bakPick(){pickFile('.json,application/json',async f=>{let o=null;try{if(f.size<2e7)o=JSON.parse(await f.text())}catch(e){}if(!o||o.app!=='sites-plongee'){toast('Ce fichier n\'est pas une sauvegarde de l\'app');return}bakAsk(o)})}
+function bakPick(){pickFile('.json,application/json',async f=>{let o=null;try{if(f.size<5e8)o=JSON.parse(await f.text())}catch(e){}if(!o||o.app!=='sites-plongee'){toast('Ce fichier n\'est pas une sauvegarde de l\'app');return}bakAsk(o)})}
 const strs=a=>(Array.isArray(a)?a:[]).filter(n=>typeof n==='string'&&n).map(n=>n.slice(0,120));
 const objs=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.entries(o):[];
-function bakLog(a){const T={l:120,p:40,o:120,tm:5,gz:40,bu:120,vi:40,no:2000},D=['d','da','du','tw','ta','p1','p2','cy','la','lo'];return(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&x.n&&/^\d{4}-\d\d-\d\d$/.test(x.dt)).map(x=>{const y={id:String(x.id).slice(0,40),n:String(x.n).slice(0,120),dt:x.dt,m:+x.m||0};for(const k in T)if(x[k])y[k]=String(x[k]).slice(0,T[k]);D.forEach(k=>{if(x[k]!=null&&isFinite(+x[k]))y[k]=+x[k]});if(x.u)y.u=1;return y})}
+function bakLog(a){const T={l:120,p:40,o:120,tm:5,gz:40,bu:300,vi:40,no:2000,cf:40,co:40,eq:300,gu:80},D=['d','da','du','tw','ta','p1','p2','cy','la','lo','le','nb','dc'];return(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&x.n&&/^\d{4}-\d\d-\d\d$/.test(x.dt)).map(x=>{const y={id:String(x.id).slice(0,40),n:String(x.n).slice(0,120),dt:x.dt,m:+x.m||0};for(const k in T)if(x[k])y[k]=String(x[k]).slice(0,T[k]);D.forEach(k=>{if(x[k]!=null&&isFinite(+x[k]))y[k]=+x[k]});if(x.u)y.u=1;const sp=(Array.isArray(x.sp)?x.sp:[]).filter(n=>typeof n==='string'&&n.trim()).slice(0,40).map(n=>n.slice(0,60)),g=x.sg;if(sp.length)y.sp=sp;const bt=(Array.isArray(x.bt)?x.bt:[]).filter(b=>b&&typeof b==='object').slice(0,8).map(b=>{const c={};['r','nm','v','mt','g','p1','p2'].forEach(k=>{if(b[k]==null||b[k]==='')return;if(['v','p1','p2'].includes(k)){if(isFinite(+b[k]))c[k]=+b[k]}else c[k]=String(b[k]).slice(0,40)});return c});if(bt.length)y.bt=bt;if(Array.isArray(x.pa))y.pa=x.pa.filter(q=>q&&+q.z>=1&&+q.z<=150&&+q.m>=1&&+q.m<=600).slice(0,12).map(q=>({z:+q.z,m:Math.round(+q.m)}));if(g&&g.n&&/^\d{4}-\d\d-\d\d$/.test(g.le)){y.sg={n:String(g.n).slice(0,80),q:String(g.q||'').slice(0,40),le:g.le,h:String(g.h||'').slice(0,60)};if(g.k)y.sg.k=String(g.k).slice(0,40)}return y})}
 function bakAsk(o){const lg=bakLog(o.carnet),tr=(Array.isArray(o.voyages)?o.voyages:[]).filter(t=>t&&t.name),ps=Array.isArray(o.perso)?o.perso:[],dn=objs(o.plonges),td=strs(o.afaire);
 const desc=[[lg,'plongée au carnet','plongées au carnet'],[dn,'site plongé','sites plongés'],[td,'site à faire','sites à faire'],[tr,'voyage'],[ps,'site perso','sites perso']].filter(x=>x[0].length).map(([a,s,p])=>pl(a.length,s,p)).join(', ');
 const bx=$('#impb');bx.innerHTML=`<p><b>Restaurer cette sauvegarde${/^\d{4}-\d\d-\d\d$/.test(o.le)?' du '+esc(lgDt(o.le)):''} ?</b><br>${esc(desc||'Sauvegarde vide')}.<br>Elle s'ajoute à ce qui est déjà sur cet appareil, rien n'est effacé.</p><div><button type="button" id="impNo">Annuler</button><button type="button" class="ok" id="impOk">Restaurer</button></div>`;bx.hidden=false;
 $('#impNo').onclick=()=>{bx.hidden=true};
-$('#impOk').onclick=()=>{bx.hidden=true;
+$('#impOk').onclick=async()=>{bx.hidden=true;const got=new Set();
 // Même plongée des deux côtés : la version modifiée en dernier est gardée.
-if(!saveLog(a=>lg.forEach(x=>{const j=a.findIndex(y=>y.id===x.id);if(j<0)a.push(x);else if(x.m>(a[j].m||0))a[j]=x})))return;
+if(!saveLog(a=>lg.forEach(x=>{const j=a.findIndex(y=>y.id===x.id);if(j<0){a.push(x);got.add(x.id)}else if(x.m>(a[j].m||0)){a[j]=o.v>1?x:{...a[j],...x};got.add(x.id)}})))return;
+try{await mRestore(o.media,lg.map(x=>x.id),got)}catch(e){toast('Profils et photos non restaurés')}
 dn.forEach(([n,d])=>{if(!MY.done[n])MY.done[n]=String(d).slice(0,10)});td.forEach(n=>{if(!MY.done[n]&&!LGN.has(n))MY.todo[n]=1});
 tr.forEach(t=>{const it=objs(t.items),id=String(t.id||'').slice(0,40),e=id&&MY.trips.find(x=>x.id===id);if(e)it.forEach(([n,v])=>{e.items[n]=!!(e.items[n]||v)});else{const pl=plClean(t.pl);MY.trips.push({id:id||newId(),name:String(t.name).slice(0,40),items:Object.fromEntries(it.map(([n,v])=>[n,!!v])),...(pl?{pl}:{})})}});
 const al=readAl();objs(o.alias).forEach(([k,v])=>{if(!(k in al)&&(v===0||typeof v==='string'))al[k]=v});ss(ALK,JSON.stringify(al));
@@ -7355,7 +7675,7 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='19/12/2026 (fusion des sites perso devenus publics)';
+const VER='23/12/2026 (carnet de plongée complet)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
