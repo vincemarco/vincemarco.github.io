@@ -6463,7 +6463,6 @@ const FILL={
 const CH=[
 ['Hôpital militaire Reine Astrid (Bruxelles)',50.902,4.392,'Hôpital Militaire Reine Astrid, Neder-over-Heembeek'],
 ['UZA, Edegem (Anvers)',51.155,4.414,'UZA Edegem'],
-['CHU de Charleroi (caisson menacé de fermeture en 2025)',50.430,4.460,'CHU Charleroi Marie Curie'],
 ['Centre hospitalier de Luxembourg',49.620,6.110,'Centre Hospitalier de Luxembourg'],
 ['Centre hyperbare de Goes',51.497,3.895,'Medisch Centrum Hyperbare Zuurstoftherapie Goes'],
 ['Amsterdam UMC',52.294,4.958,'Amsterdam UMC locatie AMC'],
@@ -8328,7 +8327,7 @@ grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDe
 // Modes visuels : boutons du menu des couches (réglages gardés sur l'appareil)
 {const m=document.getElementById('fondM'),syn=()=>m.querySelectorAll('[data-mo]').forEach(b=>{const[k,v]=b.dataset.mo.split(':');b.setAttribute('aria-pressed',MOD[k]===v)});
 m.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const[k,v]=b.dataset.mo.split(':');MOD[k]=v;ss('mode-'+k,v);modes();syn();if(k==='coul')setFond(FOND)});syn()}
-const VER='23/12/2026 (demander en parlant ou en écrivant)';
+const VER='23/12/2026 (caisson fermé de Charleroi retiré)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
