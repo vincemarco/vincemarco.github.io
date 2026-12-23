@@ -13,6 +13,13 @@
 <meta name="apple-mobile-web-app-title" content="DiveAtlas">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+<script>/* Modes visuels : appliqués avant le premier affichage */
+const MODES={theme:['auto','clair','sombre'],coul:['std','dalt'],contr:['std','fort'],txt:['std','grand','max']},MOD={};
+{const R=document.documentElement,D=matchMedia('(prefers-color-scheme: dark)'),T0=R.dataset.theme;
+for(const k in MODES){let v;try{v=localStorage.getItem('mode-'+k)}catch(e){}MOD[k]=MODES[k].includes(v)?v:MODES[k][0]}
+window.modes=()=>{const t={clair:'light',sombre:'dark'}[MOD.theme]||T0;t?R.dataset.theme=t:delete R.dataset.theme;
+R.toggleAttribute('data-nuit',t?t==='dark':D.matches);R.dataset.coul=MOD.coul;R.dataset.contr=MOD.contr;R.dataset.txt=MOD.txt};
+modes();D.addEventListener?.('change',modes)}</script>
 <meta name="claude:search" content="Carte interactive de sites de plongée en eau douce en Europe, centrée sur la Belgique. On touche un site pour voir sa fiche (profondeur, trajet estimé, notes, statut) et lancer l'itinéraire dans Google Maps ou Waze. Style carte marine : mer bleu clair, terres crème, repères colorés par région, liste filtrable dans un panneau coulissant.">
 
 <link rel="stylesheet" href="vendor/leaflet.css">
@@ -98,7 +105,6 @@ button,input,a{font:inherit;color:inherit}
 @media (max-width:374px){#views{gap:4px;right:8px}#views button{padding:0 8px;font-size:13px}#views #vSat,#views #vMe,#views #vLeg{width:36px}}
 .leaflet-tileP-pane{filter:saturate(1.15) contrast(1.02)}
 body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{display:none!important}
-@media (prefers-color-scheme:dark){.leaflet-tileP-pane{filter:invert(.9) hue-rotate(180deg) saturate(1.4) brightness(.95)}}
 .sat .leaflet-tileP-pane{filter:saturate(1.12) contrast(1.06)}
 .leaflet-landP-pane svg{filter:drop-shadow(0 0 5px light-dark(rgba(11,95,134,.28),rgba(0,0,0,.55)))}
 #map{background:radial-gradient(120% 90% at 50% 35%,light-dark(#cdeaf3,#10232c) 0%,var(--sea) 60%,light-dark(#a9d6e4,#09161d) 100%)}
@@ -123,7 +129,7 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 </style>
 <div id="map" role="application" aria-label="Carte des sites de plongée"></div>
 <a id="brand" href="#" aria-label="DiveAtlas Europe"><img src="icons/da-192.png" alt=""><span>DiveAtlas Europe</span></a>
-<div id="views"><button id="vHome" type="button">Domicile</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vSat" type="button" aria-label="Fond de carte et langue" aria-expanded="false" aria-controls="fondM" title="Fond de carte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+<div id="views"><button id="vHome" type="button">Domicile</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vSat" type="button" aria-label="Fond de carte, langue et affichage" aria-expanded="false" aria-controls="fondM" title="Fond de carte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
 <div id="offb" role="status" hidden></div>
 <div id="toast" role="status"></div>
 <div id="impb" hidden></div>
@@ -134,7 +140,7 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 <small>Astuce : reste appuyé sur la carte pour centrer la zone à cet endroit.</small><div class="zrow"><button type="button" class="fx" data-zx="off">Retirer la zone</button><button type="button" class="fx" data-zx="ok">OK</button></div></div>
 <div id="fondM" hidden role="dialog" aria-label="Fond de carte"><p>Fond de carte</p><div class="fseg"><button type="button" data-fo="plan">Plan</button><button type="button" data-fo="sat">Satellite</button></div>
 <p>Langue des noms</p><div class="fseg"><button type="button" data-la="fr">Français</button><button type="button" data-la="loc">Locale</button><button type="button" data-la="en">English</button></div>
-<small>« Locale » : noms dans la langue du pays. Les noms absents en français restent dans la langue locale.</small><button type="button" class="fx" data-x="1">Fermer</button></div>
+<small>« Locale » : noms dans la langue du pays. Les noms absents en français restent dans la langue locale.</small><div id="modM"><p>Luminosité</p><div class="fseg" role="group" aria-label="Luminosité"><button type="button" data-mo="theme:auto">Auto</button><button type="button" data-mo="theme:clair">Clair</button><button type="button" data-mo="theme:sombre">Sombre</button></div><p>Couleurs</p><div class="fseg" role="group" aria-label="Couleurs"><button type="button" data-mo="coul:std">Classiques</button><button type="button" data-mo="coul:dalt">Daltonien</button></div><p>Contraste</p><div class="fseg" role="group" aria-label="Contraste"><button type="button" data-mo="contr:std">Normal</button><button type="button" data-mo="contr:fort">Fort</button></div><p>Taille du texte</p><div class="fseg" role="group" aria-label="Taille du texte"><button type="button" data-mo="txt:std">Normale</button><button type="button" data-mo="txt:grand">Grande</button><button type="button" data-mo="txt:max">Maxi</button></div><small>« Auto » suit le réglage de ton appareil. « Fort » : pour lire en plein soleil.</small></div><button type="button" class="fx" data-x="1">Fermer</button></div>
 
 <style>
 #panel{position:fixed;z-index:600;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.16);display:flex;flex-direction:column;height:52dvh;transition:height .25s ease}
@@ -374,6 +380,75 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 .jry{margin:0 0 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.jry button{flex:none;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:14px;font-weight:600;cursor:pointer}.jry button[aria-pressed=true]{background:var(--ink);color:var(--card)}
 .btc{border:1px solid var(--line);border-radius:12px;padding:0 12px 12px;margin:0 0 12px;min-width:0;background:var(--soft)}.btc legend{font-weight:800;font-size:14.5px;padding:0 6px}#myv .btc label{margin-top:8px}#myv .btc .hint:empty{display:none}#jrBt .jrx{margin:0 0 4px}
 .btl{list-style:none;margin:0;padding:0}.btl li{padding:9px 0;border-bottom:1px solid var(--line)}.btl li:first-child{padding-top:0}.btl li:last-child{border:0;padding-bottom:0}.btl b,.btl span,.btl small{display:block}.btl span{font-size:15px}.btl small{font-size:13px;color:var(--mute)}
+</style>
+<style>
+/* Modes visuels : luminosité (data-theme, déjà prévu), couleurs (data-coul=dalt), contraste (data-contr=fort) */
+:root{--ty-carriere:#795548;--ty-lac:#0288d1;--ty-mine:#37474f;--ty-grotte:#ad1457;--ty-epave:#e65100;--ty-roche:#00897b;--ty-zone:#3949ab;--ty-riviere:#00acc1;--ty-fosse:#8e24aa;--ty-base:#c62828;--ti-roche:#fff;--ti-riviere:#fff;--ti-mine:#fff;--ti-base:#fff}
+.pin span,#list .dot,.tyl span,#legend .lc{color:var(--ci,#fff)}
+:where(:root[data-nuit]) .leaflet-tileP-pane{filter:invert(.9) hue-rotate(180deg) saturate(1.4) brightness(.95)}
+.sat .leaflet-tileP-pane{filter:saturate(1.12) contrast(1.06)}
+#fondM{max-height:calc(100dvh - 80px);overflow:auto}
+#modM{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
+#myv .pf input,#myv .pf select,#myv .pf textarea{background:var(--card)}
+:root[data-nuit] .leaflet-overlay-pane path[stroke="#0b5f86"]{stroke:#7fd0ec}
+:root[data-nuit] .leaflet-overlay-pane path[stroke="#8e24aa"]{stroke:#dd9bf2}
+/* Daltonien : palette calculée par palette.py, vert/rouge remplacés par bleu/orange */
+:root[data-coul=dalt]{--ty-carriere:#4d2b04;--ty-lac:#0b5777;--ty-mine:#9587a0;--ty-grotte:#1d0113;--ty-epave:#c44913;--ty-roche:#c4f8e7;--ty-zone:#151364;--ty-riviere:#37ccfe;--ty-fosse:#ac01e9;--ty-base:#f29e0c;--ti-roche:#101010;--ti-riviere:#101010;--ti-mine:#101010;--ti-base:#101010;--ok:light-dark(#0a4f94,#9ccaff);--non:light-dark(#8a3a00,#ffb77a)}
+[data-coul=dalt] .pin span,[data-coul=dalt] #list .dot,[data-coul=dalt] .tyl span,[data-coul=dalt] #legend .lc{box-shadow:0 0 0 1.5px light-dark(#22323b,#c9d6db)}
+[data-coul=dalt] .pin.on span{box-shadow:0 0 0 2px #101010,0 0 0 7px color-mix(in srgb,#f29e0c 70%,transparent)}
+[data-coul=dalt] .pbd.done,[data-coul=dalt] .myb [data-my=done][aria-pressed=true]{background:#0a5fc0;color:#fff}
+[data-coul=dalt] .pbd.todo,[data-coul=dalt] .myb [data-my=todo][aria-pressed=true]{background:#ffb000;color:#101010}
+[data-coul=dalt] .pbd.trip,[data-coul=dalt] .myb [data-my=trip][aria-pressed=true]{background:#26262b;color:#fff}
+[data-coul=dalt] :is(.tag.done,.tag.gas,.st.ok,.lvl .min i,.gz.a){background:color-mix(in srgb,#0a5fc0 17%,var(--card));color:var(--ok)}
+[data-coul=dalt] :is(.tag.deep,.tag.hors,.bd.hors,.bd.deep,.st.no){background:color-mix(in srgb,#e07000 20%,var(--card));color:var(--non)}
+[data-coul=dalt] :is(.st.unk,.bd.verif,.lvl .unk i){background:var(--soft);color:var(--ink)}
+[data-coul=dalt] :is(.tag.todo,.bd.envie){background:color-mix(in srgb,#ffb000 28%,var(--card));color:var(--ink)}
+[data-coul=dalt] .tag.trip{background:light-dark(#26262b,#e4e4ea);color:light-dark(#fff,#101010)}
+[data-coul=dalt] .facts .deep b,[data-coul=dalt] .nums a b,[data-coul=dalt] .act button.danger{color:var(--non)}
+[data-coul=dalt] :is(.warn:not(.ubs),.nums a,.lvl .cave,.lvl .tech){background:color-mix(in srgb,#e07000 13%,var(--card))}
+[data-coul=dalt] :is(.warn:not(.ubs)::before,.lvl .cave i,.lvl .tech i){background:#a84800;color:#fff}
+[data-coul=dalt] .warn:not(.ubs)::before{background:#a84800}
+[data-coul=dalt] .lvl .part i{background:#ffb000;color:#101010}
+[data-coul=dalt] .prog i{background:#0a5fc0}[data-coul=dalt] .tl input{accent-color:#0a5fc0}[data-coul=dalt] .vday.r .vj{background:#0a5fc0}
+/* Contraste fort : lecture en plein soleil, sur le bateau */
+:root[data-contr=fort]{--ink:light-dark(#000,#fff);--mute:light-dark(#1f2d35,#dfe9ec);--card:light-dark(#fff,#000);--soft:light-dark(#e9eff2,#1a272e);--line:light-dark(#5a6a73,#8ea4ae);--land:light-dark(#fff,#1d2c33)}
+[data-contr=fort] #views button,[data-contr=fort] #brand,[data-contr=fort] .leaflet-bar a{border:2px solid var(--ink)}
+[data-contr=fort] :is(#panel,#fondM,#zoneM,#legend,#impb){outline:2px solid var(--ink)}
+[data-contr=fort] #fondM .fseg button[aria-pressed=true],[data-contr=fort] #zoneM .fseg button[aria-pressed=true],[data-contr=fort] .seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+[data-contr=fort] .pin span{width:32px;height:32px;margin:4px;box-shadow:0 0 0 2px #000}
+[data-contr=fort] :is(.tag,.bd,.st,.gz){border:1px solid currentColor}
+[data-contr=fort] :is(.tag,#list .t em,.facts span,.card h3 .st,.nums a span,.leaflet-control-attribution){font-size:13.5px}
+[data-contr=fort] .fine,[data-contr=fort] .lvl small,[data-contr=fort] .ctr small{font-size:14.5px}
+[data-contr=fort] .frow button span,[data-contr=fort] #myv .pf .hint{opacity:1}
+[data-contr=fort] .city{font-size:13.5px;font-weight:800}
+[data-contr=fort]{--ok:light-dark(#06402a,#b5f2d3)!important;--non:light-dark(#6b1206,#ffd0c6)!important}
+[data-contr=fort][data-coul=dalt]{--ok:light-dark(#063a70,#cfe5ff)!important;--non:light-dark(#5e2700,#ffd9b5)!important}
+[data-contr=fort] :is(.tag.done,.tag.gas,.st.ok,.lvl .min i){color:var(--ok)}
+[data-contr=fort] :is(.tag.deep,.tag.hors,.bd.hors,.bd.deep,.st.no,.facts .deep b,.nums a b,.act button.danger){color:var(--non)}
+[data-contr=fort] :is(.st.unk,.bd.verif,.tag.todo,.bd.envie){color:var(--ink)}
+[data-contr=fort] :is(.lvl .cave i,.lvl .tech i,.warn::before){background:#7a1a0a}
+[data-contr=fort] :is(.lnk,#detv .ftgo span,.vad,#fondM .fx,#zoneM .fx){color:light-dark(#063f5c,#a5e2f7)}
+[data-contr=fort] .gm{background:#0b4aa8}
+.myb [data-my=done][aria-pressed=true]{background:#147a50}
+[data-contr=fort] .myb [data-my=done][aria-pressed=true]{background:#0b5236}
+[data-contr=fort][data-coul=dalt] .myb [data-my=done][aria-pressed=true]{background:#063a70}
+/* Taille du texte */
+[data-txt=grand] :is(.pane,#legend,#fondM,#zoneM,#impb,#toast,#offb){zoom:1.15}
+[data-txt=max] :is(.pane,#legend,#fondM,#zoneM,#impb,#toast,#offb){zoom:1.32}
+[data-txt=grand] :is(#fondM,#zoneM){max-height:calc((100dvh - 80px)/1.15)}
+[data-txt=max] :is(#fondM,#zoneM){max-height:calc((100dvh - 80px)/1.32);width:min(280px,calc((100vw - 24px)/1.32))}
+[data-txt=grand] :is(.city,.leaflet-tooltip){font-size:14.5px}[data-txt=max] :is(.city,.leaflet-tooltip){font-size:16.5px}
+[data-txt=max] #filt2{grid-template-columns:1fr}[data-txt=max] :is(.quick,.myb,.facts){grid-template-columns:1fr 1fr}
+[data-txt=max] #fondM .fseg button{font-size:12.5px;padding:0 2px}
+[data-txt=max] .chl li{flex-wrap:wrap}
+.back,.back svg,.btn svg{flex:none}
+[data-txt=max] .facts>:first-child:not(:last-child),[data-txt=max] .myb>:last-child{grid-column:1/-1}
+[data-txt=max] .btn{font-size:14px;gap:6px}
+/* Carnet : signature dessinée à l'échelle réelle, courbes plus marquées en contraste fort */
+[data-txt=grand] .jrs canvas{zoom:.8696}[data-txt=max] .jrs canvas{zoom:.7576}
+[data-contr=fort] :is(.jrc,.jrh){--v:light-dark(#0a4f73,#7fd0ec)}[data-contr=fort] .jrc .l{stroke-width:3}[data-contr=fort] :is(.jrb span,.pal li){border:1px solid currentColor}
+#panel ::placeholder,#zoneM ::placeholder{color:var(--mute);opacity:1}
+[data-txt=max] .jrr{grid-template-columns:1fr 1fr}[data-txt=max] .jrt{grid-template-columns:1fr 1fr}[data-txt=grand] .jrr{gap:4px 6px;padding:8px}
 </style>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
@@ -6404,6 +6479,7 @@ riviere:'<path d="M8 3c4 4-4 5 0 9s-4 5 0 9M16 3c4 4-4 5 0 9s-4 5 0 9"/>',
 fosse:'<path d="M4 4v16h16V4M4 9h6v5h6v6"/>',
 base:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/>'};
 const TYC={carriere:'#795548',lac:'#0288d1',mine:'#37474f',grotte:'#ad1457',epave:'#e65100',roche:'#00897b',zone:'#3949ab',riviere:'#00acc1',fosse:'#8e24aa',base:'#c62828'};
+for(const k in TYC)TYC[k]=`var(--ty-${k});--ci:var(--ti-${k},#fff)`;
 const tyIc=(k,w)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TYI[k]}</svg>`;
 S.forEach(s=>{s.ty=typeOf(s)});
 const RMAP={DK:'DK',S:'SE',N:'NO',FIN:'FI',PL:'PL',B:'BE',L:'BE',NL:'NL',D:'DE',A:'AT',CH:'CH',I:'IT',E:'ES',P:'PT',MT:'MT',HR:'BAL',SLO:'BAL',MNE:'BAL',AL:'BAL',GR:'GR',CY:'CYT',TR:'CYT',MC:'FRM',H:'HU',EST:'EE',GB:'UK',GBJ:'UK',GBG:'UK',IRL:'IE',SK:'SK',LV:'LV',LT:'LT',BG:'BAL',RO:'BAL',SRB:'BAL',BIH:'BAL',NMK:'BAL',RKS:'BAL',CZ:'CZ',IS:'IS',FO:'IS',GBM:'UK'};
@@ -6510,7 +6586,7 @@ const stOf=s=>[isDone(s)?'done':isTodo(s)?'todo':'',tripsOf(s).length?'trip':'']
 const pinIcon=s=>L.divIcon({className:'pin '+stOf(s).join(' '),html:`<span style="--c:${TYC[s.ty]}">${tyIc(s.ty,14)}${stOf(s).map(bdg).join('')}</span>`,iconSize:[40,40]});
 const refreshPin=s=>{try{markers[s.i].setIcon(pinIcon(s));if(cur===s.i){const el=markers[s.i].getElement();if(el)el.classList.add('on')}}catch(e){}};
 const markers=S.map(s=>{const m=L.marker([s.la,s.lo],{icon:pinIcon(s),title:s.n,riseOnHover:true});m.bindTooltip(esc(s.n),{direction:'top',offset:[0,-10]});m.on('click',()=>open(s.i,true));return m});
-const pinL=L.markerClusterGroup({maxClusterRadius:z=>z<5?80:z<7?60:44,disableClusteringAtZoom:10,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clu">${c.getChildCount()}</div>`,iconSize:[42,42]})}).addTo(map);
+const pinL=L.markerClusterGroup({maxClusterRadius:z=>z<5?80:z<7?60:44,disableClusteringAtZoom:10,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clu">${c.getChildCount()}<span class="sr"> sites</span></div>`,iconSize:[42,42]})}).addTo(map);
 let route=null,cur=null,grp='all',query='';
 
 const CT=[
@@ -7675,7 +7751,10 @@ const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduc
 grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
 grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
-const VER='23/12/2026 (carnet de plongée complet)';
+// Modes visuels : boutons du menu des couches (réglages gardés sur l'appareil)
+{const m=document.getElementById('fondM'),syn=()=>m.querySelectorAll('[data-mo]').forEach(b=>{const[k,v]=b.dataset.mo.split(':');b.setAttribute('aria-pressed',MOD[k]===v)});
+m.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const[k,v]=b.dataset.mo.split(':');MOD[k]=v;ss('mode-'+k,v);modes();syn()});syn()}
+const VER='23/12/2026 (modes visuels)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
