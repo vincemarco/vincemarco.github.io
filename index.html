@@ -196,6 +196,8 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 .empty{padding:28px 4px;text-align:center;color:var(--mute)}
 .empty button{margin-top:10px}
 .fine{font-size:13px;color:var(--mute);margin:16px 0 0;line-height:1.45}
+#legend{max-height:calc(100dvh - 90px);overflow:auto}[data-txt=grand] #legend{max-height:calc((100dvh - 90px)/1.15)}[data-txt=max] #legend{max-height:calc((100dvh - 110px)/1.32)}#legend .copy{margin:12px 0 0;padding-top:10px;font-size:12px}
+.copy{border-top:1px solid var(--line);padding-top:14px}.copy b{color:var(--ink);font-weight:600}
 @media(min-width:900px){
 #panel{top:12px;left:12px;bottom:12px;right:auto;width:400px;height:auto!important;border-radius:18px;box-shadow:0 4px 24px rgba(0,0,0,.16)}
 #grab{cursor:default;padding-top:18px}#grab .bar{display:none}
@@ -214,6 +216,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 <ul id="list"></ul>
 <p class="fine" id="ver"></p>
 <p class="fine">Trajets depuis ton domicile, ta position ou une adresse, sans trafic : « estim. » = estimation. Le GPS donne le temps réel. Nitrox, O2 et trimix : gonflés seulement sur présentation du brevet correspondant.</p>
+<p class="fine copy"><b>© 2026 ScubaTrotter – Vincent Marconi. Tous droits réservés.</b><br>Les cartes, photos et données venant d'autres sources (OpenStreetMap, iNaturalist, GBIF, Wikimedia Commons…) gardent leurs propres droits et leurs crédits.</p>
 </div>
 <div class="pane" id="detv" hidden></div>
 <div class="pane" id="myv" hidden></div>
@@ -10016,7 +10019,7 @@ $('#myv').addEventListener('toggle',e=>{if(e.target.id==='jfE'&&e.target.open&&l
 const pkPick=()=>{if(PKE&&PKE.f&&$('#jfE')?.open){pkInit({f:1});pkDraw()}};
 // Autres mots pour la recherche, tirés des noms courants
 const SPB={};Object.entries(SPA).forEach(([k,la])=>{SPB[la]=(SPB[la]||'')+' '+k});
-$('#legend').innerHTML=`<h4>Types de site</h4><ul>${Object.entries(TYPES).map(([k,v])=>`<li><span class="lc" style="--c:${TYC[k]}">${tyIc(k,13)}</span>${esc(v)}</li>`).join('')}</ul><h4>Mes repères</h4><ul>${[['done','Déjà plongé'],['todo','À faire'],['trip','Dans un voyage']].map(([k,t])=>`<li><span class="lbp">${bdg(k)}</span>${t}</li>`).join('')}</ul>`;
+$('#legend').innerHTML=`<h4>Types de site</h4><ul>${Object.entries(TYPES).map(([k,v])=>`<li><span class="lc" style="--c:${TYC[k]}">${tyIc(k,13)}</span>${esc(v)}</li>`).join('')}</ul><h4>Mes repères</h4><ul>${[['done','Déjà plongé'],['todo','À faire'],['trip','Dans un voyage']].map(([k,t])=>`<li><span class="lbp">${bdg(k)}</span>${t}</li>`).join('')}</ul><p class="fine copy">${$('#listv .copy').innerHTML}</p>`;
 $('#vLeg').addEventListener('click',e=>{e.stopPropagation();const l=$('#legend');l.hidden=!l.hidden;$('#vLeg').setAttribute('aria-expanded',!l.hidden)});
 document.addEventListener('click',e=>{if(!$('#legend').hidden&&!e.target.closest('#legend,#vLeg')){$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false')}});
 EX.pret=1;render();
