@@ -552,6 +552,34 @@ body.expl .leaflet-explP-pane{pointer-events:none}
 .myb [data-my=done][aria-pressed=true]{background:#147a50}
 [data-contr=fort] .myb [data-my=done][aria-pressed=true]{background:#0b5236}
 [data-contr=fort][data-coul=dalt] .myb [data-my=done][aria-pressed=true]{background:#063a70}
+/* État du site signalé par les plongeurs */
+.ect{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:0 0 10px}
+.ect div{background:var(--soft);border-radius:14px;padding:11px 10px}
+.ect b{display:block;font-size:18px;font-weight:800;line-height:1.2}
+.ect span,.ect em{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:3px;font-style:normal}
+.ec .act button{min-height:44px;height:auto;padding:8px 14px;font-size:14px}
+.ec .act button.pri,.ecf .act button.pri{background:var(--pri,#0b5f86);color:#fff}
+.ec .warn{margin:0 0 10px}
+.ec details{margin-top:8px}
+.ec summary{cursor:pointer;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.ec summary::before{content:'›';font-size:20px;transition:transform .15s}.ec details[open] summary::before{transform:rotate(90deg)}
+.ecl{list-style:none;margin:0;padding:0}
+.ecl li{border-top:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.45}
+.ecl b,.ecl span{display:block}.ecl span{color:var(--mute);font-size:13px}
+.ecl button{border:0;background:none;color:light-dark(#0b5f86,#7fd0ec);font-weight:700;font-size:14px;min-height:44px;padding:0;cursor:pointer}
+[data-coul=dalt] .ecl button{color:var(--lien)}[data-contr=fort]:not([data-coul=dalt]) .ecl button{color:light-dark(#063f5c,#a5e2f7)}
+.ecf .q{border:0;margin:0 0 18px;padding:0;min-width:0}
+.ecf .q legend{font-weight:800;font-size:16px;margin:0 0 8px;padding:0}
+.ecf .q legend small{font-weight:400;font-size:13px;color:var(--mute)}
+.ecc{display:flex;flex-wrap:wrap;gap:8px}
+.ecc button{flex:1 1 auto;min-width:64px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;padding:6px 12px;cursor:pointer}
+.ecc button[aria-pressed=true]{background:var(--pri,#0b5f86);border-color:var(--pri,#0b5f86);color:#fff}
+.ecc button[aria-pressed=true]::before{content:'✓ '}
+.ecs{display:flex;align-items:center;gap:10px}
+.ecs button{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:700;cursor:pointer}
+#myv .ecs input{width:96px;height:52px;text-align:center;font-size:20px;font-weight:800;padding:0}
+[data-contr=fort] :is(.ecc button,.ecs button,.ect div){border:1.5px solid var(--ink)}[data-contr=fort] .ect span,[data-contr=fort] .ect em{font-size:14px}
+.ecx{background:light-dark(#fff3c4,#4a3b00);color:light-dark(#3d3000,#ffe9a3);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;margin:0 0 10px}
 /* Taille du texte */
 [data-txt=grand] :is(.pane,#legend,#fondM,#zoneM,#impb,#toast,#offb){zoom:1.15}
 [data-txt=max] :is(.pane,#legend,#fondM,#zoneM,#impb,#toast,#offb){zoom:1.32}
@@ -6797,7 +6825,7 @@ p.innerHTML=(n?`<b>${n} site${pl} ${f2inc?`affiché${pl} malgré une info manqua
 $('#fNote').addEventListener('click',e=>{if(!e.target.closest('button'))return;f2inc=!f2inc;render();fit(vis())});
 const vis=()=>vis0().filter(s=>{const r=f2ok(s);return r===true||(r===null&&f2inc)});
 const vis0=()=>S.filter(s=>(!SQ||sqOk(s))&&(!tripF||s.n in tripF.items)&&inZone(s)&&(grp==='all'||s.g===grp)&&(typ==='all'||s.ty===typ)&&QF.every(([k,,f])=>!flags.has(k)||f(s))&&(!query||norm(s.n+' '+s.l+' '+G[s.g].n+' '+TYPES[s.ty]).includes(norm(query))));
-function tagsOf(s){const t=[];if(s.perso)t.push(['trip','Mon site']);if(s.d)t.push(['',s.d]);if(isDone(s))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);else if(isTodo(s))t.push(['todo','À faire']);tripsOf(s).forEach(x=>t.push(['trip',x.name]));if(s.f.on===1)t.push(['gas','Gonflage']);if(cave(s))t.push(['hors',s.ubs?'Souterrain · UBS':'Souterrain']);else if(tech(s))t.push(['deep','Tech']);if(part(s))t.push(['deep','Sous plafond']);if(s.al)t.push(['hors',/interdite/i.test(s.al)?'Interdit':/déconseill/i.test(s.al)?'Déconseillé':/fermé|suspendu/i.test(s.al)?'Fermé ?':'Autorisation']);return t}
+function tagsOf(s){const t=[];if(s.perso)t.push(['trip','Mon site']);if(s.d)t.push(['',s.d]);if(isDone(s))t.push(['done',s.p?`Plongé ${s.p[0]}×`:'Plongé']);else if(isTodo(s))t.push(['todo','À faire']);tripsOf(s).forEach(x=>t.push(['trip',x.name]));if(s.f.on===1)t.push(['gas','Gonflage']);if(cave(s))t.push(['hors',s.ubs?'Souterrain · UBS':'Souterrain']);else if(tech(s))t.push(['deep','Tech']);if(part(s))t.push(['deep','Sous plafond']);{const e=ecTag(s);if(e)t.push(e)}if(s.al)t.push(['hors',/interdite/i.test(s.al)?'Interdit':/déconseill/i.test(s.al)?'Déconseillé':/fermé|suspendu/i.test(s.al)?'Fermé ?':'Autorisation']);return t}
 function render(){if(EX.pret)exStrip();
 if(vpL&&tripF!==vpT){map.removeLayer(vpL);vpL=null}
 $('#filters').querySelectorAll('button[data-f]').forEach(b=>{const q=QF.find(x=>x[0]===b.dataset.f);b.querySelector('span').textContent=S.filter(q[2]).length});
@@ -6836,7 +6864,7 @@ $('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="b
 <p class="tyl" style="--c:${TYC[s.ty]}"><span>${tyIc(s.ty,15)}</span>${esc(TYPES[s.ty])}</p>
 <h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>${mgSite(s)}${s.perso?`<section class="card perso"><h3>Mon site perso</h3><p>Visible seulement sur cet appareil.</p><div class="act"><button type="button" data-pa="edit">Modifier</button><button type="button" data-pa="share">Partager</button><button type="button" class="pri" data-pa="prop">Proposer pour la carte commune</button><button type="button" data-pa="del">Supprimer</button></div></section>`:''}
 ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
-<div class="myb" id="myb"></div><div id="tpick"></div><div id="lgd"></div>
+<div class="myb" id="myb"></div><div id="tpick"></div><div id="lgd"></div><div id="ecb"></div>
 <div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div>${t?`<div id="ftT"><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${esc(oriLbl())}</span></div><div id="ftK"><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div>`:`<button type="button" id="ftT" class="ftgo" style="grid-column:span 2"><b>Trajet</b><span>Choisis ton point de départ ›</span></button>`}</div>
 <div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a>${s.bathy?`<button class="qb" type="button" id="bathyB" aria-pressed="${!!bathyL}" style="grid-column:1/-1;cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6c3-2 6 2 9 0s6-2 9 0"/><path d="M4 11c2 3 5 6 8 6s6-3 8-6"/><path d="M8 13.5c1.5 1 2.6 1.4 4 1.4"/></svg>${bathyL?'Masquer la bathymétrie':'Voir la bathymétrie (fond du lac)'}</button>`:''}</div>
 <div class="pics" id="pics" aria-live="polite"></div>
@@ -6854,7 +6882,7 @@ ${secHtml(s)}
 <p class="fine">Temps de route : calcul OpenStreetMap (OSRM) quand la connexion le permet, sinon estimation. Le départ et la destination sont alors envoyés à ce service. Le GPS part de ta position et donne le temps réel. Position sur la carte parfois approximative : vérifie la destination avant de partir.</p>
 <div class="cta"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Waze</a></div>`;
 $('#listv').hidden=true;$('#myv').hidden=true;$('#panel').classList.remove('my');$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det');
-$('#back').addEventListener('click',close);myRow(s);autour(s);osrm(s);pics(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const ua=$('#useAd');if(ua)ua.addEventListener('click',()=>oriForm(s.i));const sh=$('#setHm');if(sh)sh.addEventListener('click',()=>oriForm(s.i,'home'));const fg=$('#ftT.ftgo');if(fg)fg.addEventListener('click',()=>oriForm(s.i));const bb=$('#bathyB');if(bb)bb.addEventListener('click',()=>{const on=!bathyL;setBathy(on);open(s.i,false);if(on){if(!isDesk())setSheet('min');setTimeout(()=>map.flyTo([s.la,s.lo],Math.max(map.getZoom(),13),{duration:.7}),60);toast('Bathymétrie affichée : zoome sur le lac')}});const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
+$('#back').addEventListener('click',close);myRow(s);ecDraw(s);ecFrais();autour(s);osrm(s);pics(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const ua=$('#useAd');if(ua)ua.addEventListener('click',()=>oriForm(s.i));const sh=$('#setHm');if(sh)sh.addEventListener('click',()=>oriForm(s.i,'home'));const fg=$('#ftT.ftgo');if(fg)fg.addEventListener('click',()=>oriForm(s.i));const bb=$('#bathyB');if(bb)bb.addEventListener('click',()=>{const on=!bathyL;setBathy(on);open(s.i,false);if(on){if(!isDesk())setSheet('min');setTimeout(()=>map.flyTo([s.la,s.lo],Math.max(map.getZoom(),13),{duration:.7}),60);toast('Bathymétrie affichée : zoome sur le lac')}});const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
 if(!isDesk()&&$('#panel').dataset.s==='min')setSheet('mid');
 requestAnimationFrame(()=>focusOn(s));
 }
@@ -8130,7 +8158,10 @@ const w=idNet(q).split(' ').filter(k=>k.length>2&&!IDZ.has(k));return w.length?f
 const idPlus=(q,mk)=>{if(/^(?:ce site|cette fiche|cet endroit)$/.test(norm(q).trim()))return idSit('',mk);const l=idCite(q);return!l.length?{t:'',non:`Je ne trouve pas de site « ${q.trim()} ».`}:l.length===1?mk(l[0]):{t:'',choix:l.slice(0,8).map(s=>({...mk(s),lb:s.n,s2:s.l}))}};
 const idVoy=q=>{const t=idNet(q);return MY.trips.map((v,j)=>({v,j,n:idNet(v.name)})).filter(o=>o.n&&(o.n===t||t.includes(o.n)||o.n.includes(t))).sort((a,b)=>(b.n===t)-(a.n===t)||b.n.length-a.n.length)[0]};
 const idMo=v=>()=>{const b=$(`[data-mo="${v}"]`);if(b)b.click()};
-function idAct(q){const raw=q.normalize('NFC').replace(/[’`]/g,"'").replace(/[\s\u00a0]+/g,' ').replace(/[.!?]+$/,'').trim(),t=norm(raw);if(t.length!==raw.length)return null;let m;const seg=(m,i)=>{const k=t.indexOf(m[i],m.index);return raw.slice(k,k+m[i].length)};
+// Branchement sur la barre « Demander » : « visi 8 m, eau 6 degrés à Vodelée », « signale Barges fermé », « quelle visi à Vodelée ? »
+function ecIdAct(q){const p=ecPhrase(q);if(!p)return null;const mk=s=>({t:'',f:()=>ecVa(s,p)});if(!p.r||/^(?:ici|ce site)$/.test(p.r)){const s=S.der!=null?S[S.der]:null;return s&&!s.base&&!s.perso?mk(s):{non:'De quel site parles-tu ? Donne son nom, par exemple « Vodelée ».'}}
+return!p.l.length?{non:`Je ne trouve pas de site « ${p.r} ».`}:p.l.length===1?mk(p.l[0]):{choix:p.l.slice(0,8).map(s=>({...mk(s),lb:s.n,s2:s.l}))}}
+function idAct(q){{const e=ecIdAct(q);if(e)return e}const raw=q.normalize('NFC').replace(/[’`]/g,"'").replace(/[\s\u00a0]+/g,' ').replace(/[.!?]+$/,'').trim(),t=norm(raw);if(t.length!==raw.length)return null;let m;const seg=(m,i)=>{const k=t.indexOf(m[i],m.index);return raw.slice(k,k+m[i].length)};
 if(/^(?:aide|aide[- ]moi|help)$|\bque (?:peux|sais)[- ]tu\b|\bque puis[- ]je (?:demander|dire|faire)|\bqu'est[- ]ce que (?:tu|je) peux\b/.test(t))return{ecran:'aide'};if(/\b(?:efface|supprime|vide|recommence|nouvelle)\w* (?:la |cette |une |toute la )?(?:nouvelle )?(?:conversation|discussion)\b/.test(t))return cvVideA();const tt=spDire(t)||exDire(t)||idTout(raw,t);if(tt)return tt;
 const off=/\b(?:desactive|enleve|retire|arrete|quitte|sans|normale?s?|classiques?)\b/.test(t);
 if(/\bdaltonien/.test(t))return off?{t:'Couleurs classiques',f:idMo('coul:std')}:{t:'Couleurs pour daltoniens',f:idMo('coul:dalt')};
@@ -8563,7 +8594,113 @@ grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDe
 // Modes visuels : boutons du menu des couches (réglages gardés sur l'appareil)
 {const m=document.getElementById('fondM'),syn=()=>m.querySelectorAll('[data-mo]').forEach(b=>{const[k,v]=b.dataset.mo.split(':');b.setAttribute('aria-pressed',MOD[k]===v)});
 m.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const[k,v]=b.dataset.mo.split(':');MOD[k]=v;ss('mode-'+k,v);modes();syn();if(k==='coul')setFond(FOND)});syn()}
-const VER='24/12/2026 (espèces à reconnaître près de chez soi)';
+// Lien avec le serveur des avis. ecrire : l'identifiant public si reçu, 'non' si refusé pour de bon, false s'il faut réessayer.
+{const U='https://scubatrotter-avis.scubatrotter.workers.dev',go=async(p,b)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(U+p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:c.signal}:{cache:'no-store',signal:c.signal});return{s:r.status,j:await r.json().catch(()=>null)}}catch(e){return{s:0}}finally{clearTimeout(t)}};
+window.EC_SERVEUR={lire:async()=>{const r=await go('/avis');return r.s===200&&Array.isArray(r.j)?r.j:null},ecrire:async x=>{const r=await go('/avis',x);return r.s===200&&r.j?r.j.id:r.s===400?'non':false},retirer:async k=>(await go('/retirer',{k})).s===200,erreur:async id=>(await go('/erreur',{id})).s===200};}
+// ---------- État du site : signalements des plongeurs (visibilité, eau, courant, fermeture)
+// Un signalement : {k:clé secrète gardée sur l'appareil, s:nom du site, d:AAAA-MM-JJ, v:0..4, t:°C au fond, c:0..2, f:motif de fermeture}. Ni nom, ni position, ni texte libre.
+const ECV=['moins de 2 m','2 à 5 m','5 à 10 m','10 à 20 m','plus de 20 m'],ECC=['Aucun','Léger','Fort'],
+ECF={trav:'travaux',int:'plongée interdite',acc:'accès barré',met:'météo',nsp:'raison inconnue'},
+ECJ={v:7,t:14,c:2,f:30,met:2},ECK='plongee-etat-v1',ECM='plongee-etat-moi-v1';   // ECJ : durée de vie de chaque information, en jours
+const ecLit=(k,z)=>{try{return JSON.parse(localStorage.getItem(k))||z}catch(e){return z}},ecEcrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Impossible d'enregistrer sur cet appareil");return false}};
+const ecJ=(n,d=new Date())=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const ecAge=d=>Math.round((Date.parse(today())-Date.parse(d))/864e5),ecQd=d=>(n=>n<=0?"aujourd'hui":n===1?'hier':`il y a ${n} jours`)(ecAge(d));
+// Relecture stricte de ce qui vient du serveur : une valeur hors limites est ignorée
+const ecSur=l=>(Array.isArray(l)?l:[]).map(r=>{const o={},n=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;if(!r||typeof r.s!=='string'||!/^\d{4}-\d\d-\d\d$/.test(r.d)||!isFinite(Date.parse(r.d))||ecAge(r.d)<0||ecAge(r.d)>90)return null;o.s=r.s;o.d=r.d;o.id=String(r.id||'').slice(0,40);
+if(Object.hasOwn(ECF,r.f))o.f=r.f;else{if(n(r.v,0,4))o.v=Math.round(r.v);if(n(r.t,-2,38))o.t=Math.round(r.t);if(n(r.c,0,2))o.c=Math.round(r.c)}return o}).filter(Boolean);
+let EC=ecLit(ECK,{at:0,l:[]}),ecMoi=ecLit(ECM,[]);EC.l=ecSur(EC.l);ecMoi=ecMoi.filter(r=>ecAge(r.d)<=90);
+// Serveur : tous les signalements récents arrivent en un seul fichier, pour ne pas dire au serveur quel site est regardé.
+const ecSrv=window.EC_SERVEUR||{lire:async()=>null,ecrire:async()=>false,retirer:async()=>false,erreur:async()=>false};
+let ecLu=0;
+async function ecPull(){ecLu=Date.now();try{const l=await ecSrv.lire();if(!l)return;EC={at:Date.now(),l:ecSur(l)};ecEcrit(ECK,EC);ecMaj()}catch(e){}}
+let ecEnv=false;
+async function ecPush(){if(ecEnv)return;ecEnv=true;try{for(const r of [...ecMoi]){if(r.st==='ok')continue;const x=r.st==='sup'?await ecSrv.retirer(r.k):await ecSrv.ecrire({k:r.k,s:r.s,d:r.d,v:r.v,t:r.t,c:r.c,f:r.f});if(!x)break;if(r.st==='sup'||x==='non')ecMoi=ecMoi.filter(y=>y!==r);else{r.st='ok';if(typeof x==='string')r.id=x}if(x==='non')r.st='non';ecEcrit(ECM,ecMoi)}}catch(e){}ecEnv=false;ecMaj()}
+const ecMaj=()=>{const o=cur!=null&&S[cur];if(o&&$('#ecb'))ecDraw(o);if(!$('#listv').hidden)render()};
+addEventListener('online',()=>{ecPush();ecPull()});
+// Avis relus au retour dans l'app et à l'ouverture d'une fiche, au plus toutes les 5 minutes
+const ecFrais=()=>{if(!OFF&&Date.now()-ecLu>3e5){ecPush();ecPull()}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ecFrais()});
+const ecL=s=>[...ecMoi.filter(r=>r.s===s.n&&r.st!=='sup').map(r=>({...r,moi:1})),...EC.l.filter(r=>r.s===s.n&&!ecMoi.some(m=>m.k&&(m.id||m.k)===r.id))].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.moi||0)-(a.moi||0));
+// Résumé : la valeur la plus récente encore valable ; une fourchette si des avis proches ne concordent pas
+function ecSum(s){const l=ecL(s),o={l};if(!l.length)return o;
+['v','t','c'].forEach(k=>{const a=l.filter(r=>r[k]!=null&&ecAge(r.d)<=ECJ[k]);if(!a.length)return;const p=a.filter(r=>Date.parse(a[0].d)-Date.parse(r.d)<=2*864e5).map(r=>r[k]),lo=Math.min(...p),hi=Math.max(...p);
+o[k]={d:a[0].d,x:k==='t'?(hi-lo>3?`${lo} à ${hi} °C`:a[0].t+' °C'):k==='v'?(hi-lo>1?`${[0,2,5,10][lo]} à ${hi===4?'plus de 20':[2,5,10,20][hi]}\u00a0m`:ECV[a[0].v]):(hi-lo>1?'Avis partagés':ECC[a[0].c]),div:k==='t'?hi-lo>3:hi-lo>1}});
+const vu=l.filter(r=>r.f==null),fe=l.filter(r=>r.f!=null&&ecAge(r.d)<=(r.f==='met'?ECJ.met:ECJ.f)),der=vu[0]&&vu[0].d||'';
+// Une plongée plus récente (ou le même jour) lève un doute isolé ; un seul avis ne suffit jamais à marquer un site fermé
+const ap=fe.filter(r=>r.d>der),mj=fe.filter(r=>r.d===der);if(ap.length)o.f={n:ap.length,d:ap[0].d,m:ap[0].f};else if(mj.length)o.p={d:der};else if(fe.length)o.r={d:der};
+return o}
+const ecTxt=r=>r.f!=null?`Fermé : ${ECF[r.f]}`:[r.v!=null?'Visibilité '+ECV[r.v]:'',r.t!=null?`Eau ${r.t} °C`:'',r.c!=null?'Courant '+ECC[r.c].toLowerCase():''].filter(Boolean).join(' · ')||'Site ouvert';
+const ecNb=t=>t.replace(/(\d) (m|°C)/g,'$1\u00a0$2');
+const ecMaj1=t=>t[0].toUpperCase()+t.slice(1);
+const ecTag=s=>{if(s.perso||s.base)return null;const o=ecSum(s);if(o.f&&o.f.n>1)return['hors','Signalé fermé'];if(o.v&&!o.v.div&&!o.f)return['','Visi '+o.v.x+', '+ecQd(o.v.d)];return null};
+function ecDraw(s){const e=$('#ecb');if(!e)return;if(s.perso||s.base){e.innerHTML='';return}const ouv=e.querySelector('details')?.open,o=ecSum(s),v=[['v','Visibilité'],['t','Eau au fond'],['c','Courant']].filter(([k])=>o[k]),
+st=o.f?(o.f.n>1?['no','Signalé fermé']:['unk','Peut-être fermé']):v.length?['ok','Récent']:null,
+w=o.f?(o.f.n>1?`<b>Signalé fermé par ${o.f.n} plongeurs</b> (${ECF[o.f.m]}), dernier avis ${ecQd(o.f.d)}.`:`<b>Un plongeur l'a signalé fermé</b> (${ECF[o.f.m]}), ${ecQd(o.f.d)}. Pas encore confirmé.`)+' Appelle avant de partir.':o.p?`<b>Avis contraires ${ecQd(o.p.d)}</b> : ouvert pour les uns, fermé pour les autres. Appelle avant de partir.`:'',
+att=ecMoi.filter(r=>r.s===s.n&&r.st==='q').length,
+// Plongée récente du carnet avec des conditions notées, pas encore partagée
+cn=divesOf(s).find(x=>ecAge(x.dt)>=0&&ecAge(x.dt)<=7&&(x.tw!=null||ecVis(x.vi)!=null)&&!ecMoi.some(r=>r.s===s.n&&r.d===x.dt)&&!ecLit('plongee-etat-non',[]).includes(x.id));
+e.innerHTML=`<section class="card ec" aria-label="État du site"><h3><span class="ic">${IC.info}</span>État du site${st?`<span class="st ${st[0]}">${st[1]}</span>`:''}</h3>
+${w?`<div class="warn"><span>${w}</span></div>`:''}${v.length&&!(o.f&&o.f.n>1)?`<div class="ect">${v.map(([k,t])=>`<div><span style="margin:0 0 3px">${t}</span><b>${ecNb(ecMaj1(o[k].x))}</b><em>${o[k].div?'avis partagés, ':''}${ecQd(o[k].d)}</em></div>`).join('')}</div>`:''}
+${o.r?`<p>De nouveau ouvert selon un avis ${ecQd(o.r.d)}, après un signalement de fermeture.</p>`:''}
+${v.length||w?'':`<p>${o.l.length?`Pas d'avis récent. Le dernier a ${ecAge(o.l[0].d)} jours : il ne dit plus l'état d'aujourd'hui.`:'Pas encore d\'avis. Tu y as plongé cette semaine ? Trois touches suffisent.'}</p>`}
+${att?`<p role="status"><b>Ton avis partira dès que le réseau revient.</b></p>`:''}${cn?`<p>Ton carnet du ${lgDt(cn.dt)} indique ${esc([ecVis(cn.vi)!=null?'une visibilité de '+cn.vi:'',cn.tw!=null?'une eau à '+fr(cn.tw)+' °C':''].filter(Boolean).join(' et '))}.</p><div class="act"><button type="button" class="pri" data-ec="carnet" data-id="${esc(cn.id)}">Partager ces conditions</button><button type="button" data-ec="non" data-id="${esc(cn.id)}">Non merci</button></div>`:''}
+<div class="act"><button type="button" ${cn?'':'class="pri" '}data-ec="new">Donner l'état du site</button></div>
+${o.l.length?`<details${ouv?' open':''}><summary>${o.l.length>1?`Voir les ${o.l.length} avis`:'Voir l\'avis'}</summary><ul class="ecl">${o.l.slice(0,12).map(r=>`<li><b>${esc(ecTxt(r))}</b><span>${lgDt(r.d)}, ${ecQd(r.d)}${r.moi?` · ton avis${r.st==='q'?', en attente de réseau':''}`:''}</span>${r.moi?`<button type="button" data-ec="sup" data-k="${esc(r.k)}">Retirer mon avis</button>`:`<button type="button" data-ec="err" data-k="${esc(r.id)}">Ça me semble faux</button>`}</li>`).join('')}</ul></details>`:''}
+<p class="fine" style="margin-top:10px">${OFF&&EC.at?`Hors ligne : avis reçus le ${lgDt(ecJ(0,new Date(EC.at)))} à ${new Date(EC.at).toTimeString().slice(0,5).replace(':','h')}. `:''}Avis de plongeurs, non vérifiés. Seul le centre ou le gestionnaire peut confirmer.</p></section>`}
+// ---------- Lecture d'une phrase ou d'une note : « visi 8 m, eau 6 degrés, pas de courant »
+const ecCl=m=>m<2?0:m<5?1:m<10?2:m<=20?3:4;
+const ecVis=t=>{const m=/(\d+(?:[.,]\d+)?)(?:\s*(?:m\b|metres?)?\s*(?:a|-|–|ou)\s*(\d+(?:[.,]\d+)?))?/.exec(norm(String(t||'')));if(!m)return null;const a=+m[1].replace(',','.'),b=m[2]?+m[2].replace(',','.'):a;return a>80?null:ecCl((a+b)/2)};
+const ECN={un:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,vingt:20,trente:30};
+function ecLire(q){const o={};let t=' '+norm(q).replace(/[’`]/g,"'").replace(/œ/g,'oe').replace(/\bdix[- ](sept|huit|neuf)\b/g,(m,a)=>10+ECN[a]).replace(/\b(vingt|trente)(?:[- ]et)?[- ](un|deux|trois|quatre|cinq|six|sept|huit|neuf)\b/g,(m,a,b)=>ECN[a]+ECN[b]).replace(/\bmoins (?=(?:un|deux) degre)/g,'-').replace(new RegExp('\\b('+Object.keys(ECN).filter(k=>k!=='un').join('|')+')\\b','g'),m=>ECN[m])+' ',m;
+const cut=re=>{const x=re.exec(t);if(x)t=t.slice(0,x.index)+' , '+t.slice(x.index+x[0].length);return x};
+if(cut(/\bavant[- ]hier\b/))o.d=ecJ(2);else if(cut(/\bhier\b/))o.d=ecJ(1);else if((m=cut(/\bil y a (\d+) jours?\b/))){if(+m[1]<=7)o.d=ecJ(+m[1]);else o.vx=1}else if(cut(/\baujourd'?hui\b|\bce (?:matin|midi|soir)\b|\bcet apres[- ]midi\b/))o.d=ecJ(0);
+const non=/\b(?:pas|plus|jamais) (?:ete )?(?:ferme|interdit|barre)/.test(t);if(!non&&/\b(?:ferme|fermee|fermeture|interdite?|barree?|inaccessible|en travaux)\b/.test(t))o.f=/travaux/.test(t)?'trav':/interdit/.test(t)?'int':/barre|inaccessible/.test(t)?'acc':/meteo|tempete|\bvent\b|houle/.test(t)?'met':'nsp';
+if((m=cut(/\b(?:(pas|aucun|sans|zero)(?: de| du)?|(peu de|petit|leger|faible|un peu de)|(fort|gros|beaucoup de|violent|enorme)) courant\b|\bcourant (?:est |etait )?(?:tres |assez )?(?:(nul|absent|aucun|zero)|(leger|faible)|(fort|violent))\b/)))o.c=m[1]||m[4]?0:m[2]||m[5]?1:2;
+if((m=cut(/\b(?:visi(?:bilite)?)\b[^\d,;.]{0,24}(\d+(?:[.,]\d+)?)(?:\s*(?:m|metres?)?\s*(?:a|-|ou)\s*(\d+))?\s*(?:metres?\b|m\b)?|(?:\b(?:moins|plus) de )?\b(\d+(?:[.,]\d+)?)\s*(?:m|metres?) de visi(?:bilite)?\b/))){const a=+(m[1]||m[3]).replace(',','.'),b=m[2]?+m[2]:a,g=/(moins|plus) de/.exec(m[0]);if(a<=80)o.v=g&&g[1]==='moins'?ecCl(Math.max(0,a-.1)):g?ecCl(a+.1):ecCl((a+b)/2)}
+else if(cut(/\bvisi(?:bilite)? (?:etait |est )?(?:nulle|zero)\b|\bon n'?y voyait rien\b/))o.v=0;
+if((m=cut(/\b(?:eau|temperature)\b[^\d,;.-]{0,22}(-?\d+)(?:[.,]\d+)?\s*(?:°\s*c?|degres?|c\b)?|(-?\d+)(?:[.,]\d+)?\s*(?:°\s*c?|degres?)/))){const n=+(m[1]||m[2]);if(n>=-2&&n<=38)o.t=n}
+if(o.f){delete o.v;delete o.t;delete o.c}
+o.re=t;return o}
+// Pour la barre « Demander » : null si la phrase ne parle pas de l'état d'un site
+function ecPhrase(q){const t=norm(q).replace(/[’`]/g,"'");if(/\bj'ai plonge\b|\bnote\b|\bcarnet\b|\bplongee\b.*\bmin/.test(t))return null;const o=ecLire(q),dit=o.v!=null||o.t!=null||o.c!=null||o.f,qu=/\?|^(?:quel|quelle|est[- ]ce|c'est|comment|y a[- ]t[- ]il|montre|donne)/.test(t.trim()),su=/\bvisi(?:bilite)?\b|\betat d|\bouverte?\b|\bfermee?\b|\bcourant\b|\bsignal/.test(t);if(!su||!(dit||qu||/\bsignal|\betat d/.test(t)))return null;
+if(/\b(?:sites|carrieres|lacs|epaves|grottes|tombants)\b/.test(t))return null;
+const r=o.re.replace(/\b(?:signaler?|je|veux|voudrais|quelle?|est|ce|que|qu|il|y|a|t|site|etat|comment|la|le|les|l|de|du|des|d|au|aux|un|une|en|sur|dans|visi|visibilite|courant|eau|temperature|ouverte?|fermee?|ferme|fermeture|travaux|interdite?|barree?|acces|plongeurs?|plongee|meteo|toujours|encore|actuel|montre|moi|donne|pas|c|etait|et|avec|pour|cause)\b/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const l=r?match({site:r,loc:'',cty:'',pt:null}).c.map(x=>x.s).filter(s=>!s.perso&&!s.base):[];return{l,o,voir:qu&&!o.f&&o.v==null&&o.t==null&&o.c==null||qu,r}}
+const ecVa=(s,p)=>{if(p.voir)ecVoir(s);else ecForm(s,p.o)};
+const ecVoir=s=>{closeMy();open(s.i,false);if(!isDesk())setSheet('max');setTimeout(()=>{const e=$('#ecb');if(e)e.scrollIntoView({block:'start'})},60)};
+// ---------- Formulaire : une seule réponse suffit
+let ecF=null;
+function ecForm(s,p={}){ecF={s,d:p.d||ecJ(0),v:p.v??null,t:p.t??null,c:p.c??null,f:p.f||'',fe:!!p.f};showPane();$('#myv').scrollTop=0;
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-ec="ret">${IC.back}Retour</button></div><h2>État du site</h2><p class="lieu">${esc(s.n)} · ${esc(s.l)}</p>
+<div class="pf ecf"><label for="ecQ" style="margin-top:0">Écris ou dicte, ou touche les réponses</label><input id="ecQ" autocomplete="off" maxlength="160" enterkeyhint="done" placeholder="ex. visi 8 m, eau 6 degrés"><p class="hint" id="ecH" role="status" style="margin-bottom:16px">Pour dicter : le micro de ton clavier.</p><div id="ecR"></div></div>`;
+$('#ecQ').addEventListener('input',e=>{const o=ecLire(e.target.value),n=[];if(o.f){ecF.fe=true;ecF.f=o.f;n.push('fermé, '+ECF[o.f])}else if(o.v!=null||o.t!=null||o.c!=null)ecF.fe=false;if(o.d){ecF.d=o.d;n.push(ecQd(o.d))}
+if(o.v!=null){ecF.v=o.v;n.push('visibilité '+ECV[o.v])}if(o.t!=null){ecF.t=o.t;n.push(`eau ${o.t} °C`)}if(o.c!=null){ecF.c=o.c;n.push('courant '+ECC[o.c].toLowerCase())}
+$('#ecH').textContent=o.vx?'Trop ancien : seulement les 7 derniers jours.':n.length?'Compris : '+n.join(', ')+'.':e.target.value.trim().length>5?'Pas compris. Essaie « visi 8 m », ou touche les réponses.':'Pour dicter : le micro de ton clavier.';ecPose()});
+$('#ecQ').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});ecPose()}
+function ecPose(){const f=ecF,act=document.activeElement,fo=act&&act.dataset&&act.dataset.ec==='set'?`[data-ec=set][data-q="${act.dataset.q}"][data-x="${act.dataset.x}"]`:act&&act.dataset&&act.dataset.ec==='pas'?`[data-ec=pas][data-x="${act.dataset.x}"]`:'',
+ch=(k,l)=>`<div class="ecc">${l.map(([x,t])=>`<button type="button" data-ec="set" data-q="${k}" data-x="${x}" aria-pressed="${String(f[k])===String(x)}">${t}</button>`).join('')}</div>`,q=(t,b,p)=>`<fieldset class="q"><legend>${t}${p?` <small>${p}</small>`:''}</legend>${b}</fieldset>`,
+j=[[ecJ(0),"Aujourd'hui"],[ecJ(1),'Hier'],[ecJ(2),'Avant-hier']];if(!j.some(x=>x[0]===f.d))j.push([f.d,lgDt(f.d).slice(0,5)]);
+$('#ecR').innerHTML=q('Quand ?',ch('d',j))+q('Tu as pu plonger ?',ch('fe',[['false','Oui'],['true','Non, fermé']]))+(f.fe?q('Pourquoi ?',ch('f',Object.entries(ECF).map(([k,t])=>[k,k==='nsp'?'Je ne sais pas':ecMaj1(t)]))):
+q('Visibilité',ch('v',ECV.map((t,i)=>[i,ecMaj1(t)])))+q('Eau au fond',`<div class="ecs"><button type="button" data-ec="pas" data-x="-1" aria-label="Un degré de moins">−</button><input id="ecT" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Température de l'eau au fond, en degrés" value="${f.t??''}" placeholder="°C"><button type="button" data-ec="pas" data-x="1" aria-label="Un degré de plus">+</button></div>`,'facultatif')+q('Courant',ch('c',ECC.map((t,i)=>[i,t])),'facultatif'))+
+`<div class="act"><button type="button" class="pri" data-ec="ok" style="flex:1;height:52px;font-size:16px">Partager</button></div><p class="hint">Partagé : le site, la date et tes réponses. Pas ton nom, ni ta position. Gardé 90 jours au plus, dans une base de données en Europe (Cloudflare). Tu peux retirer ton avis quand tu veux.</p>`;
+$('#ecT')?.addEventListener('input',e=>{const v=e.target.value.trim();ecF.t=v===''?null:+v.replace(',','.')});if(fo)$(fo)?.focus({preventScroll:true})}
+const ecCle=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+function ecOk(){const f=ecF;if(f.fe&&!f.f){toast('Choisis une raison');return}if(!f.fe&&f.v==null&&f.t==null&&f.c==null){toast('Réponds au moins à une question');return}if(!f.fe&&f.t!=null&&!(f.t>=-2&&f.t<=38)){toast('Vérifie la température');$('#ecT').focus();return}
+const r={k:ecCle(),s:f.s.n,d:f.d,st:'q'};if(f.fe)r.f=f.f;else{if(f.v!=null)r.v=+f.v;if(f.t!=null)r.t=Math.round(f.t);if(f.c!=null)r.c=+f.c}
+// Un avis par site et par jour : le nouveau remplace l'ancien
+const l=ecMoi.map(x=>x.s===r.s&&x.d===r.d?(x.st==='q'?null:{...x,st:'sup'}):x).filter(Boolean);l.push(r);if(!ecEcrit(ECM,l))return;ecMoi=l;ecF=null;ecVoir(f.s);ecPush().then(()=>toast(r.st==='non'?'Avis refusé : vérifie la date et les réponses.':r.st==='ok'?'Merci, ton avis est partagé.':'Gardé. Ton avis partira avec le réseau.'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ec]');if(!b)return;const a=b.dataset.ec,s=cur!=null?S[cur]:null,D=b.dataset;
+if(a==='new')ecForm(s);
+else if(a==='ret'){const x=ecF.s;ecF=null;ecVoir(x)}
+else if(a==='set'){const k=D.q;if(k==='fe')ecF.fe=D.x==='true';else if(k==='d'||k==='f')ecF[k]=D.x;else ecF[k]=String(ecF[k])===D.x?null:+D.x;ecPose()}
+else if(a==='pas'){const n=ecF.t==null||!isFinite(ecF.t)?10:Math.round(ecF.t)+ +D.x;ecF.t=Math.min(38,Math.max(-2,n));ecPose()}
+else if(a==='ok')ecOk();
+else if(a==='sup'){const r=ecMoi.find(x=>x.k===D.k);if(!r)return;if(!D.c){D.c=1;b.textContent='Confirmer : retirer mon avis';return}if(r.st==='q')ecMoi=ecMoi.filter(x=>x!==r);else r.st='sup';ecEcrit(ECM,ecMoi);ecDraw(s);render();toast('Avis retiré');ecPush()}
+else if(a==='err'){b.disabled=true;Promise.resolve(ecSrv.erreur(D.k)).then(x=>{b.textContent=x?'Merci, on vérifie':'Réessaie avec du réseau';b.disabled=!!x},()=>{b.disabled=false;b.textContent='Réessaie avec du réseau'})}
+else if(a==='carnet'){const x=LOG.find(y=>y.id===D.id);if(x)ecForm(s,{d:x.dt,v:ecVis(x.vi),t:x.tw!=null?Math.round(x.tw):null})}
+else if(a==='non'){ecEcrit('plongee-etat-non',[...ecLit('plongee-etat-non',[]),D.id].slice(-200));ecDraw(s)}});
+setTimeout(()=>{ecPush();ecPull()},800);
+const VER='24/12/2026 (état du site signalé par les plongeurs)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
