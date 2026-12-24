@@ -10341,8 +10341,9 @@ const mrPret=(w,R)=>mr5(w[0]-Math.max(R.ma,20)*6e4,-1);
 // Prévision officielle en direct, seulement pour un jour proche ; seul le code du lieu est envoyé
 const mrVoit=(o,j)=>o[2]==='r'&&!OFF&&psNj(j)>=0&&psNj(j)<=2;
 async function mrLive(o){const c=o[6],l=mrL[c];if(l&&(l.go||Date.now()-l.at<36e5))return;mrL[c]={...(l||{e:[]}),at:l?l.at:0,go:1};const n=Date.now(),q=`${c}&startTime=${new Date(n-144e5).toISOString().slice(0,19)}Z&endTime=${new Date(n+1944e5).toISOString().slice(0,19)}Z&observationTypeId=SG.`;
-try{const[v,d]=await Promise.all([1,2].map(async i=>{const r=await mtGet(MRU+q+i);if(!r.ok)throw 0;return((await r.json()).results[0]||{}).events||[]}));const m=new Map(d.map(e=>[Date.parse(e.timeStamp),+e.value])),e=[];
-for(const x of v){const t=Date.parse(x.timeStamp),s=+x.value,g=m.get(t);if(!isFinite(t)||!(s>=0&&s<600)||!isFinite(g))break;if(e.length&&t-e.at(-1)[0]!==6e5)break;const r=g*Math.PI/180;e.push([t,s*Math.sin(r),s*Math.cos(r)])}
+try{const[v,d]=await Promise.all([1,2].map(async i=>{const r=await mtGet(MRU+q+i);if(!r.ok)throw 0;return((await r.json()).results[0]||{}).events||[]}));// Une valeur absente (null) n'est pas un courant nul : la prévision s'arrête là, le calcul prend la suite
+const nb=x=>typeof x==='number'?x:NaN,m=new Map(d.map(e=>[Date.parse(e.timeStamp),nb(e.value)])),e=[];
+for(const x of v){const t=Date.parse(x.timeStamp),s=nb(x.value),g=m.get(t);if(!isFinite(t)||!(s>=0&&s<600)||!isFinite(g)||!s&&!g)break;if(e.length&&t-e.at(-1)[0]!==6e5)break;const r=g*Math.PI/180;e.push([t,s*Math.sin(r),s*Math.cos(r)])}
 mrL[c]={at:Date.now(),e}}catch(x){mrL[c]={e:l?l.e:[],at:Date.now()-33e5}}}
 const mrBorne=j=>{const a=today(),z=psJ(a,MRX);return j<a?a:j>z?z:j};
 const mrPrem=o=>{const a=today(),R=mrJour(o,a);return R.w.some(w=>w[3]&&w[1]>Date.now())||Date.now()<R.so[1]&&(R.cal||!R.v)?a:psJ(a,1)};
@@ -10359,7 +10360,7 @@ else if(J.length)h+=`<p class="mrt">Plonge à l'étale</p>${J.map(w=>`<div class
 else h+=`<div class="mrs non"><b>${pas?'L\'étale de jour est passée':'Pas d\'étale de jour'}</b><span>${!pas&&R.m.some(m=>m[2])?'Le courant ne s\'arrête pas vraiment. ':''}Choisis un autre jour.</span></div>`;
 if(!J0.length&&!R.cal&&R.m.some(m=>m[2]))h+=`<p>Au plus faible ${R.m.filter(m=>m[2]).map(m=>`vers ${mrHr(mr5(m[0]),z)} (${mrNd(m[1])})`).join(' et ')}.</p>`;
 if(N.length&&!R.cal)h+=`<p class="mrn2">De nuit : ${N.map(w=>mrF(w,z)).join(', ')}.</p>`;
-if(!R.cal)h+=`<p>${R.di?'<b>Prévision officielle du jour</b>, à 10 minutes près.':`Heures calculées, <b>à ${R.ma} minutes près</b>.${k==='r'?' La prévision officielle arrive ici deux jours avant.':k==='c'?' Le calcul vaut pour le large du site.':''}`} Mets-toi à l'eau quand tu vois le courant s'arrêter.</p>`;
+if(!R.cal)h+=`<p>${R.di?'<b>Prévision officielle du jour</b>, à 10 minutes près.':`Heures calculées, <b>à ${R.ma} minutes près</b>.${k==='r'?' La prévision officielle arrive ici la veille.':k==='c'?' Le calcul vaut pour le large du site.':''}`} Mets-toi à l'eau quand tu vois le courant s'arrêter.</p>`;
 if(R.co>=90&&!R.cal)h+=`<div class="warn"><span><b>Grande marée</b> : courant plus fort et étale plus courte.</span></div>`;
 h+=mrCb(R)}
 else if(k==='f')h+=`<div class="mrs"><b>Courant de marée faible au large</b><span>Selon le calcul. Il peut être plus fort près d'une pointe ou dans un passage étroit : demande sur place.</span></div>`;
@@ -10415,7 +10416,7 @@ if(!m&&l.length&&!l.some(x=>idSal(x)))return false;
 if(!l.length){idRun++;mrJ=dit?j:'';pqDit('Pour quel site ? Donne-moi son nom, par exemple « Zeelandbrug ».',null,null);ID.mrS=null;return true}
 const sc=x=>(idSal(x)?2:0)+(mrD&&mrDe(x)?2:0);s=l.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 idRun++;const run=idRun;mrQj=t;const go=async()=>{try{if(!mrD){pqDit('Je calcule la marée…',null,null);await mrLoad()}}catch(e){if(run===idRun&&ID)pqDit('Les marées ne répondent pas. Réessaie avec du réseau.',null,null);return}const o=mrDe(s);if(o&&!dit&&!garde&&o[2]!=='l')j=mrPrem(o);if(o&&mrVoit(o,j)&&!(mrL[o[6]]&&Date.now()-mrL[o[6]].at<36e5))await mrLive(o);if(run===idRun&&ID)mrRep(s,j,qj)};go();return true}
-const VER='25/12/2026 (quand plonger : marées et étales)';
+const VER='25/12/2026 (quand plonger : prévision corrigée)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
