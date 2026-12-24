@@ -591,6 +591,15 @@ body.expl .leaflet-explP-pane{pointer-events:none}
 #myv .ecs input{width:96px;height:52px;text-align:center;font-size:20px;font-weight:800;padding:0}
 [data-contr=fort] :is(.ecc button,.ecs button,.ect div){border:1.5px solid var(--ink)}[data-contr=fort] .ect span,[data-contr=fort] .ect em{font-size:14px}
 .ecx{background:light-dark(#fff3c4,#4a3b00);color:light-dark(#3d3000,#ffe9a3);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;margin:0 0 10px}
+/* Conditions avant de partir */
+.mtj{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 4px;scrollbar-width:none}.mtj::-webkit-scrollbar{display:none}
+.mtj button{flex:none;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;padding:0 14px;cursor:pointer}
+.mtj button[aria-pressed=true]{background:var(--pri,#0b5f86);border-color:var(--pri,#0b5f86);color:#fff}
+[data-contr=fort] .mtj button{border-color:var(--ink)}
+.ect.mt{grid-template-columns:1fr 1fr}
+.mth{list-style:none;margin:0 0 8px;padding:0}.mth li{border-top:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.45}.mth b,.mth span{display:block}
+.ec h4{font-size:15px;font-weight:800;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.ec .fine a{color:inherit;text-decoration:underline}
 /* Taille du texte */
 [data-txt=grand] :is(.pane,#legend,#fondM,#zoneM,#impb,#toast,#offb){zoom:1.15}
 [data-txt=max] :is(.pane,#legend,#fondM,#zoneM,#impb,#toast,#offb){zoom:1.32}
@@ -8758,19 +8767,20 @@ const ecNb=t=>t.replace(/(\d) (m|°C)/g,'$1\u00a0$2');
 const ecMaj1=t=>t[0].toUpperCase()+t.slice(1);
 const ecTag=s=>{if(s.perso||s.base)return null;const o=ecSum(s);if(o.f&&o.f.n>1)return['hors','Signalé fermé'];if(o.v&&!o.v.div&&!o.f)return['','Visi '+o.v.x+', '+ecQd(o.v.d)];return null};
 function ecDraw(s){const e=$('#ecb');if(!e)return;if(s.perso||s.base){e.innerHTML='';return}const ouv=e.querySelector('details')?.open,o=ecSum(s),v=[['v','Visibilité'],['t','Eau au fond'],['c','Courant']].filter(([k])=>o[k]),
-st=o.f?(o.f.n>1?['no','Signalé fermé']:['unk','Peut-être fermé']):v.length?['ok','Récent']:null,
+st=o.f?(o.f.n>1?['no','Signalé fermé']:['unk','Peut-être fermé']):null,
 w=o.f?(o.f.n>1?`<b>Signalé fermé par ${o.f.n} plongeurs</b> (${ECF[o.f.m]}), dernier avis ${ecQd(o.f.d)}.`:`<b>Un plongeur l'a signalé fermé</b> (${ECF[o.f.m]}), ${ecQd(o.f.d)}. Pas encore confirmé.`)+' Appelle avant de partir.':o.p?`<b>Avis contraires ${ecQd(o.p.d)}</b> : ouvert pour les uns, fermé pour les autres. Appelle avant de partir.`:'',
 att=ecMoi.filter(r=>r.s===s.n&&r.st==='q').length,
 // Plongée récente du carnet avec des conditions notées, pas encore partagée
 cn=divesOf(s).find(x=>ecAge(x.dt)>=0&&ecAge(x.dt)<=7&&(x.tw!=null||ecVis(x.vi)!=null)&&!ecMoi.some(r=>r.s===s.n&&r.d===x.dt)&&!ecLit('plongee-etat-non',[]).includes(x.id));
-e.innerHTML=`<section class="card ec" aria-label="État du site"><h3><span class="ic">${IC.info}</span>État du site${st?`<span class="st ${st[0]}">${st[1]}</span>`:''}</h3>
-${w?`<div class="warn"><span>${w}</span></div>`:''}${v.length&&!(o.f&&o.f.n>1)?`<div class="ect">${v.map(([k,t])=>`<div><span style="margin:0 0 3px">${t}</span><b>${ecNb(ecMaj1(o[k].x))}</b><em>${o[k].div?'avis partagés, ':''}${ecQd(o[k].d)}</em></div>`).join('')}</div>`:''}
+e.innerHTML=`<section class="card ec" aria-label="Avant de partir"><h3><span class="ic">${IC.info}</span>Avant de partir${st?`<span class="st ${st[0]}">${st[1]}</span>`:''}</h3>
+${w?`<div class="warn"><span>${w}</span></div>`:''}<div id="mtx"></div><h4>Vu par les plongeurs</h4>
+${v.length&&!(o.f&&o.f.n>1)?`<div class="ect">${v.map(([k,t])=>`<div><span style="margin:0 0 3px">${t}</span><b>${ecNb(ecMaj1(o[k].x))}</b><em>${o[k].div?'avis partagés, ':''}${ecQd(o[k].d)}</em></div>`).join('')}</div>`:''}
 ${o.r?`<p>De nouveau ouvert selon un avis ${ecQd(o.r.d)}, après un signalement de fermeture.</p>`:''}
-${v.length||w?'':`<p>${o.l.length?`Pas d'avis récent. Le dernier a ${ecAge(o.l[0].d)} jours : il ne dit plus l'état d'aujourd'hui.`:'Pas encore d\'avis. Tu y as plongé cette semaine ? Trois touches suffisent.'}</p>`}
+${v.length||w?'':`<p>${o.l.length?`Pas d'avis récent. Le dernier a ${ecAge(o.l[0].d)} jours : il ne dit plus l'état d'aujourd'hui.`:'Pas encore d\'avis sur l\'eau ici.'}</p>`}
 ${att?`<p role="status"><b>Ton avis partira dès que le réseau revient.</b></p>`:''}${cn?`<p>Ton carnet du ${lgDt(cn.dt)} indique ${esc([ecVis(cn.vi)!=null?'une visibilité de '+cn.vi:'',cn.tw!=null?'une eau à '+fr(cn.tw)+' °C':''].filter(Boolean).join(' et '))}.</p><div class="act"><button type="button" class="pri" data-ec="carnet" data-id="${esc(cn.id)}">Partager ces conditions</button><button type="button" data-ec="non" data-id="${esc(cn.id)}">Non merci</button></div>`:''}
-<div class="act"><button type="button" ${cn?'':'class="pri" '}data-ec="new">Donner l'état du site</button></div>
+<div class="act"><button type="button" data-ec="new">J'y ai plongé : donner l'état</button></div>
 ${o.l.length?`<details${ouv?' open':''}><summary>${o.l.length>1?`Voir les ${o.l.length} avis`:'Voir l\'avis'}</summary><ul class="ecl">${o.l.slice(0,12).map(r=>`<li><b>${esc(ecTxt(r))}</b><span>${lgDt(r.d)}, ${ecQd(r.d)}${r.moi?` · ton avis${r.st==='q'?', en attente de réseau':''}`:''}</span>${r.moi?`<button type="button" data-ec="sup" data-k="${esc(r.k)}">Retirer mon avis</button>`:`<button type="button" data-ec="err" data-k="${esc(r.id)}">Ça me semble faux</button>`}</li>`).join('')}</ul></details>`:''}
-<p class="fine" style="margin-top:10px">${OFF&&EC.at?`Hors ligne : avis reçus le ${lgDt(ecJ(0,new Date(EC.at)))} à ${new Date(EC.at).toTimeString().slice(0,5).replace(':','h')}. `:''}Avis de plongeurs, non vérifiés. Seul le centre ou le gestionnaire peut confirmer.</p></section>`}
+<p class="fine" style="margin-top:10px">${OFF&&EC.at?`Hors ligne : avis reçus le ${lgDt(ecJ(0,new Date(EC.at)))} à ${new Date(EC.at).toTimeString().slice(0,5).replace(':','h')}. `:''}Avis de plongeurs, non vérifiés. Seul le centre ou le gestionnaire peut confirmer.${s.ty==='fosse'?'':` Prévisions : <a href="https://www.met.no/" target="_blank" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>)${mtMer(s)?' et <a href="https://doi.org/10.48670/moi-00017" target="_blank" rel="noopener">E.U. Copernicus Marine Service Information</a> (<a href="https://doi.org/10.48670/moi-00016" target="_blank" rel="noopener">eau</a>)':''}, résumées par l'app.`}</p></section>`;mtVa(s)}
 // ---------- Lecture d'une phrase ou d'une note : « visi 8 m, eau 6 degrés, pas de courant »
 const ecCl=m=>m<2?0:m<5?1:m<10?2:m<=20?3:4;
 const ecVis=t=>{const m=/(\d+(?:[.,]\d+)?)(?:\s*(?:m\b|metres?)?\s*(?:a|-|–|ou)\s*(\d+(?:[.,]\d+)?))?/.exec(norm(String(t||'')));if(!m)return null;const a=+m[1].replace(',','.'),b=m[2]?+m[2].replace(',','.'):a;return a>80?null:ecCl((a+b)/2)};
@@ -8786,11 +8796,11 @@ if((m=cut(/\b(?:eau|temperature)\b[^\d,;.-]{0,22}(-?\d+)(?:[.,]\d+)?\s*(?:°\s*c
 if(o.f){delete o.v;delete o.t;delete o.c}
 o.re=t;return o}
 // Pour la barre « Demander » : null si la phrase ne parle pas de l'état d'un site
-function ecPhrase(q){const t=norm(q).replace(/[’`]/g,"'");if(/\bj'ai plonge\b|\bnote\b|\bcarnet\b|\bplongee\b.*\bmin/.test(t))return null;const o=ecLire(q),dit=o.v!=null||o.t!=null||o.c!=null||o.f,qu=/\?|^(?:quel|quelle|est[- ]ce|c'est|comment|y a[- ]t[- ]il|montre|donne)/.test(t.trim()),su=/\bvisi(?:bilite)?\b|\betat d|\bouverte?\b|\bfermee?\b|\bcourant\b|\bsignal/.test(t);if(!su||!(dit||qu||/\bsignal|\betat d/.test(t)))return null;
+function ecPhrase(q){const t=norm(q).replace(/[’`]/g,"'");if(/\bj'ai plonge\b|\bnote\b|\bcarnet\b|\bplongee\b.*\bmin/.test(t))return null;const o=ecLire(q),dit=o.v!=null||o.t!=null||o.c!=null||o.f,qu=/\?|^(?:quel|quelle|est[- ]ce|c'est|comment|y a[- ]t[- ]il|montre|donne)/.test(t.trim()),su=MTQ.test(t)||/\bvisi(?:bilite)?\b|\betat d|\bouverte?\b|\bfermee?\b|\bcourant\b|\bsignal/.test(t);if(!su||!(dit||qu||MTQ.test(t)||/\bsignal|\betat d/.test(t)))return null;
 if(/\b(?:sites|carrieres|lacs|epaves|grottes|tombants)\b/.test(t))return null;
-const r=o.re.replace(/\b(?:signaler?|je|veux|voudrais|quelle?|est|ce|que|qu|il|y|a|t|site|etat|comment|la|le|les|l|de|du|des|d|au|aux|un|une|en|sur|dans|visi|visibilite|courant|eau|temperature|ouverte?|fermee?|ferme|fermeture|travaux|interdite?|barree?|acces|plongeurs?|plongee|meteo|toujours|encore|actuel|montre|moi|donne|pas|c|etait|et|avec|pour|cause)\b/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
-const l=r?match({site:r,loc:'',cty:'',pt:null}).c.map(x=>x.s).filter(s=>!s.perso&&!s.base):[];return{l,o,voir:qu&&!o.f&&o.v==null&&o.t==null&&o.c==null||qu,r}}
-const ecVa=(s,p)=>{if(p.voir)ecVoir(s);else ecForm(s,p.o)};
+const r=o.re.replace(/\b(?:apres[- ]demain|week[- ]?end|demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|temps|fait|fera|va|vont|sera|seront|prevue?s?|vents?|vagues?|houle|hauteur|force|pluie|pleut|pleuvoir|pleuvra|conditions?|previsions?|actuelles?|matin|soir|midi|ses|signaler?|je|veux|voudrais|quelle?|est|ce|que|qu|il|y|a|t|site|etat|comment|la|le|les|l|de|du|des|d|au|aux|un|une|en|sur|dans|visi|visibilite|courant|eau|temperature|ouverte?|fermee?|ferme|fermeture|travaux|interdite?|barree?|acces|plongeurs?|plongee|meteo|toujours|encore|actuel|montre|moi|donne|pas|c|etait|et|avec|pour|cause)\b/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const l=r?match({site:r,loc:'',cty:'',pt:null}).c.map(x=>x.s).filter(s=>!s.perso&&!s.base):[];return{l,o,j:mtQuand(t),voir:(MTQ.test(t)&&!dit)||qu&&!o.f&&o.v==null&&o.t==null&&o.c==null||qu,r}}
+const ecVa=(s,p)=>{if(p.voir){mtJ=p.j;ecVoir(s)}else ecForm(s,p.o)};
 const ecVoir=s=>{closeMy();open(s.i,false);if(!isDesk())setSheet('max');setTimeout(()=>{const e=$('#ecb');if(e)e.scrollIntoView({block:'start'})},60)};
 // ---------- Formulaire : une seule réponse suffit
 let ecF=null;
@@ -8824,7 +8834,57 @@ else if(a==='err'){b.disabled=true;Promise.resolve(ecSrv.erreur(D.k)).then(x=>{b
 else if(a==='carnet'){const x=LOG.find(y=>y.id===D.id);if(x)ecForm(s,{d:x.dt,v:ecVis(x.vi),t:x.tw!=null?Math.round(x.tw):null})}
 else if(a==='non'){ecEcrit('plongee-etat-non',[...ecLit('plongee-etat-non',[]),D.id].slice(-200));ecDraw(s)}});
 setTimeout(()=>{ecPush();ecPull()},800);
-const VER='24/12/2026 (voyage en groupe, où dormir)';
+// ---------- Conditions avant de partir : prévision du temps et du vent (MET Norway), vagues et eau de surface en mer (Copernicus Marine)
+// Les deux services sont gratuits, sans clé, et permettent un usage payant avec mention de la source. Ils reçoivent seulement la position du site, arrondie à 1 km.
+const MTK='plongee-meteo-v1',MTW='https://wmts.marine.copernicus.eu/teroWmts?service=WMTS&version=1.0.0&request=GetFeatureInfo&tilematrixset=EPSG:3857&infoformat=application/json&layer=',
+MTV='GLOBAL_ANALYSISFORECAST_WAV_001_027/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411/VHM0',MTT='GLOBAL_ANALYSISFORECAST_PHY_001_024/cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m_202406/thetao',
+MTP=[['Matin',6,12],['Après-midi',12,18],['Soir',18,22]];
+let mtJ='',mtC=ecLit(MTK,{});const mtEn={};
+const mtGet=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{return await fetch(u,{signal:c.signal})}finally{clearTimeout(t)}};
+const mtMer=s=>idSal(s)&&!/Zélande|Grevelingen|Oosterschelde|Oostvoornse|Veerse|fjord|lagune|étang|\bloch\b|\blough\b/i.test(s.n+' '+s.l)&&!/lac salé|dans (?:le|un) port\b/i.test(s.no||'');
+const mtBon=x=>x&&x.v===1&&Array.isArray(x.h)&&x.h.length;
+const mtSauve=()=>{const l=Object.entries(mtC).sort((a,b)=>b[1].at-a[1].at).slice(0,15);mtC=Object.fromEntries(l);try{localStorage.setItem(MTK,JSON.stringify(mtC))}catch(e){}};
+// Valeur de la mer au point donné : {v,la,lo}, v = null sur la terre
+async function mtPt(layer,la,lo,t){const z=8,n=2**z,x=(lo+180)/360*n,k=Math.sin(la*Math.PI/180),y=(.5-Math.log((1+k)/(1-k))/(4*Math.PI))*n,r=await mtGet(`${MTW}${layer}&tilematrix=${z}&tilecol=${Math.floor(x)}&tilerow=${Math.floor(y)}&i=${Math.floor(x%1*256)}&j=${Math.floor(y%1*256)}&time=${t}`);
+if(!r.ok)throw 0;const p=(await r.json()).features[0].properties;return{v:Number.isFinite(p.value)?p.value:null,la:p.lat,lo:p.lon}}
+const mt3h=(j,h)=>{const d=new Date(j+'T00:00');d.setHours(h);return new Date(Math.round(d/108e5)*108e5).toISOString()};
+async function mtLire(s){const r=await mtGet(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${s.la.toFixed(2)}&lon=${s.lo.toFixed(2)}`);if(!r.ok)throw 0;const o=await r.json(),ex=Date.parse(r.headers.get('expires')||'');
+const h=o.properties.timeseries.map(e=>{const i=e.data.instant.details,n=e.data.next_1_hours||e.data.next_6_hours;return n&&[Date.parse(e.time),i.air_temperature,i.wind_speed,i.wind_from_direction,n.summary.symbol_code,n.details&&n.details.precipitation_amount||0]}).filter(Boolean);
+return{v:1,at:Date.now(),ex:ex>Date.now()?ex:Date.now()+36e5,h,m:{},p:mtC[s.n]&&mtC[s.n].p}}
+// Vagues et eau de surface d'un jour. Près de la côte, le point le plus proche en mer, à 10 km environ au plus
+async function mtMerJ(s,c,j){if(c.p===undefined){const g=1/12,t=mt3h(j,12);let l=[await mtPt(MTV,s.la,s.lo,t)];if(l[0].v==null)l=await Promise.all([[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>mtPt(MTV,s.la+a*g,s.lo+b*g,t)));
+l=l.filter(x=>x.v!=null).map(x=>[hav(s.la,s.lo,x.la,x.lo),x]).sort((a,b)=>a[0]-b[0]);c.p=l.length&&l[0][0]<=11?[l[0][1].la,l[0][1].lo]:null}
+if(!c.p)return;const[w,t]=await Promise.all([Promise.all([9,15,20].map(h=>mtPt(MTV,...c.p,mt3h(j,h)))),mtPt(MTT,...c.p,j+'T00:00:00.000Z').catch(()=>({v:null}))]);c.m[j]={w:w.map(x=>x.v),t:t.v}}
+const mtCiel=y=>{const k=String(y).replace(/_.*/,''),f={clearsky:'Ciel dégagé',fair:'Peu nuageux',partlycloudy:'Éclaircies',cloudy:'Nuageux',fog:'Brouillard'}[k];if(f)return[f,k==='fog'?3:['clearsky','fair','partlycloudy','cloudy'].indexOf(k)/9];
+const o=/thunder/.test(k),q=/heavy/.test(k)?2:/light/.test(k)?0:1,n=/snow/.test(k)?'Neige':/sleet/.test(k)?'Pluie et neige':/showers/.test(k)?'Averses':'Pluie';return[o?'Orage':n+(q===2?({Averses:' fortes'}[n]||' forte'+(n==='Pluie et neige'?'s':'')):q===0?({Averses:' légères'}[n]||(n==='Pluie et neige'?' légères':' légère')):''),4+q+(o?9:0)]};
+const mtRose=d=>['du nord','du nord-est',"de l'est",'du sud-est','du sud','du sud-ouest',"de l'ouest",'du nord-ouest'][Math.round(d/45)%8];
+const mtVent=k=>k<12?'faible':k<29?'modéré':k<39?'assez fort':k<62?'fort':k<89?'très fort':'tempête';
+const mtHoule=m=>m<.1?'mer calme':m<.5?'mer belle':m<1.25?'mer peu agitée':m<2.5?'mer agitée':m<4?'mer forte':'mer très forte';
+const mtM=m=>m<.1?'0 m':fr(Math.round(m*10)/10)+' m';
+// Résumé d'une tranche d'heures : le plus fort vent, le temps le plus marqué, les températures
+function mtRes(c,j,a,b){const l=c.h.filter(e=>{const d=new Date(e[0]);return ecJ(0,d)===j&&d.getHours()>=a&&d.getHours()<b});if(!l.length)return null;const w=l.reduce((x,y)=>y[2]>x[2]?y:x),t=l.map(e=>Math.round(e[1])),c1=l.map(e=>mtCiel(e[4])).reduce((x,y)=>y[1]>x[1]?y:x);
+return{lo:Math.min(...t),hi:Math.max(...t),k:Math.round(w[2]*3.6),r:mtRose(w[3]),c:c1[0]}}
+const mtJours=c=>{const l=[];for(let i=0;i<8&&l.length<7;i++){const j=ecJ(-i);if(i?MTP.slice(0,2).every(p=>mtRes(c,j,p[1],p[2])):mtRes(c,j,6,20))l.push(j)}return l};
+const mtNom=j=>{const n=-ecAge(j);if(n===0)return"Aujourd'hui";if(n===1)return'Demain';const d=new Date(j+'T12:00');return ['Dim.','Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.'][d.getDay()]+' '+d.getDate()};
+const mtDeg=r=>r.lo===r.hi?`${r.hi} °C`:`${r.lo} à ${r.hi} °C`;
+function mtDraw(s){const e=$('#mtx');if(!e)return;if(s.ty==='fosse'){e.innerHTML='';return}const c=mtC[s.n];
+if(!mtBon(c)){e.innerHTML=mtEn[s.n]==='non'||OFF?`<p>${OFF?'Hors ligne : la prévision arrivera avec le réseau.':'La prévision ne répond pas pour le moment.'}</p>${OFF?'':'<div class="act"><button type="button" data-mt="re">Réessayer</button></div>'}`:'<p role="status">Prévision en cours…</p>';return}
+const J=mtJours(c);if(!J.length){e.innerHTML='<p>La prévision gardée est trop ancienne.</p>';return}const j=J.includes(mtJ)?mtJ:J[0],r=mtRes(c,j,6,22),sc=e.querySelector('.mtj')?.scrollLeft||0,ou=e.querySelector('details')?.open,fo=e.contains(document.activeElement)&&document.activeElement.dataset.j,mer=mtMer(s),m=c.m[j],wx=m?Math.max(...m.w.filter(x=>x!=null)):NaN,
+b=(t,v,x)=>`<div><span style="margin:0 0 3px">${t}</span><b>${ecNb(v)}</b>${x?`<em>${ecNb(x)}</em>`:''}</div>`,vide=mtEn[s.n+j]==='non'?'indisponible':'…';
+e.innerHTML=`<div class="mtj" role="group" aria-label="Jour de la prévision">${J.map(x=>`<button type="button" data-mt="j" data-j="${x}" aria-pressed="${x===j}">${mtNom(x)}</button>`).join('')}</div>
+<div class="ect mt" aria-live="polite">${b('Temps',r.c,mtDeg(r))}${b('Vent moyen',r.k+'\u00a0km/h',mtVent(r.k)+', '+r.r)}${mer&&c.p!==null?b('Vagues au large',isFinite(wx)?mtM(wx):vide,isFinite(wx)?mtHoule(wx):'')+b('Eau en surface',m&&m.t!=null?Math.round(m.t)+' °C':m?'indisponible':vide,m&&m.t!=null?'en mer':''):''}</div>${idSal(s)&&(!mer||c.p===null)?'<p>Eau abritée : pas de prévision de vagues ici.</p>':''}
+<details${ou?' open':''}><summary>Matin, après-midi, soir</summary><ul class="mth">${MTP.map(([n,a,z],i)=>{const q=mtRes(c,j,a,z);return q?`<li><b>${n}</b><span>${ecNb(`${q.c}, ${mtDeg(q)}`)}</span><span>Vent ${q.k}\u00a0km/h ${q.r}</span>${mer&&m&&m.w[i]!=null?`<span>Vagues au large ${ecNb(mtM(m.w[i]))}</span>`:''}</li>`:''}).join('')}</ul></details>
+<p class="fine">${OFF||Date.now()-c.at>216e5?`Prévision reçue le ${lgDt(ecJ(0,new Date(c.at)))} à ${new Date(c.at).toTimeString().slice(0,5).replace(':','h')}. `:''}Prévision automatique, sans garantie. ${idSal(s)?'Vérifie sur place le courant et la marée.':'La température de l\'eau vient des plongeurs.'}</p>`;
+const g=e.querySelector('.mtj');g.scrollLeft=sc;if(fo)e.querySelector(`[data-j="${fo}"]`)?.focus({preventScroll:true});const on=g.querySelector('[aria-pressed=true]');if(on&&(on.offsetLeft+on.offsetWidth>g.scrollLeft+g.clientWidth+g.offsetLeft||on.offsetLeft<g.scrollLeft+g.offsetLeft))g.scrollLeft=on.offsetLeft-g.offsetLeft-16;
+if(mer&&c.p!==null&&!m&&!OFF&&!mtEn[s.n+j]){mtEn[s.n+j]=1;mtMerJ(s,c,j).then(()=>{delete mtEn[s.n+j];mtSauve()},()=>{mtEn[s.n+j]='non';setTimeout(()=>delete mtEn[s.n+j],6e4)}).then(()=>{if(S[cur]===s)mtDraw(s)})}}
+// Lecture seulement si la fiche reste ouverte un instant, et jamais deux fois avant l'heure donnée par le service
+function mtVa(s){mtDraw(s);if(s.ty==='fosse'||OFF||mtEn[s.n]===1||mtBon(mtC[s.n])&&mtC[s.n].ex>Date.now())return;mtEn[s.n]=1;setTimeout(async()=>{if(S[cur]!==s){delete mtEn[s.n];return}try{mtC[s.n]=await mtLire(s);delete mtEn[s.n];mtSauve()}catch(e){mtEn[s.n]='non'}if(S[cur]===s)mtDraw(s)},350)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]'),s=cur!=null&&S[cur];if(!b||!s)return;if(b.dataset.mt==='j'){mtJ=b.dataset.j;mtDraw(s)}else{delete mtEn[s.n];mtVa(s)}});
+addEventListener('online',()=>{const s=cur!=null&&S[cur];if(s&&$('#mtx')){if(mtEn[s.n]==='non')delete mtEn[s.n];mtVa(s)}});
+// Jour demandé dans une phrase : « demain », « samedi », « ce week-end »
+const mtQuand=t=>{if(/\bapres[- ]demain\b/.test(t))return ecJ(-2);if(/\bdemain\b/.test(t))return ecJ(-1);const n=new Date().getDay();if(/\bweek[- ]?end\b/.test(t))return n===0||n===6?ecJ(0):ecJ(n-6);const i=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'].findIndex(x=>new RegExp('\\b'+x+'\\b').test(t));return i<0?ecJ(0):ecJ(-((i-n+7)%7))};
+const MTQ=/\bmeteo\b|\btemps (?:demain|apres|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|ce week|aujourd|fait|fera|va|prevu|y a|est[- ])|\bvents?\b|\bvagues?\b|\bhoule\b|\bpluie\b|\bpleu(?:t|voir|vra)\b|\bconditions?\b|\bprevisions?\b|\btemperature de l'?eau\b/;
+const VER='24/12/2026 (avant de partir : météo, vent, vagues)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
