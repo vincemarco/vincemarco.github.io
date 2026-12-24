@@ -10325,7 +10325,10 @@ function mrJour(o,j){const l=o[2]==='r'&&mrL[o[6]],ck=o[0]+','+o[1]+j+(l?l.at:''
 if('src'.includes(o[2])){const f=mrVit(o,a-216e5,b+216e5),P=3e5,V=[];for(let t=a-216e5;t<=b+216e5;t+=P)V.push([t,f(t)]);R.v=V.filter(x=>x[0]>=a&&x[0]<=b);R.mx=Math.max(...R.v.map(x=>x[1]));R.di=mrDirect(o,a,b);if(R.di)R.ma=10;
 const W=[];let c=null;V.forEach(([t,v],i)=>{if(v<MRQ){if(!c){const p=V[i-1];c=[p?t-P*(MRQ-v)/(p[1]-v||1):t,t];W.push(c)}c[1]=t}else if(c){const q=V[i-1];c[1]=q[0]+P*(MRQ-q[1])/(v-q[1]||1);c=null}});
 for(let i=1;i<W.length;)if(W[i][0]-W[i-1][1]<9e5){W[i-1][1]=W[i][1];W.splice(i,1)}else i++;
-R.cal=R.mx<MRQ;const jour=t=>t>so[0]-18e5&&t<so[1]+18e5;if(!R.cal)R.w=W.map(([s,e])=>[s,e,(s+e)/2,jour((s+e)/2)]).filter(w=>w[2]>=a&&w[2]<b);
+R.cal=R.mx<MRQ;const jour=t=>t>so[0]-18e5&&t<so[1]+18e5;
+// Courant faible plus de quatre heures : la fenêtre est coupée au lever et au coucher, sinon elle se dirait « de nuit » ou déborderait du jour
+const ja=Math.max(a,so[0]-18e5),jb=Math.min(b,so[1]+18e5),mor=(s,e,d)=>{s=Math.max(s,a);e=Math.min(e,b);return e-s>=12e5?[[s,e,(s+e)/2,d]]:[]};
+if(!R.cal)R.w=W.flatMap(([s,e])=>e-s<=144e5?[[s,e,(s+e)/2,jour((s+e)/2)]].filter(w=>w[2]>=a&&w[2]<b):jb<=ja?mor(s,e,false):[...mor(s,Math.min(e,ja),false),...mor(Math.max(s,ja),Math.min(e,jb),true),...mor(Math.max(s,jb),e,false)]);
 for(let i=1;i<V.length-1;i++){const[t,v]=V[i];if(t>=a&&t<b&&v>=MRQ&&v<V[i-1][1]&&v<=V[i+1][1]&&v<.6*R.mx&&!W.some(w=>Math.abs((w[0]+w[1])/2-t)<72e5))R.m.push([t,v,jour(t)])}}
 if(o[4]>=0){const e=mrExt(mrD.ports[o[4]],a,b);R.pm=e.filter(x=>x[1]).map(x=>x[0]);R.bm=e.filter(x=>!x[1]).map(x=>x[0])}
 const K=mrCo(a-3e7,b+3e7).filter(x=>x[0]>=a-216e5&&x[0]<b+216e5);R.co=Math.min(120,Math.max(20,Math.round(Math.max(...K.filter(x=>x[0]>=a&&x[0]<b).map(x=>x[1]),0)||mrPres(K,(a+b)/2)[1])));
@@ -10416,7 +10419,7 @@ if(!m&&l.length&&!l.some(x=>idSal(x)))return false;
 if(!l.length){idRun++;mrJ=dit?j:'';pqDit('Pour quel site ? Donne-moi son nom, par exemple « Zeelandbrug ».',null,null);ID.mrS=null;return true}
 const sc=x=>(idSal(x)?2:0)+(mrD&&mrDe(x)?2:0);s=l.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 idRun++;const run=idRun;mrQj=t;const go=async()=>{try{if(!mrD){pqDit('Je calcule la marée…',null,null);await mrLoad()}}catch(e){if(run===idRun&&ID)pqDit('Les marées ne répondent pas. Réessaie avec du réseau.',null,null);return}const o=mrDe(s);if(o&&!dit&&!garde&&o[2]!=='l')j=mrPrem(o);if(o&&mrVoit(o,j)&&!(mrL[o[6]]&&Date.now()-mrL[o[6]].at<36e5))await mrLive(o);if(run===idRun&&ID)mrRep(s,j,qj)};go();return true}
-const VER='25/12/2026 (quand plonger : prévision corrigée)';
+const VER='25/12/2026 (quand plonger : marées et étales)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
