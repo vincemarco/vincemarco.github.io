@@ -25,7 +25,7 @@ modes();D.addEventListener?.('change',modes)}</script>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.css">
 <style>
-@font-face{font-family:Overpass;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/overpass-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Overpass;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/overpass-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Overpass;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/overpass-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Overpass;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/overpass-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Overpass;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Overpass;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Overpass;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/overpass-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Overpass;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/overpass-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Overpass;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/overpass-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Overpass;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/overpass-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Overpass;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Overpass;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#1b2c33);--border:light-dark(#a8551b,#6f8a94);--ink:light-dark(#13242e,#e8f1f3);--mute:light-dark(#4a5d68,#9fb3ba);--card:light-dark(#ffffff,#13252e);--line:light-dark(#dfe6e4,#27404a);--acc:#d6127e;--soft:light-dark(#eef5f3,#1a313b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -326,7 +326,7 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 .newt input,.imp textarea{flex:1;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
 .newt button,.act button{height:42px;border-radius:12px;border:0;background:var(--ink);color:var(--card);font-weight:700;font-size:14px;padding:0 14px;cursor:pointer}
 .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.act button{background:var(--soft);color:var(--ink);height:38px;font-size:13px}
+.act button{background:var(--soft);color:var(--ink);height:44px;font-size:13.5px}
 .act button.danger{color:light-dark(#8e2414,#ffab9c)}
 .prog{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:4px 0 8px}.prog i{display:block;height:100%;background:#1f9d6b}
 .tl{list-style:none;margin:0;padding:0}
@@ -465,7 +465,7 @@ body:has(#myv:not([hidden]) .pkp) #exb{display:none}
 .sosd summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:15px}.sosd ul{margin:0;padding:0;list-style:none}.sosd li{padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}.sosd a{color:var(--ink);font-weight:700}.sosd small{display:block;font-size:13px;color:var(--mute)}
 @media(min-width:700px){#sosV{inset:24px 0;margin:auto;width:min(880px,calc(100vw - 48px));height:fit-content;max-height:calc(100dvh - 48px);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4)}[data-contr=fort] #sosV{outline:2px solid var(--ink)}.sosz{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}}
 [data-txt=max] .sosh h2{font-size:24px}[data-txt=max] .sosp p,[data-txt=max] .sosg span,[data-txt=max] .sosx li{font-size:18px}[data-txt=max] .sosg b{font-size:19px}[data-txt=max] :is(.sosm span,.sosu,.sosx small,.sosd li,.sosd small){font-size:16px}[data-txt=max] .hrow .sosb{padding:0 10px 0 8px}
-@media(max-width:359px){.hrow .sosb{padding:0 11px}.hrow .sosb svg{display:none}.hrow{gap:7px}.hrow .mybtn svg{display:none}}
+@media(max-width:429px){.hrow{gap:7px}.hrow .mybtn svg{display:none}.hrow .mybtn{padding:0 10px}.hrow .sosb{padding:0 11px 0 9px}.ht h1{letter-spacing:-.02em}}@media(max-width:389px){.hrow .sosb svg{display:none}}@media(max-width:359px){.hrow .sosb{padding:0 11px}.hrow .sosb svg{display:none}.hrow{gap:7px}.hrow .mybtn svg{display:none}}
 
 .sosau{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:700}
 .sosau select{flex:1;min-width:0;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
@@ -828,15 +828,15 @@ const UBSTXT="Accès UBS : membres de l'Union belge de spéléologie et leurs in
 const ST={ubs:'Accès UBS',fait:'Plongé',envie:'Envie',verif:'À vérifier',hors:'Certification requise'};
 const S=[
 {n:'Carrière de Scouffleny',l:'Écaussinnes, Hainaut (B)',g:'be',la:50.565,lo:4.172,s:[],no:"Ancienne carrière de pierre bleue, plusieurs plateformes.  Accès du bord.",q:'Carrière de Scouffleny, Écaussinnes'},
-{n:'Carrière de Villers-Deux-Églises',l:'Cerfontaine, Namur (B)',g:'be',la:50.175,lo:4.480,d:'jusqu\'à 28 m',s:[],no:"La carrière sert aussi aux entraînements de plongée de l'UBS.  Accès du bord.",q:'Carrière de Villers-Deux-Églises'},
+{n:'Carrière de Villers-Deux-Églises',l:'Cerfontaine, Namur (B)',g:'be',la:50.1848,lo:4.4971,d:'jusqu\'à 28 m',s:[],no:"La carrière sert aussi aux entraînements de plongée de l'UBS.  Accès du bord.",q:'Carrière de Villers-Deux-Églises'},
 {n:'Lac de Nekker',l:'Malines, Anvers (B)',g:'be',la:51.0218,lo:4.5028,s:[],no:"",q:'De Nekker, Mechelen'},
 {n:'Carrière de Dour',l:'Dour, Hainaut (B)',g:'be',la:50.393,lo:3.770,d:'18-20 m',s:[],no:"Carrière de craie d'environ 10 ha, plateaux à différentes hauteurs, ponton d'accès. Thermoclines à 8 et 15 m, ~6 °C en profondeur. Esturgeons, carpes, grands brochets, écrevisses. Accès annoncé réservé aux membres de la VZW Appel : à confirmer. Accès du bord.",q:'Carrière de Dour, 7370 Dour'},
 {n:'Carrière des Trois Fontaines',l:'Walhain-Saint-Paul, Brabant wallon (B)',g:'be',la:50.6366,lo:4.6466,s:[],no:"Ancienne carrière de quartzite gérée par un club de plongée, ponton flottant. Accès du bord.",q:'102 Rue des Trois Fontaines, Walhain'},
 {n:"Lacs de l'Eau d'Heure (Plate Taille)",d:'jusqu\'à 40-45 m',l:'Froidchapelle, Hainaut (B)',g:'be',bathy:1,la:50.193,lo:4.390,s:[],no:"Plus grand ensemble de lacs artificiels de Belgique. Centre de plongée des Barrages de l'Eau d'Heure (9 clubs) à la Plate Taille. Plongée de nuit en principe interdite. Plongée seulement depuis ce centre : ailleurs sur le site, c'est en principe interdit. Profondeur selon la rive jusqu'à 40-45 m, visibilité souvent très faible en profondeur. Accès du bord.",q:"Centre de plongée de la Plate Taille, Froidchapelle"},
 {n:'Carrière de Dongelberg',l:'Jodoigne, Brabant wallon (B)',g:'be',la:50.700,lo:4.822,s:['verif'],no:"En 2023, la zone de secours se disait favorable au retour des clubs. Accès actuel à vérifier.",q:'Carrière de Dongelberg, Jodoigne'},
 {n:'Carrière du Flato',l:'Floreffe, Namur (B)',g:'be',la:50.432,lo:4.765,d:'13-16 m',s:[],no:"Carrière noyée en 1984, 280 × 80 m, parois surtout verticales, profondeur selon la nappe (moyenne 8-13 m). Gérée par l'EPN (École Namuroise de Plongée) : passer par eux pour l'accès. Falaises et abords interdits au public. Accès du bord.",q:'Carrière du Flato, Floreffe'},
-{n:'Carrière de Vodelée',l:'Vodelée, Philippeville (B)',g:'be',la:50.170,lo:4.737,d:'40 m',s:[],no:"Ancienne carrière de marbre rouge d'environ 1,5 ha, exploitée par le RCAS. Centre de plongée profonde sur place. Accès du bord.",q:'Centre de Plongée Profonde René Crepin, Route de Gimnée, 5680 Vodelée'},
-{n:'Carrière de La Croisette',l:'Vodecée, Philippeville (B)',g:'be',la:50.200,lo:4.588,s:[],no:"Petite carrière de marbre rouge, parois verticales, cratères et cavités, rails, bennes et treuil au fond. Inscription obligatoire, plongée payante. Buddies équipés en attente sur le ponton, O2 sur place. Profondeur variable selon les pluies. Accès du bord.",q:'Rue de Merlemont 26, 5600 Philippeville'},
+{n:'Carrière de Vodelée',l:'Vodelée, Philippeville (B)',g:'be',la:50.1655,lo:4.7272,d:'40 m',s:[],no:"Ancienne carrière de marbre rouge d'environ 1,5 ha, exploitée par le RCAS. Centre de plongée profonde sur place. Accès du bord.",q:'Centre de Plongée Profonde René Crepin, Route de Gimnée, 5680 Vodelée'},
+{n:'Carrière de La Croisette',l:'Vodecée, Philippeville (B)',g:'be',la:50.1942,lo:4.5736,d:'jusqu\'à 32 m',s:[],no:"Petite carrière de marbre rouge, parois verticales, cratères et cavités, rails, bennes et treuil au fond. Inscription obligatoire, plongée payante. Buddies équipés en attente sur le ponton, O2 sur place. Profondeur variable selon les pluies. Accès du bord.",q:'Rue de Merlemont 26, 5600 Philippeville'},
 {n:'Put van Ekeren',l:'Ekeren, Anvers (B)',g:'be',la:51.2834,lo:4.3967,d:'18 m',s:[],no:"Ancienne carrière d'argile, jetée et escalier, bon parking, visibilité souvent bonne. Permis obligatoire (permis journalier possible). Plongée de nuit sur demande au moins une semaine avant. Accès du bord.",q:'Put van Ekeren, Ekeren'},
 {n:'Carrière de la Rochefontaine',l:'Franchimont, Philippeville (B)',g:'be',la:50.1831,lo:4.6407,d:'52 m',s:[],al:"Site annoncé temporairement fermé (baisse du niveau de l'eau) sur rochefontaine.be. Vérifie avant d'y aller.",no:"Ancienne carrière de marbre rouge. Plan incliné de 4-6 m puis plateaux à 22, 26, 36, 40, 43 et 52 m, parois verticales. Derrick, bateaux, remorqueur, voiture, avion de chasse. Accès du bord.",q:'Carrière de Rochefontaine, 5600 Franchimont'},
 {n:'Carrière de Lillé',l:'Sprimont, Liège (B)',g:'be',la:50.5015,lo:5.6484,s:[],no:"Carrière de granit, escaliers jusqu'au fond, eau très limpide. Club le Narval sur place. Pièce d'identité obligatoire, pas de savon ni shampoing aux douches, mauvaise visibilité après la pluie. Horaires et tarifs à vérifier. Accès du bord.",q:'Rue de Presseux 20, 4140 Sprimont'},
@@ -1106,8 +1106,6 @@ const S=[
 {n:'Avion italien (Flying Fish)',l:'Kaş (TR)',g:'em',la:36.1700,lo:29.5900,d:'57-70 m',s:['hors'],no:"Bombardier italien de la Seconde Guerre mondiale. Le récif autour se plonge entre 25 et 35 m, l'avion est une plongée tech. Position approximative. Accès en bateau.",q:'Kaş'},
 {n:'Cristo degli Abissi',l:'San Fruttuoso, Portofino (I)',g:'it',la:44.3133,lo:9.1753,d:'17 m',s:[],no:"Statue du Christ immergée dans la baie de San Fruttuoso.",q:'Portofino Divers'},
 {n:'Secca dell\'Isuela',l:'Portofino (I)',g:'it',la:44.3214,lo:9.1460,d:'18-40 m',s:[],no:"Haut-fond couvert de gorgones rouges, courants. Accès en bateau.",q:'Portofino Divers'},
-{n:'Scoglietto di Portoferraio',l:'Île d\'Elbe (I)',g:'it',la:42.8250,lo:10.3250,s:[],no:"Îlot devant Portoferraio, poissons très familiers. Position approximative. Accessible à tous les niveaux. Accès en bateau.",q:'Portoferraio'},
-{n:'Secca di Capo Fonza',l:'Île d\'Elbe (I)',g:'it',la:42.7350,lo:10.2500,d:'4-40 m',s:[],no:"Haut-fond au sud de l'île. Position approximative. Sommet à 4 m, paroi est jusqu'au sable à 40 m ; corail rouge abondant. Courants parfois forts : réservé aux plongeurs expérimentés, sauf le haut de la secca.",q:'Marina di Campo'},
 {n:'Secca del Papa',l:'Tavolara, Sardaigne (I)',g:'it',la:40.9150,lo:9.7400,d:'18-45 m',s:[],no:"Aire marine protégée de Tavolara : mérous et gorgones. Position approximative. Tour rocheuse dont le sommet est à 18 m, paroi au-delà de 45 m ; deux points (Papa 1 et Papa 2). Plongée uniquement avec un centre autorisé par l'aire marine protégée. Accès en bateau.",q:'Porto San Paolo'},
 {n:'Capo Carbonara',l:'Villasimius, Sardaigne (I)',g:'it',la:39.1000,lo:9.5200,s:[],no:"Aire marine protégée du sud de la Sardaigne. Position approximative. Accès en bateau.",q:'Villasimius'},
 {n:'Lampione',l:'Pélagie, Sicile (I)',g:'it',la:35.5520,lo:12.3200,d:'10-40 m',s:[],no:"Îlot isolé à l'ouest de Lampedusa, gros pélagiques. Position approximative. Accès en bateau.",q:'Lampedusa'},
@@ -3727,7 +3725,7 @@ const S=[
 {n:'Sec du Gendarme, Porquerolles',l:'L\'Ayguade (F)',g:'fr',la:43.0297,lo:6.2436,d:'jusqu\'à 26 m',s:[],no:"Position approximative. Accès en bateau.",q:'L\'Ayguade'},
 {n:'Hellcat',l:'Rayol-Canadel-sur-Mer (F)',g:'fr',la:43.14228,lo:6.45786,d:'56 m',s:[],no:"Épave d'avion. Chasseur Hellcat intact, tombé le 14 mai 1956. Plongée profonde pour plongeurs confirmés. Source : Shom (CC BY-SA).",q:'Rayol-Canadel-sur-Mer'},
 {n:'Bilitis',l:'Cannes (F)',g:'fr',la:43.5048,lo:7.0542,d:'jusqu\'à 38 m',s:[],no:"Tombant. Position approximative.",q:'Cannes'},
-{n:'\'écomusée sous-marin',l:'Cannes (F)',g:'fr',la:43.5154,lo:7.0506,d:'jusqu\'à 5 m',s:[],no:"Position approximative.",q:'Cannes'},
+{n:'L\'écomusée sous-marin',l:'Cannes (F)',g:'fr',la:43.5154,lo:7.0506,d:'jusqu\'à 5 m',s:[],no:"Position approximative.",q:'Cannes'},
 {n:'Le Chameau',l:'Vallauris (F)',g:'fr',la:43.5418,lo:7.0881,d:'jusqu\'à 42 m',s:[],no:"Récif. Position approximative. Accès en bateau.",q:'Vallauris'},
 {n:'Le Sécanion',l:'Antibes (F)',g:'fr',la:43.5412,lo:7.1031,d:'jusqu\'à 18 m',s:[],no:"Position approximative.",q:'Antibes'},
 {n:'Enfer de Dante',l:'Vallauris (F)',g:'fr',la:43.5433,lo:7.0814,s:[],no:"Position approximative.",q:'Vallauris'},
@@ -5731,9 +5729,6 @@ const S=[
 {n:'Duikplas',l:'Karelke, Duikplas (NL)',g:'dc',la:51.2321,lo:5.6398,s:[],no:"Point de plongée en eau douce recensé par des plongeurs (OpenStreetMap). Peu d'informations publiées : renseigne-toi auprès d'un centre local.",q:'Karelke'},
 {n:'De Beertsterplas',l:'Beerta, De Beertsterplas (NL)',g:'dc',la:53.1549,lo:7.0918,s:[],no:"Point de plongée en eau douce recensé par des plongeurs (OpenStreetMap). Peu d'informations publiées : renseigne-toi auprès d'un centre local.",q:'Beerta'},
 {n:'Buckland Lake Reserve',l:'West Court, Buckland Lake Reserve (GB)',g:'dc',la:51.4510,lo:0.4849,s:[],no:"Point de plongée en eau douce recensé par des plongeurs (OpenStreetMap). Peu d'informations publiées : renseigne-toi auprès d'un centre local.",q:'West Court'},
-{n:'Point de plongée de Villers-Deux-Églises',l:'Villers-Deux-Églises, Carrière de Traigneaux (B)',g:'dc',la:50.1848,lo:4.4971,s:[],no:"Point de plongée en eau douce recensé par des plongeurs (OpenStreetMap). Peu d'informations publiées : renseigne-toi auprès d'un centre local.",q:'Villers-Deux-Églises'},
-{n:'Carrière de Vodelée (2)',l:'Vodelée, Carrière de Vodelée (B)',g:'dc',la:50.1655,lo:4.7272,s:[],no:"Point de plongée en eau douce recensé par des plongeurs (OpenStreetMap). Peu d'informations publiées : renseigne-toi auprès d'un centre local.",q:'Vodelée'},
-{n:'La Croisette',l:'Vodecée (B)',g:'dc',la:50.1942,lo:4.5736,d:'jusqu\'à 32 m',s:[],no:"Point de plongée en eau douce recensé par des plongeurs (OpenStreetMap). Peu d'informations publiées : renseigne-toi auprès d'un centre local.",q:'Vodecée'},
 {n:'Point de plongée de Sovimont',l:'Sovimont (B)',g:'dc',la:50.4265,lo:4.7421,d:'jusqu\'à 20 m',s:[],no:"Point de plongée en eau douce recensé par des plongeurs (OpenStreetMap). Peu d'informations publiées : renseigne-toi auprès d'un centre local.",q:'Sovimont'},
 {n:'Heike',l:'Borkum (D)',g:'sc',la:53.5270,lo:6.6904,d:'jusqu\'à 5 m',s:[],no:"Point de plongée en mer recensé par des plongeurs (OpenStreetMap). Peu d'informations publiées : renseigne-toi auprès d'un centre local.",q:'Borkum'},
 {n:'Sturmvogel',l:'Werder (D)',g:'sc',la:54.5216,lo:13.6992,d:'jusqu\'à 12 m',s:[],no:"Épave signalée sur les cartes marines (OpenStreetMap). Peu d'informations publiées : renseigne-toi auprès d'un centre local. Accès en bateau.",q:'Werder'},
@@ -6690,6 +6685,11 @@ const S=[
 {n:"Capo d'Acqua",l:'Capestrano, Abruzzes (I)',g:'lo',la:42.287,lo:13.776,d:'8 m',no:"Grand road-trip ou avion. Accès du bord.",q:"Lago di Capo d'Acqua, Capestrano"},
 {n:'Lac Viroi',l:'Gjirokastër (AL)',g:'lo',la:40.090,lo:20.137,d:'10-15 m',no:"Grand road-trip ou avion. Accès du bord.",q:'Liqeni i Viroit, Gjirokastër'}
 ];
+// Fiches renommées ou fusionnées : le carnet, les listes, les voyages et les sorties suivent le nouveau nom
+const ANC={'Point de plongée de Villers-Deux-Églises':'Carrière de Villers-Deux-Églises','Carrière de Vodelée (2)':'Carrière de Vodelée','La Croisette':'Carrière de La Croisette','\'écomusée sous-marin':'L\'écomusée sous-marin'};
+const ancN=n=>Object.hasOwn(ANC,n)?ANC[n]:n,ancL=x=>{if(x&&!x.u&&!x.p)x.n=ancN(x.n);return x};
+function ancMy(m){const mv=(o,f)=>{if(o)for(const n in ANC)if(Object.hasOwn(o,n)){const k=ANC[n];o[k]=Object.hasOwn(o,k)?f(o[k],o[n]):o[n];delete o[n]}};mv(m.done,(a,b)=>String(b)<String(a)?b:a);mv(m.todo,a=>a);for(const n in ANC)if(m.done&&m.done[ANC[n]]&&m.todo)delete m.todo[ANC[n]];
+(m.trips||[]).forEach(t=>{if(!t)return;mv(t.items,(a,b)=>a||b);const p=t.pl;if(!p||!Array.isArray(p.seq))return;for(const k of['seq','out','src'])if(Array.isArray(p[k]))p[k]=p[k].map(ancN);if(new Set(p.seq).size<p.seq.length)delete t.pl});return m}
 const PK='plongee-perso-v1';
 const PERSO=(()=>{try{const a=JSON.parse(localStorage.getItem(PK));return Array.isArray(a)?a:[]}catch(e){return[]}})();
 const SEATY=['epave','roche','zone'];
@@ -6822,7 +6822,7 @@ const TYPES={carriere:'Carrière',lac:'Lac',mine:'Mine',grotte:'Grotte et source
 const SEAG=new Set(['sc','it','no','gl','fr','es','mt','hr','gr','em','bc','at','pt','sm']);
 function typeOf(s){if(s.ty0)return s.ty0;const n=s.n,no=s.no||'',t=n+' '+no;
 if(s.base||/^(Argentario Divers|Orca Diving|Centre International de Plongée|Manta Diving|Dive-In Larnaca)/.test(n))return'base';
-if(/^Carrière de Rhisnes/.test(n))return'carriere';
+if(/^Carrière de Rhisnes/.test(n))return'carriere';if(/^(Zeelandbrug|Bergse Diepsluis|Gorishoek)$/.test(n))return'zone';
 if(/^(Nemo33|Todi|Duiktank|Fosse |Deepspot|Dive4Life|Monte Mare|TauchRevier|Y-40)/.test(n))return'fosse';
 if(s.g==='ov'||s.ubs){if(/warmifontaine/i.test(n))return'mine';if(/source|résurgence|goul|émergence|grott|blautopf|font|douix|bèze|creux|loue|lison|gourneyras|durzon|port-miou|orbe|rinquelle|kessel|hirschbrunn|divje|pozo|gologone|bue marino|oliero|elefante|gorgazzo|cabouy|ressel|landenouse|meyraguet|oule|truffe|dragonni|goule|bätterich|gelbe|trou du diable|gouffre|rupt-du-puits/i.test(n))return'grotte';return'mine'}
 if(/grott|cave|cova|katedrala|pont d'en gil|lučice|elephant|cathédrales|grotte de xlendi|biševo|grottes/i.test(n))return'grotte';
@@ -6851,7 +6851,7 @@ for(const k in TYC)TYC[k]=`var(--ty-${k});--ci:var(--ti-${k},#fff)`;
 const tyIc=(k,w)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TYI[k]}</svg>`;
 S.forEach(s=>{s.ty=typeOf(s)});
 const RMAP={DK:'DK',S:'SE',N:'NO',FIN:'FI',PL:'PL',B:'BE',L:'BE',NL:'NL',D:'DE',A:'AT',CH:'CH',I:'IT',E:'ES',P:'PT',MT:'MT',HR:'BAL',SLO:'BAL',MNE:'BAL',AL:'BAL',GR:'GR',CY:'CYT',TR:'CYT',MC:'FRM',H:'HU',EST:'EE',GB:'UK',GBJ:'UK',GBG:'UK',IRL:'IE',SK:'SK',LV:'LV',LT:'LT',BG:'BAL',RO:'BAL',SRB:'BAL',BIH:'BAL',NMK:'BAL',RKS:'BAL',CZ:'CZ',IS:'IS',FO:'IS',GBM:'UK'};
-S.forEach(s=>{s.g0=s.g;s.sea=SEA.has(s.g)||s.g==='sm';s.ovh=s.g==='ov';const m=s.l.match(/\(([^()]+)\)\s*$/);const c=m?m[1]:'';
+S.forEach(s=>{s.g0=s.g;s.sea=SEA.has(s.g)||s.g==='sm'||s.g==='nl'&&/Oosterschelde|Grevelingen|^Gorishoek/.test(s.n+' '+s.l);s.ovh=s.g==='ov';const m=s.l.match(/\(([^()]+)\)\s*$/);const c=m?m[1]:'';
 let r=RMAP[c];if(c==='F')r=['sm','no','gl','at'].includes(s.g)?'FRN':(s.g==='fr'||/port-miou/i.test(s.n))?'FRM':'FRI';if(!r&&/D \/ A \/ CH/.test(s.l))r='DE';s.g=r||'BE'});
 S.forEach(s=>{if(!s.perso)return;let b=null,bd=1e9;S.forEach(x=>{if(x.perso)return;const d=hav(s.la,s.lo,x.la,x.lo);if(d<bd){bd=d;b=x}});if(b)s.g=b.g});
 const LV=[[20,'Niveau 1 / Open Water'],[30,'Niveau 2 / Advanced Open Water'],[40,'Niveau 3 / Deep (40 m)']];
@@ -6942,16 +6942,16 @@ const cityL=L.layerGroup(CITIES.map(([n,a,b,big])=>L.marker([a,b],{interactive:f
 let homeM=null;const drawHome=()=>{if(homeM){map.removeLayer(homeM);homeM=null}if(HM)homeM=L.marker([HM.la,HM.lo],{icon:L.divIcon({className:'home',html:'<span></span>',iconSize:[36,36]}),zIndexOffset:1000}).bindTooltip('Mon domicile',{direction:'top',offset:[0,-10]}).addTo(map)};drawHome();
 
 const MYK='plongee-my-v1';
-let MY=(()=>{try{return JSON.parse(localStorage.getItem(MYK))||{}}catch(e){return{}}})();MY.done=MY.done||{};MY.todo=MY.todo||{};MY.trips=MY.trips||[];
-const saveMy=()=>{try{localStorage.setItem(MYK,JSON.stringify(MY))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}};
+let MY=(()=>{try{return JSON.parse(localStorage.getItem(MYK))||{}}catch(e){return{}}})();MY.done=MY.done||{};MY.todo=MY.todo||{};MY.trips=MY.trips||[];ancMy(MY);
+const saveMy=()=>{ancMy(MY);try{localStorage.setItem(MYK,JSON.stringify(MY))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}};
 // Carnet : [{id,n:site,l:lieu,p:id du site perso,u:1 si pas relié à la carte,o:nom dans le dive log,dt:AAAA-MM-JJ,tm,d:max m,da:moy,du:min,tw,ta,gz,p1,p2,cy,bu,vi,no,m:modifié le}]
 const LGK='plongee-log-v1';
-const readLog=()=>{try{const a=JSON.parse(localStorage.getItem(LGK));return Array.isArray(a)?a.filter(x=>x&&x.id&&x.n&&x.dt):[]}catch(e){return[]}};
+const readLog=()=>{try{const a=JSON.parse(localStorage.getItem(LGK));return Array.isArray(a)?a.filter(x=>x&&x.id&&x.n&&x.dt).map(ancL):[]}catch(e){return[]}};
 let LOG=readLog(),LGN=new Set();const idxLog=()=>{LGN=new Set(LOG.filter(x=>!x.u).map(x=>x.p?'p:'+x.p:x.n))};idxLog();
 const EXK='explorateur-v1',EXR=[50,100,200,300];
 const EX=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(EXK))||{}}catch(e){}return{r:EXR.includes(o.r)?o.r:0,nv:[1,2,3].includes(o.nv)?o.nv:1,vu:Array.isArray(o.vu)?o.vu:[],on:false,pas:0,ret:false,es:null,eau:typeof o.eau==='string'?o.eau:null}})();
 // Relit avant d'écrire : deux onglets ouverts ne s'effacent pas l'un l'autre.
-function saveLog(fn){const a=readLog();fn(a);try{localStorage.setItem(LGK,JSON.stringify(a))}catch(e){toast("Impossible d'enregistrer sur cet appareil");return false}const exA=LGN;LOG=a;idxLog();exNeuf(exA);fqSync();fwBientot();try{navigator.storage?.persist?.()?.catch(()=>{})}catch(e){}return true}
+function saveLog(fn){const a=readLog();fn(a);a.forEach(ancL);try{localStorage.setItem(LGK,JSON.stringify(a))}catch(e){toast("Impossible d'enregistrer sur cet appareil");return false}const exA=LGN;LOG=a;idxLog();exNeuf(exA);fqSync();fwBientot();try{navigator.storage?.persist?.()?.catch(()=>{})}catch(e){}return true}
 const hasDive=s=>s.perso?LGN.has('p:'+s.perso):LGN.has(s.n);
 const lgSort=(a,b)=>b.dt.localeCompare(a.dt)||(b.tm||'').localeCompare(a.tm||'')||(b.m||0)-(a.m||0);
 const divesOf=s=>LOG.filter(x=>!x.u&&(x.p?x.p===s.perso:x.n===s.n&&!s.perso)).sort(lgSort);
@@ -7018,6 +7018,7 @@ const setReg=k=>{reg.value=k;reg.dispatchEvent(new Event('change'))};
 $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
 $('#q').addEventListener('focus',()=>{if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')});
 
+const triN=s=>s.n.replace(/^[^\p{L}\p{N}]+/u,'')||s.n;
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const ZK=[5,10,15,20,25,30,40,50,60,75,100,125,150,200,250,300,400,500];
 let ZN=(()=>{try{const z=JSON.parse(localStorage.getItem('zone')||'null');return z&&isFinite(z.la)&&isFinite(z.lo)&&z.r?z:null}catch(e){return null}})();
@@ -7025,10 +7026,14 @@ const inZone=s=>!ZN||hav(ZN.la,ZN.lo,s.la,s.lo)<=ZN.r;
 // Profondeur, niveau, accès : true = correspond, false = non, null = info absente de la fiche
 const OPEN=/et plus|plus de|>|^dès|sommet|\(pont\)|mât/i;
 const depOk=(s,m)=>!s.d||s.dm==null?null:s.dm>m?false:OPEN.test(s.d)?null:true;
+const CFT=/courants? (?:de marée )?(?:(?:très|parfois|souvent|peut être|assez) )*(?:forts?|violents?|puissants?|intenses?)|forts? courants?/i,CFN=/(?:pas de|peu de|sans|aucun|jamais de|ni) (?:forts? )?courant/i,cft=s=>CFT.test(s.no||'')&&!CFN.test(s.no||'');
 const LVX=[[3,/niveau 3|PE40/i],[2,/niveau 2\b|advanced|(niveau|brevet) avancé|niveau (intermédiaire|expérimenté|confirmé)|plongeurs (plus |très )?(expérimentés|confirmés)|pas pour (les grands )?débutants|déconseillée?s? aux débutants/i]];
 // 1-3 = niveau minimum de la fiche, 4 = tech, 5 = souterrain, 0 = inconnu. Lacs, carrières et fosses profonds restent accessibles dans la limite du niveau.
 function lvlN(s){if(cave(s))return 5;const no=s.no||'';if(tech(s)&&(s.s.includes('hors')||/\btech|trimix/i.test(no)||!['lac','carriere','fosse','riviere'].includes(s.ty)))return 4;
-const m=level(s).find(x=>x[0]==='min');if(!m)return 0;const n=LV.findIndex(x=>m[1].endsWith(x[1]))+1;return LVX.reduce((a,[k,r])=>r.test(no)?Math.max(a,k):a,n)}
+const m=level(s).find(x=>x[0]==='min');if(!m)return 0;const n=LV.findIndex(x=>m[1].endsWith(x[1]))+1;return LVX.reduce((a,[k,r])=>r.test(no)?Math.max(a,k):a,cft(s)?Math.max(n,2):n)}
+// Même repère, relevé quand la description demande plus que la profondeur seule
+function levelV(s){const o=level(s),m=o.find(x=>x[0]==='min');if(!m||!(s.lv>1&&s.lv<4))return o;const n=LV.findIndex(x=>m[1].endsWith(x[1]))+1;if(n>=s.lv)return o;const mx=s.dm!=null&&Math.min(s.dm,40)>LV[s.lv-1][0]?` Jusqu'à ${Math.min(s.dm,40)} m : ${LV[2][1]}.`:'';
+return o.map(x=>x===m?['part','Niveau minimum : '+LV[s.lv-1][1],(LVX.some(([k,r])=>r.test(s.no||''))?'La description demande de l\'expérience, même à faible profondeur.':'Courant fort signalé, même à faible profondeur.')+mx]:x)}
 const ACB=/\bdu bord\b|depuis le bord|\bbord ou (en )?bateau|(entrée (par|de)|mise à l'eau sur|directement depuis) la plage/i,ACO=/\b(en|avec un|depuis le) bateau\b|bord ou bateau|\bmin(utes)? de bateau\b|quelques minutes de bateau/i;
 function accOf(s){const t=(s.no||'').replace(/(\d\s*k?m|près) du bord/gi,'');return(ACB.test(t)?'b':'')+(ACO.test(t)?'o':'')}
 S.forEach(s=>{s.lv=lvlN(s);s.ac=accOf(s)});
@@ -7054,7 +7059,7 @@ if(vpL&&tripF!==vpT){map.removeLayer(vpL);vpL=null}
 $('#filters').querySelectorAll('button[data-f]').forEach(b=>{const q=QF.find(x=>x[0]===b.dataset.f);b.querySelector('span').textContent=S.filter(q[2]).length});
 const tb=$('#tripChip');if(tripF){if(!tb)$('#filters').insertAdjacentHTML('afterbegin',`<button type="button" id="tripChip" class="tripf" aria-pressed="true"></button>`);$('#tripChip').textContent='✕ Voyage : '+tripF.name}else if(tb)tb.remove();
 const mc=MY.trips.length+Object.keys(MY.todo).length;$('#myBtn').innerHTML=$('#myBtn').innerHTML.replace(/<b>.*<\/b>/,'')+(mc?`<b>${mc}</b>`:'');
-const v=vis().map(s=>(s._t=trip(s),s)).sort((a,b)=>a._t&&b._t?a._t.min-b._t.min:a.n.localeCompare(b.n,'fr'));
+const v=vis().map(s=>(s._t=trip(s),s)).sort((a,b)=>a._t&&b._t?a._t.min-b._t.min:triN(a).localeCompare(triN(b),'fr'));
 pinL.clearLayers();pinL.addLayers(v.filter(s=>!s.nopin).map(s=>markers[s.i]));
 $('#cnt').textContent=`${v.length} site${v.length>1?'s':''}`;
 f2note();idBar();const any=SQ||Object.keys(f2v).length||ZN||tripF||grp!=='all'||typ!=='all'||flags.size||query;
@@ -7083,7 +7088,7 @@ const warn=[];if(s.al)warn.push(['',s.al]);
 const bd=(s.ubs?['ubs']:[]).concat(s.s);
 const ctr=ctrOf(s);const place=s.l.replace(/\s*\([A-Z]+\)\s*$/,'');
 const sea=s.sea;
-const ctrHtml=(ctr?`<ul class="ctr">${ctr.map(([n,d,q])=>`<li><a href="${gsearch(q)}" target="_blank" rel="noopener">${esc(n)}</a><small>${esc(d)}</small></li>`).join('')}</ul>`:sea?'<p>Plongée en bateau : réserve avec un centre local, qui fournit le bateau, le guide et les blocs.</p>':s.ubs?'<p>Accès via un club membre de l\'UBS.</p>':'<p>Accès et conditions : voir la description et le site du gestionnaire.</p>')+`<a class="lnk" href="${gsearch((sea?'centre de plongée ':'plongée ')+place)}" target="_blank" rel="noopener">Chercher des centres autour</a>`;
+const ctrHtml=(ctr?`<ul class="ctr">${ctr.map(([n,d,q])=>`<li><a href="${gsearch(q)}" target="_blank" rel="noopener">${esc(n)}</a><small>${esc(d)}</small></li>`).join('')}</ul>`:sea&&s.ac==='b'?'<p>Site accessible du bord. Un centre local peut te renseigner et te guider.</p>':sea?'<p>Plongée en bateau : réserve avec un centre local, qui fournit le bateau, le guide et les blocs.</p>':s.ubs?'<p>Accès via un club membre de l\'UBS.</p>':'<p>Accès et conditions : voir la description et le site du gestionnaire.</p>')+`<a class="lnk" href="${gsearch((sea?'centre de plongée ':'plongée ')+place)}" target="_blank" rel="noopener">Chercher des centres autour</a>`;
 $('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="back">${IC.back}${EX.on?EX.am?'Retour':'Ma carte':'Liste'}</button><p class="grp">${esc(g.n)}</p><button type="button" class="sosb" data-sos="${s.i}" aria-label="Urgence plongée sur ce site">${SOSI}SOS</button></div>
 <p class="tyl" style="--c:${TYC[s.ty]}"><span>${tyIc(s.ty,15)}</span>${esc(TYPES[s.ty])}</p>
 <h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>${mgSite(s)}${s.perso?`<section class="card perso"><h3>Mon site perso</h3><p>Visible seulement sur cet appareil.</p><div class="act"><button type="button" data-pa="edit">Modifier</button><button type="button" data-pa="share">Partager</button><button type="button" class="pri" data-pa="prop">Proposer pour la carte commune</button><button type="button" data-pa="del">Supprimer</button></div></section>`:''}
@@ -7095,7 +7100,7 @@ ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]|
 <div class="pics" id="pics" aria-live="polite"></div>
 ${s.bathy&&bathyL?`<section class="card bathy"><p><b>Bathymétrie officielle (SPW)</b> : couleurs = <b>altitude du fond</b> en mètres, pas la profondeur. Profondeur ≈ niveau du lac le jour de la plongée − altitude du fond. Levé daté, à titre indicatif : le fond évolue.</p><img src="${BATHY_LEG}" alt="Légende de la bathymétrie" loading="lazy" style="max-width:100%;margin-top:6px" onerror="this.remove()"></section>`:''}
 ${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
-<div class="lvl" aria-label="Niveau requis">${level(s).map(([c,t,d])=>`<div class="${c}"><i>${c==='min'?'✓':c==='unk'?'?':'!'}</i><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></div>`).join('')}</div><p class="fine" style="margin:-4px 0 12px">Repères indicatifs (ADIP/CMAS, PADI). Le club ou le centre fixe les conditions d'accès.</p>${s.ubs?`<p class="warn ubs">${esc(UBSTXT)}</p>`:''}
+<div class="lvl" aria-label="Niveau requis">${levelV(s).map(([c,t,d])=>`<div class="${c}"><i>${c==='min'?'✓':c==='unk'?'?':'!'}</i><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></div>`).join('')}</div><p class="fine" style="margin:-4px 0 12px">Repères indicatifs (ADIP/CMAS, PADI). Le club ou le centre fixe les conditions d'accès.</p>${s.ubs?`<p class="warn ubs">${esc(UBSTXT)}</p>`:''}
 ${s.p?`<p class="mine"><b>Tes plongées ici : ${s.p[0]}</b><br>Max ${esc(s.p[1])} m · dernière le ${esc(s.p[2])}</p>`:''}
 ${s.no?`<section class="card about"><p>${esc(s.no)}</p>${s.base?'<button class="back" type="button" id="seeSm" style="margin-top:10px">Voir les sites du club</button>':''}</section>`:''}
 ${card('dive','Plonger ici',ctrHtml+clSite(s)+cpSite(s))}
@@ -7126,7 +7131,7 @@ const nr=CH.map(x=>({x,d:hav(s.la,s.lo,x[1],x[2])})).sort((a,b)=>a.d-b.d).slice(
 const chl=nr.map(n=>`<li><a href="${gmap(n.x[3])}" target="_blank" rel="noopener">${esc(n.x[0])}</a><span>~${Math.max(5,Math.round(n.d*1.3/5)*5)} km</span></li>`).join('');
 const dan=DAN[c]||'+39 06 4211 5685',danL=DAN[c]?(c==='CH'?'DAN Suisse (REGA)':'DAN Allemagne-Autriche'):'DAN Europe, 24 h/24';
 const n=SOS.autres[c]?SOS.autres[c].map(x=>[x[0],x[1]]):[['112','Urgences']];if(sea&&SEANUM[c])n.push(SEANUM[c]);if(c==='CH')n.push(['1414','REGA']);n.push([dan,danL]);
-const onsite=known?esc(txt):sea?"À demander au centre en réservant : O2 et VHF à bord, procédure d'urgence.":'À compléter : O2, défibrillateur, équipe de sécurité, réseau mobile.';
+const onsite=known?esc(txt):sea&&s.ac!=='b'?"À demander au centre en réservant : O2 et VHF à bord, procédure d'urgence.":'À compléter : O2, défibrillateur, équipe de sécurité, réseau mobile.';
 if(SOS.pays[c])return card('sos','Sécurité',`<p><b>Sur place :</b> ${onsite}</p><button type="button" class="sosb sosc" data-sos="${s.i}">${SOSI}Ouvrir la fiche d'urgence</button>`,known?['ok','Infos sur place']:sea?['unk','À demander']:['unk','À compléter']);
 return card('sos','Sécurité',`<p><b>Sur place :</b> ${onsite}</p><div class="nums">${n.map(([x,l])=>`<a href="tel:${x.replace(/ /g,'')}"><b>${esc(x)}</b><span>${esc(l)}</span></a>`).join('')}</div>${sea?'<p>Depuis un bateau : VHF canal 16.</p>':''}<button type="button" class="sosb sosc" data-sos="${s.i}">${SOSI}Ouvrir la fiche d'urgence</button>`,known?['ok','Infos sur place']:sea?['unk','À demander']:['unk','À compléter'])}
 function myRow(s){const bz=$('#bib');if(bz)bz.innerHTML=biSiteOk(s)?'<button type="button" class="lgadd">Chercher un binôme pour ce site</button>':'';if(bz&&bz.firstChild)bz.firstChild.onclick=()=>biOuvre(s);const tr=tripsOf(s).length;lgBox(s);typeof fqL==='function'?fqEsp(s):pkSite(s);$('#myb').innerHTML=`<button type="button" data-my="done" aria-pressed="${isDone(s)}">✓ Plongé</button><button type="button" data-my="todo" aria-pressed="${isTodo(s)}">☆ À faire</button><button type="button" data-my="trip" aria-pressed="${tr>0}">＋ Voyage${tr?' ('+tr+')':''}</button>`;
@@ -7437,7 +7442,7 @@ function impCalc(){const old={};(IM.gr||[]).forEach(g=>old[g.k]=g);IM.dv=IM.px||
 IM.dv.forEach(d=>{const nm=tkz(d.site).join(' ')||norm(d.site),k=nm+'|'+norm(d.loc)+'|'+norm(d.cty)+(d.pt?'|'+d.pt.map(v=>v.toFixed(nm?1:3)).join():'');let g=by.get(k);if(!g)by.set(k,g={k,site:d.site,loc:d.loc,cty:d.cty,pt:d.pt,a:[]});g.a.push(d);d.g=g});
 IM.gr=[...by.values()].sort((a,b)=>b.a.length-a.a.length);IM.gr.forEach(g=>{const o=old[g.k];if(o&&o.touch){Object.assign(g,{c:o.c,to:o.to,kind:o.kind,touch:true});return}
 if(!g.site&&!g.pt){g.c=[];g.to=null;g.kind='none';return}
-const m=match(g),al=IM.al[g.k],as=al&&S.find(s=>s.n===al);g.c=m.c;if(as){if(!g.c.some(c=>c.s===as))g.c.unshift({s:as,sc:1});g.to=as.i;g.kind='auto'}else if(al===0){g.to=null;g.kind='none'}else if(m.ok){g.to=m.c[0].s.i;g.kind='auto'}else{g.to=m.c.length?undefined:null;g.kind=m.c.length?'ask':'none'}});
+const m=match(g),al=IM.al[g.k],as=al&&S.find(s=>s.n===ancN(al));g.c=m.c;if(as){if(!g.c.some(c=>c.s===as))g.c.unshift({s:as,sc:1});g.to=as.i;g.kind='auto'}else if(al===0){g.to=null;g.kind='none'}else if(m.ok){g.to=m.c[0].s.i;g.kind='auto'}else{g.to=m.c.length?undefined:null;g.kind=m.c.length?'ask':'none'}});
 impDup()}
 // Déjà au carnet : même jour et même heure (± 10 min), sinon même profondeur et durée. Chaque plongée du carnet ne sert qu'une fois.
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3);
@@ -7867,7 +7872,7 @@ S.forEach(refreshPin);render();bakRedraw();toast('Sauvegarde restaurée')}}
 const VD={sv:0,j:7,rep:3,fin:true,pj:2,rt:5,ray:100,ret:true,dep:null,et:[],ty:[],dm:'',nv:'',bord:false,gon:false,aut:false,neuf:true,tech:false,inc:false,date:'',v:0,np:false,npk:false,nh1:'',nh2:'',gr:[],adp:true,en:true,cp:0,ml:2,ch:0,pe:0};
 let VF=null,vpT=null,vpL=null,vpBusy=false;
 const VPI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.500 19H15a3.500 3.500 0 000-7H9a3.500 3.500 0 010-7h6.500"/></svg>';
-const vS=n=>S.find(s=>s.n===n),vPt=s=>s.nv||[s.la,s.lo];
+const vS=n=>S.find(s=>s.n===ancN(n)),vPt=s=>s.nv||[s.la,s.lo];
 const vKm=(a,b)=>hav(a[0],a[1],b[0],b[1])*1.3,vMin=(a,b)=>{const k=vKm(a,b);return k<3?5:estMin(k)};
 const closedS=s=>/interdite?|déconseill|fermé|suspendu/i.test(s.al||'');
 // Sites acceptés par les critères cochés. Une info absente écarte le site, sauf si « inc ».
@@ -9299,7 +9304,7 @@ else if(a==='on'){delete fqVu['*'];ecEcrit(FQV,fqVu);fqDraw(s);toast('Les questi
 else if(a==='sup'){const r=fqMien(s);if(!r)return;if(!D.c){D.c=1;b.textContent='Confirmer : tout retirer';return}r.st='sup';ecEcrit(FQM,fqMoi);fqMaj();toast('Réponses retirées');fqPush()}});
 // Une espèce décochée, ou une plongée supprimée : ce qui avait été partagé suit
 let fqT0;
-function fqSync(){clearTimeout(fqT0);fqT0=setTimeout(()=>{let c=0;fqMoi=fqMoi.filter(r=>{if(!r.sd||r.st==='sup')return true;const l=LOG.filter(x=>r.sd.includes(x.id)&&!x.u&&x.n===r.s),a=[...new Set(l.flatMap(fqLat))].slice(0,60);if(a.length===(r.a||[]).length&&a.every(z=>r.a.includes(z)))return true;c=1;r.sd=l.map(x=>x.id);if(a.length)r.a=a;else delete r.a;r.v=(r.v||0)+1;if(r.a||Object.keys(FQQ).some(q=>r[q]!=null)){r.st='q';return true}r.st='sup';return true});if(c){ecEcrit(FQM,fqMoi);fqPush()}},1200)}
+function fqSync(){clearTimeout(fqT0);fqT0=setTimeout(()=>{let c=0;fqMoi=fqMoi.filter(r=>{if(!r.sd||r.st==='sup')return true;const l=LOG.filter(x=>r.sd.includes(x.id)&&!x.u&&x.n===ancN(r.s)),a=[...new Set(l.flatMap(fqLat))].slice(0,60);if(a.length===(r.a||[]).length&&a.every(z=>r.a.includes(z)))return true;c=1;r.sd=l.map(x=>x.id);if(a.length)r.a=a;else delete r.a;r.v=(r.v||0)+1;if(r.a||Object.keys(FQQ).some(q=>r[q]!=null)){r.st='q';return true}r.st='sup';return true});if(c){ecEcrit(FQM,fqMoi);fqPush()}},1200)}
 // Espèces vues par les plongeurs, dans la fiche du site ; celles du carnet restent visibles sans réseau
 function fqEsp(s){const b=$('#spb');if(!b)return;const m=new Map();if(fqOkSite(s))fqL(s).forEach(r=>(r.a||[]).forEach(x=>m.set(x,(m.get(x)||0)+1)));if(!m.size){pkSite(s);return}pkIci(s).forEach((n,x)=>{if(!m.has(x))m.set(x,0)});
 const l=[...m].sort((a,b)=>b[1]-a[1]),tt=b.dataset.t===s.n;b.dataset.t=tt?s.n:'';b.innerHTML=`<section class="card"><h3>Vu ici par les plongeurs</h3><ul class="spg pkg pks">${l.slice(0,tt?60:9).map(([x,n])=>spTuile(SPL.get(x),true,'ast').replace('<li>',`<li class="${n>=FQS?'':'doute'}">`).replace('</b></button>',`</b><small>${n>=FQS?n+' plongeurs':n?'à confirmer':'toi seulement'}</small></button>`)).join('')}</ul>${l.length>9&&!tt?`<div class="act"><button type="button" data-fq="esp">Voir ${pl(l.length-9,'autre espèce','autres espèces')}</button></div>`:''}<div id="pkT" role="status"><p class="hint">Touche une photo pour savoir la reconnaître.</p></div><p class="fine" style="margin-top:8px">Coché par des plongeurs, sans contrôle. « À confirmer » : un seul l'a vu.</p></section>`}
@@ -9709,12 +9714,10 @@ const RSV='2026-12-24',RS={
 'Duiktank Transfo':{k:'ob',t:'Choisis une date et une séance en ligne, ajoute ton binôme et paie. 20 plongeurs au plus par séance publique.',av:8,an:'Remboursement automatique si tu annules au moins 8 jours avant.',j:[2,3,4,5,6,0],u:'https://duiktank.be/nl/reserveren',ct:[['info@duiktank.be'],['+32 479 76 14 16']],src:['Site de Duiktank','https://duiktank.be/nl/reserveren']},
 'De Kyn':{k:'ob',t:'Pas de plongée sans confirmation de réservation. 40 plongeurs au plus.',u:'https://de-kyn.wixsite.com/dekyn/contact-reservatie',ct:[['dekyn@outlook.be']],src:['Règlement du club De Kyn','https://de-kyn.wixsite.com/dekyn/reglement']}
 };
-// Fiches en double sur la carte : même règle
-RS['Carrière de Vodelée (2)']=RS['Carrière de Vodelée'];RS['La Croisette']=RS['Carrière de La Croisette'];RS['Point de plongée de Villers-Deux-Églises']=RS['Carrière de Villers-Deux-Églises'];
 // ---------- Ma prochaine sortie : une date, trois idées, la réservation d'abord, puis le binôme, la météo et le départ. Rien n'est envoyé : tout reste sur le téléphone.
 // Sortie = {id, d:date, s:nom du site, ok:1 si réservé, hr:heure du créneau, pl:places, bi:1 si binôme trouvé, ck:[préparatifs cochés]}
 const PSK='sorties-v1',PSD=['Brevet, carnet et assurance','Certificat médical en ordre','Bouteilles gonflées','Matériel vérifié'],PSH=[1,2,3,4,5,6];
-const psClean=o=>(Array.isArray(o)?o:[]).filter(x=>x&&typeof x==='object'&&biDt(x.d)&&typeof x.s==='string'&&x.s).slice(0,30).map(x=>({id:String(x.id||'').slice(0,20)||newId(),d:x.d,s:x.s.slice(0,120),ok:x.ok?1:0,hr:/^([01]\d|2[0-3]):[0-5]\d$/.test(x.hr||'')?x.hr:'',pl:+x.pl>0&&+x.pl<100?Math.round(+x.pl):'',bi:x.bi?1:0,ck:strs(x.ck).slice(0,20)}));
+const psClean=o=>(Array.isArray(o)?o:[]).filter(x=>x&&typeof x==='object'&&biDt(x.d)&&typeof x.s==='string'&&x.s).slice(0,30).map(x=>({id:String(x.id||'').slice(0,20)||newId(),d:x.d,s:ancN(x.s.slice(0,120)),ok:x.ok?1:0,hr:/^([01]\d|2[0-3]):[0-5]\d$/.test(x.hr||'')?x.hr:'',pl:+x.pl>0&&+x.pl<100?Math.round(+x.pl):'',bi:x.bi?1:0,ck:strs(x.ck).slice(0,20)}));
 let PS=psClean(ecLit(PSK,[])),PF_=null,psR=null,psRet=null,psN=0,psQ=0;
 const biRes_=a=>[a.cn?'créneau de '+biHr(a.cn):'',a.pl?pl(a.pl,'place')+' en tout':''].filter(Boolean).join(', ');
 const psSave=()=>ecEcrit(PSK,PS),psAv=()=>PS.filter(o=>o.d>=today()).sort((a,b)=>a.d<b.d?-1:1);
@@ -9748,7 +9751,7 @@ const psGo=()=>{if(PF_.s)return;psCherche(()=>{if($('#psF'))psForm(true)})};
 // Eau douce ou fosse de préférence en hiver ; ensuite l'envie, les infos connues et la route
 const psNote=(o,d)=>{const m=+d.slice(5,7),r=RS[o.s.n];return vSc(o.s)+(r?r.k==='cb'?-2:r.k==='an'?.5:2:0)+((o.s.ac||'').includes('b')?1:0)-(o.s.sea&&(m<4||m>10)?2:0)-(isDone(o.s)?.6:0)-o.m/60*.9};
 async function psCherche(cb){const run=++psN,F=PF_,d=psDepR();if(!d||!brOf(F)||!F.d||F.d<today()){F.l=[];F.st='';cb();return}F.st='go';cb();const D=[d.la,d.lo],lim=F.h*60,nv=brL(F,0),me=S.reduce((b,s)=>{const k=hav(...D,s.la,s.lo);return k<b[0]?[k,s]:b},[1e9,null])[1],i0=me?idIle(me):'';
-let l=S.filter(s=>psOk(s)&&!s.sea&&(biTer(s)||(s.ac||'').includes('b'))&&vOk(s,{...VD,neuf:false,nv})&&!psOuv(RS[s.n],F.d)).map(s=>({s,m:vMin(D,vPt(s)),i:idIle(s)})).filter(o=>o.m<=lim*(navigator.onLine?1.25:1)&&(o.i===i0||navigator.onLine&&o.i[0]!=='!')).sort((a,b)=>psNote(b,F.d)-psNote(a,F.d)).slice(0,60);
+let l=S.filter(s=>psOk(s)&&(!s.sea||s.g0==='nl')&&(biTer(s)||(s.ac||'').includes('b'))&&vOk(s,{...VD,neuf:false,nv})&&!psOuv(RS[s.n],F.d)).map(s=>({s,m:vMin(D,vPt(s)),i:idIle(s)})).filter(o=>o.m<=lim*(navigator.onLine?1.25:1)&&(o.i===i0||navigator.onLine&&o.i[0]!=='!')).sort((a,b)=>psNote(b,F.d)-psNote(a,F.d)).slice(0,60);
 if(l.length){const{M,osm}=await vMatrix([D,...l.map(o=>vPt(o.s))]);if(run!==psN||F!==PF_)return;l.forEach((o,i)=>{o.m=M[0][i+1].m;o.osm=osm});l=l.filter(o=>o.m<=lim&&(osm||o.i===i0)).sort((a,b)=>psNote(b,F.d)-psNote(a,F.d))}
 const out=[];for(const o of l)if(!out.some(q=>hav(q.s.la,q.s.lo,o.s.la,o.s.lo)<3))out.push(o);F.l=out;F.st='ok';F.vu=0;cb()}
 const psRow=(s,m,d)=>{const x=psEtat(s,d);return`<li><button type="button" data-ps="choix" data-n="${esc(s.n)}"><span class="bit" style="--c:${TYC[s.ty]}">${tyIc(s.ty,15)}</span><span><b>${esc(s.n)}</b><small>${esc([TYPES[s.ty],s.d,m].filter(Boolean).join(' · '))}</small><span class="rsb ${x[0]}">${esc(x[1])}</span></span><em aria-hidden="true">›</em></button></li>`};
@@ -10859,7 +10862,7 @@ const VI=/^(?:un|une|des|les|mes|mon|ma|la|le|de|du|en|au|aux|a|l|d|j|je|moi|et|
 if(!w.length)return{t:'Voici ton souvenir. Vérifie-le, puis touche Envoyer',f:()=>smOuvre()};
 const r=C.map(c=>{const m=new Set(norm(c[1]).split(/[^a-z0-9]+/));return[w.filter(x=>m.has(x)).length,c]}).sort((a,b)=>b[0]-a[0])[0];
 return r&&r[0]===w.length?{t:`Voici ton souvenir : ${r[1][2]}. Vérifie-le, puis touche Envoyer`,f:()=>smOuvre(r[1][0])}:{t:'Je ne trouve pas ce voyage dans ton carnet. Choisis-le dans la liste',f:()=>smOuvre()}}
-const VER='25/12/2026 (centres de plongée d’Espagne, d’Italie et de Malte)';
+const VER='25/12/2026 (contrôle : niveaux, fiches en double, textes)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
