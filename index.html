@@ -749,7 +749,7 @@ body:has(#myv:not([hidden]) .pkp) #exb{display:none}
 .cpr,.cpn button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
 .cpr{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;margin:0 0 8px}.cpr span,.cpn span{flex:1;min-width:0}.cpr b,.cpn b{display:block;font-size:15.5px;line-height:1.3}.cpr small,.cpn small{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
 .cpr::after,.cpn button::after{content:'›';font-size:22px;color:var(--mute)}
-.cps{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}.cps h4{margin:0 0 8px;font-size:15px}.cps .fine{margin:4px 0 0}
+a.cpr{text-decoration:none;box-sizing:border-box}.cps{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}.cps h4{margin:0 0 8px;font-size:15px}.cps .fine{margin:4px 0 0}
 #detv .cpw{background:#0b5f86;color:#fff;margin:0 0 12px}
 .cpv{list-style:none;margin:0 0 8px;padding:0}.cpv li{padding:5px 0 5px 26px;position:relative;font-size:15.5px;font-weight:600}.cpv li::before{content:'✓';position:absolute;left:2px;font-weight:800;color:light-dark(#11663f,#8fe0b9)}.cpv small{display:block;font-weight:400;font-size:13.5px;color:var(--mute)}
 .cpi{margin:0}.cpi div{display:flex;flex-wrap:wrap;gap:0 12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.cpi div:first-child{border-top:0}.cpi dt{flex:none;width:86px;color:var(--mute)}.cpi dd{margin:0;flex:1;min-width:150px;overflow-wrap:anywhere}.cpi a{display:inline-block;padding:3px 0;color:light-dark(#0b5f86,#7fd0ec);font-weight:700}
@@ -7078,7 +7078,7 @@ ${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
 <div class="lvl" aria-label="Niveau requis">${level(s).map(([c,t,d])=>`<div class="${c}"><i>${c==='min'?'✓':c==='unk'?'?':'!'}</i><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></div>`).join('')}</div><p class="fine" style="margin:-4px 0 12px">Repères indicatifs (ADIP/CMAS, PADI). Le club ou le centre fixe les conditions d'accès.</p>${s.ubs?`<p class="warn ubs">${esc(UBSTXT)}</p>`:''}
 ${s.p?`<p class="mine"><b>Tes plongées ici : ${s.p[0]}</b><br>Max ${esc(s.p[1])} m · dernière le ${esc(s.p[2])}</p>`:''}
 ${s.no?`<section class="card about"><p>${esc(s.no)}</p>${s.base?'<button class="back" type="button" id="seeSm" style="margin-top:10px">Voir les sites du club</button>':''}</section>`:''}
-${card('dive','Plonger ici',ctrHtml+cpSite(s))}
+${card('dive','Plonger ici',ctrHtml+clSite(s)+cpSite(s))}
 <div id="rsf"></div>
 <div id="fqb"></div>
 <div id="svb"></div>
@@ -10131,6 +10131,15 @@ $('#fondM').addEventListener('click',e=>{const b=e.target.closest('[data-cpv]');
 function cpOff(){if(cpCur==null)return;cpCur=null;cpDraw()}
 const cpRow=(c,d)=>`<button type="button" class="cpr" data-cp="${c.i}"><i class="${c.pa?'pa':''}">${cpIc(c.pa)}</i><span><b>${esc(c.n)}</b><small>${esc([d!=null?cpKm(d):'',c.l.replace(/\s*\(B\)$/,'')].filter(Boolean).join(' · '))}</small><small>${esc(c.sv.map(k=>CPK[k]).join(', '))}</small>${cpF.has('go')&&c.gz&&c.sv.includes('go')?`<small>Gaz : ${esc(c.gz.join(', '))}</small>`:''}</span></button>`;
 const cpPres=(p,n,max)=>CPS.map(c=>[c,cpD(p,c)]).filter(x=>x[1]<=max).sort((a,b)=>a[1]-b[1]).slice(0,n);
+// ---------- Clubs qui accueillent des plongeurs extérieurs : ligne dans la fiche d'un site, aucun point sur la carte
+// Chaque club l'annonce sur son propre site (w), lu à la date v. si = sites de la carte situés dans la zone que le club annonce. co = conditions annoncées, z = zone annoncée.
+// Un club qui ne l'annonce pas, ou qui dit le contraire, n'est pas ici.
+const CLX=[
+{n:'Dunkerque Plongée',l:'Dunkerque',w:'https://www.dunkerque-plongee.fr/le-club-venez-plonger-sur-les-epaves-de-la-mer-du-nord-1-4-0-c2.html',z:'Épaves au large de Dunkerque',co:'Niveau 2, ou niveau 1 avec son encadrant. Adhésion à régler avant la première sortie.',si:['Épaves de l\'opération Dynamo'],v:'2026-12-25'},
+{n:'Les Smogglers',l:'Gravelines',w:'https://les-smogglers.wixsite.com/gravelinesplongee/plongeurs-exterieurs',z:'Épaves entre Calais et Dunkerque',co:'À partir du niveau 2, accompagné de son encadrant.',si:['Épaves de l\'opération Dynamo'],v:'2026-12-25'}
+];
+function clSite(s){if(s.perso)return'';const l=CLX.filter(c=>c.si.includes(s.n));if(!l.length)return'';
+return`<div class="cps cls"><h4>${l.length>1?'Clubs qui accueillent':'Club qui accueille'} des plongeurs extérieurs</h4>${l.map(c=>`<a class="cpr" href="${esc(c.w)}" target="_blank" rel="noopener"><span><b>${esc(c.n)}</b><small>${esc(c.l+' · '+c.z)}</small><small>${esc(c.co)}</small></span></a>`).join('')}<p class="fine">Lu sur ${l.length>1?'leurs sites':'son site'} le ${esc(lgDt(l[0].v))}. Contacte le club avant de venir : il choisit l'épave et fixe ses conditions.</p></div>`}
 // Fiche d'un site : les trois centres les plus proches
 function cpSite(s){if(s.nopin||s.ubs)return'';const l=cpPres([s.la,s.lo],3,50);return l.length?`<div class="cps"><h4>Centres les plus proches</h4>${l.map(([c,d])=>cpRow(c,d)).join('')}<p class="fine">À vol d'oiseau. Un centre proche ne plonge pas forcément sur ce site : demande-lui.</p></div>`:''}
 function cpPane(){$('#listv').hidden=true;$('#myv').hidden=true;$('#panel').classList.remove('my');$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det')}
@@ -10425,7 +10434,7 @@ if(!m&&l.length&&!l.some(x=>idSal(x)))return false;
 if(!l.length){idRun++;mrJ=dit?j:'';pqDit('Pour quel site ? Donne-moi son nom, par exemple « Zeelandbrug ».',null,null);ID.mrS=null;return true}
 const sc=x=>(idSal(x)?2:0)+(mrD&&mrDe(x)?2:0);s=l.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 idRun++;const run=idRun;mrQj=t;const go=async()=>{try{if(!mrD){pqDit('Je calcule la marée…',null,null);await mrLoad()}}catch(e){if(run===idRun&&ID)pqDit('Les marées ne répondent pas. Réessaie avec du réseau.',null,null);return}const o=mrDe(s);if(o&&!dit&&!garde&&o[2]!=='l')j=mrPrem(o);if(o&&mrVoit(o,j)&&!(mrL[o[6]]&&Date.now()-mrL[o[6]].at<36e5))await mrLive(o);if(run===idRun&&ID)mrRep(s,j,qj)};go();return true}
-const VER='25/12/2026 (quand plonger : marées et étales)';
+const VER='25/12/2026 (clubs ouverts aux plongeurs extérieurs)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
