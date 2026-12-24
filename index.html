@@ -493,7 +493,7 @@ body:has(#myv:not([hidden]) .pkp) #exb{display:none}
 .lgl .lgs{display:block;border:0;background:none;padding:0 0 2px;font-weight:700;font-size:16px;text-align:left;cursor:pointer;color:var(--ink)}.lgl span.lgs{cursor:default}
 .lgl .lgn{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mute);font-size:14px;line-height:1.45}
 .lgl .act{margin-top:6px}.lgy{margin:18px 0 8px;font-size:18px}
-#myv .lgf input,#myv .lgf textarea,#myv .imd select,#myv .iml input{background:var(--card);color:var(--ink)}#myv .pf input[type=date],#myv .pf input[type=time]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+#myv .lgf input,#myv .lgf textarea,#myv .imd select,#myv .iml input{background:var(--card);color:var(--ink)}#myv .pf input[type=date],#myv .pf input[type=time]{-webkit-appearance:none;appearance:none;display:block;text-align:left;line-height:42px}#myv .pf input::-webkit-date-and-time-value{margin:0;text-align:left;line-height:inherit}.vst h3{flex-wrap:wrap}.vst p{margin:0 0 8px}
 .imd summary{font-weight:800;font-size:16px;cursor:pointer;min-height:28px}.imd summary .st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:9px;margin-left:6px}.imd p{margin:8px 0}
 .iml{list-style:none;margin:0;padding:0}.iml>li{padding:12px 0;border-top:1px solid var(--line)}.iml b{display:block;font-size:15px;overflow-wrap:anywhere}.iml>li>small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
 .iml select,.iml input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px}.iml input{margin-top:8px}
@@ -7814,16 +7814,24 @@ for(let i=0;i<o.length;i++)for(let j=0;j<o.length;j++){if(i===j||o[i].g!==o[j].g
 if(!best||c<best.c)best={o,c}};
 const g0=it.filter(x=>x.g===G[0]);if(D!=null||g0.length>25)build(null);else g0.forEach(build);return best?best.o:[]}
 // Répartit les sites sur les jours. legs[i] = route vers le site i, legs[n] = retour.
-function vDays(sites,legs,c,spd){const R=c.rt*60+(c.sv?45:0),days=[];let d=null,row=0;const nw=k=>{d={k,m:0,s:[],from:null};days.push(d);return d};
+// o : cut = sites qui commencent un nouveau jour, st = jours de plus sur place (clé : premier site du jour), lib = jours libres avant le retour
+function vDays(sites,legs,c,spd,o){o=o||{cut:{},st:{},lib:0};const R=c.rt*60+(c.sv?45:0),days=[];let d=null,row=0;const nw=k=>{d={k,m:0,s:[],from:null};days.push(d);return d};
 const rest=()=>c.rep&&row>=c.rep;
-sites.forEach((s,i)=>{let m=legs[i]?legs[i].m:0;if(d&&d.k==='d'&&d.s.length<spd&&m<=45&&d.m+m<=R){d.s.push({s,i});d.m+=m;return}
+const reste=()=>{if(!d||d.k!=='d')return;const a=d.s;for(let k=o.st[a[0].i]||0;k>0;k--){if(rest()){nw('r');row=0}nw('d');d.s=a;d.st=1;row++}};
+sites.forEach((s,i)=>{let m=legs[i]?legs[i].m:0;if(d&&d.k==='d'&&d.s.length<spd&&!o.cut[i]&&m<=45&&d.m+m<=R){d.s.push({s,i});d.m+=m;return}
+reste();
 if(rest()){nw('r');const x=Math.min(m,R);d.m=x;if(x)d.to=i;m-=x;row=0}
 while(m>R){nw('v');d.m=R;d.to=i;m-=R;row=0}
 nw('d');d.m=m;d.s.push({s,i});row++});
+reste();for(let k=o.lib;k>0;k--)nw('r');
 days.forEach(x=>{if(x.k==='d')x.n=x.m>240?1:x.m>120?Math.min(2,c.pj):c.pj;if(x.k==='d')x.n=Math.max(x.n,x.s.length)});
-let m=c.ret&&legs[sites.length]?legs[sites.length].m:0;if(m){if(d&&d.k==='d'&&!c.fin&&m<=120&&d.m+m<=R){d.back=m;d.m+=m}else while(m>0){nw('v');d.m=Math.min(m,R);d.to=sites.length;m-=d.m}}else if(c.fin&&d&&d.k==='d')nw('r');
+let m=c.ret&&legs[sites.length]?legs[sites.length].m:0;if(m){if(d&&d.k==='d'&&!c.fin&&m<=120&&d.m+m<=R){d.back=m;d.m+=m}else if(o.lib&&m<=120){d.m=m;d.to=sites.length}else while(m>0){nw('v');d.m=Math.min(m,R);d.to=sites.length;m-=d.m}}else if(c.fin&&d&&d.k==='d')nw('r');
 return days}
-const vPlan=t=>{const p=t.pl,s=p.seq.map(vS),a=vDays(s,p.legs,p.c,1);return a.length<=p.c.j||p.c.pj<2?a:vDays(s,p.legs,p.c,2)};
+const vPlan=t=>{const p=t.pl,s=p.seq.map(vS),a=vDays(s,p.legs,p.c,1);return vPlein(s,p.legs,p.c,a.length<=p.c.j||p.c.pj<2?1:2)};
+// Le voyage dure le nombre de jours demandé : d'abord un site par jour, puis des jours de plus sur place, bien répartis, et en dernier recours un jour libre
+function vPlein(s,legs,c,spd){let o={cut:{},st:{},lib:0},a=vDays(s,legs,c,spd,o),n=0;if(!s.length)return a;
+while(a.length<c.j&&n++<99){const g=a.filter(d=>d.k==='d'&&!d.st),l=[...g.flatMap(d=>d.s.slice(1).map(x=>({...o,cut:{...o.cut,[x.i]:1}}))),...g.map(d=>d.s[0].i).sort((x,y)=>(o.st[x]||0)-(o.st[y]||0)).map(i=>({...o,st:{...o.st,[i]:(o.st[i]||0)+1}})),{...o,lib:o.lib+1},{...o,lib:o.lib+2}];
+let ok=false;for(const q of l){const b=vDays(s,legs,c,spd,q);if(b.length>a.length&&b.length<=c.j){o=q;a=b;ok=true;break}}if(!ok)break}return a}
 // Enlève le site qui coûte le plus de route tant que le voyage est trop long
 async function vBuild(t,c,names,fill){const keep=names.map(vS).filter(Boolean),E=c.et;let it=keep.map(s=>{let g=0;if(E.length){let b=1e9;E.forEach((e,j)=>{const d=e.r?(s.g===e.r?0:9e3):hav(e.la,e.lo,s.la,s.lo);if(d<b){b=d;g=j}})}return{s,g}});
 if(fill){const dj=c.rep?Math.ceil(c.j*c.rep/(c.rep+1)):c.j,need=Math.max(E.length,dj-(c.fin?1:0))-it.length;if(need>0)it=it.concat(vPick(c,keep,need))}
@@ -7979,7 +7987,7 @@ $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-v
 <div class="pf vpf"><label for="vpN">Nom du voyage</label><input id="vpN" maxlength="40" value="${esc(VF.nom)}" placeholder="ex. Lacs et carrières allemands">
 <h3>1. Départ</h3><div class="chs">${[['home','Domicile'],['me','Ma position'],['ville','Autre ville'],['no','Sans départ']].map(([k,l])=>`<button type="button" data-vp="dep" data-k="${k}" aria-pressed="${VF.q==='dep'?k==='ville':d?d.k===k:k==='no'}">${l}</button>`).join('')}</div>
 ${d&&d.k==='ville'?`<p class="hint">Départ : <b>${esc(d.n)}</b></p>`:''}${VF.q==='dep'?srch('dep','Ville ou adresse de départ'):''}${d?chk('ret','Revenir au point de départ',c.ret):''}${svForm(c)}
-<h3>2. Où aller</h3>${VF.liste.length?`<p class="hint">Les ${VF.liste.length} sites de ta liste sont pris en compte. Tu peux ajouter des étapes pour avoir d'autres idées en route.</p>`:'<p class="hint">Ajoute tes étapes dans l\'ordre : région, ville ou site. Exemple : Hemmoor, puis Munich.</p>'}
+<h3>2. Où aller</h3>${VF.liste.length?`<p class="hint">${VF.liste.length>1?`Les ${VF.liste.length} sites de ta liste sont pris en compte.`:'Le site de ta liste est pris en compte.'} S'il reste des jours, le plan les passe sur place. Ajoute des étapes pour voir d'autres sites.</p>`:'<p class="hint">Ajoute tes étapes dans l\'ordre : région, ville ou site. Exemple : Hemmoor, puis Munich.</p>'}
 ${c.et.length?`<ol class="vet">${c.et.map((e,j)=>`<li><span>${esc(e.n)}</span>${j?`<button type="button" data-vp="up" data-j="${j}" aria-label="Monter ${esc(e.n)}">↑</button>`:''}<button type="button" data-vp="rm" data-j="${j}" aria-label="Retirer ${esc(e.n)}">×</button></li>`).join('')}</ol>`:''}${srch('et','Ajouter une étape')}
 ${c.et.some(e=>!e.r)?`<div class="row2">${sel('ray','Sites autour des étapes',[[50,'À moins de 50 km'],[100,'À moins de 100 km'],[150,'À moins de 150 km'],[250,'À moins de 250 km']],c.ray)}</div>`:''}
 <h3>3. Rythme</h3><div class="row2"><div><label for="vp_j">Nombre de jours</label><input id="vp_j" data-vs="j" type="number" inputmode="numeric" min="1" max="60" value="${c.j}"></div><div><label for="vpDa">Premier jour</label><input id="vpDa" data-vs="date" type="date" value="${esc(c.date)}"></div></div>
@@ -8738,6 +8746,11 @@ return`<section class="card vday ${d.k}"><h3><span class="vj">J${i+1}</span>${d.
 ${sites.map(({s},k)=>{const q=base+(k<n%sites.length?1:0);return`<div class="vsi"><button type="button" class="lgs" data-vp="site" data-i="${s.i}">${esc(s.n)}</button><small>${esc(s.l)} · ${s.d?esc(s.d):'profondeur ?'} · ${q} plongée${q>1?'s':''}${q>1?' au plus':''}</small>${warn(s).map(w=>`<p class="vw">${esc(w)}</p>`).join('')}${grSite(s,c)}${c.sv?svJour(t,s):`<div class="act"><a class="vln" href="${wzL(vPt(s))}" target="_blank" rel="noopener">Waze</a><a class="vln" href="${gmap(ll(vPt(s)))}" target="_blank" rel="noopener">Google Maps</a>`}<button type="button" class="danger" data-vp="del" data-n="${esc(s.n)}" aria-label="Retirer ${esc(s.n)}">Retirer</button></div></div>`}).join('')}
 ${alt?`<p class="vw">Autre idée tout près : <button type="button" class="vad" data-vp="add" data-n="${esc(alt.n)}">＋ ${esc(alt.n)}</button> (${Math.round(hav(alt.la,alt.lo,sites[0].s.la,sites[0].s.lo))} km)</p>`:''}
 ${d.back?`<p class="vrt">${VPI}<span>Retour · ${hm(d.back)} ${RO}</span></p>`:''}${d.k!=='d'&&d.to!=null&&d.to>=p.seq.length&&c.dep?c.sv?svRet(t):`<div class="act"><a class="vln" href="${wzL([c.dep.la,c.dep.lo])}" target="_blank" rel="noopener">Waze</a></div>`:''}${c.np&&d.k!=='v'?`<div class="npb" data-np="${i}"></div>`:''}</section>`};
+// Jours de plus sur place : une carte pour tous ceux qui se suivent
+const surPl=(i,j)=>{const d=D[i],l=d.s.map(x=>x.s),a=vDate(c,i),b=vDate(c,j),o=S.filter(x=>!p.seq.includes(x.n)&&vOk(x,c)&&hav(x.la,x.lo,l[0].la,l[0].lo)<(c.sv?10:30)).sort((x,y)=>vSc(y)-vSc(x)).slice(0,3);
+return`<section class="card vday d vst"><h3><span class="vj">J${i+1}${j>i?' à J'+(j+1):''}</span>On reste sur place${a?`<small>${esc(a)}${j>i?' au '+esc(b):''}</small>`:''}</h3><p>${esc(l.map(x=>x.n).join(' + '))} · ${d.n} plongée${d.n>1?'s':''}${j>i?' par jour':''}${d.n>1?' au plus':''}</p>
+${o.length?`<p class="vw">Pour varier, tout près :</p><div class="act">${o.map(x=>`<button type="button" data-vp="add" data-n="${esc(x.n)}">＋ ${esc(x.n)}</button>`).join('')}</div>`:''}${D[j].back?`<p class="vrt">${VPI}<span>Retour · ${hm(D[j].back)} ${RO}</span></p>`:''}${c.np?`<div class="npb" data-np="${i}"></div>`:''}</section>`};
+const jours=()=>{let h='';for(let i=0;i<D.length;i++){if(!D[i].st){h+=day(D[i],i);continue}let j=i;while(D[j+1]&&D[j+1].st&&D[j+1].s===D[i].s)j++;h+=surPl(i,j);i=j}return h};
 const L=gmLinks(st),free=c.j-D.length;
 $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-vp="lists">${IC.back}Mes listes</button><p class="grp" style="--c:#8e24aa"><i></i>Voyage</p></div>
 <h2>${esc(t.name)}</h2><p class="lieu">${c.pe>1&&!(c.gr||[]).length?c.pe+' personnes · ':''}${pl(D.length,'jour')}, dont ${nd} de plongée · ${pl(p.seq.length,'site')} · ${km} km · ${hm(mn)} ${RO}${c.sv?'':p.osm?' (OSM)':' (estim.)'}</p>
@@ -8746,7 +8759,7 @@ $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-v
 ${free<0?`<p class="warn">Il faut ${pl(D.length,'jour')} pour ce voyage, pas ${c.j}. Ajoute des jours, augmente la route par jour ou retire un site.</p>`:free>0?`<p class="hint vfr">${pl(free,'jour')} encore libre${free>1?'s':''} : reste plus longtemps sur un site, ou ajoute une étape.</p>`:''}
 ${D.filter(d=>d.k==='v').length>nd?'<p class="hint vfr">Ce plan compte plus de jours de trajet que de plongée. Augmente le trajet par jour, ajoute des jours ou rapproche les étapes.</p>':''}
 <p class="warn" id="vpFer" hidden></p>${p.out.length?`<p class="warn">Laissé${p.out.length>1?'s':''} de côté, faute de temps : ${esc(p.out.join(', '))}.</p>`:''}
-${D.map(day).join('')}
+${jours()}
 ${c.sv?svCarte(t):''}
 <section class="card" id="ndB" hidden></section>
 ${c.sv?'':`<section class="card"><h3>Envoyer vers un GPS</h3><div class="act">${L.map((u,i)=>`<a class="vln" href="${esc(u)}" target="_blank" rel="noopener">Google Maps${L.length>1?` ${i+1}/${L.length}`:''}</a>`).join('')}<a class="vln" href="${esc(abrp(st))}" target="_blank" rel="noopener">ABRP (électrique)</a><button type="button" data-vp="gpx">Fichier GPX</button><button type="button" data-vp="copy">Copier les étapes</button></div>
@@ -8757,7 +8770,7 @@ const vEst=t=>{const st=vStops(t).map(x=>x.p),o=[];if(!t.pl.c.dep)o.push({m:0,k:
 function vpDraw(t){if(vpL){map.removeLayer(vpL);vpL=null}const st=vStops(t);if(!st.length)return;const g=L.layerGroup();const line=p=>L.polyline(p,{color:'#8e24aa',weight:4,opacity:.75,interactive:false});let ln=line(st.map(x=>x.p)).addTo(g);ln.setStyle({dashArray:'4 8'});
 t.pl.seq.forEach((n,i)=>{const s=vS(n);if(s)L.marker([s.la,s.lo],{interactive:false,keyboard:false,zIndexOffset:950,icon:L.divIcon({className:'vnum',html:`<b>${i+1}</b>`,iconSize:[20,20],iconAnchor:[26,26]})}).addTo(g)});g.addTo(map);vpL=g;
 if(!t.pl.c.sv&&navigator.onLine&&st.length>1&&st.length<=90)fetch(`https://router.project-osrm.org/route/v1/driving/${st.map(x=>x.p[1].toFixed(5)+','+x.p[0].toFixed(5)).join(';')}?overview=simplified&geometries=geojson&steps=true`).then(r=>r.json()).then(j=>{if(vpL!==g||j.code!=='Ok')return;const fer=j.routes[0].legs.map((l,i)=>(l.steps||[]).some(s=>s.mode==='ferry')?i+1:0).filter(Boolean),fe=$('#vpFer');if(fe&&vpT===t&&fer.length){fe.hidden=false;fe.textContent=`Ferry compris dans la route vers ${[...new Set(fer.map(i=>st[i].n))].join(', ')} : vérifie les horaires et réserve.`}g.removeLayer(ln);ln=line(j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])).addTo(g)}).catch(()=>{})}
-function vpGpx(t){const x=v=>esc(v).replace(/&#39;/g,'&apos;'),st=vStops(t),D=vPlan(t),jr={};D.forEach((d,i)=>d.s.forEach(({s})=>jr[s.n]=i+1));
+function vpGpx(t){const x=v=>esc(v).replace(/&#39;/g,'&apos;'),st=vStops(t),D=vPlan(t),jr={};D.forEach((d,i)=>d.s.forEach(({s})=>{if(!jr[s.n])jr[s.n]=i+1}));
 const pt=(g,s)=>`<${g} lat="${s.p[0].toFixed(5)}" lon="${s.p[1].toFixed(5)}"><name>${x((jr[s.n]?'J'+jr[s.n]+' ':'')+s.n)}</name>${s.s?`<desc>${x(s.s.l)}</desc>`:''}</${g}>`;
 const b=new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="ScubaTrotter" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${x(t.name)}</name></metadata>\n${st.filter(s=>s.s).map(s=>pt('wpt',s)).join('\n')}\n<rte><name>${x(t.name)}</name>\n${st.map(s=>pt('rtept',s)).join('\n')}\n</rte>\n</gpx>`],{type:'application/gpx+xml'}),a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=(pnorm(t.name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'voyage')+'.gpx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Fichier GPX enregistré')}
 async function vpRedo(t,names){const c={...t.pl.c};vpBusy=true;try{const src=t.pl.src;await vBuild(t,c,names,false);t.pl.src=src}finally{vpBusy=false}saveMy();S.forEach(refreshPin);const y=$('#myv').scrollTop;vpShow(t);$('#myv').scrollTop=y}
@@ -9550,7 +9563,7 @@ c(/(?:en|par|avec|prendre|prenant) (?:le |les |un )?(?:trains?|bus|autocars?|car
 c(/transports? (?:en commun|publics?)/iu,5);
 if(sv==null&&/(?:^|\s)(?:en|avec (?:ma|la|une)) voiture(?!\p{L})/iu.test(t)&&ID&&ID.x&&ID.x.sv)c(/(?:en|avec (?:ma|la|une)) voiture/iu,0);
 return{t:t.replace(/\s+/g,' ').trim(),sv}}
-const VER='24/12/2026 (fiche d\'urgence)';
+const VER='24/12/2026 (jours du voyage)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
