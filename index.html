@@ -9797,7 +9797,6 @@ const CPS=[
 {n:'Planet Octopus',l:'Wavre, Brabant wallon (B)',la:50.71837,lo:4.61166,a:'Rue de l\'Hôtel 3 bte 2, 1300 Wavre',w:'https://www.planetoctopus.be/',t:'+32 484 96 40 12',m:'info@planetoctopus.be',sv:['co','ba','go'],gz:['Air'],no:'Théorie à Wavre, piscine à Ottignies. Cours pour enfants dès 8 ans.'},
 {n:'Beldive',l:'Beauvechain, Brabant wallon (B)',la:50.78173,lo:4.78803,a:'Rue des Anges 65, 1320 Beauvechain',w:'https://www.beldive.com/',t:'+32 475 61 63 77',sv:['co','ba','lo','ma']},
 {n:'NEMO33',l:'Uccle, Bruxelles (B)',la:50.79603,lo:4.31713,a:'Rue de Stalle 333, 1180 Uccle',w:'https://www.nemo33.com/',t:'+32 2 332 33 34',m:'dive@nemo33.com',lg:'Site en français, néerlandais et anglais',sv:['co','lo','ma','en']},
-{n:'Diving Scuba Marine (DSM)',l:'Kraainem, Brabant flamand (B)',la:50.82161,lo:4.48601,a:'Chaussée de Bruxelles 295, 1950 Kraainem',w:'https://www.diving-scuba-marine.com/fr/',t:'+32 475 32 87 88',m:'info@diving-scuba-marine.com',sv:['co','ba']},
 {n:'Duikcentrum Dolphin Buddys',l:'Heverlee, Brabant flamand (B)',la:50.86055,lo:4.70265,a:'Leeuwerikenstraat 62, 3001 Heverlee',w:'https://www.dolphinbuddys.com/',t:'+32 468 28 95 36',m:'info@dolphinbuddys.com',lg:'Néerlandais ; renseignements aussi en français, anglais, espagnol et allemand',sv:['co','ba','lo','go','ma','en'],gz:['Air']},
 {n:'Diveolution',l:'Kessel-Lo, Brabant flamand (B)',la:50.86965,lo:4.73546,a:'Tiensesteenweg 325, 3010 Kessel-Lo',w:'https://diveolution.com/',t:'+32 476 47 87 23',sv:['ma']},
 {n:'Time To Dive',l:'Wilsele, Brabant flamand (B)',la:50.88877,lo:4.70695,ap:1,a:'Aarschotsesteenweg 62, 3012 Wilsele',w:'https://divingdiscovery.info/duikwinkel/',t:'+32 477 35 83 02',m:'dennis@timetodive.be',sv:['co','ba','lo','go','ma','en'],gz:['Air','Nitrox']},
@@ -10161,7 +10160,7 @@ if(/\bobjectif\b|\beclairer\b/.test(t)){const o=amObj(f);return{t:o?`Votre objec
 if(/\b(?:carte|decouvertes?|especes?|decors)\b/.test(t))return{t:'La carte '+amDe(f.n),f:va}}
 const x=/\bcarte d'explorat\w* (?:de |d')([a-z][\w' -]*)$/.exec(t);if(x&&!f)return{non:`Je n'ai pas de carte au nom de « ${x[1]} » dans tes amis.`};
 return null}
-const VER='24/12/2026 (centres de plongée de France)';
+const VER='24/12/2026 (centre DSM fermé, retiré)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
