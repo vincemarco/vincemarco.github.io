@@ -432,6 +432,8 @@ body.expl .leaflet-explP-pane{pointer-events:none}
 .spr{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--soft);line-height:1.45}.spr b{display:block}
 [data-contr=fort] .pkg .spi{border:2px solid var(--ink)}[data-contr=fort] #pkA .pka{background:#ffd56b;color:#000;border:3px solid #000}[data-contr=fort] :is(.pkg small){color:var(--ink)}[data-contr=fort] .pkf .pri{background:#000;outline:2px solid #fff;outline-offset:-5px}[data-contr=fort] .pkt{border:2px solid var(--ink)}
 .pko{display:inline-block;margin:0 0 8px;padding:6px 12px;border-radius:10px;background:#dff3e4;color:#0c4a22;font-weight:700}[data-contr=fort] .pko{background:#000;color:#fff}
+body:has(#myv:not([hidden])) #exb{top:auto;bottom:calc(16px + env(safe-area-inset-bottom))}
+body:has(#exb:not([hidden])) #myv{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 body:has(#myv:not([hidden]) .pkp) #exb{display:none}
 .pkfac{font-size:15px;font-weight:600;color:var(--mute)}
 [data-txt=max] #pkA .spi{display:none}[data-txt=max] #pkA .pka{gap:4px;padding:8px 4px 8px 12px}
@@ -11111,7 +11113,7 @@ const VI=/^(?:un|une|des|les|mes|mon|ma|la|le|de|du|en|au|aux|a|l|d|j|je|moi|et|
 if(!w.length)return{t:'Voici ton souvenir. Vérifie-le, puis touche Envoyer',f:()=>smOuvre()};
 const r=C.map(c=>{const m=new Set(norm(c[1]).split(/[^a-z0-9]+/));return[w.filter(x=>m.has(x)).length,c]}).sort((a,b)=>b[0]-a[0])[0];
 return r&&r[0]===w.length?{t:`Voici ton souvenir : ${r[1][2]}. Vérifie-le, puis touche Envoyer`,f:()=>smOuvre(r[1][0])}:{t:'Je ne trouve pas ce voyage dans ton carnet. Choisis-le dans la liste',f:()=>smOuvre()}}
-const VER='25/12/2026 (cinq fiches belges revues avec les gestionnaires)';
+const VER='25/12/2026 (le message de la carte d’explorateur ne cache plus le retour)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
@@ -11224,6 +11226,7 @@ function exStrip(){const b=$('#exS');if(!b)return;const d=exDon();b.innerHTML=`<
 $('#ori').insertAdjacentHTML('beforebegin','<button type="button" id="exS"></button>');$('#exS').addEventListener('click',()=>exOpen());
 // Un site plongé pour la première fois : une petite annonce, puis il s'éclaire sur la carte
 let exT=0;function exBarOff(){clearTimeout(exT);const b=$('#exb');if(b)b.hidden=true}
+$('#myv').addEventListener('click',()=>{const b=$('#exb');if(b&&b.offsetWidth)exBarOff()},true);   // le bandeau s'efface dès qu'on touche autre chose ; caché pendant le choix des espèces, il attend
 function exNeuf(av){const l=[...LGN].filter(k=>!av.has(k)).map(k=>S.find(s=>k.startsWith('p:')?s.perso===k.slice(2):s.n===k&&!s.perso)).filter(s=>s&&!MY.done[s.n]&&exFait(s));if(!l.length)return;let b=$('#exb');
 if(!b){document.body.insertAdjacentHTML('beforeend','<div id="exb" role="status" hidden></div>');b=$('#exb');b.addEventListener('click',e=>{if(e.target.closest('.no'))exBarOff();else if(e.target.closest('.ok')){exBarOff();exOff();exOpen()}})}
 b.innerHTML=`<p>${l.length>1?`<b>${l.length} nouveaux sites</b> s'éclairent sur ta carte.`:`<b>${esc(l[0].n)}</b> s'éclaire sur ta carte.`}</p><button type="button" class="ok">Voir</button><button type="button" class="no" aria-label="Fermer">×</button>`;b.hidden=false;clearTimeout(exT);exT=setTimeout(exBarOff,12000);setTimeout(exStrip,50)}
