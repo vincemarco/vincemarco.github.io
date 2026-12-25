@@ -11741,7 +11741,7 @@ const ou=b.dataset.ou,id=$('#myv').dataset.dive;phoOuvre(s);phoF.ret=ou==='carne
 // « Quelles photos manquent à Vodelée ? »
 const phoMq=s=>{const m=phoUtil(s);return{t:'',tap:'Ajouter une photo',conf:m.length?`${s.n} : ${phoRien(s)?'pas encore de photo du lieu':phoDit(s,m).replace(/^I/,'i').replace(/\.$/,'')}.`:`${s.n} : les photos principales sont là. Tu peux en ajouter une plus récente.`,f:()=>{closeMy();phoOuvre(s)}}};
 window.QSITES=S;window.QESP=()=>SP.map(e=>e.c);document.querySelectorAll('[data-lg-ui]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.lgUi===LGI);b.addEventListener('click',()=>{if(b.dataset.lgUi===LGI)return;ss('langue',b.dataset.lgUi);location.reload()})});
-const VER='25/12/2026 (drapeaux des langues, 240 descriptions de plus traduites)';
+const VER='25/12/2026 (drapeaux des langues, tout le quiz traduit)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
