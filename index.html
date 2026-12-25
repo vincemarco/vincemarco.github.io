@@ -127,6 +127,7 @@ button,input,a{font:inherit;color:inherit}
 @media (max-width:430px){#views{gap:5px}#views button{padding:0 11px}#views #vSat,#views #vMe,#views #vLeg{padding:0;width:40px}}
 @media (max-width:374px){#views{gap:4px;right:8px}#views button{padding:0 8px;font-size:13px}#views #vSat,#views #vMe,#views #vLeg{width:36px}}
 .leaflet-tileP-pane{filter:saturate(1.15) contrast(1.02)}
+body:not(.tiles) .leaflet-gl-layer{visibility:hidden}.leaflet-gl-layer{position:absolute;overflow:hidden}.leaflet-gl-layer .maplibregl-canvas{position:absolute;left:0;top:0}
 body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{display:none!important}
 .sat .leaflet-tileP-pane{filter:saturate(1.12) contrast(1.06)}
 .leaflet-landP-pane svg{filter:drop-shadow(0 0 5px light-dark(rgba(11,95,134,.28),rgba(0,0,0,.55)))}
@@ -161,10 +162,10 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 <div id="zAd" hidden><input id="zQ" type="search" placeholder="Ville ou adresse…" autocomplete="off" aria-label="Adresse du centre"><ul id="zRes"></ul><small>La recherche passe par OpenStreetMap (Nominatim) : le texte tapé est envoyé à ce service.</small></div>
 <small id="zInfo"></small><p>Rayon : <b id="zKm">50 km</b></p><input id="zRad" type="range" min="0" max="17" step="1" value="7" aria-label="Rayon en kilomètres">
 <small>Astuce : reste appuyé sur la carte pour centrer la zone à cet endroit.</small><div class="zrow"><button type="button" class="fx" data-zx="off">Retirer la zone</button><button type="button" class="fx" data-zx="ok">OK</button></div></div>
-<div id="fondM" hidden role="dialog" aria-label="Fond de carte"><p>Langue</p><div class="fseg lgs" role="group" aria-label="Langue" translate="no"><button type="button" data-lg-ui="fr" lang="fr">Français</button><button type="button" data-lg-ui="en" lang="en">English</button><button type="button" data-lg-ui="de" lang="de">Deutsch</button><button type="button" data-lg-ui="nl" lang="nl">Nederlands</button><button type="button" data-lg-ui="da" lang="da">Dansk</button><button type="button" data-lg-ui="it" lang="it">Italiano</button><button type="button" data-lg-ui="es" lang="es">Español</button></div><p>Fond de carte</p><div class="fseg"><button type="button" data-fo="plan">Plan</button><button type="button" data-fo="sat">Satellite</button></div>
-<p>Langue des noms</p><div class="fseg"><button type="button" data-la="fr">Français</button><button type="button" data-la="loc">Locale</button><button type="button" data-la="en">English</button></div>
+<div id="fondM" hidden role="dialog" aria-label="Fond de carte"><p>Langue de l'app</p><div class="fseg lgs" role="group" aria-label="Langue de l'app" translate="no"><button type="button" data-lg-ui="fr" lang="fr">Français</button><button type="button" data-lg-ui="en" lang="en">English</button><button type="button" data-lg-ui="de" lang="de">Deutsch</button><button type="button" data-lg-ui="nl" lang="nl">Nederlands</button><button type="button" data-lg-ui="da" lang="da">Dansk</button><button type="button" data-lg-ui="it" lang="it">Italiano</button><button type="button" data-lg-ui="es" lang="es">Español</button></div><p>Fond de carte</p><div class="fseg"><button type="button" data-fo="plan">Plan</button><button type="button" data-fo="sat">Satellite</button></div>
+<p>Noms sur la carte</p><div class="fseg"><button type="button" data-la="fr">Français</button><button type="button" data-la="loc">Locale</button><button type="button" data-la="en">English</button></div>
 <p>Centres de plongée</p><div class="fseg"><button type="button" data-cpv="1">Affichés</button><button type="button" data-cpv="0">Masqués</button></div>
-<small>« Locale » : noms dans la langue du pays. Les noms absents en français restent dans la langue locale.</small><div id="modM"><p>Luminosité</p><div class="fseg" role="group" aria-label="Luminosité"><button type="button" data-mo="theme:auto">Auto</button><button type="button" data-mo="theme:clair">Clair</button><button type="button" data-mo="theme:sombre">Sombre</button></div><p>Couleurs</p><div class="fseg" role="group" aria-label="Couleurs"><button type="button" data-mo="coul:std">Classiques</button><button type="button" data-mo="coul:dalt">Daltonien</button></div><p>Contraste</p><div class="fseg" role="group" aria-label="Contraste"><button type="button" data-mo="contr:std">Normal</button><button type="button" data-mo="contr:fort">Fort</button></div><p>Taille du texte</p><div class="fseg" role="group" aria-label="Taille du texte"><button type="button" data-mo="txt:std">Normale</button><button type="button" data-mo="txt:grand">Grande</button><button type="button" data-mo="txt:max">Maxi</button></div><small>« Auto » suit le réglage de ton appareil. « Fort » : pour lire en plein soleil.</small></div><button type="button" class="fx" data-x="1">Fermer</button></div>
+<small>« Locale » : noms dans la langue du pays. Un nom sans traduction reste dans la langue locale.</small><div id="modM"><p>Luminosité</p><div class="fseg" role="group" aria-label="Luminosité"><button type="button" data-mo="theme:auto">Auto</button><button type="button" data-mo="theme:clair">Clair</button><button type="button" data-mo="theme:sombre">Sombre</button></div><p>Couleurs</p><div class="fseg" role="group" aria-label="Couleurs"><button type="button" data-mo="coul:std">Classiques</button><button type="button" data-mo="coul:dalt">Daltonien</button></div><p>Contraste</p><div class="fseg" role="group" aria-label="Contraste"><button type="button" data-mo="contr:std">Normal</button><button type="button" data-mo="contr:fort">Fort</button></div><p>Taille du texte</p><div class="fseg" role="group" aria-label="Taille du texte"><button type="button" data-mo="txt:std">Normale</button><button type="button" data-mo="txt:grand">Grande</button><button type="button" data-mo="txt:max">Maxi</button></div><small>« Auto » suit le réglage de ton appareil. « Fort » : pour lire en plein soleil.</small></div><button type="button" class="fx" data-x="1">Fermer</button></div>
 
 <style>
 #panel{position:fixed;z-index:600;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.16);display:flex;flex-direction:column;height:52dvh;transition:height .25s ease}
@@ -7026,20 +7027,20 @@ map.createPane('landP').style.zIndex=200;map.createPane('tileP').style.zIndex=25
 // Fond détaillé (eaux en bleu : lacs, carrières, rivières) à partir du zoom régional, ou vue satellite.
 const DK=matchMedia('(prefers-color-scheme: dark)');
 // Fonds sans clé d'accès. Langue des noms : français (OSM France), noms locaux (OSM) ou anglais (Esri Topo).
-const PLAN={fr:{u:'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap · fond OSM France'},loc:{u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap'},en:{u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',z:18,a:'Fond © Esri, contributeurs OpenStreetMap'}};
+const PLAN={fr:{u:'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap · fond OSM France'},loc:{u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap'},lgi:{v:1,a:'© OpenFreeMap · © OpenMapTiles · © contributeurs OpenStreetMap'},en:{u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',z:18,a:'Fond © Esri, contributeurs OpenStreetMap'}};
 let OFF=!navigator.onLine,noTiles=false;
 // Vrai test du réseau : navigator.onLine reste vrai avec un wifi ou un signal qui ne passe pas.
 async function netOk(){if(!navigator.onLine)return false;if(!document.querySelector('link[rel=manifest]'))return true;
 const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{await fetch('manifest.webmanifest',{method:'HEAD',cache:'no-store',signal:c.signal});return true}catch(e){return false}finally{clearTimeout(t)}}
 let offT=0;
-function calcNT(){noTiles=OFF&&!fondL?.getContainer()?.querySelector('.leaflet-tile-loaded');tilesCls()}
+function calcNT(){noTiles=OFF&&!(fondL?.cv?fondL.vOk:fondL?.getContainer()?.querySelector('.leaflet-tile-loaded'));tilesCls()}
 function offUI(){const b=document.getElementById('offb');b.hidden=!OFF;b.textContent=OFF?(FOND==='sat'?'Hors ligne : satellite indisponible':'Hors ligne : fiches disponibles'):''}
 function setOff(o){const was=OFF;OFF=o;clearTimeout(offT);if(o)offT=setTimeout(checkNet,30000);offUI();if(o&&!was)calcNT();if(was&&!o){noTiles=false;planK=LANG;setFond(FOND)}}
 async function checkNet(){const ok=await netOk();setOff(!ok);return ok}
 addEventListener('offline',()=>setOff(true));addEventListener('online',checkNet);
 const tilesCls=()=>document.body.classList.toggle('tiles',FOND!=='sat'&&map.getZoom()>=6&&!noTiles);map.on('zoomend',()=>tilesCls());
 const ls=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let FOND=ls('fond','plan'),LANG=ls('lang',{fr:'fr',en:'en'}[LGI]||'loc');if(!PLAN[LANG])LANG='fr';let planK=LANG,fondL=null;
+let FOND=ls('fond','plan'),LANG=ls('lang',{fr:'fr',en:'en'}[LGI]||'lgi');if(!PLAN[LANG]||LANG==='lgi'&&/fr|en/.test(LGI))LANG=LGI==='en'?'en':'fr';let planK=LANG,fondL=null;
 // Fond de carte du mode daltonien : chaque image est recolorée une fois à l'arrivée (mêmes adresses, même cache hors ligne).
 // Verts plus sombres et plus froids, rouges vers l'orange, eau en bleu franc ; les gris ne changent pas. Valeurs calculées par maquette-modes-visuels/daltonien/mat2.py.
 function daltTile(c,i){const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0,c.width,c.height);const m=g.getImageData(0,0,c.width,c.height),d=m.data;
@@ -7048,8 +7049,14 @@ else if(r>v&&r>b){const O=r-Math.max(v,b);d[k+1]=v+.1*O;d[k+2]=b-.43*O}
 const E=Math.min(v,b)-r;if(E>0){d[k]-=.81*E;d[k+1]-=.5*E;d[k+2]+=.38*E}}g.putImageData(m,0,0)}
 function daltFond(l){l.createTile=function(co,done){const c=document.createElement('canvas'),s=this.getTileSize(),i=new Image();c.width=s.x;c.height=s.y;c.setAttribute('role','presentation');i.crossOrigin='anonymous';
 i.onload=()=>{try{daltTile(c,i)}catch(e){}c.complete=true;done(null,c)};i.onerror=e=>{c.complete=true;done(e,c)};i.src=this.getTileUrl(co);return c}}
+// Fond vectoriel : outil et style chargés à la demande. Sans WebGL ou en cas d'échec, retour au fond d'images avec les noms locaux.
+let cvP=null;const cvJs=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=ko;document.head.append(s)});
+const cvPret=()=>cvP||=(async()=>{await cvJs('vendor/maplibre-gl.js');await cvJs('vendor/leaflet-maplibre-gl.js');await cvJs('vendor/carte-langue.js')})().catch(e=>{cvP=null;throw e});
+async function fondLangue(P){const G=L.layerGroup();G.cv=1;fondL=G;G.addTo(map);const rate=async()=>{if(fondL!==G)return;const ok=await checkNet();if(fondL!==G)return;if(!ok){G.vOk=0;calcNT();return}try{map.removeLayer(G)}catch(e){}document.querySelectorAll('.leaflet-gl-layer').forEach(x=>x.remove());fondL=null;planK='loc';setFond('plan')};
+try{if(!document.createElement('canvas').getContext('webgl2'))throw 0;await cvPret();const s=await cvStyle(LGI,MOD.coul==='dalt');if(fondL!==G)return;const c=cvFond(s,{attribution:P.a});c.getAttribution=()=>P.a;G.addLayer(c);const g=c.getMaplibreMap();let er=0;g.on('load',()=>{G.vOk=1;calcNT()});g.on('error',()=>{if(++er===6&&!OFF)rate()});g.on('sourcedata',()=>{er=0})}catch(e){rate()}}
 function setFond(f){FOND=f;ss('fond',f);if(fondL)map.removeLayer(fondL);
 const P=PLAN[planK];
+if(f!=='sat'&&P.v){fondLangue(P);tilesCls();document.body.classList.remove('sat');offUI();syncFondM();return}
 fondL=f==='sat'?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'tileP',maxZoom:19,maxNativeZoom:18,attribution:'Imagerie © Esri, Maxar, Earthstar Geographics'})
 :L.tileLayer(P.u,{pane:'tileP',minZoom:6,maxZoom:19,maxNativeZoom:P.z,attribution:P.a,...(P.u.includes('openstreetmap')?{crossOrigin:'anonymous'}:{})});
 if(f!=='sat'&&MOD.coul==='dalt')daltFond(fondL);const FL=fondL;FL.on('load',calcNT);
@@ -7061,6 +7068,7 @@ function syncFondM(){const m=document.getElementById('fondM');if(!m)return;m.que
 setFond(FOND);setOff(OFF);
 try{DK.addEventListener('change',()=>{if(FOND==='plan')setFond('plan')})}catch(e){}
 {const btn=document.getElementById('vSat'),m=document.getElementById('fondM');
+if(!/fr|en/.test(LGI)){const b=m.querySelector('[data-la=fr]'),n=b.cloneNode();n.dataset.la='lgi';n.textContent=m.querySelector('[data-lg-ui='+LGI+']').textContent;n.setAttribute('translate','no');b.before(n);if(LANG!=='fr')b.remove()}
 const show=o=>{m.hidden=!o;btn.setAttribute('aria-expanded',o)};
 btn.addEventListener('click',e=>{e.stopPropagation();show(m.hidden)});
 m.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;
@@ -11642,7 +11650,7 @@ const ou=b.dataset.ou,id=$('#myv').dataset.dive;phoOuvre(s);phoF.ret=ou==='carne
 // « Quelles photos manquent à Vodelée ? »
 const phoMq=s=>{const m=phoUtil(s);return{t:'',tap:'Ajouter une photo',conf:m.length?`${s.n} : ${phoRien(s)?'pas encore de photo du lieu':phoDit(s,m).replace(/^I/,'i').replace(/\.$/,'')}.`:`${s.n} : les photos principales sont là. Tu peux en ajouter une plus récente.`,f:()=>{closeMy();phoOuvre(s)}}};
 window.QSITES=S;document.querySelectorAll('[data-lg-ui]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.lgUi===LGI);b.addEventListener('click',()=>{if(b.dataset.lgUi===LGI)return;ss('langue',b.dataset.lgUi);location.reload()})});
-const VER='25/12/2026 (plusieurs brevets par profil, brevets grotte, alerte sur la densité du gaz)';
+const VER='25/12/2026 (noms de la carte dans la langue choisie, 100 phrases de fiches de plus traduites)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}

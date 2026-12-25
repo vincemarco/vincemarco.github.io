@@ -1,10 +1,12 @@
-const V='plongee-v181';
+const V='plongee-v182';
 // Tuiles de carte déjà affichées : cache séparé, gardé d'une version à l'autre.
 const TUILES='plongee-tuiles-1',TMAX=1200,TAGE=7*864e5;
 const FILES=['./','index.html','eu.json','manifest.webmanifest','vendor/leaflet.js','vendor/leaflet.css','vendor/leaflet.markercluster.js','vendor/MarkerCluster.css','icons/da-192.png','icons/da-512.png','icons/da-32.png','icons/da-16.png','icons/apple-touch-icon.png','fonts/overpass-latin-400-normal.woff2','fonts/overpass-latin-600-normal.woff2','fonts/overpass-latin-800-normal.woff2','fonts/overpass-latin-ext-400-normal.woff2','fonts/overpass-latin-ext-600-normal.woff2','fonts/overpass-latin-ext-800-normal.woff2'];
 const FRESH=/(\/|index\.html|eu\.json|langues\/[\w-]+\.js)$/;
 // Seulement OpenStreetMap, et seulement les tuiles affichées (pas de téléchargement en masse). Les conditions d'Esri excluent l'usage hors ligne.
-const isTile=u=>u.hostname==='tile.openstreetmap.org'||u.hostname.endsWith('.tile.openstreetmap.fr');
+// Fond vectoriel OpenFreeMap : cache à part, limité aux 400 derniers éléments affichés
+const VECT='plongee-tuiles-vect-1',vect=u=>u.hostname==='tiles.openfreemap.org';
+const isTile=u=>vect(u)||u.hostname==='tile.openstreetmap.org'||u.hostname.endsWith('.tile.openstreetmap.fr');
 const after=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
 
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
@@ -25,13 +27,13 @@ async function fixe(e){
   if(!hit)return net;
   e.waitUntil(net.catch(()=>{}));return hit;
 }
-async function trim(c){const k=await c.keys();await Promise.all(k.slice(0,Math.max(0,k.length-TMAX)).map(x=>c.delete(x)))}
+async function trim(c,n){const k=await c.keys();await Promise.all(k.slice(0,Math.max(0,k.length-n)).map(x=>c.delete(x)))}
 async function tuile(e){
-  const c=await caches.open(TUILES),url=e.request.url,hit=await c.match(url);
+  const ve=vect(new URL(e.request.url)),c=await caches.open(ve?VECT:TUILES),url=e.request.url,hit=await c.match(url);
   if(hit&&Date.now()-hit.headers.get('x-date')<TAGE)return hit;
   const net=fetch(e.request).then(r=>{
     if(r.ok&&!/no-store|no-cache/.test(r.headers.get('cache-control')||''))
-      e.waitUntil(r.clone().blob().then(b=>c.put(url,new Response(b,{headers:{'content-type':b.type,'x-date':Date.now()}}))).then(()=>Math.random()<.03?trim(c):0).catch(()=>{}));
+      e.waitUntil(r.clone().blob().then(b=>c.put(url,new Response(b,{headers:{'content-type':b.type,'x-date':Date.now()}}))).then(()=>Math.random()<.03?trim(c,ve?400:TMAX):0).catch(()=>{}));
     return r});
   if(!hit)return net;
   e.waitUntil(net.catch(()=>{}));
