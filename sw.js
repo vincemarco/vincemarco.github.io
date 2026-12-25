@@ -1,8 +1,8 @@
-const V='plongee-v176';
+const V='plongee-v177';
 // Tuiles de carte déjà affichées : cache séparé, gardé d'une version à l'autre.
 const TUILES='plongee-tuiles-1',TMAX=1200,TAGE=7*864e5;
 const FILES=['./','index.html','eu.json','manifest.webmanifest','vendor/leaflet.js','vendor/leaflet.css','vendor/leaflet.markercluster.js','vendor/MarkerCluster.css','icons/da-192.png','icons/da-512.png','icons/da-32.png','icons/da-16.png','icons/apple-touch-icon.png','fonts/overpass-latin-400-normal.woff2','fonts/overpass-latin-600-normal.woff2','fonts/overpass-latin-800-normal.woff2','fonts/overpass-latin-ext-400-normal.woff2','fonts/overpass-latin-ext-600-normal.woff2','fonts/overpass-latin-ext-800-normal.woff2'];
-const FRESH=/(\/|index\.html|eu\.json)$/;
+const FRESH=/(\/|index\.html|eu\.json|langues\/[\w-]+\.js)$/;
 // Seulement OpenStreetMap, et seulement les tuiles affichées (pas de téléchargement en masse). Les conditions d'Esri excluent l'usage hors ligne.
 const isTile=u=>u.hostname==='tile.openstreetmap.org'||u.hostname.endsWith('.tile.openstreetmap.fr');
 const after=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
