@@ -789,6 +789,27 @@ body:has(#myv:not([hidden]) .pkp) #exb{display:none}
 .mth{list-style:none;margin:0 0 8px;padding:0}.mth li{border-top:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.45}.mth b,.mth span{display:block}
 .ec h4{font-size:15px;font-weight:800;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
 .ec .fine a{color:inherit;text-decoration:underline}
+/* Protéger : gestes par milieu, signalements, nettoyages */
+.pt h3 .ic{color:light-dark(#0a5a49,#7fe0c8)}.ptt{display:block;font-size:17px;font-weight:800;line-height:1.3;margin:0 0 4px}
+.pt details{margin-top:4px}.pt summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px}
+.pt summary::before{content:'›';font-size:20px;transition:transform .15s}.pt details[open]>summary::before{transform:rotate(90deg)}@media(prefers-reduced-motion:reduce){.pt summary::before{transition:none}}
+.pt details p,.ptg p{font-size:15px;line-height:1.5;margin:0 0 8px}.pts{font-size:14px!important;color:var(--mute)}.pts a,.pto a.lnk{color:light-dark(#0b5f86,#7fd0ec);text-decoration:underline}
+.pt .act button,.pto .act button{min-height:48px;height:auto;padding:8px 16px;font-size:15px}
+.pto{padding-bottom:20px}.pto h3{font-size:18px;font-weight:800;margin:22px 0 8px;line-height:1.25}
+.ptq{display:grid;gap:10px}.ptq button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ptq svg{flex:none;width:30px;height:30px;color:light-dark(#0a5a49,#7fe0c8)}.ptq b{display:block;font-size:17px;font-weight:800;line-height:1.25}.ptq small{display:block;font-size:14px;color:var(--mute);line-height:1.35}
+.ptr{border-radius:16px;padding:14px 16px;margin:0 0 6px;background:light-dark(#fff3c4,#4a3b00);color:light-dark(#3d3000,#ffe9a3)}.ptr b{display:block;font-size:17px;line-height:1.3;margin-bottom:4px}.ptr p{margin:0 0 6px;font-size:15px;line-height:1.5}.ptr p:last-child{margin:0}.ptr a{color:inherit;text-decoration:underline}
+.ptr button{min-height:44px;border:0;border-radius:12px;padding:0 16px;background:var(--sos);color:var(--sosf);font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:2px 0 8px}
+.ptc{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}.ptc b{display:block;font-size:17px;line-height:1.3}.ptc p{margin:2px 0 8px;font-size:15px;line-height:1.45}
+.ptc .act{margin:0 0 6px}.ptc .act a{display:inline-flex;align-items:center;min-height:48px;border-radius:12px;padding:0 16px;font-size:15px;font-weight:700;text-decoration:none;background:var(--pri,#0b5f86);color:#fff}
+#myv .pto input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--card);color:var(--ink)}
+.ptl{list-style:none;margin:8px 0 0;padding:0}.ptl button{width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer;padding:6px 0}.ptl small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.pte .spg button[aria-pressed=true] .spi{border:3px solid #ffc53d;box-shadow:0 0 0 1px #8a5a00}.pte .spg button[aria-pressed=true] b::before{content:'✓ '}.pte .spg .spi img{filter:none}
+.ptg{border-bottom:1px solid var(--line)}.ptg summary{min-height:52px}.ptg summary em{margin-left:auto;font-style:normal;font-size:14px;color:light-dark(#0a5a49,#7fe0c8)}
+.ptj{list-style:none;margin:0;padding:0}.ptj li{border-bottom:1px solid var(--line);padding:10px 0;font-size:15px;line-height:1.4}.ptj b{display:block}.ptj button{border:0;background:none;color:light-dark(#0b5f86,#7fd0ec);font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0;cursor:pointer}
+.jem.on.p{color:#06331f;background:radial-gradient(circle at 35% 25%,#e4ffd6,#93d977 60%,#62b04a);box-shadow:0 0 0 2px #245c17,0 3px 8px rgba(0,0,0,.25)}[data-contr=fort] .jem.on.p{background:#ffd56b;color:#000;box-shadow:0 0 0 3px var(--ink)}
+[data-contr=fort] :is(.ptq button,.ptc,.ptr){border:2px solid var(--ink)}[data-contr=fort] :is(.pts,.ptq small,.ptl small,.ptg summary em,.ptq svg){color:var(--ink)}[data-contr=fort] :is(.pts a,.pto a.lnk,.ptj button){color:light-dark(#063f5c,#a5e2f7)}
+[data-coul=dalt] :is(.pts a,.pto a.lnk,.ptj button){color:var(--lien)}[data-coul=dalt] :is(.pt h3 .ic,.ptq svg,.ptg summary em){color:var(--ink)}
 /* Questions après une plongée */
 .fqi{margin:0 0 16px;font-size:15px;line-height:1.45}
 .fqf .q legend small{display:block;margin-top:2px}
@@ -7474,6 +7495,7 @@ ${s.no?`<section class="card about"><p>${esc(inc(s.no))}</p>${s.base?'<button cl
 ${card('dive','Plonger ici',ctrHtml+clSite(s)+cpSite(s))}
 <div id="rsf"></div>
 <div id="fqb"></div>
+<div id="ptb"></div>
 <div id="svb"></div>
 <div id="aut"></div>
 ${fillHtml(s)}
@@ -7483,7 +7505,7 @@ ${secHtml(s)}
 <p class="fine">Temps de route : calcul OpenStreetMap (OSRM) quand la connexion le permet, sinon estimation. Le départ et la destination sont alors envoyés à ce service. Le GPS part de ta position et donne le temps réel. Position sur la carte parfois approximative : vérifie la destination avant de partir.</p>
 <div class="cta"><a class="btn gm" href="${gm}" target="_blank" rel="noopener">${ico}Google Maps</a><a class="btn wz" href="${wz}" target="_blank" rel="noopener">${ico}Waze</a></div>`;
 $('#listv').hidden=true;$('#myv').hidden=true;$('#panel').classList.remove('my');$('#detv').hidden=false;$('#detv').scrollTop=0;$('#panel').classList.add('det');
-$('#back').addEventListener('click',close);if($('#siEnv'))$('#siEnv').onclick=()=>siEnvoi(s);myRow(s);psFiche(s);mrVa(s);ecDraw(s);fqDraw(s);fwDraw(s);phoDraw(s);ecFrais();svDraw(s);autour(s);osrm(s);pics(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const ua=$('#useAd');if(ua)ua.addEventListener('click',()=>oriForm(s.i));const sh=$('#setHm');if(sh)sh.addEventListener('click',()=>oriForm(s.i,'home'));const fg=$('#ftT.ftgo');if(fg)fg.addEventListener('click',()=>oriForm(s.i));const bb=$('#bathyB');if(bb)bb.addEventListener('click',()=>{const on=!bathyL;setBathy(on);open(s.i,false);if(on){if(!isDesk())setSheet('min');setTimeout(()=>map.flyTo([s.la,s.lo],Math.max(map.getZoom(),13),{duration:.7}),60);toast('Bathymétrie affichée : zoome sur le lac')}});const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
+$('#back').addEventListener('click',close);if($('#siEnv'))$('#siEnv').onclick=()=>siEnvoi(s);myRow(s);psFiche(s);mrVa(s);ecDraw(s);fqDraw(s);fwDraw(s);phoDraw(s);ptDraw(s);ecFrais();svDraw(s);autour(s);osrm(s);pics(s);const um=$('#useMe');if(um)um.addEventListener('click',()=>setOri('me'));const ua=$('#useAd');if(ua)ua.addEventListener('click',()=>oriForm(s.i));const sh=$('#setHm');if(sh)sh.addEventListener('click',()=>oriForm(s.i,'home'));const fg=$('#ftT.ftgo');if(fg)fg.addEventListener('click',()=>oriForm(s.i));const bb=$('#bathyB');if(bb)bb.addEventListener('click',()=>{const on=!bathyL;setBathy(on);open(s.i,false);if(on){if(!isDesk())setSheet('min');setTimeout(()=>map.flyTo([s.la,s.lo],Math.max(map.getZoom(),13),{duration:.7}),60);toast('Bathymétrie affichée : zoome sur le lac')}});const sb=$('#seeSm');if(sb)sb.addEventListener('click',()=>{close();setReg('FRN');query='saint-malo';$('#q').value='Saint-Malo';render()});
 if(!isDesk()&&$('#panel').dataset.s==='min')setSheet('mid');
 requestAnimationFrame(()=>focusOn(s));
 }
@@ -7565,7 +7587,7 @@ function openMy(){exOff(1);cur=null;if(route){map.removeLayer(route);route=null}
 function closeMy(){exOff(1);$('#myv').hidden=true;$('#listv').hidden=false;$('#panel').classList.remove('my','det')}
 // Une tuile par fonction : le même bouton que l'ancienne carte, avec son état quand il y en a un
 function alTuiles(){const s=biCarteL(),an=/Ton annonce/.test(s),T=(a,n,d,x)=>`<button type="button" ${a}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg><span>${n}${x?`<small>${esc(x)}</small>`:''}</span></button>`;
-return`<div class="alg">${psAv().length?'':T('data-ps="new"','Ma prochaine sortie','<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>')}${T('data-idb="new"','Préparer un voyage','<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>')}${T('data-rv="ouvre"','Tu rêves de…','<path d="M12 3l2.6 5.6 6 .7-4.500 4.100 1.200 6L12 16.500 6.700 19.400l1.200-6L3.400 9.300l6-.7z"/>')}${T('data-bi="new"','Trouver un binôme','<circle cx="8" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.800"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6M15.500 14.500c3.500 0 6 1.500 6 5"/>',an?'Annonce prête':'')}${T('data-am="liste"','Ma bande','<path d="M12 20s-8-5-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 9c0 6-8 11-8 11z"/>',AM.a.length?pl(AM.a.length,'carte reçue','cartes reçues'):'')}${phoTuiles(T)}${smCarteL()?T('data-sm="new"','Souvenir de voyage','<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/><circle cx="15.500" cy="9.500" r="1.500"/>'):''}</div>`}
+return`<div class="alg">${psAv().length?'':T('data-ps="new"','Ma prochaine sortie','<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>')}${T('data-idb="new"','Préparer un voyage','<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>')}${T('data-rv="ouvre"','Tu rêves de…','<path d="M12 3l2.6 5.6 6 .7-4.500 4.100 1.200 6L12 16.500 6.700 19.400l1.200-6L3.400 9.300l6-.7z"/>')}${T('data-bi="new"','Trouver un binôme','<circle cx="8" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.800"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6M15.500 14.500c3.500 0 6 1.500 6 5"/>',an?'Annonce prête':'')}${T('data-am="liste"','Ma bande','<path d="M12 20s-8-5-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 9c0 6-8 11-8 11z"/>',AM.a.length?pl(AM.a.length,'carte reçue','cartes reçues'):'')}${T('data-pt="ouvre"','Protéger',PTF)}${phoTuiles(T)}${smCarteL()?T('data-sm="new"','Souvenir de voyage','<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/><circle cx="15.500" cy="9.500" r="1.500"/>'):''}</div>`}
 function drawMy(){LA=null;const nd=Object.keys(MY.done).length+S.filter(s=>isDone(s)&&!MY.done[s.n]).length,lst=[...LOG].sort(lgSort)[0],nt=Object.keys(MY.todo).length;
 const byN=n=>S.find(s=>s.n===n);
 $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-a="close">${IC.back}Liste</button><p class="grp" style="--c:#0b5f86"><i></i>Mes listes</p></div>
@@ -8220,7 +8242,7 @@ saveLog(a=>a.forEach(y=>{const v=st.get(y.id);if(!v)return;if(v[0])y.pr=1;else d
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const bakCard=()=>{const t=ls('sauv','');return`<section class="card"><h3>💾 Sauvegarde</h3><p>Carnet, photos, listes, voyages, sorties, sites perso et profil sont seulement sur cet appareil. Garde une copie dans un fichier, pour un nouveau téléphone ou si les données du navigateur sont effacées.</p>${IOS&&navigator.standalone!==true?'<p><b>Sur iPhone et iPad :</b> ajoute l\'app à l\'écran d\'accueil avant de remplir ton carnet. Sinon Safari peut effacer ces données après 7 jours sans visite.</p>':''}<p>${t?'Dernière sauvegarde : '+esc(lgDt(t))+'.':'Pas encore de sauvegarde.'}</p><div class="act"><button type="button" data-lg="exp">Enregistrer un fichier</button>${LOG.some(x=>x.ph)?'<button type="button" data-lg="expl">Sans les photos</button>':''}<button type="button" data-lg="imp">Restaurer un fichier</button></div></section>`};
 const bakRedraw=()=>{if($('#myv').hidden)return;if($('#myv [data-lg=lists]'))drawLog();else if($('#myv [data-a=backup]'))drawMy()};
-async function bakExport(ph=true){const o={app:'sites-plongee',v:2,le:today(),carnet:readLog(),plonges:MY.done,afaire:Object.keys(MY.todo),voyages:MY.trips,perso:PERSO,alias:readAl(),jeu:JE,...(pfPlein(PF)?{profil:PF}:{}),...(AM.a.length||AM.k?{amis:AM}:{}),...(PS.length?{sorties:PS}:{}),...phoBak()};
+async function bakExport(ph=true){const o={app:'sites-plongee',v:2,le:today(),carnet:readLog(),plonges:MY.done,afaire:Object.keys(MY.todo),voyages:MY.trips,perso:PERSO,alias:readAl(),jeu:JE,...(pfPlein(PF)?{profil:PF}:{}),...(AM.a.length||AM.k?{amis:AM}:{}),...(PS.length?{sorties:PS}:{}),...phoBak(),...ptBak()};
 const nom='sites-plongee-'+today()+'.json',md=await mAll(ph).catch(()=>null);if(!md)toast('Profils et photos illisibles : absents du fichier');const f=new File([JSON.stringify(o).slice(0,-1),',"media":{',(md||[]).join(','),'}}'],nom,{type:'application/json'}),ok=()=>{ss('sauv',today());bakRedraw()};
 if(IOS&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});ok();return}catch(e){if(e.name==='AbortError')return}}
 const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);ok();toast('Fichier enregistré : '+nom)}
@@ -8239,7 +8261,7 @@ try{await mRestore(o.media,lg.map(x=>x.id),got)}catch(e){toast('Profils et photo
 dn.forEach(([n,d])=>{if(!MY.done[n])MY.done[n]=String(d).slice(0,10)});td.forEach(n=>{if(!MY.done[n]&&!LGN.has(n))MY.todo[n]=1});
 tr.forEach(t=>{const it=objs(t.items),id=String(t.id||'').slice(0,40),e=id&&MY.trips.find(x=>x.id===id);if(e)it.forEach(([n,v])=>{e.items[n]=!!(e.items[n]||v)});else{const pl=plClean(t.pl);MY.trips.push({id:id||newId(),name:String(t.name).slice(0,40),items:Object.fromEntries(it.map(([n,v])=>[n,!!v])),...(pl?{pl}:{})})}});
 const al=readAl();objs(o.alias).forEach(([k,v])=>{if(!(k in al)&&(v===0||typeof v==='string'))al[k]=v});ss(ALK,JSON.stringify(al));
-amRest(o.amis);phoRest(o.photosLieu);jeRest(o.jeu);
+amRest(o.amis);phoRest(o.photosLieu);ptRest(o.proteger);jeRest(o.jeu);
 if(o.profil){const q=pfClean(o.profil);if(pfPlein(q)&&(!pfPlein(PF)||q.m>PF.m)){PF=q;ecEcrit(PFK,PF)}}
 psClean(o.sorties).forEach(x=>{if(!PS.some(y=>y.id===x.id||y.d===x.d&&y.s===x.s))PS.push(x)});if(PS.length)psSave();
 saveMy();if(addPerso(ps)){savePerso();toast('Restauré : rechargement…');setTimeout(()=>location.reload(),700);return}
@@ -8973,7 +8995,7 @@ const idMo=v=>()=>{const b=$(`[data-mo="${v}"]`);if(b)b.click()};
 // Branchement sur la barre « Demander » : « visi 8 m, eau 6 degrés à Vodelée », « signale Barges fermé », « quelle visi à Vodelée ? »
 function ecIdAct(q){const p=ecPhrase(q);if(!p)return null;const mk=s=>({t:'',f:()=>ecVa(s,p)});if(!p.r||/^(?:ici|ce site)$/.test(p.r)){const s=S.der!=null?S[S.der]:null;return s&&!s.base&&!s.perso?mk(s):{non:'De quel site parles-tu ? Donne son nom, par exemple « Vodelée ».'}}
 return!p.l.length?{non:`Je ne trouve pas de site « ${p.r} ».`}:p.l.length===1?mk(p.l[0]):{choix:p.l.slice(0,8).map(s=>({...mk(s),lb:s.n,s2:s.l}))}}
-function idAct(q){{const e=phoIdAct(q)||siIdAct(q)||jeIdAct(q)||smIdAct(q)||rvIdAct(q)||amIdAct(q)||cpIdAct(q)||psIdAct(q)||pfIdAct(q)||ecIdAct(q)||fqIdAct(q);if(e)return e}const raw=q.normalize('NFC').replace(/[’`]/g,"'").replace(/[\s\u00a0]+/g,' ').replace(/[.!?]+$/,'').trim(),t=norm(raw);if(t.length!==raw.length)return null;let m;const seg=(m,i)=>{const k=t.indexOf(m[i],m.index);return raw.slice(k,k+m[i].length)};
+function idAct(q){{const e=phoIdAct(q)||siIdAct(q)||jeIdAct(q)||smIdAct(q)||rvIdAct(q)||amIdAct(q)||cpIdAct(q)||psIdAct(q)||pfIdAct(q)||ptIdAct(q)||ecIdAct(q)||fqIdAct(q);if(e)return e}const raw=q.normalize('NFC').replace(/[’`]/g,"'").replace(/[\s\u00a0]+/g,' ').replace(/[.!?]+$/,'').trim(),t=norm(raw);if(t.length!==raw.length)return null;let m;const seg=(m,i)=>{const k=t.indexOf(m[i],m.index);return raw.slice(k,k+m[i].length)};
 if(/^(?:aide|aide[- ]moi|help)$|\bque (?:peux|sais)[- ]tu\b|\bque puis[- ]je (?:demander|dire|faire)|\bqu'est[- ]ce que (?:tu|je) peux\b/.test(t))return{ecran:'aide'};if(/^(?:(?:je veux |commence |fais |lance )?(?:une |faire une )*(?:nouvelle|autre) (?:demande|recherche|conversation|discussion)|(?:on )?(?:recommence|repart|repars)(?:ons)? (?:a|de) zero)$/.test(t))return{t:'',f:()=>cvNeuve(1)};if(/\b(?:efface|supprime|vide|recommence|nouvelle)\w* (?:la |cette |une |toute la )?(?:nouvelle )?(?:conversation|discussion)\b/.test(t))return cvVideA();const tt=spDire(t)||exDire(t)||idTout(raw,t);if(tt)return tt;
 const off=/\b(?:desactive|enleve|retire|arrete|quitte|sans|normale?s?|classiques?)\b/.test(t);
 if(/\bdaltonien/.test(t))return off?{t:'Couleurs classiques',f:idMo('coul:std')}:{t:'Couleurs pour daltoniens',f:idMo('coul:dalt')};
@@ -11913,7 +11935,7 @@ box.append(...L);const vieux=document.createElement('div');vieux.className='rg0'
 const loc=()=>{notes[0].hidden=!m.querySelector('[data-la=loc][aria-pressed=true]')};new MutationObserver(loc).observe(grp('[data-la]'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});loc();
 dl.addEventListener('toggle',()=>{if(dl.open){const c=cur();lg.scrollTop=c.offsetTop-lg.offsetTop-90}});
 new MutationObserver(()=>{if(m.hidden)dl.open=false}).observe(m,{attributes:true,attributeFilter:['hidden']})}
-const VER='26/12/2026 (visite guidée de l’app)';
+const VER='26/12/2026 (Protéger : bons gestes, signalement et badges)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
@@ -12203,7 +12225,7 @@ const VIS=[
 {e:'site',c:['#panel'],t:'Tout sur un site',d:'Touche un site pour ouvrir sa fiche : profondeur, niveau, accès, état du jour. Garde-le dans « À faire » ou ajoute-le à un voyage.'},
 {e:'mes',c:['#myv [data-pf=open]','#myv [data-je=open]'],t:'Ton espace : « Mes listes »',d:'Crée ton avatar et gagne des bulles en découvrant des sites et des espèces. Jamais pour la profondeur ou le nombre de plongées.'},
 {e:'mes',c:()=>[$('#myv [data-lg=book]')?.closest('section')],t:'Ton carnet',d:'Note tes plongées ou importe celles de ton ordinateur. Chacune éclaire ta carte d\'exploration.'},
-{e:'mes',c:['#myv .alg'],t:'Prépare la suite',d:'Une sortie, un voyage, un binôme, un rêve de plongée : tout commence ici.'},
+{e:'mes',c:['#myv .alg'],t:'Prépare la suite',d:'Une sortie, un voyage, un binôme, un geste pour protéger l\'eau : tout commence ici.'},
 {e:'carte',c:['#panel .hrow .sosb'],t:'En cas d\'urgence',d:'« SOS » affiche les numéros à appeler selon le pays, même sans Internet.'},
 {e:'carte',c:['#vLeg','#vSat'],t:'À ta façon',d:'Ici, choisis ta langue, les couleurs ou la taille du texte. Et « ? » relance cette visite quand tu veux.'}];
 const VISITE='Zeelandbrug';   // fiche montrée en exemple ; absente, la première de la liste
@@ -12558,7 +12580,7 @@ const jeNi=()=>{const p=jeTot();let i=JEN.length-1;while(p<JEN[i][2])i--;return 
 // dep : démarrage. Rien n'est retiré, ce qui n'est plus reconnu devient acquis. Sinon le plongeur vient de changer quelque chose.
 let jeAtt={p:0,b:[],n:-1,c:0},jeT0=0,jeT1=0,jePr=0;
 function jeSync(dep){const t=today(),c=jeCtx(),av=JSON.stringify(JE),W=new Map(),a=(p,k)=>W.set(p+':'+k,jeVal(p)),p0=jeTot(),n0=jeNi();
-c.si.forEach(s=>a('s',s.n));c.sp.forEach(k=>a('e',k));{const v=new Set();[...c.eau].sort((x,y)=>x.d<y.d?-1:1).forEach(r=>{const m=r.s+'|'+r.d.slice(0,7);if(!v.has(m)){v.add(m);a('a',r.s+'|'+r.d)}})}c.fi.forEach(r=>a('f',r.s));c.cf.forEach(r=>a('c',r.s));if(typeof phoGains==='function')try{phoGains().forEach(x=>a('p',x.k))}catch(e){}jeBonus(c,a);JE.eq.forEach(q=>jeFaites(jeSom(q)).forEach(x=>a('k',x.id)));
+c.si.forEach(s=>a('s',s.n));c.sp.forEach(k=>a('e',k));{const v=new Set();[...c.eau].sort((x,y)=>x.d<y.d?-1:1).forEach(r=>{const m=r.s+'|'+r.d.slice(0,7);if(!v.has(m)){v.add(m);a('a',r.s+'|'+r.d)}})}c.fi.forEach(r=>a('f',r.s));c.cf.forEach(r=>a('c',r.s));if(typeof phoGains==='function')try{phoGains().forEach(x=>a('p',x.k))}catch(e){}jeBonus(c,a);ptGains(a);JE.eq.forEach(q=>jeFaites(jeSom(q)).forEach(x=>a('k',x.id)));
 // Une fiche renommée garde ses bulles sous son nouveau nom
 if(dep)for(const k in JE.g)if(/^[sSfFcbr]:/.test(k)){const n=k.slice(0,2)+ancN(k.slice(2));if(n!==k){JE.g[n]=JE.g[n]||JE.g[k];delete JE.g[k]}}
 if(dep)for(const k in JE.g)JE.g[k][0]=Math.max(JE.g[k][0],jeValK(k));
@@ -12923,6 +12945,139 @@ else if(a==='b'){if(pfK.b.includes(k))pfK.b=pfK.b.filter(x=>x!==k);else{if(pfK.b
 else if(!pfK.f)toast('Ta carte se prépare, réessaie dans un instant');
 else if(a==='sav')smDl(pfK.f);else navigator.share({files:[pfK.f]}).catch(x=>{if(x&&x.name!=='AbortError')smDl(pfK.f)})});
 $('#myv').addEventListener('change',e=>{if(e.target.id==='pfKn'){pfK.n=e.target.checked;pfKMaj()}});
+// ---------- Protéger : gestes par milieu, signalements, nettoyages. Tout reste sur l'appareil : l'app n'envoie rien, la personne contacte elle-même l'organisme.
+// POUR ENRICHIR : un geste = une ligne dans PTM, un organisme = une ligne dans PTC. Toujours avec une source lue (PTS). Jamais d'organisme non vérifié sur une page officielle.
+const PTK='protege-v1',PTV='26/12/2026';
+const PTS={
+op:['Office français de la biodiversité, herbiers','https://ofb.gouv.fr/les-herbiers-de-posidonies'],oe:['Office français de la biodiversité, posidonie','https://ofb.gouv.fr/especes/posidonie-posidonia-oceanica'],
+uk:['Gouvernement britannique, plongée près des herbiers et hippocampes','https://www.gov.uk/guidance/diving-and-snorkelling-around-seagrass-and-seahorses'],
+bs:['BSAC, conseils près des phoques','https://bsac.com/advice-and-support/protect-our-seas/guidance-on-seal-interactions'],
+un:['Convention de l\'UNESCO de 2001, article 2','https://www.irishstatutebook.ie/2023/en/act/pub/0026/sched7.html'],cu:['Ministère français de la Culture','https://www.culture.gouv.fr/catalogue-des-demarches-et-subventions/declaration-renouvellement/decouverte-de-bien-culturel-maritime'],
+eb:['EUROBATS, protection des gîtes souterrains','https://www.cms.int/sites/default/files/documents/publications/publication_series/EUROBATS_PublSer_No2_English_5th_edition_2017.pdf'],
+ca:['Étude STARESO, baie de Calvi, 2020','https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/dive_impact_rapport_final.pdf'],
+ba:['Université de Bangor, 732 personnes observées','https://www.bangor.ac.uk/international/news/scuba-divers-underestimate-how-much-damage-they-do-to-coral-reefs-weve-watched'],
+nn:['Campagne britannique Check, Clean, Dry','https://www.nonnativespecies.org/checkcleandry/'],iv:['Invasives.ie, page pour la plongée','https://invasives.ie/checkcleandry/divers/'],
+bg:['BSAC, filets perdus','https://www.bsac.com/news-and-blog/dealing-with-ghost-nets/'],gd:['Ghost Diving','https://www.ghostdiving.org/report/'],
+ma:['Préfecture de la Manche','https://manche.gouv.fr/contenu/telechargement/60147/464615/file/GT_DecouverteEnginExplosif.pdf'],eu:['Règlement européen 2016/1141','https://eur-lex.europa.eu/eli/reg_impl/2016/1141/oj?locale=fr']};
+const ptTx=s=>norm(s.n+' '+(s.no||'')),ptMed=s=>['mMO','mAD','mME'].includes(spEau(s)),ptSous=s=>!idSal(s)&&(s.ty==='mine'||s.ty==='grotte');
+// Milieux, du plus précis au plus général : [identifiant, nom, geste, comment, pourquoi, sources, reconnaît le site]
+const PTM=[
+['po','Herbier de posidonie','Reste au-dessus de l\'herbier','Ne pose ni palmes ni genoux sur les feuilles. En bateau, ancre sur le sable ou prends une bouée.','Une ancre peut arracher l\'herbier, et la posidonie ne pousse que de 1 à 6 cm par an.',['op','oe'],s=>idSal(s)&&(/posidoni/.test(ptTx(s))||/herbier/.test(ptTx(s))&&ptMed(s))],
+['zo','Autres herbiers marins','Ne laisse rien traîner dans les herbes','Rentre tes tuyaux et ton manomètre, et garde bras, jambes et matériel au-dessus du fond.','L\'herbier sert d\'abri à des animaux discrets, comme l\'hippocampe.',['uk'],s=>idSal(s)&&/zoster|herbier/.test(ptTx(s))&&!ptMed(s)],
+['hi','Hippocampes','Regarde l\'hippocampe cinq minutes au plus','Ne le touche pas, ne l\'entoure pas et ne le suis pas s\'il s\'éloigne. S\'il baisse la tête ou te tourne le dos, recule doucement.','Ce sont des signes de stress. Au Royaume-Uni, la loi interdit de le déranger dans son abri.',['uk'],s=>/hippocampe/.test(ptTx(s))],
+['ph','Phoques','Laisse le phoque décider','Reste calme, ne le suis pas, ne le touche pas et ne le nourris pas. Ne te place jamais entre lui et sa sortie.','Un phoque nourri ou poursuivi change ses habitudes. Et sa morsure peut provoquer une infection grave.',['bs'],s=>/\bphoques?\b/.test(ptTx(s))],
+['ep','Épaves','Laisse chaque objet à sa place','Regarde, prends des photos, ne ramasse rien.','Une épave se comprend grâce à la place de chaque objet. La convention de l\'UNESCO demande de penser d\'abord à la conserver sur place.',['un'],s=>s.ty==='epave'],
+['ch','Mines et grottes','Laisse dormir les chauves-souris','Hors de l\'eau, si tu en vois en hiver : pas de lumière vers elles, pas de flash, pas de bruit, et ne t\'attarde pas.','La lumière et la chaleur peuvent les réveiller pendant l\'hibernation.',['eb'],ptSous],
+['ro','Tombants et roches','Garde tes palmes loin de la paroi','Regarde où sont tes palmes avant de t\'arrêter, et ne prends pas appui sur la roche.','Près de Calvi, 22 personnes sur 27 ont touché le milieu au moins une fois en dix minutes. Les palmes sont la première cause des contacts involontaires.',['ca'],s=>idSal(s)&&(s.ty==='roche'||/gorgon|corallig|corail/.test(ptTx(s)))],
+['me','En mer, partout','Rentre tout ce qui pend','Accroche ton détendeur de secours et ton manomètre avant de descendre, et règle ta flottabilité loin du fond.','La plupart des contacts abîmants sont accidentels, et souvent on ne les remarque pas.',['ba','ca'],s=>idSal(s)],
+['do','Lacs, carrières et rivières','Vérifie, rince et sèche avant de changer d\'eau','Enlève la vase et les plantes, vide ton gilet, rince tout et laisse sécher le plus longtemps possible.','Certaines espèces envahissantes survivent plus de deux semaines sur du matériel humide.',['nn','iv'],s=>!idSal(s)&&s.ty!=='fosse']];
+const ptMil=s=>s.perso||s.base||s.ty==='fosse'?[]:PTM.filter(m=>m[6](s));
+// Organismes. q(s, pays, eau) : quand le proposer. l : langue du message. so : page officielle qui le cite.
+const PTUE='AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK'.split(' '),ptWal=(s,c)=>c==='BE'&&s.la<50.82,ptVla=(s,c)=>c==='BE'&&s.la>=50.68;
+const PTC={f:[
+{n:'Ghost Fishing UK',d:'Des équipes formées récupèrent les engins perdus au Royaume-Uni.',u:'https://ghostfishing.co.uk/report',b:'Ouvrir le formulaire',l:'en',so:['BSAC','https://www.bsac.com/news-and-blog/how-to-report-ghost-fishing-gear/'],q:(s,c)=>c==='GB'&&idSal(s)},
+{n:'GhostNetZero, app du WWF',d:'Pour la mer Baltique. App gratuite, à installer.',u:'https://www.wwf.de/themen-projekte/projektregionen/ostsee/geisternetze/ghostnetzeroai-how-ai-is-saving-marine-life',b:'Voir l\'app',l:'en',so:['WWF Allemagne','https://wwf.de/fileadmin/fm-wwf/Publikationen-PDF/Deutschland/WWF-Faltblatt-Sportboote-Geisternetze.pdf'],q:(s,c,w)=>w==='mBA'},
+{n:'Ghost Diving',d:'Réseau international d\'équipes formées. Le formulaire demande ton nom et ton e-mail.',u:'https://www.ghostdiving.org/report/',b:'Ouvrir le formulaire',l:'en',so:['Ghost Diving','https://www.ghostdiving.org/report/'],q:s=>idSal(s)}],
+d:[
+{n:'1718, en Wallonie',d:'Numéro gratuit de la Région pour une pollution ou une infraction.',t:'1718',l:'fr',so:['Service public de Wallonie','https://www.wallonie.be/fr/introduire-une-plainte-spw'],q:ptWal},
+{n:'Rijkswaterstaat, 0800-8002',d:'Numéro gratuit, pour les eaux gérées par l\'État néerlandais.',t:'08008002',l:'en',so:['Rijkswaterstaat','https://www.rijkswaterstaat.nl/water/waterbeheer/natuur-en-milieu/zwerfafval'],q:(s,c)=>c==='NL'}],
+e:[
+{n:'Service public de Wallonie',d:'Enquête sur les espèces envahissantes. Demande ton nom et ton e-mail. Une photo aide beaucoup.',u:'https://observatoire.biodiversite.wallonie.be/enquetes/enquete.aspx?e=invasives',b:'Ouvrir le formulaire',l:'fr',so:['Observatoire de la biodiversité, Wallonie','https://observatoire.biodiversite.wallonie.be/enquetes/enquete.aspx?e=invasives'],q:ptWal},
+{n:'Waarnemingen.be, en Flandre',d:'Le site choisi par l\'Autorité flamande. Un compte est nécessaire.',u:'https://waarnemingen.be/',b:'Ouvrir le site',l:'en',so:['Autorité flamande','https://www.vlaanderen.be/natuur-milieu-en-klimaat/milieuhinder/meldpunt-voor-schadelijke-uitheemse-dier-en-plantensoorten'],q:ptVla},
+{n:'Waarneming.nl',d:'Les provinces néerlandaises utilisent ces observations.',u:'https://waarneming.nl/',b:'Ouvrir le site',l:'en',so:['RVO, État néerlandais','https://www.rvo.nl/onderwerpen/invasieve-exoten/algemene-regels/gevonden-dier'],q:(s,c)=>c==='NL'},
+{n:'Centre de ressources Espèces exotiques envahissantes',d:'Le centre français conseillé pour signaler une espèce suspecte. Pas de formulaire : écris à l\'adresse de contact du site.',u:'https://especes-exotiques-envahissantes.fr/',b:'Ouvrir le site',l:'fr',so:['Office français de la biodiversité','https://ofb.gouv.fr/les-especes-exotiques-envahissantes'],q:(s,c)=>c==='FR'},
+{n:'iRecord',d:'Le site conseillé en Grande-Bretagne pour les espèces non indigènes.',u:'https://irecord.org.uk/enter-non-native-records',b:'Ouvrir le formulaire',l:'en',so:['GB Non-native Species Secretariat','https://www.nonnativespecies.org/checkcleandry/'],q:(s,c)=>c==='GB'},
+{n:'Invasives.ie',d:'Base nationale irlandaise des espèces envahissantes.',u:'https://invasives.ie/?p=803',b:'Ouvrir la page',l:'en',so:['Invasives.ie','https://invasives.ie/?p=803'],q:(s,c)=>c==='IE'},
+{n:'Commission européenne, EASIN',d:'Pour les espèces de la liste européenne. Il faut un compte EU Login et une à trois photos.',u:'https://easin.jrc.ec.europa.eu/ias',b:'Ouvrir la page',l:'en',so:['Centre commun de recherche','https://easin.jrc.ec.europa.eu/easin/CitizenScience/BecomeACitizen'],q:(s,c)=>PTUE.includes(c)}]};
+const ptSv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PTF='<path d="M5 20C4 11 9 5 20 4c0 11-6 17-15 16zM5 20l8-9"/>';
+const PTQ={f:['Un filet ou un engin de pêche perdu','Filet, casier, ligne','<path d="M3 5c6 3 12 3 18 0M4 5l3 14M20 5l-3 14M9 6.500l1.500 13M15 6.500l-1.500 13M5 11c5 2 9 2 14 0M6 16c4 1.500 8 1.500 12 0"/>','Filet ou engin de pêche perdu','Lost fishing gear'],
+d:['Des déchets ou une pollution','Plastique, pneus, huile, objet inconnu','<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5"/>','Déchets ou pollution','Litter or pollution'],
+e:['Une espèce envahissante','Écrevisse américaine, perche-soleil…','<path d="M12 8c3 0 5 2.500 5 6s-2 6-5 6-5-2.500-5-6 2-6 5-6zM9 9L6 5M15 9l3-4M7 13H3M17 13h4M8 18l-3 3M16 18l3 3"/>','Espèce envahissante','Invasive species']};
+const ptClean=o=>{const L=x=>(Array.isArray(x)?x:[]).filter(y=>y&&typeof y==='object'&&/^\d{4}-\d\d-\d\d$/.test(y.d)&&typeof y.id==='string').slice(-300);o=o&&typeof o==='object'?o:{};return{r:L(o.r).filter(x=>PTQ[x.t]&&typeof x.s==='string').map(x=>({id:x.id.slice(0,40),d:x.d,t:x.t,s:x.s.slice(0,120)})),n:L(o.n).map(x=>({id:x.id.slice(0,40),d:x.d,o:String(x.o||'').slice(0,80)})),g:(Array.isArray(o.g)?o.g:[]).filter(k=>PTM.some(m=>m[0]===k))}};
+let PT=ptClean(ecLit(PTK,null)),ptF=null;
+const ptSave=()=>{const ok=ecEcrit(PTK,PT);if(ok)jeBientot();return ok};
+addEventListener('storage',e=>{if(e.key===PTK)PT=ptClean(ecLit(PTK,null))});
+const ptBak=()=>PT.r.length||PT.n.length||PT.g.length?{proteger:PT}:{};
+function ptRest(o){if(!o)return;const x=ptClean(o),f=k=>x[k].forEach(y=>{if(!PT[k].some(z=>z.id===y.id))PT[k].push(y)});f('r');f('n');PT.g=[...new Set([...PT.g,...x.g])];ptSave()}
+// Bulles : un geste lu, une action par mois. Rien au poids, au nombre ni à la profondeur.
+const ptGains=a=>{PT.g.forEach(k=>a('l',k));PT.r.forEach(x=>a('w',x.t+'|'+x.s+'|'+x.d.slice(0,7)));PT.n.forEach(x=>a('w','net|'+x.d.slice(0,7)))};
+const ptPr=x=>(SPI[x]||[]).some(k=>k[0]==='pr');
+JEP.w=[10,'Prévenir le bon organisme, ou aider à un nettoyage, une fois par mois'];JEP.l=[2,'Découvrir un geste pour protéger un milieu'];
+JEPG.splice(3,0,['Protéger','wl']);
+JEFA.p='Protéger';
+JEB.push(
+{id:'gestes',fa:'p',t:'Palmes légères',d:'Découvre les gestes de trois milieux, chez toi ou avant de plonger.',but:3,n:()=>PT.g.length,i:'<path d="M12 3v7M9 10h6l3 10c-4 1.500-8 1.500-12 0zM10 13l-1 6M14 13l1 6"/>'},
+{id:'milieux',fa:'p',t:'Partout en douceur',d:'Découvre les gestes de tous les milieux.',but:PTM.length,n:()=>PT.g.length,i:PTF},
+{id:'alerte',fa:'p',t:'Bon réflexe',d:'Préviens le bon organisme d\'un filet perdu, de déchets ou d\'une espèce envahissante.',but:1,n:()=>PT.r.length,i:'<path d="M4 10v4h4l8 5V5l-8 5zM19 9c1.300 1.800 1.300 4.200 0 6"/>'},
+{id:'propre',fa:'p',t:'Coup de propre',d:'Aide à un nettoyage organisé, sous l\'eau ou à terre.',but:1,n:()=>PT.n.length,i:'<path d="M14 3l-3 9M7 12h9l1 9H5zM9 16v5M13 16v5"/>'},
+{id:'precieuse',fa:'p',t:'Rencontre précieuse',d:'Note une espèce à préserver, vue sans la toucher : phoque, grande nacre, corail rouge…',but:1,n:c=>[...c.sp].filter(ptPr).length,i:'<path d="M6 4h12l3 5-9 11L3 9zM3 9h18M9 9l3 11 3-11"/>'},
+{id:'tresors',fa:'p',t:'Trésors vivants',d:'Connais cinq espèces à préserver, vues sous l\'eau ou reconnues dans un jeu.',but:5,n:c=>[...c.kn].filter(ptPr).length,i:'<path d="M12 20s-8-5-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 9c0 6-8 11-8 11z"/><path d="M8 12c1.300-1.300 2.700-1.300 4 0s2.700 1.300 4 0"/>'});
+const ptSrc=l=>`<p class="pts">Source${l.length>1?'s':''} : ${l.map(k=>`<a href="${PTS[k][1]}" target="_blank" rel="noopener">${esc(PTS[k][0])}</a>`).join(', ')}</p>`;
+const ptPlus=(m,s)=>m[0]==='ep'&&s&&sosC(s)==='FR'?`<p>En France, une découverte se déclare dans les 48 heures.</p>${ptSrc(['cu'])}`:'';
+// ---------- Sur la fiche : un seul geste, le plus utile ici. Le reste s'ouvre à la demande.
+function ptDraw(s){const e=$('#ptb');if(!e)return;const l=ptMil(s);if(!l.length){e.innerHTML='';return}const m=l[0];
+e.innerHTML=`<section class="card pt"><h3><span class="ic">${ptSv(PTF)}</span>Plonger sans abîmer</h3><b class="ptt">${m[2]}</b><p>${m[3]}</p>
+<details data-pg="${m[0]}"><summary>Pourquoi ?</summary><p>${m[4]}</p>${ptSrc(m[5])}${ptPlus(m,s)}</details>
+${l.length>1?`<details data-pg="${l.slice(1).map(x=>x[0]).join(' ')}"><summary>${l.length>2?`${l.length-1} autres gestes ici`:'Un autre geste ici'}</summary>${l.slice(1).map(x=>`<p><b class="ptt">${x[2]}</b>${x[3]} ${x[4]}</p>${ptSrc(x[5])}${ptPlus(x,s)}`).join('')}</details>`:''}
+<div class="act"><button type="button" data-pt="new">Signaler un problème</button></div></section>`}
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.pg||!d.open)return;const n=d.dataset.pg.split(' ').filter(k=>!PT.g.includes(k));if(n.length){PT.g.push(...n);ptSave();const m=d.querySelector('summary em');if(m)m.textContent='✓ Découvert'}},true);
+// ---------- Page « Protéger »
+function ptOuvre(){ptF=null;showPane();$('#myv').onclick=null;const nm=t=>PTQ[t][3],j=[...PT.r.map(x=>({...x,k:'r',n:nm(x.t),w:x.s})),...PT.n.map(x=>({...x,k:'n',n:'Nettoyage organisé',w:x.o}))].sort((a,b)=>a.d<b.d?1:-1);
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pt="listes">${IC.back}Mes listes</button></div><div class="pto"><h2 tabindex="-1">Protéger</h2><p class="lieu">De petits gestes, près de chez toi.</p>
+<div class="ptq"><button type="button" data-pt="chercher">${ptSv(JEB.find(b=>b.id==='alerte').i)}<span><b>Signaler un problème</b><small>Filet perdu, déchets, espèce envahissante</small></span></button><button type="button" data-pt="net">${ptSv(JEB.find(b=>b.id==='propre').i)}<span><b>J'ai aidé à un nettoyage</b><small>Sous l'eau ou à terre, avec un groupe</small></span></button></div>
+<h3>Le bon geste, milieu par milieu</h3>${PTM.map(m=>`<details class="pt ptg" data-pg="${m[0]}"><summary>${m[1]}<em>${PT.g.includes(m[0])?'✓ Découvert':''}</em></summary><b class="ptt">${m[2]}</b><p>${m[3]} ${m[4]}</p>${ptSrc(m[5])}</details>`).join('')}
+${JE.off?'':`<h3>Tes badges</h3><ul class="jeg">${JEB.filter(b=>b.fa==='p').map(b=>`<li><button type="button" data-je="b" data-k="${b.id}">${jeMd(b,JE.b[b.id])}<b>${esc(b.t)}</b><span class="sr">${JE.b[b.id]?', obtenu':', à découvrir'}</span></button></li>`).join('')}</ul>`}
+${j.length?`<h3>Ce que tu as fait</h3><ul class="ptj">${j.map(x=>`<li><b>${x.n}</b>${x.w?esc(x.w)+' · ':''}${esc(lgDt(x.d))}<br><button type="button" data-pt="sup" data-k="${x.k}" data-id="${esc(x.id)}">Retirer</button></li>`).join('')}</ul>`:''}
+<p class="fine">Tout reste sur cet appareil. Pages des organismes vérifiées le ${PTV}.</p></div>`;$('#myv').scrollTop=0;$('#myv h2').focus({preventScroll:true})}
+function ptNet(){showPane();$('#myv').onclick=null;const j=[[ecJ(0),'Aujourd\'hui'],[ecJ(1),'Hier']];ptF={net:1,d:j[0][0]};
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pt="hub">${IC.back}Protéger</button></div><div class="pto ecf"><h2 tabindex="-1">Un nettoyage organisé</h2><p class="lieu">Trier sur la berge compte autant que plonger.</p>
+<h3 id="ptdT">Quand ?</h3><div class="ecc" role="group" aria-labelledby="ptdT">${j.map(([d,t])=>`<button type="button" data-pt="jour" data-k="${d}" aria-pressed="${d===ptF.d}">${t}</button>`).join('')}</div><p style="margin:10px 0 0"><label>Un autre jour <input type="date" id="ptD" max="${today()}"></label></p>
+<h3><label for="ptO">Où ?</label></h3><input id="ptO" maxlength="80" autocomplete="off" placeholder="Facultatif"><div class="act"><button type="button" class="pri" data-pt="netok">Ajouter</button></div><p class="fine">Peu importe la quantité. Sous l'eau, suis toujours les consignes de l'équipe qui organise.</p></div>`;$('#myv').scrollTop=0;$('#myv h2').focus({preventScroll:true});$('#ptD').addEventListener('change',e=>{if(e.target.value&&e.target.value<=today()){ptF.d=e.target.value;ptJour()}})}
+const ptJour=()=>document.querySelectorAll('[data-pt=jour]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===ptF.d));
+// ---------- Signaler : le site, ce qu'on a vu, puis qui prévenir
+function ptCherche(t){showPane();$('#myv').onclick=null;ptF={t:t||null};$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pt="hub">${IC.back}Protéger</button></div><div class="pto"><h2 tabindex="-1">Sur quel site ?</h2><input id="ptS" type="search" autocomplete="off" aria-label="Nom du site ou de la ville" placeholder="Nom du site ou de la ville"><ul class="ptl" id="ptL"></ul></div>`;$('#myv').scrollTop=0;
+const f=()=>{const q=norm($('#ptS').value).trim();let l;if(q.length<2)l=[S.der!=null?S[S.der]:null,...[...LOG].sort(lgSort).map(lgSite)].filter((s,i,a)=>s&&a.indexOf(s)===i);else l=S.filter(s=>norm(s.n+' '+s.l).includes(q)).sort((a,b)=>norm(b.n).startsWith(q)-norm(a.n).startsWith(q));l=l.filter(s=>!s.perso&&!s.base&&s.ty!=='fosse').slice(0,8);$('#ptL').innerHTML=l.map(s=>`<li><button type="button" data-pt="site" data-k="${s.i}">${esc(s.n)}<small>${esc(s.l)}</small></button></li>`).join('')||(q.length<2?'':'<li>Aucun site trouvé.</li>')};$('#ptS').addEventListener('input',f);f();$('#ptS').focus({preventScroll:true})}
+function ptForm(s,t){ptF={s,t:t||null,d:today(),sp:null,ok:0};showPane();$('#myv').onclick=null;ptPose();$('#myv').scrollTop=0;$('#myv h2').focus({preventScroll:true})}
+const ptEx=s=>{const w=spEau(s),a=SP.filter(e=>(SPI[e.la]||[]).some(k=>k[0]==='ex'));return w?a.filter(e=>e.n[w]):idSal(s)?[]:a};
+const ptOrg=(s,t)=>PTC[t].filter(o=>o.q(s,sosC(s),spEau(s)));
+function ptMsg(l){const f=ptF,s=f.s,e=f.sp&&SPL.get(f.sp),x=($('#ptX')?.value||'').trim(),g=s.la.toFixed(5)+', '+s.lo.toFixed(5),d=f.d.split('-').reverse().join('/');
+return l==='fr'?`Bonjour,\n\n${PTQ[f.t][3]}${e?` : ${e.f} (${e.la})`:''}\nSite de plongée : ${s.n}, ${s.l}\nPosition du site (parfois approximative) : ${g}\nVu le : ${d}${x?`\nPrécisions : ${x}`:''}\n\nMerci`:`Hello,\n\n${PTQ[f.t][4]}${e?`: ${e.la}`:''}\nDive site: ${s.n}, ${s.l}\nSite position (may be approximate): ${g}\nSeen on: ${f.d}${x?`\nDetails (in the diver's language): ${x}`:''}\n\nThank you`}
+const PTR={f:s=>`<b>Garde tes distances</b><p>Un filet peut te piéger toi aussi. Ne le coupe pas et ne le remonte pas : c'est le travail d'équipes formées.</p><p>Un animal est pris dedans ? Préviens d'abord les secours.</p><button type="button" data-sos="${s.i}">Voir les numéros</button><p>Sources : ${['bg','gd'].map(k=>`<a href="${PTS[k][1]}" target="_blank" rel="noopener">${esc(PTS[k][0])}</a>`).join(', ')}</p>`,
+d:s=>`<b>Ne remonte rien de lourd, de coupant ou d'inconnu</b><p>Un objet qui ressemble à une munition ? Ne le touche pas, éloigne-toi et préviens les autorités.</p><button type="button" data-sos="${s.i}">Voir les numéros</button><p>Source : <a href="${PTS.ma[1]}" target="_blank" rel="noopener">${esc(PTS.ma[0])}</a></p>`,
+e:()=>`<b>Prends une photo, laisse l'animal ou la plante sur place</b><p>Ne déplace jamais une espèce envahissante vers une autre eau. Un doute sur l'espèce ? Dis-le simplement.</p><p>Source : <a href="${PTS.eu[1]}" target="_blank" rel="noopener">${esc(PTS.eu[0])}</a></p>`};
+function ptPose(){const f=ptF,s=f.s,o=f.t?ptOrg(s,f.t):[],x=f.t==='e'?ptEx(s):[];
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pt="${f.t?'choix':'fiche'}">${IC.back}${f.t?'Retour':'La fiche'}</button></div><div class="pto ecf"><h2 tabindex="-1">${f.t?PTQ[f.t][3]:'Qu\'as-tu vu ?'}</h2><p class="lieu">${esc(s.n)} · ${esc(s.l)}</p>${!f.t?`<div class="ptq">${Object.entries(PTQ).map(([k,q])=>`<button type="button" data-pt="quoi" data-k="${k}">${ptSv(q[2])}<span><b>${q[0]}</b><small>${q[1]}</small></span></button>`).join('')}</div>`:`
+<div class="ptr">${PTR[f.t](s)}</div>
+${x.length?`<h3>Tu la reconnais ?</h3><div class="pte"><ul class="spg">${x.map(e=>`<li><button type="button" data-pt="esp" data-k="${e.la}" aria-pressed="${f.sp===e.la}">${spImg(e)}<b>${esc(e.c)}</b></button></li>`).join('')}</ul></div>`:''}
+<h3 id="ptdT">C'était quand ?</h3><div class="ecc" role="group" aria-labelledby="ptdT">${[[ecJ(0),'Aujourd\'hui'],[ecJ(1),'Hier'],[ecJ(2),'Avant-hier']].map(([d,t])=>`<button type="button" data-pt="jour" data-k="${d}" aria-pressed="${d===f.d}">${t}</button>`).join('')}</div>
+<h3><label for="ptX">Où exactement, et de quelle taille ?</label></h3><input id="ptX" maxlength="200" autocomplete="off" placeholder="Facultatif : près du ponton, environ 3 m">
+<h3>Qui prévenir ?</h3>${o.map((c,i)=>`<div class="ptc"><b>${c.n}</b><p>${c.d}</p><div class="act">${c.t?`<a href="tel:${c.t}">Appeler</a>`:`<a href="${c.u}" target="_blank" rel="noopener">${c.b}</a>`}<button type="button" data-pt="copie" data-k="${c.l}">Copier le message${c.l==='en'?' en anglais':''}</button></div><p class="pts">Vérifié sur : <a href="${c.so[1]}" target="_blank" rel="noopener">${esc(c.so[0])}</a></p></div>`).join('')}
+<div class="ptc"><b>${o.length?'Le centre ou le gestionnaire du site':'Le centre, le club ou la commune'}</b><p>${o.length?'Il connaît le lieu et peut agir vite.':'Nous n\'avons pas encore d\'organisme vérifié pour ce cas ici. Les personnes qui gèrent le site sauront qui prévenir.'}</p><div class="act"><button type="button" data-pt="copie" data-k="fr">Copier le message</button></div></div>
+<p>L'app n'envoie rien à ta place. Reviens ici quand c'est fait.</p><div class="act"><button type="button" class="pri" data-pt="fait" style="flex:1">C'est fait, j'ai prévenu</button></div>`}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;const a=b.dataset.pt,k=b.dataset.k;
+if(a==='new')ptForm(S[cur]);
+else if(a==='hub'||a==='ouvre')ptOuvre();
+else if(a==='listes'){openMy();$('#myv').scrollTop=0}
+else if(a==='chercher')ptCherche();
+else if(a==='site')ptForm(S[+k],ptF&&ptF.t);
+else if(a==='fiche'){const s=ptF.s;ptF=null;closeMy();open(s.i,false);if(!isDesk())setSheet('max');setTimeout(()=>$('#ptb')?.scrollIntoView({block:'center'}),60)}
+else if(a==='quoi'||a==='choix'){ptF.t=a==='quoi'?k:null;ptF.sp=null;ptPose();$('#myv').scrollTop=0;$('#myv h2').focus({preventScroll:true})}
+else if(a==='jour'){ptF.d=k;if($('#ptD'))$('#ptD').value='';ptJour()}
+else if(a==='esp'){ptF.sp=ptF.sp===k?null:k;document.querySelectorAll('[data-pt=esp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===ptF.sp))}
+else if(a==='copie')idCopie(ptMsg(k),'Message copié');
+else if(a==='fait'){const f=ptF;if(f.ok)return;f.ok=1;PT.r.push({id:ecCle(),d:f.d,t:f.t,s:f.s.n});if(!ptSave())return;ptOuvre();toast('Merci ! C\'est noté.')}
+else if(a==='net')ptNet();
+else if(a==='netok'){PT.n.push({id:ecCle(),d:ptF.d,o:$('#ptO').value.trim()});if(!ptSave())return;ptOuvre();toast('Merci ! C\'est noté.')}
+else if(a==='sup'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer : retirer';return}const c=b.dataset.k;PT[c]=PT[c].filter(x=>x.id!==b.dataset.id);ptSave();ptOuvre()}});
+// ---------- À l'écrit ou à la voix : « signaler un filet à Zeelandbrug », « comment protéger la mer »
+function ptIdAct(q){const t=norm(q).replace(/[’`]/g,"'").replace(/œ/g,'oe').trim();
+if(/\bnettoyages?\b/.test(t)&&/\b(?:aide|participe|note|ajoute|fait)\w*\b/.test(t))return{t:'',f:ptNet};
+const k=/\b(?:filets?|casiers?|engins? de peche)\b/.test(t)?'f':/\b(?:dechets?|pollution|ordures?|plastiques?|pneus?)\b/.test(t)?'d':/\b(?:envahissante?s?|invasive?s?)\b/.test(t)?'e':'';
+if(k&&/\b(?:signal\w*|previen\w*|prevenir|j'ai (?:vu|trouve)|on a (?:vu|trouve)|qui (?:appeler|contacter))\b/.test(t)){const r=t.replace(/\b(?:signal\w*|previen\w*|prevenir|j'ai|on|a|vu|trouve|qui|appeler|contacter|je|veux|voudrais|filets?|casiers?|engins?|de|peche|perdue?s?|abandonnee?s?|dechets?|pollution|ordures?|plastiques?|pneus?|especes?|envahissante?s?|invasive?s?|une?|des|du|les?|la|l'|au|aux|dans|sur|pres|ici|site|ce|pour|en)\b/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(),m=r?match({site:r,loc:'',cty:'',pt:null}).c.map(x=>x.s).filter(s=>!s.perso&&!s.base&&s.ty!=='fosse'):/\b(?:ici|ce site)\b/.test(t)&&idCeS()?[idCeS()]:[];
+return{t:'',f:()=>{if(m.length===1||m.length&&norm(m[0].n).includes(r))ptForm(m[0],k);else{ptCherche(k);if(r){$('#ptS').value=r;$('#ptS').dispatchEvent(new Event('input'))}}}}}
+if(/\b(?:proteger|preserver|respecter|sans abimer|bons? gestes?)\b/.test(t)&&/\b(?:mers?|eau|ocean|lacs?|nature|environnement|fonds?|milieux?|gestes?|plonger)\b/.test(t))return{t:'De petits gestes, milieu par milieu',f:ptOuvre};
+return null}
 jeSync(1);jePr=1;
 EX.pret=1;render();
 map.whenReady(()=>setTimeout(()=>fit(S.filter(s=>s.g==='BE'&&!s.sea)),50));
