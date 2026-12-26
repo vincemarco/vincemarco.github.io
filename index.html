@@ -12242,7 +12242,7 @@ ${li('Itinéraires et liens','Google Maps, Waze ou le site d\'un club reçoivent
 const d=$('#apv');d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()});d.showModal();d.querySelector('[data-x]').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-apv]');if(!b)return;e.preventDefault();$('#fondM')&&($('#fondM').hidden=true);setTimeout(apOpen,0)});
 {const m=$('#rgB');if(m){m.insertAdjacentHTML('beforeend','<h3>ScubaTrotter</h3><button type="button" class="rga">À propos et vie privée</button>');m.querySelector('.rga').addEventListener('click',e=>{e.stopPropagation();$('#fondM').hidden=true;$('#vSat')?.setAttribute('aria-expanded','false');apOpen()})}}
-const VER='26/12/2026 (équipement)';
+const VER='26/12/2026 (équipement en 15 langues)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
