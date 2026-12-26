@@ -316,6 +316,23 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 #bvn button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [data-txt=grand] #bvn{zoom:1.12}[data-txt=max] #bvn{zoom:1.25;max-width:calc((100vw - 32px)/1.25)}
 /* Visite guidée */
+/* Premiers pas */
+#bvn{box-sizing:border-box;width:min(400px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto}[data-txt=grand] #bvn{width:min(400px,calc((100vw - 24px)/1.12));max-width:none;max-height:calc((100dvh - 24px)/1.12)}[data-txt=max] #bvn{width:min(400px,calc((100vw - 24px)/1.25));max-width:none;max-height:calc((100dvh - 24px)/1.25)}
+#bvn h2:focus{outline:0}#bvn:not([data-e=un]) h2{margin-top:0}
+#bvn button.bv2{background:var(--soft);color:var(--ink);font-size:16px;margin-top:8px}
+#bvn .bvq{display:flex;gap:8px;margin:0 0 8px}#bvn .bvq input{flex:1;min-width:0;height:52px;box-sizing:border-box;border:1.5px solid var(--mute);border-radius:14px;padding:0 14px;background:var(--card);color:var(--ink);font:inherit;font-size:17px}#bvn .bvq input:focus-visible{outline:3px solid light-dark(#0b5f86,#7fd0ec);outline-offset:1px}
+#bvn .bvq button{width:auto;flex:none;margin:0;padding:0 16px;font-size:16px}
+#bvn #bvM{margin:0 0 8px;text-align:left}#bvn #bvM:empty{display:none}
+#bvn .bis{text-align:left;margin:0 0 4px}#bvn .bis button{width:100%;margin:0 0 8px;min-height:56px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:400;font-size:16px}#bvn .bis b{font-size:16.5px}#bvn .bis small{font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#bvn p.bvf{font-size:13.5px;line-height:1.4;color:var(--mute);margin:8px 0 10px}#bvn .bvd{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 6px;margin:0 0 6px}#bvn .bvd button{width:auto;min-height:44px;margin:0;padding:0 8px;background:none;color:light-dark(#0b5f86,#7fd0ec);font-size:15.5px;text-decoration:underline}
+[data-coul=dalt] #bvn :is(.bvp,.bvq button){background:var(--pri)}[data-coul=dalt] #bvn .bvd button{color:var(--lien)}
+[data-contr=fort] #bvn :is(.bis button,.bv2,.bvq input){border:2px solid var(--ink)}[data-contr=fort] #bvn :is(.bis small,.bis em,.bvf,.bvd button){color:var(--ink)}
+/* Fiche : l'essentiel d'abord */
+#detv .facts{margin-bottom:12px}#detv .facts .mot b{font-size:16.5px}#detv .facts .ftgo b{font-size:16.5px;line-height:1.15}#detv .facts .ftgo{border-radius:14px;padding:12px 10px}
+#bvn h2{text-wrap:balance}
+#detv .facts{grid-template-columns:1fr 1fr 1.3fr}[data-txt=max] #detv .facts{grid-template-columns:1fr 1fr}[data-txt=max] #detv #ftT{grid-column:span 2}
+[data-contr=fort] #detv .facts{grid-template-columns:1fr 1fr}[data-contr=fort] #detv #ftT{grid-column:span 2}#detv .facts span{overflow-wrap:break-word;hyphens:auto}
+[data-txt=max] #detv .facts>:first-child:not(:last-child){grid-column:auto}
 #bvn button.bvl{background:none;color:light-dark(#0b5f86,#7fd0ec);font-size:16px;min-height:48px;margin-top:6px}
 #viS{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;color:var(--ink)}#viS::backdrop{background:none}#viS h2:focus{outline:0}
 #viT{position:absolute;border-radius:18px;box-shadow:0 0 0 200vmax rgba(5,25,38,.62);outline:3px solid #ffd56b;outline-offset:0;pointer-events:none;transition:left .32s ease,top .32s ease,width .32s ease,height .32s ease}
@@ -335,7 +352,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 @media(prefers-reduced-motion:reduce){#viT,#viC{transition:none}}
 </style>
 <aside id="panel" data-s="min" aria-label="Liste des sites">
-<div id="grab"><span class="bar"></span><div class="hrow"><div class="ht"><h1>ScubaTrotter</h1><span id="cnt"></span></div><button type="button" class="sosb" data-sos="" aria-label="Urgence plongée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.3v.1"/></svg>SOS</button><button type="button" id="myBtn" class="mybtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Mes listes</button></div></div>
+<div id="grab"><span class="bar"></span><div class="hrow"><div class="ht"><h1>ScubaTrotter</h1><span id="cnt"></span></div><button type="button" class="sosb" data-sos="" aria-label="Urgence plongée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.3v.1"/></svg>SOS</button><button type="button" id="myBtn" class="mybtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>Mon espace</button></div></div>
 <div class="pane alx" id="listv">
 <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Site, ville, région…" autocomplete="off" aria-label="Chercher un site"></div>
 <div id="alF"><button type="button" id="alB" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filtres et trajets</span></button><button type="button" id="cpGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9.500 20v-6h5v6"/></svg><span>Centres</span></button></div><p id="alR" role="status" hidden></p>
@@ -7480,18 +7497,18 @@ $('#detv').innerHTML=`<div class="dtop"><button class="back" type="button" id="b
 <p class="tyl" style="--c:${TYC[s.ty]}"><span>${tyIc(s.ty,15)}</span>${esc(TYPES[s.ty])}</p>
 <h2>${esc(s.n)}</h2><p class="lieu">${esc(s.l)}</p>${mgSite(s)}${s.perso?`<section class="card perso"><h3>Mon site perso</h3><p>Visible seulement sur cet appareil.</p><div class="act"><button type="button" data-pa="edit">Modifier</button><button type="button" data-pa="share">Partager</button><button type="button" class="pri" data-pa="prop">Proposer pour la carte commune</button><button type="button" data-pa="del">Supprimer</button></div></section>`:''}
 ${bd.length?`<div class="badges">${bd.map(k=>`<span class="bd ${k}">${esc(ST[k]||k)}</span>`).join('')}</div>`:''}
-<div class="myb" id="myb"></div><div id="tpick"></div><div id="lgd"></div>${phoPlace('site',s.n)}<div id="bib"></div><div id="spb"></div><div id="mrb"></div><div id="ecb"></div>
-<div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div>${t?`<div id="ftT"><b>${esc(t.tl)}</b><span>Trajet${t.est?' estimé':''} ${esc(oriLbl())}</span></div><div id="ftK"><b>${t.km}&nbsp;km</b><span>Route, estim.</span></div>`:`<button type="button" id="ftT" class="ftgo" style="grid-column:span 2"><b>Trajet</b><span>Choisis ton point de départ ›</span></button>`}</div>
+${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
+<div class="facts"><div class="${tech(s)||cave(s)?'deep':''}"><b>${esc(s.d||'—')}</b><span>${s.d?'Profondeur':'Profondeur inconnue'}</span></div><div class="mot"><b>${s.ac==='b'?'Du bord':s.ac==='o'?'En bateau':s.ac?'Bord ou bateau':'À vérifier'}</b><span>Accès</span></div>${t?`<div id="ftT"><b>${esc(t.tl)}</b><span>${t.km}&nbsp;km</span><span>Trajet${t.est?' estimé':''} ${esc(oriLbl())}</span></div>`:`<button type="button" id="ftT" class="ftgo"><b>Trajet</b><span>D'où pars-tu ? ›</span></button>`}</div>
+<div class="lvl" aria-label="Niveau requis">${levelV(s).map(([c,t,d])=>`<div class="${c}"><i>${c==='min'?'✓':c==='unk'?'?':'!'}</i><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></div>`).join('')}</div><p class="fine" style="margin:-4px 0 12px">Repères indicatifs (ADIP/CMAS, PADI). Le club ou le centre fixe les conditions d'accès.</p>${s.ubs?`<p class="warn ubs">${esc(UBSTXT)}</p>`:''}
+${s.no?`<section class="card about"><p>${esc(inc(s.no))}</p>${s.base?'<button class="back" type="button" id="seeSm" style="margin-top:10px">Voir les sites du club</button>':''}</section>`:''}
 ${dnSite(s)}
+<div class="pics" id="pics" aria-live="polite"></div>
+<div id="phs"></div>
+<div class="myb" id="myb"></div><div id="tpick"></div><div id="lgd"></div>${phoPlace('site',s.n)}<div id="bib"></div><div id="spb"></div><div id="mrb"></div><div id="ecb"></div>
 <div id="fwb"></div>
 <div class="quick"><a class="qb" href="https://www.google.com/maps/@?api=1&map_action=map&center=${s.la},${s.lo}&zoom=${sea?13:16}&basemap=satellite" target="_blank" rel="noopener">${IC.sat}Vue satellite</a><a class="qb" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((sea?'plan plongée ':'plan site de plongée ')+s.n+' '+place)}" target="_blank" rel="noopener">${IC.plan}Plans du site</a>${s.bathy?`<button class="qb" type="button" id="bathyB" aria-pressed="${!!bathyL}" style="grid-column:1/-1;cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6c3-2 6 2 9 0s6-2 9 0"/><path d="M4 11c2 3 5 6 8 6s6-3 8-6"/><path d="M8 13.5c1.5 1 2.6 1.4 4 1.4"/></svg>${bathyL?'Masquer la bathymétrie':'Voir la bathymétrie (fond du lac)'}</button>`:''}${s.perso?'':'<button class="qb" type="button" id="siEnv" style="grid-column:1/-1;cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>Envoyer ce site</button>'}</div>
-<div id="phs"></div>
-<div class="pics" id="pics" aria-live="polite"></div>
 ${s.bathy&&bathyL?`<section class="card bathy"><p><b>Bathymétrie officielle (SPW)</b> : couleurs = <b>altitude du fond</b> en mètres, pas la profondeur. Profondeur ≈ niveau du lac le jour de la plongée − altitude du fond. Levé daté, à titre indicatif : le fond évolue.</p><img src="${BATHY_LEG}" alt="Légende de la bathymétrie" loading="lazy" style="max-width:100%;margin-top:6px" onerror="this.remove()"></section>`:''}
-${warn.map(([c,w])=>`<p class="warn ${c}">${esc(w)}</p>`).join('')}
-<div class="lvl" aria-label="Niveau requis">${levelV(s).map(([c,t,d])=>`<div class="${c}"><i>${c==='min'?'✓':c==='unk'?'?':'!'}</i><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></div>`).join('')}</div><p class="fine" style="margin:-4px 0 12px">Repères indicatifs (ADIP/CMAS, PADI). Le club ou le centre fixe les conditions d'accès.</p>${s.ubs?`<p class="warn ubs">${esc(UBSTXT)}</p>`:''}
 ${s.p?`<p class="mine"><b>Tes plongées ici : ${s.p[0]}</b><br>Max ${esc(s.p[1])} m · dernière le ${esc(s.p[2])}</p>`:''}
-${s.no?`<section class="card about"><p>${esc(inc(s.no))}</p>${s.base?'<button class="back" type="button" id="seeSm" style="margin-top:10px">Voir les sites du club</button>':''}</section>`:''}
 ${card('dive','Plonger ici',ctrHtml+clSite(s)+cpSite(s))}
 <div id="rsf"></div>
 <div id="fqb"></div>
@@ -7573,11 +7590,11 @@ box.innerHTML='<div class="pgrid">'+'<span class="psk"></span>'.repeat(3)+'</div
 findPics(s).then(a=>{if(cur!==s.i)return;const b=$('#pics');if(!b)return;
 b.innerHTML=a.length?`<div class="pgrid">${a.map(p=>`<a href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="Photo près de ${esc(s.n)}" loading="lazy" onerror="this.parentNode.remove()"><small>${esc(p.by||'Auteur inconnu')}${p.lic?' · '+esc(p.lic):''}</small></a>`).join('')}</div><p class="pcap">Photos libres (Wikimedia Commons) du site ou de plongées sur place.</p>${gl}`:gl})}
 const RT={};
-function osrm(s){if(!oriPt())return;const o=origin(),d=s.nv||[s.la,s.lo];const k=o.join()+'|'+d.join();const show=r=>{if(cur!==s.i||!r)return;const m=Math.round(r.duration/60/5)*5,km=Math.round(r.distance/1000);$('#ftT').innerHTML=`<b>${esc(fmt(Math.max(5,m)))}</b><span>Route ${esc(oriLbl())} <span class="osm">(OSM)</span></span>`;$('#ftK').innerHTML=`<b>${km}&nbsp;km</b><span>Par la route <span class="osm">(OSM)</span></span>`};
+function osrm(s){if(!oriPt())return;const o=origin(),d=s.nv||[s.la,s.lo];const k=o.join()+'|'+d.join();const show=r=>{if(cur!==s.i||!r)return;const m=Math.round(r.duration/60/5)*5,km=Math.round(r.distance/1000);$('#ftT').innerHTML=`<b>${esc(fmt(Math.max(5,m)))}</b><span>${km}&nbsp;km</span><span>Route ${esc(oriLbl())} <span class="osm">(OSM)</span></span>`};
 if(RT[k]){show(RT[k]);return}if(!navigator.onLine)return;
 const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),8000);
 fetch(`https://router.project-osrm.org/route/v1/driving/${o[1]},${o[0]};${d[1]},${d[0]}?overview=false`,ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(j=>{clearTimeout(tm);if(j.code==='Ok'&&j.routes&&j.routes[0]){RT[k]=j.routes[0];show(RT[k])}}).catch(()=>{})}
-// ---------- Mes listes
+// ---------- Mon espace
 let alO=false;
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=c=>JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,'+').replace(/_/g,'/')))));
@@ -7590,8 +7607,8 @@ function alTuiles(){const s=biCarteL(),an=/Ton annonce/.test(s),T=(a,n,d,x)=>`<b
 return`<div class="alg">${psAv().length?'':T('data-ps="new"','Ma prochaine sortie','<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>')}${T('data-idb="new"','Préparer un voyage','<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>')}${T('data-rv="ouvre"','Tu rêves de…','<path d="M12 3l2.6 5.6 6 .7-4.500 4.100 1.200 6L12 16.500 6.700 19.400l1.200-6L3.400 9.300l6-.7z"/>')}${T('data-bi="new"','Trouver un binôme','<circle cx="8" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.800"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6M15.500 14.500c3.500 0 6 1.500 6 5"/>',an?'Annonce prête':'')}${T('data-am="liste"','Ma bande','<path d="M12 20s-8-5-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 9c0 6-8 11-8 11z"/>',AM.a.length?pl(AM.a.length,'carte reçue','cartes reçues'):'')}${T('data-pt="ouvre"','Protéger',PTF)}${phoTuiles(T)}${smCarteL()?T('data-sm="new"','Souvenir de voyage','<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/><circle cx="15.500" cy="9.500" r="1.500"/>'):''}</div>`}
 function drawMy(){LA=null;const nd=Object.keys(MY.done).length+S.filter(s=>isDone(s)&&!MY.done[s.n]).length,lst=[...LOG].sort(lgSort)[0],nt=Object.keys(MY.todo).length;
 const byN=n=>S.find(s=>s.n===n);
-$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-a="close">${IC.back}Liste</button><p class="grp" style="--c:#0b5f86"><i></i>Mes listes</p></div>
-<h2>Mes listes</h2><p class="lieu">Tout reste sur cet appareil.</p>
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-a="close">${IC.back}Liste</button><p class="grp" style="--c:#0b5f86"><i></i>Mon espace</p></div>
+<h2>Mon espace</h2><p class="lieu">Ton profil, ton carnet, tes sites et tes voyages. Tout reste sur cet appareil.</p>
 ${pfCarte()}${jeCarte()}${mgList()}${psAv().length?psCarteL():''}<section class="card"><h3>📖 Mon carnet <span class="st ok">${LOG.length}</span></h3><p>${lst?'Dernière plongée : '+esc(lgDt(lst.dt))+', '+esc(lst.n)+'.':'Importe ton carnet depuis ton ordinateur ou logiciel de plongée. En UDDF, les courbes arrivent toutes d\'un coup.'}</p><div class="act"><button type="button" class="pri" data-jr="new">＋ Noter une plongée</button><button type="button" data-lg="book">Ouvrir mon carnet</button>${LOG.length?'':csvBtn.replace(' class="pri"','')}</div></section>
 <div class="alw"><button type="button" data-a="show" data-f="fait"><span>Déjà plongés</span><b>${nd}</b><i aria-hidden="true">›</i></button><button type="button" data-a="show" data-f="todo"><span>À faire</span><b>${nt}</b><i aria-hidden="true">›</i></button>${PERSO.length?'':'<button type="button" data-a="padd"><span>Mes sites perso</span><em>Ajouter</em><i aria-hidden="true">›</i></button>'}</div>
 ${PERSO.length?`<section class="card"><h3>📍 Mes sites perso <span class="st unk">${PERSO.length}</span></h3><p>Tes propres sites, visibles seulement sur cet appareil. Tu peux les partager ou les proposer pour la carte commune.</p>${`<ul class="tl">${PERSO.map(c=>`<li><button type="button" data-a="pgo" data-id="${esc(c.id)}">${esc(c.n)}</button><small>${esc(c.l||'')}</small></li>`).join('')}</ul>`}<div class="act"><button type="button" class="pri" data-a="padd">＋ Ajouter un site</button></div></section>`:''}
@@ -7657,7 +7674,7 @@ $('#lgd').innerHTML=a.length?`<section class="card"><h3>📖 Mes plongées ici <
 const csvBtn='<button type="button" class="pri" data-lg="csv">Importer mon carnet (UDDF ou CSV)</button>';
 const nbTag=x=>x.nb!=null&&x.nb!==''?`<span class="nbp">Plongée ${Math.round(x.nb)}</span>`:'';
 function drawLog(){const ms=missCard();showPane();$('#myv').onclick=null;$('#myv').scrollTop=0;const a=[...LOG].sort(lgSort),ds=a.filter(x=>x.d!=null).map(x=>x.d),du=a.reduce((t,x)=>t+(x.du||0),0),ns=new Set(a.map(x=>(x.u?'u:':'')+(x.p||x.n))).size;let y='';
-$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="lists">${IC.back}Mes listes</button><p class="grp" style="--c:#0b5f86"><i></i>Carnet</p></div>
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-lg="lists">${IC.back}Mon espace</button><p class="grp" style="--c:#0b5f86"><i></i>Carnet</p></div>
 <h2>Mon carnet</h2><p class="lieu">${a.length?[pl(a.length,'plongée'),pl(ns,'site'),ds.length?'max '+fr(Math.max(...ds))+' m':'',du?fmt(Math.round(du))+' sous l\'eau':''].filter(Boolean).join(' · '):'Aucune plongée pour l\'instant. Importe ton dive log, ou ouvre la fiche d\'un site puis « Noter une plongée ici ».'}</p>
 <div class="act jrtop"><button type="button" class="pri full" data-jr="new">＋ Noter une plongée</button>${a.length?'<button type="button" data-jr="stat">Statistiques</button>':''}${csvBtn.replace(' class="pri"','')}</div>
 ${pkCarte()}${phoPlace('carnet')}${ms}
@@ -8518,7 +8535,7 @@ const chk=(k,t,v)=>`<label class="vck"><input type="checkbox" data-vc="${k}" ${v
 const sel=(id,t,o,v)=>`<div><label for="vp_${id}">${t}</label><select id="vp_${id}" data-vs="${id}">${o.map(([k,l])=>`<option value="${k}" ${String(v)===String(k)?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
 function vpDraw0(keep){const top=keep?$('#myv').scrollTop:0;showPane();$('#myv').onclick=null;const c=VF.c,d=c.dep;
 const srch=(k,ph)=>`<div class="vsr"><input type="search" data-vq="${k}" placeholder="${ph}" autocomplete="off" aria-label="${ph}"><ul class="ofl" data-vr="${k}"></ul></div>`;
-$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-vp="lists">${IC.back}Mes listes</button><p class="grp" style="--c:#8e24aa"><i></i>Voyage</p></div>
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-vp="lists">${IC.back}Mon espace</button><p class="grp" style="--c:#8e24aa"><i></i>Voyage</p></div>
 <h2>Planifier un voyage</h2>
 <div class="pf vpf"><label for="vpN">Nom du voyage</label><input id="vpN" maxlength="40" value="${esc(VF.nom)}" placeholder="ex. Lacs et carrières allemands">
 <h3>1. Départ</h3><div class="chs">${[['home','Domicile'],['me','Ma position'],['ville','Autre ville'],['no','Sans départ']].map(([k,l])=>`<button type="button" data-vp="dep" data-k="${k}" aria-pressed="${VF.q==='dep'?k==='ville':d?d.k===k:k==='no'}">${l}</button>`).join('')}</div>
@@ -9015,7 +9032,7 @@ if(/\bj'ai (?:fait (?:une |ma )?)?plonge|\b(?:note|noter|ajoute|ajouter|enregist
 if(/\bimport\w*\b/.test(t)&&/\b(?:carnet|plongees?|fichier|csv|uddf)\b/.test(t))return{t:'',tap:'Choisir le fichier',conf:'Importer ton carnet : fichier UDDF ou CSV. Rien n\'est ajouté avant ton accord.',f:()=>csvPick()};if(/\brestaure\w*\b/.test(t))return{t:'',tap:'Choisir le fichier',conf:'Restaurer une sauvegarde : choisis ton fichier.',f:()=>bakPick()};if(/\b(?:sauvegarde\w*|exporte\w*)\b/.test(t))return{t:'',tap:'Enregistrer',conf:'Enregistrer ton carnet, tes photos et tes listes dans un fichier.',f:()=>bakExport()};
 if(/\bstatistiques?\b|\bstats\b|\bcombien de (?:plongees|fois)\b/.test(t))return{t:'',f:()=>{jrY='';drawStat();$('#myv').scrollTop=0}};if(/\bcarnet\b/.test(t)||/^(?:montre|ouvre|affiche|voir)(?:[- ]moi)? mes (?:dernieres )?plongees$/.test(t))return{t:'',f:()=>drawLog()};
 if((m=/\b(?:ouvre|ouvrir|montre|affiche|voir)(?:[- ]moi)? (?:le |mon )voyage (.+)/.exec(t))){const v=idVoy(m[1]);if(v)return{t:'',f:()=>{if(v.v.pl&&v.v.pl.seq.some(vS))vpShow(v.v);else vpForm(v.v);$('#myv').scrollTop=0}}}
-if(/^(?:montre|ouvre|affiche|voir)(?:[- ]moi)? (?:mes (?:listes|voyages)|ma liste)$|^mes (?:listes|voyages)$/.test(t))return{t:'',f:()=>openMy()};
+if(/^(?:montre|ouvre|affiche|voir)(?:[- ]moi)? (?:mes (?:listes|voyages)|ma liste|mon espace)$|^(?:mes (?:listes|voyages)|mon espace)$/.test(t))return{t:'',f:()=>openMy()};
 if(/\b(?:propose|proposer|ajoute|ajouter|cree|creer|signale|signaler)\b (?:un|mon|ce) (?:nouveau )?site\b/.test(t))return{t:'',f:()=>persoForm({})};
 if(/\b(?:change|changer|modifie|modifier|enregistre|enregistrer|definis|definir)\b (?:mon )?(?:domicile|adresse)/.test(t))return{t:'',f:()=>oriForm(null,'home')};if(/^(?:va|aller|retour|montre|centre)?(?:[- ]moi)? ?(?:a |sur |au |mon )*(?:domicile|chez moi)$/.test(t))return{t:'',f:goHome,carte:1};
 if(/^(?:ou suis[- ]je|(?:montre|affiche)?(?:[- ]moi)? ?ma position|localise[- ]moi)$/.test(t))return{t:'',f:()=>$('#vMe').click(),carte:1};
@@ -9298,7 +9315,7 @@ return`<section class="card vday d vst"><h3><span class="vj">J${i+1}${j>i?' à J
 ${o.length?`<p class="vw">Pour varier, tout près :</p><div class="act">${o.map(x=>`<button type="button" data-vp="add" data-n="${esc(x.n)}">＋ ${esc(x.n)}</button>`).join('')}</div>`:''}${D[j].back?`<p class="vrt">${VPI}<span>Retour · ${hm(D[j].back)} ${RO}</span></p>`:''}${c.np?`<div class="npb" data-np="${i}"></div>`:''}</section>`};
 const jours=()=>{let h='';for(let i=0;i<D.length;i++){if(!D[i].st){h+=day(D[i],i);continue}let j=i;while(D[j+1]&&D[j+1].st&&D[j+1].s===D[i].s)j++;h+=surPl(i,j);i=j}return h};
 const L=gmLinks(st),free=c.j-D.length;
-$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-vp="lists">${IC.back}Mes listes</button><p class="grp" style="--c:#8e24aa"><i></i>Voyage</p></div>
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-vp="lists">${IC.back}Mon espace</button><p class="grp" style="--c:#8e24aa"><i></i>Voyage</p></div>
 <h2>${esc(t.name)}</h2><p class="lieu">${c.pe>1&&!(c.gr||[]).length?c.pe+' personnes · ':''}${pl(D.length,'jour')}, dont ${nd} de plongée · ${pl(p.seq.length,'site')} · ${km} km · ${hm(mn)} ${RO}${c.sv?'':p.osm?' (OSM)':' (estim.)'}</p>
 <div class="act" style="margin:0 0 12px"><button type="button" class="pri" data-vp="map">Voir sur la carte</button><button type="button" data-vp="edit">Changer les critères</button>${ID&&ID.l.some(o=>o.t===t)?'<button type="button" data-idb="back">Retour aux idées</button>':''}${c.et.length?'<button type="button" data-vp="again">Autre proposition</button>':''}${D.length>1?'<button type="button" data-gr="nd">Où dormir</button>':''}<button type="button" data-gr="share">${grOf(c).length?'Envoyer au groupe':'Partager'}</button></div>
 <section class="card" id="grSh" hidden></section>${grCard(c)}
@@ -9355,7 +9372,7 @@ const gmLink=(la,lo)=>`https://maps.google.com/?q=${(+la).toFixed(5)},${(+lo).to
 let pickM=null;
 function showPane(){exOff();cpOff();cur=null;if(route){map.removeLayer(route);route=null}$('#listv').hidden=true;$('#detv').hidden=true;$('#myv').hidden=false;$('#panel').classList.add('my');$('#panel').classList.remove('det');if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max')}
 function persoForm(dr){showPane();const tyo=Object.entries(TYPES).filter(([k])=>k!=='base').map(([k,v])=>`<option value="${k}" ${dr.ty===k?'selected':''}>${esc(v)}</option>`).join('');
-$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pf="cancel">${IC.back}${LA&&!dr.id?'Mon carnet':'Mes listes'}</button><p class="grp" style="--c:#8e24aa"><i></i>Site perso</p></div>
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pf="cancel">${IC.back}${LA&&!dr.id?'Mon carnet':'Mon espace'}</button><p class="grp" style="--c:#8e24aa"><i></i>Site perso</p></div>
 <h2>${dr.id?'Modifier mon site':'Ajouter un site'}</h2><p class="lieu">Enregistré sur cet appareil. Tu pourras le partager ou le proposer pour la carte commune.</p>
 <div class="pf"><label for="pfN">Nom du site *</label><input id="pfN" maxlength="60" value="${esc(dr.n||'')}" placeholder="ex. Carrière de …">
 <label for="pfL">Lieu (ville, pays)</label><input id="pfL" maxlength="80" value="${esc(dr.l||'')}" placeholder="ex. Namur (B)">
@@ -10061,7 +10078,7 @@ const pfGr=en=>brOf(PF)?{n:PF.n,lv:'',f:pfBr(en).f,b:pfBr(en).b,sp:PF.sp.filter(
 function nvFiltre(){const e=$('#fNiv');e.innerHTML=nvOpts(f2v.fNiv||'',0,'Niveau','<optgroup label="Sites particuliers"><option value="4">Tech</option><option value="5">Souterrain</option></optgroup>').replace('<option value=""','<option value="all"');e.value=f2v.fNiv||'all'}
 function pfSave(br){PF.m=Date.now();const ok=ecEcrit(PFK,PF);if(br&&brOf(PF)){EX.nv=brL(PF,0);exSave()}nvFiltre();return ok}
 nvFiltre();addEventListener('storage',e=>{if(e.key===PFK){PF=pfLit();nvFiltre()}});
-// ---------- Carte en haut de « Mes listes »
+// ---------- Carte en haut de « Mon espace »
 const pfCarte=()=>{const o=pfPlein(PF);return`<button type="button" class="pfc" data-pf="open">${pfAv(PF.av,60)}<span><b>${esc(o?pfNom():'Crée ton profil')}</b><small>${esc(o?PF.bs.length?[...pfBrs(),...PF.bs.filter(bgOf)].map(bgN).join(' · '):'Brevet à compléter':'Ton avatar, ton niveau, tes envies. Sans compte, sur ce téléphone.')}</small></span><em aria-hidden="true">›</em></button>`};
 // ---------- Écran du profil : tout s'enregistre au fur et à mesure
 let pfO=new Set(),pfRet=null,pfAj=null;
@@ -11334,7 +11351,7 @@ const amHash=()=>{if(/#ami=/.test(location.hash))try{history.replaceState(histor
 function amRetour(){const a=EX.am;amHash();if(a&&a.v==='form'&&a.f&&AM.a.includes(a.f))amPage(a.f);else amFerme()}
 function amFerme(id=1){EX.am=null;if(!isDesk())setSheet('mid');exOpen({ret:1,vue:1});if(id)$('#amH')?.scrollIntoView({block:'start'})}
 const amRev=()=>{const a=EX.am;a.v==='form'?amForm(null,{keep:1}):amPage(a.f,{keep:1})};
-// Bloc dans « Ma carte d'exploration », et rappel dans « Mes listes »
+// Bloc dans « Ma carte d'exploration », et rappel dans « Mon espace »
 const amBloc=()=>`<h3 class="exh" id="amH">Ma bande</h3><p>${AM.a.length?'Vos découvertes, vos sites en commun, et rien d\'autre.':'Échangez vos cartes par un lien : des découvertes à partager, jamais un classement.'}</p>${AM.a.length?`<ul class="bis amu">${amTri().map(f=>`<li><button type="button" data-am="ami" data-k="${f.k}">${amIm(f,40)}<span><b>${esc(f.n)}</b><small>Carte du ${esc(biJ(f.d))}</small></span><em aria-hidden="true">›</em></button></li>`).join('')}</ul>`:''}<div class="act"><button type="button" class="pri" data-am="form">Partager ma carte</button><button type="button" data-am="lien">J'ai reçu un lien</button></div>`;
 const amCarteL=()=>`<section class="card"><h3>Ma bande de scubatrotters</h3><p>${AM.a.length?esc(amTri().map(f=>f.n).join(', '))+'.':'Échangez vos cartes d\'exploration par un lien : sites en commun, espèces vues, idées de sorties à deux.'}</p><div class="act"><button type="button" class="pri" data-am="liste">${AM.a.length?'Voir ma bande':'Commencer'}</button></div></section>`;
 const amListe=()=>{exOpen({vue:1});$('#amH')?.scrollIntoView({block:'start'})};
@@ -11678,7 +11695,7 @@ async function smPhotos(){const S0=SM,k=SM.q=(SM.q||0)+1,ids=smPl().filter(x=>x.
 if(SM!==S0||S0.q!==k)return;l.sort((x,y)=>x[0]-y[0]);const add=S0.ph.filter(p=>p.s),av=S0.on.filter(p=>p.s);S0.ph=[...add,...l.slice(0,60).map(([,b])=>({b,u:smUrl(b)}))];S0.on=[...av,...S0.ph.filter(p=>!p.s)].slice(0,SMP);if($('#smF'))smForm(1)}
 function smOuvre(k){idStop();vxTaire();if(EX.on)exOff(1);smFree();SM={k:'',a:'',b:'',tr:null,t:'',mot:'',mo:1,non:new Set(),nsp:new Set(),ph:[],on:[]};const g=smGr();if(!k)k=g.length?'c:'+Math.max(0,g.findIndex(e=>e.a!==e.b)):smVoy().length?'t:'+smVoy()[0].id:'';if(k)smPrend(k);smForm();$('#myv').scrollTop=0}
 function smForm(keep){const y=$('#myv'),top=keep?y.scrollTop:0,ac=keep&&document.activeElement,af=ac&&y.contains(ac)?ac.id?'#'+ac.id:ac.dataset.smc?`[data-smc="${CSS.escape(ac.dataset.smc)}"]`:ac.dataset.j?`[data-sm=ph][data-j="${ac.dataset.j}"]`:ac.dataset.sm?`[data-sm="${ac.dataset.sm}"]`:'':'',ouv=keep?[...y.querySelectorAll('details[open]')].map(d=>d.id):[];if(!keep){showPane();y.onclick=null}
-const G=smGr(),V=smVoy(),tete=`<div class="dtop"><button class="back" type="button" data-sm="fin">${IC.back}Mes listes</button></div><h2 tabindex="-1">Souvenir de voyage</h2>`;
+const G=smGr(),V=smVoy(),tete=`<div class="dtop"><button class="back" type="button" data-sm="fin">${IC.back}Mon espace</button></div><h2 tabindex="-1">Souvenir de voyage</h2>`;
 if(!G.length&&!V.length){y.innerHTML=tete+`<div class="exw"><b>Ton carnet attend son premier voyage</b><p>Note une plongée avec ses photos et ses espèces : l'app en fera une belle page à envoyer.</p><div class="act"><button type="button" data-jr="new">＋ Noter une plongée</button></div></div>`;return}
 const L=smLs(),E=smEs(),oS=smOnS(),oE=smOnE(),cache=smPl().some(x=>{const s=lgSite(x);return!s||!amPeut(s)}),li=(k,c,t,s)=>`<label class="vck amk"><input type="checkbox" data-smc="${esc(k)}" ${c?'checked':''}><span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span></label>`,no=(l,f)=>l.length?l.slice(0,3).map(f).join(', ')+(l.length>3?'…':''):'Aucun';
 const det=(id,t,v,h)=>`<details class="idf" id="${id}" ${ouv.includes(id)?'open':''}><summary><span><b>${t}</b><small>${esc(v)}</small></span><i>Choisir</i></summary><div class="amd">${h}</div></details>`;
@@ -11833,7 +11850,7 @@ ${f.av?`<p class="hint" role="status">${f.av}</p>`:''}
 <label for="phoG">Signer la photo <small>(facultatif)</small></label><input id="phoG" maxlength="24" autocomplete="off" placeholder="Ton prénom, ou rien" value="${esc(f.g||'')}">
 <label class="vck phc"><input type="checkbox" id="pho1"${f.a1?' checked':''}><span>On ne reconnaît personne et on ne lit aucune plaque.</span></label>
 <label class="vck phc"><input type="checkbox" id="pho2"${f.a2?' checked':''}><span>C'est moi qui l'ai prise et j'accepte que ScubaTrotter la montre dans l'app.</span></label>
-<details><summary>Ce que devient ta photo</summary><ul><li>Elle est d'abord triée par une intelligence artificielle (Claude, d'Anthropic), qui cherche les visages, les plaques et les photos ratées. Une personne décide ensuite si elle est publiée.</li><li>La position et les autres données cachées dans le fichier sont effacées sur ton appareil, avant l'envoi.</li><li>Elle reste à toi. Tu permets seulement à ScubaTrotter de la montrer, gratuitement, dans l'app et ses prochaines versions, même si l'app devient payante.</li><li>Tu peux la retirer quand tu veux, dans « Mes listes », « Mes photos des sites ».</li><li>Elle est gardée dans une base de données en Europe (Cloudflare), sans ton nom si tu ne signes pas. Une photo refusée est effacée.</li></ul></details>
+<details><summary>Ce que devient ta photo</summary><ul><li>Elle est d'abord triée par une intelligence artificielle (Claude, d'Anthropic), qui cherche les visages, les plaques et les photos ratées. Une personne décide ensuite si elle est publiée.</li><li>La position et les autres données cachées dans le fichier sont effacées sur ton appareil, avant l'envoi.</li><li>Elle reste à toi. Tu permets seulement à ScubaTrotter de la montrer, gratuitement, dans l'app et ses prochaines versions, même si l'app devient payante.</li><li>Tu peux la retirer quand tu veux, dans « Mon espace », « Mes photos des sites ».</li><li>Elle est gardée dans une base de données en Europe (Cloudflare), sans ton nom si tu ne signes pas. Une photo refusée est effacée.</li></ul></details>
 <div class="fqa"><button type="button" class="pri" data-ph="envoie">Envoyer</button><button type="button" data-ph="quitte">Annuler</button></div>`:`<button type="button" class="phg" data-ph="choisir">Choisir une photo</button>`}</div>`;
 if(f.o)phoToile();$('#myv').scrollTop=y}
 function phoChoisir(){document.getElementById('phoFi')?.remove();const i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;i.id='phoFi';document.body.append(i);i.onchange=async()=>{const a=i.files[0],f=phoF;i.remove();if(!a||!f)return;phoLit();const u=URL.createObjectURL(a);try{const m=new Image();m.src=u;await m.decode();if(phoF!==f)return;const k=Math.min(1,PHC/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);f.o=c;f.z=[];f.a1=f.a2=false;const n=phoMesure(c);f.q=n.q;f.av=n.av;phoPose();const z=$('#phoC');z.scrollIntoView({block:'center'})}catch(e){toast('Photo illisible')}finally{URL.revokeObjectURL(u)}};i.click()}
@@ -11866,7 +11883,7 @@ else if(a==='u'){const o=!phoUt[p.id];const ck=typeof phoUt[p.id]==='string'?pho
 else if(a==='ret'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer le retrait';return}phoRetire(phoMoi.find(r=>r.id===p.id).k);off()}
 else if(a==='m'){if(!await phoS.signaler(p.id,b.dataset.m)){toast('Réessaie avec du réseau');return}const c=['vis','pla','dro'].includes(b.dataset.m);if(c)PH=PH.filter(q=>q.id!==p.id);off();phoMaj();toast(c?'Merci. La photo est cachée en attendant la vérification.':'Merci. La photo va être vérifiée.')}};ds()}
 function phoRetire(k){const r=phoMoi.find(y=>y.k===k);if(!r)return;if(r.id)PH=PH.filter(p=>p.id!==r.id);r.st='sup';phoSave();phoMaj();phoPush().then(()=>toast(r.st==='sup'?'Elle sera retirée dès que le réseau revient':'Photo retirée'))}
-// ---------- Mes photos des sites (depuis « Mes listes »)
+// ---------- Mes photos des sites (depuis « Mon espace »)
 function phoMiens(){const l=phoMoi.filter(r=>r.st!=='sup'&&r.st!=='ret');if(!$('#phoMi')){showPane();$('#myv').onclick=null;$('#myv').scrollTop=0}
 $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-ph="listes">${IC.back}Retour</button></div><h2 id="phoMi" tabindex="-1">Mes photos des sites</h2>${l.length?`<ul class="phv">${l.map(r=>{const s=vS(r.s),p=PH.find(q=>q.id===r.id);return`<li>${p||r.st==='q'||r.st==='att'?`<img ${p?`src="${esc(p.pe)}"`:`data-pk="${r.k}"`} alt="">`:''}<div><h3>${esc(r.s)}</h3><p>${s?phoNoms(s)[r.x]:PHX[r.x]} : ${phoEtat(r)}.</p><button type="button" class="fql" data-ph="${r.st==='ref'?'oublie':'retire'}" data-k="${r.k}">${r.st==='ref'?'Compris':'Retirer cette photo'}</button></div></li>`}).join('')}</ul>`:'<p>Aucune photo envoyée. Tu peux en ajouter depuis la fiche d\'un site.</p>'}`;
 $$pk($('#myv'))}
@@ -11935,7 +11952,7 @@ box.append(...L);const vieux=document.createElement('div');vieux.className='rg0'
 const loc=()=>{notes[0].hidden=!m.querySelector('[data-la=loc][aria-pressed=true]')};new MutationObserver(loc).observe(grp('[data-la]'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});loc();
 dl.addEventListener('toggle',()=>{if(dl.open){const c=cur();lg.scrollTop=c.offsetTop-lg.offsetTop-90}});
 new MutationObserver(()=>{if(m.hidden)dl.open=false}).observe(m,{attributes:true,attributeFilter:['hidden']})}
-const VER='25/12/2026 (2350 phrases de fiches traduites)';
+const VER='26/12/2026 (nouvel accueil, essentiel des fiches, Mon espace, visite adaptée)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
@@ -12212,32 +12229,68 @@ $('#legend').innerHTML=`<h4>Types de site</h4><ul>${Object.entries(TYPES).map(([
 $('#vLeg').addEventListener('click',e=>{e.stopPropagation();const l=$('#legend');l.hidden=!l.hidden;$('#vLeg').setAttribute('aria-expanded',!l.hidden)});
 document.addEventListener('click',e=>{if(!$('#legend').hidden&&!e.target.closest('#legend,#vLeg')){$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false')}});
 // Première ouverture : une phrase d'accueil, une seule fois. Jamais par-dessus un lien reçu, ni chez une personne qui utilise déjà l'app
-function bvn(){if(ls('bienvenue','')||location.hash.length>1)return;ss('bienvenue','1');if(HM||MY.trips.length||Object.keys(MY.done).length||Object.keys(MY.todo).length||LOG.length)return;
-document.body.insertAdjacentHTML('beforeend','<dialog id="bvn" aria-labelledby="bvT"><img src="icons/da-192.png" alt=""><h2 id="bvT">L\'aventure commence près de chez toi</h2><p>Une app de plongée faite par des gens qui plongent, ouverte à tout le monde.</p><p class="bvs">Avec ou sans club, quelle que soit ta fédération, et même si tu ne plonges pas encore.</p><button type="button">Faire la visite (1 minute)</button><button type="button" class="bvl">Explorer sans attendre</button></dialog>');
-const d=$('#bvn');d.querySelector('button').addEventListener('click',()=>{d.close();viDebut()});d.querySelector('.bvl').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>d.remove());d.showModal()}
+// ---------- Accueil d'une nouvelle personne, un seul enchaînement : bienvenue, « Où habites-tu ? », trois plongées proches, puis la visite pour qui veut. Tout peut se passer.
+function bvn(){if(ls('bienvenue','')||location.hash.length>1)return;ss('bienvenue','1');if(HM||MY.trips.length||Object.keys(MY.done).length||Object.keys(MY.todo).length||LOG.length)return;bvOuvre()}
+let BV=null;
+function bvOuvre(){if($('#bvn'))return;BV={res:[],n:0};document.body.insertAdjacentHTML('beforeend','<dialog id="bvn" aria-labelledby="bvT"></dialog>');const d=$('#bvn');
+d.addEventListener('click',e=>{if(e.target===d&&d.dataset.e!=='ou'){d.close();return}const b=e.target.closest('[data-bv]');if(!b)return;const a=b.dataset.bv,k=+b.dataset.k;
+if(a==='ou')bvOu();else if(a==='passe')bvFin();else if(a==='fin')d.close();else if(a==='visite'){d.close();viDebut()}else if(a==='go')bvCherche();
+else if(a==='v'){const c=CITIES[k];bvPose({n:c[0],f:'',la:c[1],lo:c[2]})}else if(a==='r')bvPose(BV.res[k]);
+else if(a==='me'){bvMot('Recherche de ta position…');locate(ok=>{if(!BV||d.dataset.e!=='ou')return;if(ok){setOri('me');bvIdees({n:'ta position',me:1,la:ME[0],lo:ME[1]})}else bvMot('Position indisponible : écris plutôt ta ville.')},true)}
+else if(a==='site'){d.close();open(k,false)}});
+d.addEventListener('input',e=>{if(e.target.id==='bvQ'){BV.n++;bvMot('');bvVilles(e.target.value)}});
+d.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='bvQ'&&!e.isComposing){e.preventDefault();bvCherche()}});
+d.addEventListener('close',()=>{BV=null;d.remove()});
+bvEcran('un','<img src="icons/da-192.png" alt=""><h2 id="bvT" tabindex="-1">L\'aventure commence près de chez toi</h2><p>Une app de plongée faite par des gens qui plongent, ouverte à tout le monde.</p><p class="bvs">Avec ou sans club, quelle que soit ta fédération, et même si tu ne plonges pas encore.</p><button type="button" class="bvp" data-bv="ou">C\'est parti</button>');d.showModal()}
+function bvEcran(e,h){const d=$('#bvn');d.dataset.e=e;d.innerHTML=h;d.scrollTop=0;if(d.open)$('#bvT').focus({preventScroll:true})}
+const bvMot=t=>{const e=$('#bvM');if(e)e.textContent=t};
+const bvLi=(a,k,n,f)=>`<li><button type="button" data-bv="${a}" data-k="${k}"><span><b>${esc(n)}</b>${f?`<small>${esc(f)}</small>`:''}</span><em aria-hidden="true">›</em></button></li>`;
+function bvOu(){BV.res=[];bvEcran('ou',`<h2 id="bvT" tabindex="-1">Où habites-tu ?</h2><p>Pour te montrer des plongées près de chez toi. Ta ville suffit.</p>
+<div class="bvq"><input id="bvQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ville ou village" aria-label="Ville ou village"><button type="button" data-bv="go">Chercher</button></div><p id="bvM" class="bvs" role="status"></p><ul class="bis" id="bvL"></ul>
+<button type="button" class="bv2" data-bv="me">Utiliser ma position</button><button type="button" class="bvl" data-bv="passe">Passer</button>
+<p class="bvf">Ta ville reste sur cet appareil. La recherche passe par OpenStreetMap (Nominatim), qui reçoit seulement le texte tapé.</p>`)}
+// Grandes villes connues de l'app, sans réseau ; le bouton « Chercher » trouve toutes les autres
+function bvVilles(v){const q=norm(v.trim());$('#bvL').innerHTML=q.length<2?'':CITIES.map((c,i)=>[c,i]).filter(([c])=>norm(c[0]).startsWith(q)||norm(tr0(c[0])).startsWith(q)).slice(0,3).map(([c,i])=>bvLi('v',i,c[0])).join('')}
+const tr0=t=>window.trLi?window.trLi(t):t;
+function bvCherche(){const i=$('#bvQ'),t=i.value.trim();if(t.length<2){i.focus();return}i.blur();const n=++BV.n;$('#bvL').innerHTML='';bvMot('Recherche…');const c=new AbortController(),m=setTimeout(()=>c.abort(),10000),la=()=>BV&&BV.n===n&&$('#bvL');
+fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&accept-language='+LGI+'&q='+encodeURIComponent(t),{signal:c.signal}).then(r=>r.json()).then(j=>{if(!la())return;BV.res=j.map(x=>({n:adName(x),f:x.display_name,la:+x.lat,lo:+x.lon}));bvMot(j.length?'':'Aucun résultat. Essaie avec le nom de la ville ou le code postal.');$('#bvL').innerHTML=BV.res.map((x,k)=>bvLi('r',k,x.n,x.f)).join('')}).catch(()=>{if(la())bvMot('Recherche impossible pour le moment (connexion ?).')}).finally(()=>clearTimeout(m))}
+function bvPose(x){if(!x)return;setHome(x);setOri('home');bvIdees(x)}
+// Trois plongées pour une personne dont on ne connaît pas le brevet : premier niveau, profondeur connue, vraie description, sans autorisation spéciale, ni réservées, ni fermées en ce moment, ni grotte, ni difficulté signalée. Du bord d'abord ; en bateau seulement s'il en manque
+const BVN=/r[ée]serv[ée]e?s? aux? (?:clubs?|membres?)|membres? du club|clubs? (?:uniquement|seulement)|sur autorisation|priv[ée]|sur rendez-vous uniquement|client|grotte|cavern|surplomb|plafond|difficile|raide|d[ée]compression|sous (?:la )?glace|torrent|expériment|confirmé seulement|masque et tuba|sans monter|tunnel|siphon|cavité à|position non trouvée|repère placé|courants? (?:plus )?forts?|maîtriser|passe très près|dangere/i;
+const bvTxt=s=>(s.no||'').replace(/(?:Accès du bord(?: ou en bateau)?|Position approximative|Facile|Récif|Épave|Lac|Tombant|Source : [^.]*)\.?/g,'').trim().length>30,bvMin=s=>{const m=/^(?:~|>|à partir de|dès)?\s*(\d+)\s*(?:-|à|m)/.exec(s.d);return m&&/-|à|>|dès/.test(s.d)?+m[1]:0};
+const bvOk=s=>psOk(s)&&exOk(s)&&s.lv===1&&!!s.d&&bvMin(s)<16&&bvTxt(s)&&!BVN.test(s.no||'')&&!/peu d'informations publi/i.test(s.no||'')&&!(RS[s.n]&&RS[s.n].k==='cb')&&!psOuv(RS[s.n],today());
+function bvTrois(p){const D=[p.la,p.lo],me=S.reduce((b,s)=>{const k=hav(...D,s.la,s.lo);return k<b[0]?[k,s]:b},[1e9,null])[1],i0=me?idIle(me):'',L=S.filter(s=>bvOk(s)&&hav(...D,s.la,s.lo)<260&&idIle(s)===i0).map(s=>({s,m:vMin(D,vPt(s))})).sort((a,b)=>psNote(b,today())-psNote(a,today()));
+const O=x=>!biTer(x.s)&&!(x.s.ac||'').includes('b');let o=[];for(const[h,b]of[[60,0],[120,0],[120,1]]){if(!b)o=[];for(const x of L)if(x.m<=h&&(b?O(x)&&x.s.ac==='o':!O(x))&&!o.includes(x)&&o.length<3&&!o.some(y=>exJum(y.s,x.s)||hav(y.s.la,y.s.lo,x.s.la,x.s.lo)<3))o.push(x);if(o.length===3)break}return o.sort((a,b)=>a.m-b.m)}
+const BVB='<button type="button" class="bvp" data-bv="fin">Voir la carte</button><button type="button" class="bvl" data-bv="visite">Faire la visite (1 minute)</button>';
+function bvIdees(p){map.stop();map.setView([p.la,p.lo],9,{animate:false});const l=bvTrois(p);
+bvEcran('id',l.length?`<h2 id="bvT" tabindex="-1">${l.length===3?'Trois plongées près de chez toi':'Des plongées près de chez toi'}</h2><p class="bvd"><span>${p.me?'Autour de ta position':'Autour de '+esc(p.n)}</span> <button type="button" data-bv="ou">Changer</button></p>
+<ul class="bis">${l.map(({s,m})=>`<li><button type="button" data-bv="site" data-k="${s.i}"><span class="bit" style="--c:${TYC[s.ty]}">${tyIc(s.ty,16)}</span><span><b>${esc(s.n)}</b><small>${esc([TYPES[s.ty],s.d,s.ac==='o'?'en bateau':''].filter(Boolean).join(' · '))}</small><small>environ ${esc(fmt(Math.max(5,Math.round(m/5)*5)))} de route</small></span><em aria-hidden="true">›</em></button></li>`).join('')}</ul>
+<p class="bvf">${l.some(({s})=>s.ac==='o')?'Accessibles dès le premier niveau. En bateau, réserve ta place dans un centre de plongée.':'Accessibles dès le premier niveau, depuis le bord. Lis la fiche et vérifie l\'ouverture avant de partir.'}</p>${BVB}`
+:`<h2 id="bvT" tabindex="-1">La carte est à toi</h2><p>Je n'ai pas encore de plongée adaptée à te proposer tout près. La carte montre tous les sites, et tu peux en ajouter.</p>${BVB}`)}
+const bvFin=()=>bvEcran('fin',`<h2 id="bvT" tabindex="-1">La carte est à toi</h2><p>Tu pourras indiquer ta ville plus tard, avec le bouton « Domicile ».</p>${BVB}`);
 setTimeout(bvn,500);
 // ---------- Visite guidée : montre les vrais boutons de l'app, un par un. Proposée à l'accueil (bvn), à revoir par « ? » ou en le demandant.
 // Une étape = {e:écran, c:repères à éclairer, t:titre, d:texte}. Écrans : 'carte', 'liste', 'site', 'mes'. Un repère absent est ignoré ; une étape sans aucun repère visible est sautée : un menu peut donc bouger sans casser la visite.
 const VIS=[
 {e:'carte',c:()=>[viRond()],t:'La carte',d:'Chaque rond est un site de plongée. Un nombre en regroupe plusieurs : touche-le pour zoomer.'},
-{e:'liste',c:['#listv .srch','#alF'],t:'Trouve ton site',d:'Écris un nom ou une ville. Les filtres trient par profondeur, niveau ou type de site, et « Centres » montre les centres de plongée.'},
-{e:'liste',c:['#askB'],t:'Ou demande, tout simplement',d:'Écris ou dicte une phrase, comme « un lac à moins de 2 h de chez moi ». L\'app comprend et s\'en occupe.'},
-{e:'site',c:['#panel'],t:'Tout sur un site',d:'Touche un site pour ouvrir sa fiche : profondeur, niveau, accès, état du jour. Garde-le dans « À faire » ou ajoute-le à un voyage.'},
-{e:'mes',c:['#myv [data-pf=open]','#myv [data-je=open]'],t:'Ton espace : « Mes listes »',d:'Crée ton avatar et gagne des bulles en découvrant des sites et des espèces. Jamais pour la profondeur ou le nombre de plongées.'},
-{e:'mes',c:()=>[$('#myv [data-lg=book]')?.closest('section')],t:'Ton carnet',d:'Note tes plongées ou importe celles de ton ordinateur. Chacune éclaire ta carte d\'exploration.'},
+{e:'site',c:()=>[$('#detv .facts'),/max|grand/.test(MOD.txt)?null:$('#detv .lvl')],t:'L\'essentiel d\'un site',d:'Touche un site : tu vois d\'abord sa profondeur, son accès et son niveau. Plus bas : les photos, puis les boutons pour le garder ou noter ta plongée.'},
+{e:'liste',c:['#listv .srch','#alF'],t:'Trouve ton site',d:'Écris un nom ou une ville, ou touche « Demander » et dis une phrase, comme « un lac à moins de 2 h de chez moi ». Les filtres trient par profondeur, niveau ou type.'},
+{e:'liste',c:['#myBtn'],t:'Mon espace',d:'Ce bouton, en haut de la liste, ouvre tout ce qui est à toi. Crée ton avatar et gagne des bulles en découvrant des sites et des espèces, jamais pour la profondeur.'},
+{e:'mes',c:()=>{$('#myv').style.paddingBottom='90vh';const b=$('#myv [data-lg=csv]');return[/max|grand/.test(MOD.txt)&&b&&b.getClientRects().length?b:$('#myv [data-lg=book]')?.closest('section')]},t:'Ton carnet',d:'Déjà un carnet ailleurs ? Exporte-le en UDDF depuis ton logiciel ou l\'app de ton ordinateur de plongée. Ici, touche « Importer mon carnet » et choisis ce fichier : tes plongées arrivent d\'un coup, avec leurs courbes.'},
 {e:'mes',c:['#myv .alg'],t:'Prépare la suite',d:'Une sortie, un voyage, un binôme, un geste pour protéger l\'eau : tout commence ici.'},
+{e:'mes',c:()=>{const d=$('#myv .ald');if(d&&!d.open)d.open=true;$('#myv').style.paddingBottom='90vh';return[d&&d.querySelector('[data-lg=exp]')?.closest('.act')]},t:'Fais une sauvegarde',d:'Tout est gardé sur cet appareil seulement : sans copie, tu perds tout si tu effaces l\'app ou changes de téléphone. En bas de « Mon espace », enregistre un fichier et garde-le ailleurs, par exemple dans ton cloud. Pour tout retrouver, restaure ce fichier.'},
 {e:'carte',c:['#panel .hrow .sosb'],t:'En cas d\'urgence',d:'« SOS » affiche les numéros à appeler selon le pays, même sans Internet.'},
-{e:'carte',c:['#vLeg','#vSat'],t:'À ta façon',d:'Ici, choisis ta langue, les couleurs ou la taille du texte. Et « ? » relance cette visite quand tu veux.'}];
+{e:'carte',c:['#vHome','#vLeg','#vSat'],t:'À ta façon',d:'« Domicile » garde ta ville. Les réglages changent la langue, les couleurs et la taille du texte. Et « ? » relance cette visite quand tu veux.'}];
 const VISITE='Zeelandbrug';   // fiche montrée en exemple ; absente, la première de la liste
 let VI=null;
 const viTy=x=>x.replace(/« | (?=[»:?!])/g,m=>m[0]==='«'?'«\u00a0':'\u00a0');   // jamais de guillemet seul en fin de ligne
 // Le rond le plus proche du milieu de la carte visible, un groupe de préférence
 function viRond(){const h=isDesk()?innerHeight:$('#panel').getBoundingClientRect().top,x0=isDesk()?(innerWidth+412)/2:innerWidth/2,y0=(h+60)/2;let b=null,k=1e9;document.querySelectorAll('#map .clu,#map .pin').forEach(e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(!r.width||y<80||y>h-30||x<(isDesk()?440:24)||x>innerWidth-24)return;const d=Math.hypot(x-x0,y-y0)+(e.matches('.clu')?0:400);if(d<k){k=d;b=e}});return b}
 const viCibles=p=>(typeof p.c==='function'?p.c():p.c.map(q=>$(q))).filter(e=>e&&e.getClientRects().length);
-function viEcran(e){const tel=!isDesk();
+function viEcran(e){const tel=!isDesk();$('#myv').style.paddingBottom='';
 if(e==='mes'){VI.mv=1;if($('#myv').hidden||!$('#myv .alg'))openMy();else if(tel)setSheet('max');return}
 if(!$('#myv').hidden)closeMy();
-if(e==='site'){const n=S.findIndex(s=>s.n===VISITE);VI.mv=1;if(cur==null)open(n<0?0:n,false);$('#detv').scrollTop=0;if(tel)setSheet(MOD.txt==='max'?'max':'mid');return}
+if(e==='site'){const p=HM&&bvTrois(HM)[0],n=p?p.s.i:S.findIndex(s=>s.n===VISITE);VI.mv=1;if(cur==null)open(n<0?0:n,false);$('#detv').scrollTop=0;if(tel)setSheet('max');return}
 if(cur!=null)close();if(VI.mv){VI.mv=0;map.stop();map.setView(VI.c,VI.z,{animate:false})}
 $('#listv').scrollTop=0;if(tel)setSheet(e==='liste'?'max':'min')}
 // Éclaire l'union des repères et pose la bulle là où il y a de la place : dessous, dessus, à côté, sinon en bas
@@ -12251,20 +12304,20 @@ else Object.assign(T.style,{left:W/2+'px',top:H/2+'px',width:0,height:0});
 C.style.left=x/z+'px';C.style.top=y/z+'px'}
 function viVa(i,s){if(!VI)return;if(i<0)return;if(i>=VIS.length)return viFin();VI.i=i;const p=VIS[i];
 try{viEcran(p.e);const l=viCibles(p),o=l[0]?.closest('.pane');if(!l.length&&!(p.e==='carte'&&!i))return viVa(i+s,s);
-if(o){const a=o.getBoundingClientRect(),b=l[0].getBoundingClientRect(),z=a.height/o.offsetHeight||1;if(p.e==='mes')o.scrollTop+=(b.top-a.top)/z-16}}catch(e){return viVa(i+s,s)}
+if(o){const a=o.getBoundingClientRect(),b=l[0].getBoundingClientRect(),z=a.height/o.offsetHeight||1;if(p.e==='mes'||p.e==='site'&&(innerHeight<800||/max|grand/.test(MOD.txt)))o.scrollTop+=(b.top-a.top)/z-16}}catch(e){return viVa(i+s,s)}
 const der=i===VIS.length-1;$('#viC').innerHTML=`<div class="vih"><span class="vib" role="img" aria-label="Étape ${i+1} sur ${VIS.length}">${VIS.map((x,k)=>`<i${k<=i?' class="on"':''}></i>`).join('')}</span>${der?'':'<button type="button" class="vip" data-vi="fin">Passer</button>'}</div><h2 id="viH" tabindex="-1">${viTy(p.t)}</h2><p id="viP">${viTy(p.d)}</p><div class="vin">${i?'<button type="button" class="vir" data-vi="ret">Retour</button>':''}<button type="button" class="vis" data-vi="sui">${der?'C\'est parti':'Suivant'}</button></div>`;
 $('#viC').scrollTop=0;viPose();$('#viH').focus({preventScroll:true})}
 function viDebut(){if(VI)return;$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false');
 // Un formulaire en cours ne doit pas être perdu
 if(!$('#myv').hidden&&[...$('#myv').querySelectorAll('input[type=text],input[type=number],input:not([type]),textarea')].some(e=>e.checkVisibility()&&e.id!=='idQ'&&e.value.trim()&&e.value!==e.defaultValue)){toast('Termine ou ferme d\'abord ton formulaire');return}
 if(!$('#myv').hidden)closeMy();if(cur!=null)close();map.stop();
-VI={i:0,c:map.getCenter(),z:map.getZoom(),der:S.der};
+VI={al:alO,i:0,c:map.getCenter(),z:map.getZoom(),der:S.der};
 document.body.insertAdjacentHTML('beforeend','<dialog id="viS" aria-labelledby="viH" aria-describedby="viP"><div id="viT" class="nu"></div><div id="viC"></div></dialog>');const d=$('#viS');
 d.addEventListener('click',e=>{const a=e.target.closest('[data-vi]')?.dataset.vi;if(a==='sui')viVa(VI.i+1,1);else if(a==='ret')viVa(VI.i-1,-1);else if(a==='fin')viFin()});
 d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();viVa(VI.i+1,1)}else if(e.key==='ArrowLeft'){e.preventDefault();viVa(VI.i-1,-1)}});
 d.addEventListener('cancel',e=>{e.preventDefault();viFin()});d.addEventListener('close',viFin);d.showModal();viVa(0,1);
 if(VI)VI.t=setInterval(viPose,120)}   // suit la feuille qui glisse, la carte qui bouge et la rotation de l'écran
-function viFin(){if(!VI)return;const v=VI;clearInterval(v.t);try{viEcran('carte');map.stop();map.setView(v.c,v.z,{animate:false})}catch(e){}VI=null;S.der=v.der;const d=$('#viS');if(d){if(d.open)d.close();d.remove()}}
+function viFin(){if(!VI)return;const v=VI;clearInterval(v.t);try{viEcran('carte');map.stop();map.setView(v.c,v.z,{animate:false})}catch(e){}VI=null;S.der=v.der;alO=v.al;const d=$('#viS');if(d){if(d.open)d.close();d.remove()}}
 $('#legend').insertAdjacentHTML('afterbegin','<button type="button" class="viL">Revoir la visite guidée</button>');$('#legend .viL').addEventListener('click',viDebut);
 // ---------- Le jeu à plusieurs, sans compte. Deux idées séparées :
 // 1. L'équipage : un lien fusionne ce que chacun reconnaît (sous l'eau ou au quiz). JE.eq = [{id, n, a:mascotte, m:{numéro:{n, d:horodatage, e:[codes d'espèces], t:[types de lieux]}}}]. On montre le total commun, jamais la part de chacun.
@@ -12603,7 +12656,7 @@ ${su?`<div class="jefs">${n||L.length?'':jeSuI(su,96)}<p class="jefk">${su[1]===
 const f=$('#jeF'),x=v=>{f.remove();removeEventListener('keydown',ke);if(v)jeOuvre();else if(av&&av.isConnected)av.focus({preventScroll:true})},ke=e=>{if(e.key==='Escape')x();else if(e.key==='Tab'){const l=[...f.querySelectorAll('button')],i=l.indexOf(document.activeElement);e.preventDefault();l[(i+(e.shiftKey?l.length-1:1)+l.length)%l.length].focus()}};
 f.addEventListener('click',e=>{const b=e.target.closest('[data-jef]');if(b)x(b.dataset.jef==='voir');else if(e.target===f)x()});addEventListener('keydown',ke);$('#jeFt').focus({preventScroll:true})}
 const b1=b=>({lueur:'Ta carte s\'éclaire. La suite t\'attend.',regard:'Une première rencontre notée. Les suivantes auront un nom, elles aussi.',palanquee:'Ce que vous découvrez ensemble compte double.',equipage:'À plusieurs, on reconnaît bien plus de choses.',quetes:'Vous formez une belle équipe.',palme:'Quelqu\'un que tu ne connais pas te dit merci.',samaritain:'Grâce à toi, d\'autres plongent mieux préparés.',vigie:'Tu veilles sur l\'eau pour les autres.',savant:'Peu de poissons ont encore un secret pour toi.',saisons:'Tu connais ce site sous toutes ses lumières.'}[b.id]||b.d);
-// ---------- Entrées : carte d'explorateur et « Mes listes »
+// ---------- Entrées : carte d'explorateur et « Mon espace »
 const jeAv=()=>{const i=jeNi(),p=jeTot(),s=JEN[i+1],d=JEN[i][2];return{i,p,s,r:s?Math.max(0,Math.min(1,(p-d)/(s[2]-d))):1}};
 const jeCarte=()=>{if(JE.off)return'';const{i,p,s,r}=jeAv(),nv=Object.keys(JE.b).filter(k=>!JE.vu.includes(k)).length;return`<button type="button" class="jec" data-je="open"><span class="jecr">${jeAn(JEN[i][0],52)}</span><span class="ject"><b>${esc(JEN[i][1])}</b><small>${pl(p,'bulle')}${nv?` · ${pl(nv,'nouveau badge','nouveaux badges')}`:s?` · bientôt ${esc(s[1])}`:''}</small><span class="jebr"><i style="width:${r*100}%"></i></span></span><em aria-hidden="true">›</em></button>`};
 const jeNom=()=>JE.off||!jePr?'':JEN[jeNi()][1];
@@ -13024,7 +13077,7 @@ ${l.length>1?`<details data-pg="${l.slice(1).map(x=>x[0]).join(' ')}"><summary>$
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.pg||!d.open)return;const n=d.dataset.pg.split(' ').filter(k=>!PT.g.includes(k));if(n.length){PT.g.push(...n);ptSave();const m=d.querySelector('summary em');if(m)m.textContent='✓ Découvert'}},true);
 // ---------- Page « Protéger »
 function ptOuvre(){ptF=null;showPane();$('#myv').onclick=null;const nm=t=>PTQ[t][3],j=[...PT.r.map(x=>({...x,k:'r',n:nm(x.t),w:x.s})),...PT.n.map(x=>({...x,k:'n',n:'Nettoyage organisé',w:x.o}))].sort((a,b)=>a.d<b.d?1:-1);
-$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pt="listes">${IC.back}Mes listes</button></div><div class="pto"><h2 tabindex="-1">Protéger</h2><p class="lieu">De petits gestes, près de chez toi.</p>
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pt="listes">${IC.back}Mon espace</button></div><div class="pto"><h2 tabindex="-1">Protéger</h2><p class="lieu">De petits gestes, près de chez toi.</p>
 <div class="ptq"><button type="button" data-pt="chercher">${ptSv(JEB.find(b=>b.id==='alerte').i)}<span><b>Signaler un problème</b><small>Filet perdu, déchets, espèce envahissante</small></span></button><button type="button" data-pt="net">${ptSv(JEB.find(b=>b.id==='propre').i)}<span><b>J'ai aidé à un nettoyage</b><small>Sous l'eau ou à terre, avec un groupe</small></span></button></div>
 <h3>Le bon geste, milieu par milieu</h3>${PTM.map(m=>`<details class="pt ptg" data-pg="${m[0]}"><summary>${m[1]}<em>${PT.g.includes(m[0])?'✓ Découvert':''}</em></summary><b class="ptt">${m[2]}</b><p>${m[3]} ${m[4]}</p>${ptSrc(m[5])}</details>`).join('')}
 ${JE.off?'':`<h3>Tes badges</h3><ul class="jeg">${JEB.filter(b=>b.fa==='p').map(b=>`<li><button type="button" data-je="b" data-k="${b.id}">${jeMd(b,JE.b[b.id])}<b>${esc(b.t)}</b><span class="sr">${JE.b[b.id]?', obtenu':', à découvrir'}</span></button></li>`).join('')}</ul>`}
