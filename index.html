@@ -254,7 +254,7 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 
 <style>
 #panel{position:fixed;z-index:600;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.16);display:flex;flex-direction:column;height:52dvh;transition:height .25s ease}
-#panel[data-s=min]{height:150px}#panel[data-s=max]{height:calc(100dvh - 64px)}#panel.drag{transition:none}
+#panel[data-s=min]{height:150px}#panel[data-s=max]{height:calc(100dvh - 64px)}#panel.drag{transition:none}#panel[data-s=min],#panel[data-s=min] *{touch-action:none}
 #grab{padding:10px 20px 4px;cursor:grab;touch-action:none;user-select:none}
 #grab .bar{display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .hrow{display:flex;align-items:baseline;gap:10px}
@@ -9652,13 +9652,21 @@ const panel=$('#panel'),grab=$('#grab');let st='min';
 $('#grab .bar').addEventListener('click',e=>{if(!e.detail)setSheet(st==='max'?'mid':'max')});
 map.on('dragstart',()=>{if(!isDesk()&&st!=='min')setSheet('min')});
 function setSheet(s){st=s;panel.dataset.s=s}
-grab.addEventListener('pointerdown',e=>{
-if(isDesk())return;const y0=e.clientY,h0=panel.getBoundingClientRect().height;panel.classList.add('drag');grab.setPointerCapture(e.pointerId);
-const mv=ev=>{panel.style.height=Math.max(120,Math.min(innerHeight-50,h0+y0-ev.clientY))+'px'};
-const up=ev=>{grab.removeEventListener('pointermove',mv);grab.removeEventListener('pointerup',up);grab.removeEventListener('pointercancel',up);const h=panel.getBoundingClientRect().height;panel.classList.remove('drag');panel.style.height='';
-if(Math.abs(ev.clientY-y0)<6){setSheet(st==='min'?'mid':st==='mid'?'max':'mid');return}
-const H=innerHeight,o={min:150,mid:H*.52,max:H-64};setSheet(Object.keys(o).reduce((a,b)=>Math.abs(o[b]-h)<Math.abs(o[a]-h)?b:a))};
-grab.addEventListener('pointermove',mv);grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up)});
+// Glisser : depuis la barre du haut, ou depuis tout le panneau quand il est en bas. Au-delà de 24 px, il va au moins au cran suivant dans le sens du pouce, même si le téléphone interrompt le geste.
+let glF=null,glT=0,glA=0;
+panel.addEventListener('pointerdown',e=>{
+if(glF){if(e.isPrimary===false)return;glF()}
+if(isDesk()||e.button||!(st==='min'||grab.contains(e.target)))return;
+const id=e.pointerId,y0=e.clientY,s0=st,h0=panel.getBoundingClientRect().height,tap=grab.contains(e.target)&&!e.target.closest('button,a,input');let on=0,d=0;
+const mv=ev=>{if(ev.pointerId!==id)return;d=y0-ev.clientY;if(!on){if(Math.abs(d)<6)return;on=1;panel.classList.add('drag');try{panel.setPointerCapture(id)}catch(z){}}panel.style.height=Math.max(120,Math.min(innerHeight-50,h0+d))+'px'};
+const fin=ev=>{if(ev&&ev.pointerId!==id)return;removeEventListener('pointermove',mv);removeEventListener('pointerup',fin);removeEventListener('pointercancel',fin);glF=null;
+if(!on){if(ev&&ev.type==='pointerup'&&tap)setSheet(st==='min'?'mid':st==='mid'?'max':'mid');return}
+glT=Date.now();const h=panel.getBoundingClientRect().height,k=['min','mid','max'],o=[150,innerHeight*.52,innerHeight-64];panel.classList.remove('drag');panel.style.height='';
+let n=o.reduce((a,x,q)=>Math.abs(x-h)<Math.abs(o[a]-h)?q:a,0);const a=k.indexOf(s0);if(d>=24)n=Math.max(n,Math.min(2,a+1));else if(d<=-24)n=Math.min(n,Math.max(0,a-1));setSheet(k[n])};
+glF=fin;addEventListener('pointermove',mv);addEventListener('pointerup',fin);addEventListener('pointercancel',fin)},true);
+// Le clic qui suit un glissement n'ouvre rien ; une mise à jour n'interrompt pas la personne qui a commencé à se servir de l'app
+panel.addEventListener('click',e=>{if(e.detail&&Date.now()-glT<350){e.preventDefault();e.stopPropagation()}},true);
+addEventListener('pointerdown',()=>{glA=1},true);
 grab.addEventListener('keydown',e=>{if(e.target===$('#grab .bar')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setSheet(st==='max'?'mid':'max')}});
 
 // Modes visuels : boutons du menu des couches (réglages gardés sur l'appareil)
@@ -12242,7 +12250,7 @@ ${li('Itinéraires et liens','Google Maps, Waze ou le site d\'un club reçoivent
 const d=$('#apv');d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()});d.showModal();d.querySelector('[data-x]').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-apv]');if(!b)return;e.preventDefault();$('#fondM')&&($('#fondM').hidden=true);setTimeout(apOpen,0)});
 {const m=$('#rgB');if(m){m.insertAdjacentHTML('beforeend','<h3>ScubaTrotter</h3><button type="button" class="rga">À propos et vie privée</button>');m.querySelector('.rga').addEventListener('click',e=>{e.stopPropagation();$('#fondM').hidden=true;$('#vSat')?.setAttribute('aria-expanded','false');apOpen()})}}
-const VER='26/12/2026 (titres)';
+const VER='26/12/2026 (panneau du bas plus facile à ouvrir)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
@@ -13942,6 +13950,6 @@ const jeton='652067e6421146b6a04ebc2ebb4effc7',hotes=['vincemarco.github.io'];
 if(jeton&&hotes.includes(location.hostname)&&!cle()&&performance.getEntriesByType('navigation')[0]?.type!=='reload'){
 const envoi=navigator.sendBeacon?.bind(navigator);if(envoi)navigator.sendBeacon=(u,d)=>/^https:\/\/cloudflareinsights\.com\//.test(u)||envoi(u,d);
 const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon=JSON.stringify({token:jeton,spa:false});document.head.append(s)}}</script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let d=0;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d&&had&&!/imp=|bin=|ami=|equ=|inv=|site=|controle=/.test(location.hash)&&!siVu&&!phoF&&!(EX.am&&EX.am.v==='recu')){d=1;location.reload()}})})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let d=0;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d&&had&&!/imp=|bin=|ami=|equ=|inv=|site=|controle=/.test(location.hash)&&!siVu&&!phoF&&!(EX.am&&EX.am.v==='recu')){d=1;const r=()=>location.reload();if(!glA)r();else document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&$("#myv").hidden)r()})}})})</script>
 </body>
 </html>
