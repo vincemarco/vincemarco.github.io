@@ -315,6 +315,24 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 #bvn button{width:100%;min-height:52px;border:0;border-radius:14px;background:#0b5f86;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;margin-top:4px}
 #bvn button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [data-txt=grand] #bvn{zoom:1.12}[data-txt=max] #bvn{zoom:1.25;max-width:calc((100vw - 32px)/1.25)}
+/* Visite guidée */
+#bvn button.bvl{background:none;color:light-dark(#0b5f86,#7fd0ec);font-size:16px;min-height:48px;margin-top:6px}
+#viS{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;color:var(--ink)}#viS::backdrop{background:none}#viS h2:focus{outline:0}
+#viT{position:absolute;border-radius:18px;box-shadow:0 0 0 200vmax rgba(5,25,38,.62);outline:3px solid #ffd56b;outline-offset:0;pointer-events:none;transition:left .32s ease,top .32s ease,width .32s ease,height .32s ease}
+#viT.nu{outline-color:transparent}
+#viC{position:absolute;box-sizing:border-box;width:min(370px,calc(100vw - 24px));background:var(--card);border-radius:22px;padding:14px 18px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);max-height:calc(100dvh - 24px);overflow:auto;transition:top .32s ease,left .32s ease}
+#viC .vih{display:flex;align-items:center;gap:10px;min-height:44px}
+#viC .vib{display:flex;gap:6px;flex:1}#viC .vib i{width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid light-dark(#0b5f86,#7fd0ec);opacity:.45}#viC .vib i.on{background:light-dark(#0b5f86,#7fd0ec);opacity:1}
+#viC h2{font-size:21px;line-height:1.2;margin:2px 0 6px}#viC p{margin:0 0 14px;font-size:16.5px;line-height:1.45}
+#viC button{font:inherit;font-weight:700;cursor:pointer;min-height:48px;border-radius:14px;border:0;color:var(--ink)}
+#viC .vip{background:none;color:light-dark(#0b5f86,#7fd0ec);font-size:15px;padding:0 6px;min-height:44px;margin-right:-6px}
+#viC .vin{display:flex;gap:8px}#viC .vir{background:var(--soft);padding:0 18px}#viC .vis{flex:1;background:#0b5f86;color:#fff;font-size:17px;font-weight:800}
+#viC button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#legend .viL{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:0 0 12px;border:0;border-radius:12px;background:#0b5f86;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+[data-coul=dalt] :is(#viC .vis,#legend .viL,#bvn button:not(.bvl)){background:var(--pri)}[data-coul=dalt] :is(#viC .vip,#bvn .bvl){color:var(--lien)}
+[data-contr=fort] #viT{outline-width:5px;box-shadow:0 0 0 200vmax rgba(0,0,0,.8)}[data-contr=fort] #viC{border:3px solid var(--ink)}[data-contr=fort] #viC .vir{border:2px solid var(--ink)}[data-contr=fort] #viC .vib i{border-color:var(--ink);opacity:1}[data-contr=fort] #viC .vib i.on{background:var(--ink)}[data-contr=fort] :is(#viC .vip,#bvn .bvl){color:var(--ink);text-decoration:underline}
+[data-txt=grand] #viC{zoom:1.12;width:min(370px,calc((100vw - 24px)/1.12));max-height:calc((100dvh - 24px)/1.12)}[data-txt=max] #viC{zoom:1.25;width:min(370px,calc((100vw - 24px)/1.25));max-height:calc((100dvh - 24px)/1.25)}
+@media(prefers-reduced-motion:reduce){#viT,#viC{transition:none}}
 </style>
 <aside id="panel" data-s="min" aria-label="Liste des sites">
 <div id="grab"><span class="bar"></span><div class="hrow"><div class="ht"><h1>ScubaTrotter</h1><span id="cnt"></span></div><button type="button" class="sosb" data-sos="" aria-label="Urgence plongée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.3v.1"/></svg>SOS</button><button type="button" id="myBtn" class="mybtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Mes listes</button></div></div>
@@ -7544,7 +7562,7 @@ const b64d=c=>JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,'+').repl
 const appUrl=()=>location.origin+location.pathname;
 function shareCode(code,title){const url=appUrl()+'#imp='+code;if(navigator.share){navigator.share({title,url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Lien copié'),()=>toast(url))}else toast(url)}
 function openMy(){exOff(1);cur=null;if(route){map.removeLayer(route);route=null}$('#listv').hidden=true;$('#detv').hidden=true;$('#myv').hidden=false;$('#panel').classList.add('my');if(!isDesk()&&$('#panel').dataset.s!=='max')setSheet('max');drawMy()}
-function closeMy(){exOff(1);$('#myv').hidden=true;$('#listv').hidden=false;$('#panel').classList.remove('my')}
+function closeMy(){exOff(1);$('#myv').hidden=true;$('#listv').hidden=false;$('#panel').classList.remove('my','det')}
 // Une tuile par fonction : le même bouton que l'ancienne carte, avec son état quand il y en a un
 function alTuiles(){const s=biCarteL(),an=/Ton annonce/.test(s),T=(a,n,d,x)=>`<button type="button" ${a}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg><span>${n}${x?`<small>${esc(x)}</small>`:''}</span></button>`;
 return`<div class="alg">${psAv().length?'':T('data-ps="new"','Ma prochaine sortie','<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>')}${T('data-idb="new"','Préparer un voyage','<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>')}${T('data-rv="ouvre"','Tu rêves de…','<path d="M12 3l2.6 5.6 6 .7-4.500 4.100 1.200 6L12 16.500 6.700 19.400l1.200-6L3.400 9.300l6-.7z"/>')}${T('data-bi="new"','Trouver un binôme','<circle cx="8" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.800"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6M15.500 14.500c3.500 0 6 1.500 6 5"/>',an?'Annonce prête':'')}${T('data-am="liste"','Ma bande','<path d="M12 20s-8-5-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 9c0 6-8 11-8 11z"/>',AM.a.length?pl(AM.a.length,'carte reçue','cartes reçues'):'')}${phoTuiles(T)}${smCarteL()?T('data-sm="new"','Souvenir de voyage','<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/><circle cx="15.500" cy="9.500" r="1.500"/>'):''}</div>`}
@@ -9141,7 +9159,7 @@ if(!l.length)return{non:'Je ne trouve pas cette plongée dans ton carnet.'};if(/
 const idAppui=(sel,n=0)=>{const b=$(sel);if(b)b.click();else if(n<12)setTimeout(()=>idAppui(sel,n+1),120)};
 const idUrl=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 const idCopie=(x,t)=>{if(navigator.clipboard)navigator.clipboard.writeText(x).then(()=>toast(t),()=>toast('Copie impossible'));else toast('Copie impossible')};
-function idTout(raw,t){let m;if(sosQ(t)&&!/\b(?:sites?|ajoute|carnet|plongee du)\b/.test(t))return{t:'',f:()=>{closeMy();sosOpen(cur)}};const seg=(m,i)=>{if(!m[i])return'';const k=t.indexOf(m[i],m.index);return raw.slice(k,k+m[i].length)};
+function idTout(raw,t){let m;if(/\b(?:tuto(?:riel|rial)?s?|(?:visite|visita) guid\w+|guided tour|rundgang|rondleiding|rundvisning|oprowadzanie)\b|^(?:(?:re)?(?:fais|faire|lance|voir|montre|revoir)(?:[- ]moi)? )?(?:la |une )?visite(?: de l'app\w*)?$|\bcomment (?:(?:marche|fonctionne) (?:l'|cette )?app\w*|(?:l'|cette )app\w* (?:marche|fonctionne))|\bdecouvrir l'app\w*/.test(t))return{t:'',f:()=>{ID=null;closeMy();viDebut()}};if(sosQ(t)&&!/\b(?:sites?|ajoute|carnet|plongee du)\b/.test(t))return{t:'',f:()=>{closeMy();sosOpen(cur)}};const seg=(m,i)=>{if(!m[i])return'';const k=t.indexOf(m[i],m.index);return raw.slice(k,k+m[i].length)};
 if((m=/#bin=([\w-]+)/.exec(raw)))return{t:'',f:()=>biRecu(m[1])};if((m=/imp=([\w-]+)/.exec(raw)))return{t:'',f:()=>{closeMy();tryImport(m[1],true)}};
 if(/^(?:ferme|fermer|retour|quitte|quitter)(?: (?:la |a la |cette |le |a )?(?:carte|liste|fenetre|page|fiche))?$|^(?:montre|affiche)(?:[- ]moi)? la carte$/.test(t))return{t:'',f:()=>{ID=null;closeMy();if(cur!=null)close();if(!isDesk())setSheet('min')}};
 if((m=/^(?:zoome?|agrandis la carte|dezoome?|zoom (?:avant|arriere))\b/.exec(t)))return{t:'',carte:1,f:()=>{if(!isDesk())setSheet('min');/dezoom|arriere/.test(t)?map.zoomOut(2):map.zoomIn(2)}};
@@ -11895,7 +11913,7 @@ box.append(...L);const vieux=document.createElement('div');vieux.className='rg0'
 const loc=()=>{notes[0].hidden=!m.querySelector('[data-la=loc][aria-pressed=true]')};new MutationObserver(loc).observe(grp('[data-la]'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});loc();
 dl.addEventListener('toggle',()=>{if(dl.open){const c=cur();lg.scrollTop=c.offsetTop-lg.offsetTop-90}});
 new MutationObserver(()=>{if(m.hidden)dl.open=false}).observe(m,{attributes:true,attributeFilter:['hidden']})}
-const VER='25/12/2026 (2200 phrases de fiches traduites)';
+const VER='26/12/2026 (visite guidée de l’app)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
@@ -12173,9 +12191,59 @@ $('#vLeg').addEventListener('click',e=>{e.stopPropagation();const l=$('#legend')
 document.addEventListener('click',e=>{if(!$('#legend').hidden&&!e.target.closest('#legend,#vLeg')){$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false')}});
 // Première ouverture : une phrase d'accueil, une seule fois. Jamais par-dessus un lien reçu, ni chez une personne qui utilise déjà l'app
 function bvn(){if(ls('bienvenue','')||location.hash.length>1)return;ss('bienvenue','1');if(HM||MY.trips.length||Object.keys(MY.done).length||Object.keys(MY.todo).length||LOG.length)return;
-document.body.insertAdjacentHTML('beforeend','<dialog id="bvn" aria-labelledby="bvT"><img src="icons/da-192.png" alt=""><h2 id="bvT">L\'aventure commence près de chez toi</h2><p>Une app de plongée faite par des gens qui plongent, ouverte à tout le monde.</p><p class="bvs">Avec ou sans club, quelle que soit ta fédération, et même si tu ne plonges pas encore.</p><button type="button">C\'est parti</button></dialog>');
-const d=$('#bvn');d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>d.remove());d.showModal()}
+document.body.insertAdjacentHTML('beforeend','<dialog id="bvn" aria-labelledby="bvT"><img src="icons/da-192.png" alt=""><h2 id="bvT">L\'aventure commence près de chez toi</h2><p>Une app de plongée faite par des gens qui plongent, ouverte à tout le monde.</p><p class="bvs">Avec ou sans club, quelle que soit ta fédération, et même si tu ne plonges pas encore.</p><button type="button">Faire la visite (1 minute)</button><button type="button" class="bvl">Explorer sans attendre</button></dialog>');
+const d=$('#bvn');d.querySelector('button').addEventListener('click',()=>{d.close();viDebut()});d.querySelector('.bvl').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>d.remove());d.showModal()}
 setTimeout(bvn,500);
+// ---------- Visite guidée : montre les vrais boutons de l'app, un par un. Proposée à l'accueil (bvn), à revoir par « ? » ou en le demandant.
+// Une étape = {e:écran, c:repères à éclairer, t:titre, d:texte}. Écrans : 'carte', 'liste', 'site', 'mes'. Un repère absent est ignoré ; une étape sans aucun repère visible est sautée : un menu peut donc bouger sans casser la visite.
+const VIS=[
+{e:'carte',c:()=>[viRond()],t:'La carte',d:'Chaque rond est un site de plongée. Un nombre en regroupe plusieurs : touche-le pour zoomer.'},
+{e:'liste',c:['#listv .srch','#alF'],t:'Trouve ton site',d:'Écris un nom ou une ville. Les filtres trient par profondeur, niveau ou type de site, et « Centres » montre les centres de plongée.'},
+{e:'liste',c:['#askB'],t:'Ou demande, tout simplement',d:'Écris ou dicte une phrase, comme « un lac à moins de 2 h de chez moi ». L\'app comprend et s\'en occupe.'},
+{e:'site',c:['#panel'],t:'Tout sur un site',d:'Touche un site pour ouvrir sa fiche : profondeur, niveau, accès, état du jour. Garde-le dans « À faire » ou ajoute-le à un voyage.'},
+{e:'mes',c:['#myv [data-pf=open]','#myv [data-je=open]'],t:'Ton espace : « Mes listes »',d:'Crée ton avatar et gagne des bulles en découvrant des sites et des espèces. Jamais pour la profondeur ou le nombre de plongées.'},
+{e:'mes',c:()=>[$('#myv [data-lg=book]')?.closest('section')],t:'Ton carnet',d:'Note tes plongées ou importe celles de ton ordinateur. Chacune éclaire ta carte d\'exploration.'},
+{e:'mes',c:['#myv .alg'],t:'Prépare la suite',d:'Une sortie, un voyage, un binôme, un rêve de plongée : tout commence ici.'},
+{e:'carte',c:['#panel .hrow .sosb'],t:'En cas d\'urgence',d:'« SOS » affiche les numéros à appeler selon le pays, même sans Internet.'},
+{e:'carte',c:['#vLeg','#vSat'],t:'À ta façon',d:'Ici, choisis ta langue, les couleurs ou la taille du texte. Et « ? » relance cette visite quand tu veux.'}];
+const VISITE='Zeelandbrug';   // fiche montrée en exemple ; absente, la première de la liste
+let VI=null;
+const viTy=x=>x.replace(/« | (?=[»:?!])/g,m=>m[0]==='«'?'«\u00a0':'\u00a0');   // jamais de guillemet seul en fin de ligne
+// Le rond le plus proche du milieu de la carte visible, un groupe de préférence
+function viRond(){const h=isDesk()?innerHeight:$('#panel').getBoundingClientRect().top,x0=isDesk()?(innerWidth+412)/2:innerWidth/2,y0=(h+60)/2;let b=null,k=1e9;document.querySelectorAll('#map .clu,#map .pin').forEach(e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(!r.width||y<80||y>h-30||x<(isDesk()?440:24)||x>innerWidth-24)return;const d=Math.hypot(x-x0,y-y0)+(e.matches('.clu')?0:400);if(d<k){k=d;b=e}});return b}
+const viCibles=p=>(typeof p.c==='function'?p.c():p.c.map(q=>$(q))).filter(e=>e&&e.getClientRects().length);
+function viEcran(e){const tel=!isDesk();
+if(e==='mes'){VI.mv=1;if($('#myv').hidden||!$('#myv .alg'))openMy();else if(tel)setSheet('max');return}
+if(!$('#myv').hidden)closeMy();
+if(e==='site'){const n=S.findIndex(s=>s.n===VISITE);VI.mv=1;if(cur==null)open(n<0?0:n,false);$('#detv').scrollTop=0;if(tel)setSheet(MOD.txt==='max'?'max':'mid');return}
+if(cur!=null)close();if(VI.mv){VI.mv=0;map.stop();map.setView(VI.c,VI.z,{animate:false})}
+$('#listv').scrollTop=0;if(tel)setSheet(e==='liste'?'max':'min')}
+// Éclaire l'union des repères et pose la bulle là où il y a de la place : dessous, dessus, à côté, sinon en bas
+function viPose(){if(!VI)return;const T=$('#viT'),C=$('#viC'),l=viCibles(VIS[VI.i]),W=innerWidth,H=innerHeight;let r=null;
+l.forEach(e=>{const q=e.getBoundingClientRect(),o=e.closest('.pane'),v=o?o.getBoundingClientRect():{top:0,bottom:H},a=[q.left,Math.max(q.top,v.top),q.right,Math.min(q.bottom,v.bottom)];if(a[3]-a[1]<4)return;r=r?[Math.min(r[0],a[0]),Math.min(r[1],a[1]),Math.max(r[2],a[2]),Math.max(r[3],a[3])]:a});
+const c=C.getBoundingClientRect(),z=c.width/C.offsetWidth||1;let x=(W-c.width)/2,y=H-c.height-12;T.classList.toggle('nu',!r);
+if(r){const m=6;r=[Math.max(3,r[0]-m),Math.max(3,r[1]-m),Math.min(W-3,r[2]+m),Math.min(H-3,r[3]+m)];Object.assign(T.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]-r[0]+'px',height:r[3]-r[1]+'px'});
+x=Math.max(12,Math.min(W-c.width-12,(r[0]+r[2]-c.width)/2));
+if(H-r[3]>=c.height+26)y=r[3]+14;else if(r[1]>=c.height+26)y=r[1]-c.height-14;else if(W-r[2]>=c.width+26){x=r[2]+14;y=Math.max(12,Math.min(H-c.height-12,(r[1]+r[3]-c.height)/2))}}
+else Object.assign(T.style,{left:W/2+'px',top:H/2+'px',width:0,height:0});
+C.style.left=x/z+'px';C.style.top=y/z+'px'}
+function viVa(i,s){if(!VI)return;if(i<0)return;if(i>=VIS.length)return viFin();VI.i=i;const p=VIS[i];
+try{viEcran(p.e);const l=viCibles(p),o=l[0]?.closest('.pane');if(!l.length&&!(p.e==='carte'&&!i))return viVa(i+s,s);
+if(o){const a=o.getBoundingClientRect(),b=l[0].getBoundingClientRect(),z=a.height/o.offsetHeight||1;if(p.e==='mes')o.scrollTop+=(b.top-a.top)/z-16}}catch(e){return viVa(i+s,s)}
+const der=i===VIS.length-1;$('#viC').innerHTML=`<div class="vih"><span class="vib" role="img" aria-label="Étape ${i+1} sur ${VIS.length}">${VIS.map((x,k)=>`<i${k<=i?' class="on"':''}></i>`).join('')}</span>${der?'':'<button type="button" class="vip" data-vi="fin">Passer</button>'}</div><h2 id="viH" tabindex="-1">${viTy(p.t)}</h2><p id="viP">${viTy(p.d)}</p><div class="vin">${i?'<button type="button" class="vir" data-vi="ret">Retour</button>':''}<button type="button" class="vis" data-vi="sui">${der?'C\'est parti':'Suivant'}</button></div>`;
+$('#viC').scrollTop=0;viPose();$('#viH').focus({preventScroll:true})}
+function viDebut(){if(VI)return;$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false');
+// Un formulaire en cours ne doit pas être perdu
+if(!$('#myv').hidden&&[...$('#myv').querySelectorAll('input[type=text],input[type=number],input:not([type]),textarea')].some(e=>e.checkVisibility()&&e.id!=='idQ'&&e.value.trim()&&e.value!==e.defaultValue)){toast('Termine ou ferme d\'abord ton formulaire');return}
+if(!$('#myv').hidden)closeMy();if(cur!=null)close();map.stop();
+VI={i:0,c:map.getCenter(),z:map.getZoom(),der:S.der};
+document.body.insertAdjacentHTML('beforeend','<dialog id="viS" aria-labelledby="viH" aria-describedby="viP"><div id="viT" class="nu"></div><div id="viC"></div></dialog>');const d=$('#viS');
+d.addEventListener('click',e=>{const a=e.target.closest('[data-vi]')?.dataset.vi;if(a==='sui')viVa(VI.i+1,1);else if(a==='ret')viVa(VI.i-1,-1);else if(a==='fin')viFin()});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();viVa(VI.i+1,1)}else if(e.key==='ArrowLeft'){e.preventDefault();viVa(VI.i-1,-1)}});
+d.addEventListener('cancel',e=>{e.preventDefault();viFin()});d.addEventListener('close',viFin);d.showModal();viVa(0,1);
+if(VI)VI.t=setInterval(viPose,120)}   // suit la feuille qui glisse, la carte qui bouge et la rotation de l'écran
+function viFin(){if(!VI)return;const v=VI;clearInterval(v.t);try{viEcran('carte');map.stop();map.setView(v.c,v.z,{animate:false})}catch(e){}VI=null;S.der=v.der;const d=$('#viS');if(d){if(d.open)d.close();d.remove()}}
+$('#legend').insertAdjacentHTML('afterbegin','<button type="button" class="viL">Revoir la visite guidée</button>');$('#legend .viL').addEventListener('click',viDebut);
 // ---------- Le jeu à plusieurs, sans compte. Deux idées séparées :
 // 1. L'équipage : un lien fusionne ce que chacun reconnaît (sous l'eau ou au quiz). JE.eq = [{id, n, a:mascotte, m:{numéro:{n, d:horodatage, e:[codes d'espèces], t:[types de lieux]}}}]. On montre le total commun, jamais la part de chacun.
 //    Le lien contient tout l'équipage connu : pour chaque membre, la version la plus récente gagne. Il suffit donc de renvoyer le dernier lien dans la conversation.
