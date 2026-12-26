@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://server.arcgisonline.com https://geoservices.wallonie.be https://upload.wikimedia.org https://thumb.wikimedia.org https://scubatrotter-photos.scubatrotter.workers.dev; connect-src 'self' https://nominatim.openstreetmap.org https://router.project-osrm.org https://commons.wikimedia.org https://api.met.no https://wmts.marine.copernicus.eu https://tiles.openfreemap.org https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://scubatrotter-avis.scubatrotter.workers.dev https://scubatrotter-photos.scubatrotter.workers.dev; font-src 'self'; media-src 'self' blob: data:; worker-src 'self' blob:; child-src blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://ibasemaps-api.arcgis.com https://geoservices.wallonie.be https://upload.wikimedia.org https://thumb.wikimedia.org https://scubatrotter-photos.scubatrotter.workers.dev; connect-src 'self' https://ibasemaps-api.arcgis.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://commons.wikimedia.org https://api.met.no https://wmts.marine.copernicus.eu https://tiles.openfreemap.org https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://scubatrotter-avis.scubatrotter.workers.dev https://scubatrotter-photos.scubatrotter.workers.dev; font-src 'self'; media-src 'self' blob: data:; worker-src 'self' blob:; child-src blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ScubaTrotter</title>
 <meta name="description" content="Trouve ta prochaine plongée : carrières, lacs, mers, épaves et grottes, avec accès, trajet et sécurité pour chaque site.">
@@ -170,6 +170,7 @@ button,input,a{font:inherit;color:inherit}
 .lab{display:none}.z9 .lab{display:block}
 .leaflet-control-attribution{font-size:11px;background:color-mix(in srgb,var(--land) 80%,transparent)!important;color:var(--mute)}
 .leaflet-control-attribution a{color:var(--mute)}
+@media(max-width:899px){#map .leaflet-bottom{bottom:52dvh}body:has(#panel[data-s=min]) #map .leaflet-bottom{bottom:150px}#map .leaflet-control-attribution{padding:1px 8px 2px;text-align:center;line-height:1.3}#map .leaflet-bottom.leaflet-right{left:0;display:flex;justify-content:center}}
 .leaflet-bar a{background:var(--card);color:var(--ink);border-color:var(--line);width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important}
 .leaflet-top.leaflet-right{top:58px}
 #views{position:fixed;top:12px;right:12px;z-index:500;display:flex;gap:6px}
@@ -7238,8 +7239,8 @@ map.setView(HM?[HM.la,HM.lo]:[50.4,4.6],8);
 map.createPane('landP').style.zIndex=200;map.createPane('tileP').style.zIndex=250;
 // Fond détaillé (eaux en bleu : lacs, carrières, rivières) à partir du zoom régional, ou vue satellite.
 const DK=matchMedia('(prefers-color-scheme: dark)');
-// Fonds sans clé d'accès. Langue des noms : français (OSM France), noms locaux (OSM) ou anglais (Esri Topo).
-const PLAN={fr:{u:'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap · fond OSM France'},loc:{u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap'},lgi:{v:1,a:'© OpenFreeMap · © OpenMapTiles · © contributeurs OpenStreetMap'},en:{u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',z:18,a:'Fond © Esri, contributeurs OpenStreetMap'}};
+// Fonds sans clé d'accès. Langue des noms : français (OSM France), noms locaux (OSM), anglais ou langue de l'app (OpenFreeMap).
+const PLAN={fr:{u:'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap · fond OSM France'},loc:{u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',z:19,a:'© contributeurs OpenStreetMap'},lgi:{v:1,a:'© OpenFreeMap · © OpenMapTiles · © contributeurs OpenStreetMap'},en:{v:1,lg:'en',a:'© OpenFreeMap · © OpenMapTiles · © contributeurs OpenStreetMap'}};
 let OFF=!navigator.onLine,noTiles=false;
 // Vrai test du réseau : navigator.onLine reste vrai avec un wifi ou un signal qui ne passe pas.
 async function netOk(){if(!navigator.onLine)return false;if(!document.querySelector('link[rel=manifest]'))return true;
@@ -7265,15 +7266,29 @@ i.onload=()=>{try{daltTile(c,i)}catch(e){}c.complete=true;done(null,c)};i.onerro
 let cvP=null;const cvJs=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=ko;document.head.append(s)});
 const cvPret=()=>cvP||=(async()=>{await cvJs('vendor/maplibre-gl.js');await cvJs('vendor/leaflet-maplibre-gl.js');await cvJs('vendor/carte-langue.js')})().catch(e=>{cvP=null;throw e});
 async function fondLangue(P){const G=L.layerGroup();G.cv=1;fondL=G;G.addTo(map);const rate=async()=>{if(fondL!==G)return;const ok=await checkNet();if(fondL!==G)return;if(!ok){G.vOk=0;calcNT();return}try{map.removeLayer(G)}catch(e){}document.querySelectorAll('.leaflet-gl-layer').forEach(x=>x.remove());fondL=null;planK='loc';setFond('plan')};
-try{if(!document.createElement('canvas').getContext('webgl2'))throw 0;await cvPret();const s=await cvStyle(LGI,MOD.coul==='dalt');if(fondL!==G)return;const c=cvFond(s,{attribution:P.a});c.getAttribution=()=>P.a;G.addLayer(c);const g=c.getMaplibreMap();let er=0;g.on('load',()=>{G.vOk=1;calcNT()});g.on('error',()=>{if(++er===6&&!OFF)rate()});g.on('sourcedata',()=>{er=0})}catch(e){rate()}}
-function setFond(f){FOND=f;ss('fond',f);if(fondL)map.removeLayer(fondL);
+try{if(!document.createElement('canvas').getContext('webgl2'))throw 0;await cvPret();const s=await cvStyle(P.lg||LGI,MOD.coul==='dalt');if(fondL!==G)return;const c=cvFond(s,{attribution:P.a});c.getAttribution=()=>P.a;G.addLayer(c);const g=c.getMaplibreMap();let er=0;g.on('load',()=>{G.vOk=1;calcNT()});g.on('error',()=>{if(++er===6&&!OFF)rate()});g.on('sourcedata',()=>{er=0})}catch(e){rate()}}
+// Vue satellite : Esri, avec la clé publique de l'app (ArcGIS Location Platform, limitée aux fonds de carte, paiement à l'usage désactivé). Clé valable jusqu'au 26/12/2027.
+// Nouvelle adresse de l'app : l'ajouter d'abord aux référents de la clé. Jamais de cache hors ligne pour ces images (conditions d'Esri).
+const ESRI='https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/',ESRIK='?token=AAPTabp9eVbkBFNq8v84g5J6Jtg..i7adRtzF8etSRWmR_mGXC2wGneoIzuobRuzkVPwm1dF5qLQraCrWXC36YJ_tAKW-u-LU5jLtMtrXsJltRMtdOLT9ixvxF0kG8yxCyVHInaXr43mwHldh92rBz4slRGtWtgGTurGftlWNE_uLEw49__bGmC_F9udjnbB6qRGrytmfpQ_w3gmpFmivNx8YMW_d8OFGG_AIYXZQ4gPB1Eng9lAjso46XdptSmtEt-hx-KKz5TtztZLug1FTuw..AT1_69UcsnWh';
+// Le service répond-il encore (quota du mois, clé expirée, panne) ? Il renvoie parfois une erreur sous un code 200 : on regarde le type.
+const esriOk=async()=>{try{const r=await fetch(ESRI+'0/0/0'+ESRIK,{cache:'no-store'});return r.ok&&/^image/.test(r.headers.get('content-type')||'')}catch(e){return false}};
+let satKO=false; // vrai : plan affiché faute de satellite, sans changer le choix enregistré
+function satFond(){let test=null;const l=L.tileLayer(ESRI+'{z}/{y}/{x}'+ESRIK,{pane:'tileP',maxZoom:19,maxNativeZoom:18,updateWhenZooming:false,attribution:'Imagerie © Esri, Vantor, Earthstar Geographics, GIS User Community <span translate="no">· Powered by <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a></span>'});
+// Première image en échec : un seul essai du service. S'il ne répond plus, retour au plan ; le choix « satellite » reste pour le prochain lancement.
+const verif=()=>test||=(async()=>{if(await esriOk()){setTimeout(()=>{test=null},60000);return true}
+const net=await checkNet();if(net&&fondL===l){satKO=true;planK=LANG;setFond('plan');toast('Vue satellite indisponible pour le moment. Voici le plan.')}else setTimeout(()=>{test=null},15000);return false})();
+// En pleine mer, les zooms proches n'existent pas : on agrandit alors l'image d'un zoom précédent.
+l.createTile=function(co,done){const d=document.createElement('div'),i=new Image(),z=this._getZoomForUrl(),t=this.getTileSize().x;let k=0;d.style.overflow='hidden';d.setAttribute('role','presentation');i.alt='';d.append(i);
+const va=()=>{const n=2**k,m=2**z,x=((co.x%m)+m)%m;i.style.cssText=`position:absolute;max-width:none;width:${t*n}px;height:${t*n}px;left:${-(x%n)*t}px;top:${-(co.y%n)*t}px`;i.src=ESRI+(z-k)+'/'+Math.floor(co.y/n)+'/'+Math.floor(x/n)+ESRIK};
+i.onload=()=>{d.complete=true;done(null,d)};i.onerror=async e=>{if(k<7&&z-k>3&&(k||await verif())&&fondL===l){k++;va();return}i.remove();d.complete=true;done(e,d)};va();return d};
+return l}
+function setFond(f){FOND=f;if(f==='sat')satKO=false;ss('fond',satKO?'sat':f);if(fondL)map.removeLayer(fondL);
 const P=PLAN[planK];
 if(f!=='sat'&&P.v){fondLangue(P);tilesCls();document.body.classList.remove('sat');offUI();syncFondM();return}
-fondL=f==='sat'?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'tileP',maxZoom:19,maxNativeZoom:18,attribution:'Imagerie © Esri, Vantor, Earthstar Geographics, GIS User Community'})
+fondL=f==='sat'?satFond()
 :L.tileLayer(P.u,{pane:'tileP',minZoom:6,maxZoom:19,maxNativeZoom:P.z,attribution:P.a,...(P.u.includes('openstreetmap')?{crossOrigin:'anonymous'}:{})});
 if(f!=='sat'&&MOD.coul==='dalt')daltFond(fondL);const FL=fondL;FL.on('load',calcNT);
-if(f==='sat'){let er=0;FL.on('tileerror',()=>{if(++er===4&&!OFF)checkNet()})}
-if(f!=='sat'){let er=0,busy=false;FL.on('tileerror',async()=>{if(OFF||busy)return;if(++er>=4){busy=true;const ok=await checkNet();busy=false;er=0;if(!ok||FL!==fondL)return;const ord=[LANG,'loc','en','fr'].filter((k,i,a)=>a.indexOf(k)===i);const nx=ord[ord.indexOf(planK)+1];if(nx){planK=nx;setFond('plan')}}})}
+if(f!=='sat'){let er=0,busy=false;FL.on('tileerror',async()=>{if(OFF||busy)return;if(++er>=4){busy=true;const ok=await checkNet();busy=false;er=0;if(!ok||FL!==fondL)return;const ord=[LANG,'loc','fr'].filter((k,i,a)=>a.indexOf(k)===i);const nx=ord[ord.indexOf(planK)+1];if(nx){planK=nx;setFond('plan')}}})}
 fondL.addTo(map);tilesCls();document.body.classList.toggle('sat',f==='sat');offUI();syncFondM()}
 function setLang(l){LANG=l;planK=l;ss('lang',l);if(FOND!=='sat')setFond('plan');else syncFondM()}
 function syncFondM(){const m=document.getElementById('fondM');if(!m)return;m.querySelectorAll('button[data-fo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fo===FOND));m.querySelectorAll('button[data-la]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.la===LANG));const b=document.getElementById('vSat');if(b)b.classList.toggle('on',FOND==='sat')}
@@ -7284,7 +7299,7 @@ if(!/fr|en/.test(LGI)){const b=m.querySelector('[data-la=fr]'),n=b.cloneNode();n
 const show=o=>{m.hidden=!o;btn.setAttribute('aria-expanded',o)};
 btn.addEventListener('click',e=>{e.stopPropagation();show(m.hidden)});
 m.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;
-if(b.dataset.fo){setFond(b.dataset.fo);if(FOND==='sat'&&map.getZoom()<11&&cur!=null){const s=S[cur];map.flyTo([s.la,s.lo],14,{duration:.6})}}
+if(b.dataset.fo){satKO=false;setFond(b.dataset.fo);if(FOND==='sat'&&map.getZoom()<11&&cur!=null){const s=S[cur];map.flyTo([s.la,s.lo],14,{duration:.6})}}
 else if(b.dataset.la)setLang(b.dataset.la);else if(b.dataset.x)show(false)});
 document.addEventListener('click',()=>{if(!m.hidden)show(false)});addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});syncFondM()}
 map.createPane('bathyP').style.zIndex=260;
@@ -9047,7 +9062,7 @@ if(/\bdaltonien/.test(t))return off?{t:'Couleurs classiques',f:idMo('coul:std')}
 if(/\bcontraste\b/.test(t))return off?{t:'Contraste normal',f:idMo('contr:std')}:{t:'Contraste fort',f:idMo('contr:fort')};
 if(/\b(?:texte|lettres?|ecriture|police|caracteres)\b/.test(t)&&/\b(?:gros|grosses?|grande?s?|agrandi\w*|petite?s?|normale?s?|augmente\w*)\b/.test(t))return/\bpetit|\bnormal/.test(t)?{t:'Texte normal',f:idMo('txt:std')}:/\btres\b|\bmax|\bencore\b/.test(t)?{t:'Texte très grand',f:idMo('txt:max')}:{t:'Texte plus grand',f:idMo('txt:grand')};
 if(/\b(?:mode|theme|passe|affichage|ecran|mets|met|active|desactive)\b/.test(t)){if(/\b(?:sombre|nuit|noir)\b/.test(t))return off?{t:'Mode clair',f:idMo('theme:clair')}:{t:'Mode sombre',f:idMo('theme:sombre')};if(/\b(?:clair|jour)\b(?!s)/.test(t))return{t:'Mode clair',f:idMo('theme:clair')};if(/\bauto(?:matique)?\b/.test(t))return{t:'Mode automatique',f:idMo('theme:auto')}}
-if(/\bsatellite\b/.test(t))return off?{t:'Fond de carte : plan',f:()=>setFond('plan'),carte:1}:{t:'Fond de carte : satellite',f:()=>setFond('sat'),carte:1};if(/\b(?:fond|vue|mode) (?:de carte )?plan\b/.test(t))return{t:'Fond de carte : plan',f:()=>setFond('plan'),carte:1};
+if(/\bsatellite\b/.test(t))return off?{t:'Fond de carte : plan',f:()=>{satKO=false;setFond('plan')},carte:1}:{t:'Fond de carte : satellite',f:()=>setFond('sat'),carte:1};if(/\b(?:fond|vue|mode) (?:de carte )?plan\b/.test(t))return{t:'Fond de carte : plan',f:()=>{satKO=false;setFond('plan')},carte:1};
 if((m=/\bnoms?\b.*\b(anglais|francais|locale?|locaux)\b/.exec(t))){const l={anglais:'en',francais:'fr'}[m[1]]||'loc';return{t:'Noms sur la carte : '+{en:'anglais',fr:'français',loc:'langue du pays'}[l],f:()=>setLang(l),carte:1}}
 if(/\blegende\b/.test(t))return{t:'',f:()=>setTimeout(()=>{$('#legend').hidden=false;$('#vLeg').setAttribute('aria-expanded',true)},50),carte:1};
 if((m=/\b(?:supprime|efface|enleve|retire)\w* (?:le |mon |ce )?voyage (.+)/.exec(t))){const v=idVoy(m[1]);return v?{t:`Voyage « ${v.v.name} » supprimé`,sup:1,conf:`Supprimer le voyage « ${v.v.name} » ? Cette action est définitive.`,f:()=>{MY.trips=MY.trips.filter(o=>o!==v.v);if(tripF===v.v)tripF=null;saveMy();S.forEach(refreshPin);render()}}:{non:`Je ne trouve pas de voyage « ${seg(m,1)} » dans tes listes.`}}
@@ -11992,7 +12007,7 @@ document.body.insertAdjacentHTML('beforeend',`<dialog id="apv" aria-labelledby="
 <h3>Qui fait ScubaTrotter</h3><p>ScubaTrotter est une app gratuite, faite par Vincent Marconi, plongeur en Belgique. Sans compte, sans publicité et sans mesure d'audience.</p><p>Pour une question, une erreur ou une demande sur tes données, utilise « Proposer une correction ou une info » sur une fiche, et laisse un contact si tu veux une réponse.</p>
 <h3>Ce qui reste sur ton appareil</h3><p>Ton domicile, ton carnet, tes listes, tes voyages, ton profil, les photos de ton carnet et tes réglages restent dans ce navigateur. Personne d'autre n'y a accès, pas même Vincent.</p><p>Pour tout effacer, supprime les données du site dans ton navigateur ou désinstalle l'app. Fais d'abord une sauvegarde si tu veux les garder.</p>
 <h3>Ce qui part vers d'autres services</h3><p>Seulement quand tu utilises la fonction. Chaque service voit aussi ton adresse IP et suit ses propres règles de confidentialité.</p><ul>
-${li('Fonds de carte','OpenStreetMap, OpenStreetMap France, OpenFreeMap, Esri et le SPW (Wallonie) reçoivent la zone affichée.')}
+${li('Fonds de carte','OpenStreetMap, OpenStreetMap France, OpenFreeMap et le SPW (Wallonie) reçoivent la zone affichée. Esri la reçoit seulement en vue satellite.')}
 ${li('Temps de route','OSRM (OpenStreetMap) reçoit le départ et les sites. Ton domicile, ta position et tes adresses y partent arrondis à environ 1 km.')}
 ${li('Recherche d\'une ville ou d\'une adresse','Nominatim (OpenStreetMap) reçoit le texte, seulement quand tu lances la recherche.')}
 ${li('Photos libres des sites','Wikimedia Commons reçoit le nom et la position du site.')}
@@ -12005,7 +12020,7 @@ ${li('Itinéraires et liens','Google Maps, Waze ou le site d\'un club reçoivent
 const d=$('#apv');d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()});d.showModal();d.querySelector('[data-x]').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-apv]');if(!b)return;e.preventDefault();$('#fondM')&&($('#fondM').hidden=true);setTimeout(apOpen,0)});
 {const m=$('#rgB');if(m){m.insertAdjacentHTML('beforeend','<h3>ScubaTrotter</h3><button type="button" class="rga">À propos et vie privée</button>');m.querySelector('.rga').addEventListener('click',e=>{e.stopPropagation();$('#fondM').hidden=true;$('#vSat')?.setAttribute('aria-expanded','false');apOpen()})}}
-const VER='26/12/2026 (toutes les fiches en norvégien, suédois et finnois)';
+const VER='26/12/2026 (vue satellite avec clé Esri)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
